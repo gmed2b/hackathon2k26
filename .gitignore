@@ -1,0 +1,4 @@
+.DS_Store
+.claude/settings.local.json
+# Audio de la vidéo source, retéléchargeable avec yt-dlp
+sources/video/video.wav
