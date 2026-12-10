@@ -7,7 +7,7 @@ import { createCabinApi } from '../services/api';
 import { configureBooking, useBooking } from '../stores/bookingStore';
 import { useHostResize } from '../hooks/useHostResize';
 import { StandaloneHeader } from '../components/StandaloneHeader';
-import { TunnelHeader } from '../components/TunnelHeader';
+import { CheckinHeader } from '../components/CheckinHeader';
 import { Footer } from '../components/Footer';
 import { ConnectionStatus } from '../components/ConnectionStatus';
 import { HomePage } from '../pages/HomePage';
@@ -77,7 +77,7 @@ export function App() {
   return <AppContext.Provider value={value}>
     <div className="fp-root" ref={root} data-embedded={runtime.embedded} data-route={runtime.route} lang="fr">
       <a className="fp-skip" href="#fp-main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Aller au contenu</a>
-      {!runtime.embedded && (runtime.route === 'booking' ? <TunnelHeader /> : <StandaloneHeader />)}
+      {!runtime.embedded && (runtime.route === 'booking' ? <CheckinHeader /> : <StandaloneHeader />)}
       <main id="fp-main" className="fp-main" ref={main} tabIndex={-1}>
         {runtime.embedded && <div className="fp-embedded-status"><ConnectionStatus /></div>}
         {page}

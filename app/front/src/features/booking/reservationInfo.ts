@@ -58,7 +58,7 @@ const CATEGORY: Record<string, string> = { interieure: 'sans hublot', exterieure
 export const categoryPhrase = (category: string) => CATEGORY[category] ?? category;
 
 /** « 1 cabine avec hublot, 4 places » — uniquement si la catégorie payée est fournie. */
-export function installationLabel(data: ReservationCabins): string | null {
+export function bookedCabinsLabel(data: ReservationCabins): string | null {
   if (!data.categorie) return null;
   const n = data.nbCabinesAChoisir;
   const places = data.placesParCabine ? `, ${plural(data.placesParCabine, 'place')}${n > 1 ? ' chacune' : ''}` : '';
@@ -89,7 +89,7 @@ export function knownFacts(data: ReservationCabins): KnownFact[] {
     const c = crossingInfo(data.traversee);
     if (c.duration) facts.push(c.overnight ? { icon: 'moon', label: `Nuit à bord · ${c.duration}` } : { icon: 'clock', label: `Traversée · ${c.duration}` });
   }
-  const installation = installationLabel(data);
-  if (installation) facts.push({ icon: 'bed', label: capitalize(installation) });
+  const booked = bookedCabinsLabel(data);
+  if (booked) facts.push({ icon: 'bed', label: capitalize(booked) });
   return facts;
 }

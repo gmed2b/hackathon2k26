@@ -14,7 +14,7 @@ interface Props {
 }
 
 /**
- * Accueil de l'étape « Installations » (maquette W01) : ce que la réservation dit déjà,
+ * Accueil du choix de cabine (maquette W01) : ce que la réservation dit déjà,
  * puis deux chemins — se laisser guider, ou choisir soi-même sur le plan.
  */
 export function WelcomeView({ data, onGuide, onPlan }: Props) {

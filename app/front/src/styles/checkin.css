@@ -1,9 +1,10 @@
 /*
- * Étape « Installations » de l'enregistrement (maquettes W01 à W09, design/maquettes/generer_maquettes.py).
+ * Choix de la cabine, réservation déjà faite (maquettes W01 à W09, design/maquettes/generer_maquettes.py,
+ * sans le tunnel de réservation).
  * Jetons repris du script de maquettes : fond #F4F5FA, traits #DCE0EC, fonds doux #EEF0F7,
  * texte secondaire #555A7A, succès #1F7A47 / #E3F4EA, jaune doux #FFF8B8, cartes arrondies à 16 px.
- * L'habillage (barre du site, étapes du tunnel, colonne « Votre réservation ») n'existe qu'en page
- * autonome : en mode intégré, le tunnel GWT fournit le sien.
+ * L'habillage (barre du site, colonne « Votre réservation ») n'existe qu'en page autonome :
+ * en mode intégré, la page hôte fournit le sien.
  */
 .fp-root {
   --fp-ck-bg: #f4f5fa;
@@ -42,25 +43,6 @@
 .fp-topbar__meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: var(--fp-fs-sm); font-weight: var(--fp-fw-medium); }
 .fp-topbar__trip { display: inline-flex; align-items: center; gap: 8px; }
 .fp-topbar :focus-visible { outline-color: var(--fp-yellow); }
-
-/* ---------- Étapes du tunnel ---------- */
-.fp-tunnel { background: var(--fp-white); border-bottom: 1px solid var(--fp-ck-line); padding: 0 var(--fp-ck-pad); overflow-x: auto; }
-.fp-tunnel ol { display: flex; align-items: center; gap: 14px; min-height: 60px; width: max-content; }
-.fp-tunnel li {
-  display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); text-transform: uppercase; letter-spacing: 0.04em; color: #6b6f80;
-}
-.fp-tunnel li + li::before { content: ''; width: 36px; height: 2px; border-radius: 1px; background: var(--fp-ck-line); margin-right: 6px; }
-.fp-tunnel li[data-done='true'] + li::before { background: var(--fp-navy); }
-.fp-tunnel__dot {
-  width: 26px; height: 26px; border-radius: 50%; display: grid; place-content: center; flex: none;
-  background: var(--fp-ck-subtle); font-size: 0.8125rem; font-weight: var(--fp-fw-bold);
-}
-.fp-tunnel__dot svg { width: 14px; height: 14px; stroke-width: 2.4; }
-.fp-tunnel li[data-done='true'] { color: var(--fp-navy); }
-.fp-tunnel li[data-done='true'] .fp-tunnel__dot { background: var(--fp-navy); color: var(--fp-white); }
-.fp-tunnel li[aria-current='step'] { color: var(--fp-navy); font-weight: var(--fp-fw-bold); }
-.fp-tunnel li[aria-current='step'] .fp-tunnel__dot { background: var(--fp-yellow); color: var(--fp-navy); }
 
 /* ---------- Deux colonnes : contenu + « Votre réservation » ---------- */
 .fp-checkin[data-aside='true'] { grid-template-columns: minmax(0, 1fr) 416px; gap: 24px; align-items: start; }
@@ -166,3 +148,17 @@
   .fp-topbar__trip { display: none; }
   .fp-wcard { padding: 16px; }
 }
+
+/* ---------- Photos des cabines, là où l'on choisit ---------- */
+.fp-cphotos { display: flex; flex-wrap: wrap; gap: 12px; }
+.fp-cphotos__item { display: grid; gap: 6px; margin: 0; width: min(100%, 320px); }
+.fp-cphotos[data-size='sm'] .fp-cphotos__item { width: min(100%, 220px); }
+.fp-cphotos button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--fp-ck-subtle); }
+.fp-cphotos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.3s; }
+.fp-cphotos button:hover img { transform: scale(1.03); }
+.fp-cphotos__more {
+  position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: var(--fp-radius-pill); background: var(--fp-white); color: var(--fp-navy); font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold);
+}
+.fp-cphotos__more .fp-icon { width: 14px; height: 14px; }
+.fp-cphotos figcaption { font-size: var(--fp-fs-xs); color: var(--fp-ck-muted); }

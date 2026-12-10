@@ -1,14 +1,14 @@
 import { Accessibility, BedDouble, Car, CheckCircle2, PawPrint, Ship, Users } from 'lucide-react';
 import { useBooking } from '../../stores/bookingStore';
-import { crossingInfo, installationLabel, passengerParts, vehicleLabel } from './reservationInfo';
+import { bookedCabinsLabel, crossingInfo, passengerParts, vehicleLabel } from './reservationInfo';
 
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every(n => b.includes(n));
 
 /**
- * Colonne « Votre réservation » (maquette W01–W09), comme dans le tunnel existant.
+ * Colonne « Votre réservation » (maquettes W01–W09) : la réservation déjà faite sur le site.
  * Tout vient de GET /reservation/:id/cabines. Les prix, le modèle du véhicule et les noms des
  * passagers ne sont pas dans l'API : ils ne sont pas affichés (aucune donnée inventée).
- * En mode intégré, ce récapitulatif reste celui du tunnel GWT : le module ne l'affiche pas.
+ * En mode intégré, la page hôte a déjà son récapitulatif : le module ne l'affiche pas.
  */
 export function ReservationSummary() {
   const { data, selected, submit } = useBooking();
@@ -17,7 +17,7 @@ export function ReservationSummary() {
   const trip = data.traversee ? crossingInfo(data.traversee) : null;
   const people = passengerParts(p);
   const vehicle = vehicleLabel(data.vehicule);
-  const installation = installationLabel(data);
+  const booked = bookedCabinsLabel(data);
   const required = data.nbCabinesAChoisir;
   const cabins = selected.map(n => data.cabinesDisponibles.find(c => c.numero === n)).filter(c => !!c);
   const numbers = cabins.map(c => `${c.numero} (pont ${c.pont})`).join(', ');
@@ -46,8 +46,8 @@ export function ReservationSummary() {
       {p.mobiliteReduite && <li><Accessibility className="fp-icon" aria-hidden /><span><strong>Mobilité réduite</strong><small>Seules les cabines adaptées sont proposées.</small></span></li>}
       {vehicle && <li><Car className="fp-icon" aria-hidden /><span><strong>{vehicle}</strong></span></li>}
       <li><BedDouble className="fp-icon" aria-hidden /><span>
-        <strong>Installations</strong>
-        <small>{installation ?? `${required} cabine${required > 1 ? 's' : ''} à choisir`}</small>
+        <strong>Cabine{required > 1 ? 's' : ''} réservée{required > 1 ? 's' : ''}</strong>
+        <small>{booked ?? `${required} cabine${required > 1 ? 's' : ''} à choisir`}</small>
       </span></li>
     </ul>
 

@@ -9,8 +9,6 @@
     header { background: #fff; border-bottom: 1px solid #dbdcdd; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     header strong { text-transform: uppercase; }
     .warn { background: #fff4ce; border: 1px dashed #8a6d00; padding: 6px 10px; border-radius: 4px; }
-    ol { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; text-transform: uppercase; font-size: 12px; }
-    ol li { color: #6b6f8e; } ol li[aria-current] { color: #1d2150; font-weight: 700; text-decoration: underline 3px #ffed00; }
     main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 16px 20px; }
     iframe { width: 100%; border: 1px solid #bec1d4; background: #fff; height: 900px; display: block; }
     aside { display: grid; gap: 12px; align-content: start; }
@@ -23,9 +21,7 @@
 <body>
   <header>
     <strong>Page hôte simulée</strong>
-    <ol aria-label="Étapes du check-in (maquette)">
-      <li>Votre réservation</li><li>Vérification</li><li aria-current="step">Installations</li><li>Prestations</li><li>Paiement</li><li>Confirmation</li>
-    </ol>
+    <span>Réservation déjà faite et payée · choix de la cabine</span>
     <span class="warn">Démonstration locale : cette page imite une page GWT hôte ; ce n’est pas le site Corsica Ferries.</span>
   </header>
   <main>

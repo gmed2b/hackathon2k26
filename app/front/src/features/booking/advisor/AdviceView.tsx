@@ -8,6 +8,7 @@ import { DeckPlan2D } from '../../viewer/DeckPlan2D';
 import type { DeckVisuals, VisualsByDeck } from '../../viewer/types';
 import { typeLabel } from '../filters';
 import { matchCount, type Combo, type ComboResult } from './combos';
+import { CabinPhotos } from '../CabinPhotos';
 
 interface Props {
   advice: ComboResult;
@@ -68,6 +69,7 @@ export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, 
         <p className="fp-offer__rank"><Sparkles className="fp-icon" aria-hidden /> {index === 0 ? 'Notre conseil' : `Autre possibilité`}</p>
         <h2 id="fp-pick-title" className="fp-offer__title" tabIndex={-1}>{many ? 'Cabines' : 'Cabine'} {combo.cabins.map(c => c.numero).join(' et ')}</h2>
         <p className="fp-offer__where"><MapPin className="fp-icon" aria-hidden /> {combo.where}</p>
+        <CabinPhotos cabins={combo.cabins} />
 
         <ul className="fp-offer__cabins">
           {combo.cabins.map(c => <li key={c.numero}>

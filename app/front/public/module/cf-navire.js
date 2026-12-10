@@ -1,5 +1,5 @@
 /**
- * <cf-navire> : greffe le module dans une page existante (tunnel GWT, HTML généré côté serveur)
+ * <cf-navire> : greffe le module dans une page existante du site (GWT, HTML généré côté serveur)
  * sans rien reconstruire. Un fichier JavaScript, aucune dépendance, aucun style global :
  *
  *   <script type="module" src="/module/cf-navire.js"></script>

@@ -27,12 +27,13 @@ import { useBookingView } from './useBookingView';
 const STEPS = ['Vos préférences', 'Vos cabines', 'Validation'];
 const STEP_OF: Record<BookingScreen, number> = { accueil: 0, questions: 0, conseils: 1, plan: 1, recap: 2 };
 const EYEBROW: Record<BookingScreen, string> = {
-  accueil: 'Étape 3 · Installations', questions: 'Assistant', conseils: 'Assistant', plan: 'Choisir sur le plan', recap: 'Validation',
+  accueil: 'Votre cabine', questions: 'Conseiller cabine', conseils: 'Conseiller cabine', plan: 'Choisir sur le plan', recap: 'Validation',
 };
 
 /**
- * Étape « Installations » du tunnel (maquettes W01 à W09). L'accueil rappelle ce que la réservation
- * dit déjà (rien à ressaisir), puis le choix des cabines se fait en trois étapes, un écran à la fois :
+ * Choix de la cabine, une fois la réservation faite et payée sur le site (maquettes W01 à W09, sans
+ * le tunnel de réservation). L'accueil rappelle ce que la réservation dit déjà (rien à ressaisir) et
+ * montre les cabines en photos, puis le choix se fait en trois étapes, un écran à la fois :
  * 1. le conseiller pose ses questions (type de cabine d'abord) ;
  * 2. il propose des cabines, expliquées et situées sur le plan — ou l'on choisit soi-même sur le plan ;
  * 3. on relit son choix et on valide.

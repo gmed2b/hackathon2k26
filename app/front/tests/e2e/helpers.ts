@@ -8,7 +8,7 @@ export const planCabin = (page: Page, numero: string) => page.locator(`.fp-plan 
 
 export const BOOKING_TITLE = /^(Choisissons vo(tre cabine|s cabines)|Choisir mon emplacement cabine)$/;
 
-/** Ouvre l'étape « Installations » : l'accueil rappelle ce que la réservation dit déjà. */
+/** Ouvre le choix de cabine : l'accueil rappelle ce que la réservation dit déjà. */
 export async function openWelcome(page: Page, query = '') {
   await page.goto(`/module/booking${query}`);
   await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
