@@ -10,9 +10,9 @@ from app.sources import DOMAINES
 
 @pytest.fixture(scope="session")
 def base_importee(tmp_path_factory) -> Path:
-    """Base construite depuis les vraies sources du dépôt, avec le fictif allumé (sans fichier fictif pour l'instant)."""
+    """Base construite depuis les sources du dépôt, avec le fictif allumé et le graphe du paquet hors ligne."""
     chemin = tmp_path_factory.mktemp("base") / "navire.db"
-    importer(chemin, set(DOMAINES))
+    importer(chemin, set(DOMAINES), graphe_de_circulation=True)
     return chemin
 
 

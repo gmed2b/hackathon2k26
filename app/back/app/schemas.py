@@ -177,3 +177,27 @@ class EtatSource(Schema):
     fichier_fictif: str | None
     fictif_actif: bool
     statut: str = Field(description="reel, reel+fictif, fictif ou vide")
+
+
+class EnteteDePaquet(Schema):
+    format: str = Field(description="nom et version du format, par exemple paquet-navire/1")
+    empreinte: str = Field(description="SHA-256 abrégé du contenu, aussi dans l'en-tête ETag : renvoyer dans If-None-Match")
+    genere_le: str = Field(description="date de préparation, hors empreinte")
+    avertissement: str
+
+
+class PaquetNavire(EnteteDePaquet):
+    """Tout ce qu'il faut pour afficher le navire et s'y déplacer sans réseau."""
+
+    navire: NavireDetail
+    ponts: list[PontLecture]
+    cabines: list[CabineLecture]
+    lieux: list[LieuLecture]
+    garages: list[GarageLecture]
+    liaisons: list[LiaisonLecture]
+    sources: list[EtatSource] = Field(description="origine de chaque domaine de données, comme GET /sources")
+    graphe: dict = Field(
+        description="graphe de circulation au format NavigationGraph du front (front/src/types/navigation.ts) : "
+        "nodes { id, deck, x, y, kind, ref, label }, edges { from, to, kind, length, stepFree, ligneDroite }. "
+        "Identifiants des points comme dans GET /itineraire : cabine:7233, lieu:dolce-vita, garage:5C-5D."
+    )

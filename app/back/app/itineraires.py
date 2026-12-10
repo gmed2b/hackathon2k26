@@ -202,6 +202,13 @@ def construire_reseau(s: Session, code: str) -> Reseau:
     return Reseau(graphe=graphe, liaisons=liaisons, grilles=grilles)
 
 
+def reseau_du_navire(cache: dict, s: Session, code: str) -> Reseau:
+    """Le réseau du navire, construit à la première demande (quelques secondes), puis gardé en mémoire."""
+    if code not in cache:
+        cache[code] = construire_reseau(s, code)
+    return cache[code]
+
+
 # --- Calcul et description d'un itinéraire ---
 
 TYPES_DE_POINT = {"cabine": "la cabine", "garage": "le garage", "lieu": "le lieu"}
@@ -238,16 +245,24 @@ def _simplifier(points: list[tuple[float, float]]) -> list[list[float]]:
     return [[round(x, 1), round(y, 1)] for x, y in gardes]
 
 
+def _nom(graphe: nx.Graph, noeud: tuple) -> str:
+    if noeud[0] == "lieu" and noeud in graphe:
+        return graphe.nodes[noeud]["libelle"]
+    return f"{TYPES_DE_POINT[noeud[0]]} {noeud[1]}"
+
+
+def _vue(reseau: Reseau, pmr: bool) -> nx.Graph:
+    """Le graphe, sans les escaliers en mode PMR."""
+    graphe = reseau.graphe
+    return nx.subgraph_view(graphe, filter_edge=lambda a, b: graphe[a][b]["type"] != "escalier") if pmr else graphe
+
+
 def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], pmr: bool) -> dict:
     graphe = reseau.graphe
 
-    def nom(noeud: tuple) -> str:
-        if noeud[0] == "lieu" and noeud in graphe:
-            return graphe.nodes[noeud]["libelle"]
-        return f"{TYPES_DE_POINT[noeud[0]]} {noeud[1]}"
-
     def inconnu(point: tuple) -> ErreurApi:
-        return ErreurApi(404, "POINT_INCONNU", f"{nom(point)[0].upper()}{nom(point)[1:]} n'existe pas sur ce navire.", {"point": ":".join(point)})
+        nom = _nom(graphe, point)
+        return ErreurApi(404, "POINT_INCONNU", f"{nom[0].upper()}{nom[1:]} n'existe pas sur ce navire.", {"point": ":".join(point)})
 
     if depart not in graphe:
         raise inconnu(depart)
@@ -270,10 +285,9 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
     else:
         cibles = {arrivee}
 
-    vue = nx.subgraph_view(graphe, filter_edge=lambda a, b: graphe[a][b]["type"] != "escalier") if pmr else graphe
     try:
         # Graphe non orienté : partir des cibles vers le départ donne la cible la plus proche.
-        _, chemin = nx.multi_source_dijkstra(vue, cibles, target=depart, weight="weight")
+        _, chemin = nx.multi_source_dijkstra(_vue(reseau, pmr), cibles, target=depart, weight="weight")
     except nx.NetworkXNoPath:
         raise ErreurApi(
             404,
@@ -282,7 +296,34 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
             {"depart": ":".join(depart), "arrivee": ":".join(arrivee), "pmr": pmr},
         ) from None
     chemin.reverse()
-    arrivee = chemin[-1]
+    return decrire(reseau, chemin, pmr)
+
+
+def depuis(reseau: Reseau, depart: tuple, arrivees: list[tuple], pmr: bool) -> tuple[dict[tuple, list], dict[tuple, float]]:
+    """Plus courts chemins d'un point vers plusieurs autres, en un seul calcul (pour le paquet hors ligne).
+
+    Renvoie les chemins et leur coût ; une arrivée injoignable est absente. Le graphe n'est pas
+    orienté : le chemin retourné est aussi le plus court pour revenir.
+    """
+    predecesseurs, couts = nx.dijkstra_predecessor_and_distance(_vue(reseau, pmr), depart, weight="weight")
+    chemins = {}
+    for arrivee in arrivees:
+        if arrivee == depart or arrivee not in predecesseurs:
+            continue
+        chemin = [arrivee]
+        while chemin[-1] != depart:
+            chemin.append(predecesseurs[chemin[-1]][0])
+        chemins[arrivee] = chemin[::-1]
+    return chemins, {a: couts[a] for a in chemins}
+
+
+def decrire(reseau: Reseau, chemin: list[tuple], pmr: bool) -> dict:
+    """Un chemin du graphe, en étapes à lire et à dessiner."""
+    graphe = reseau.graphe
+    depart, arrivee = chemin[0], chemin[-1]
+
+    def nom(noeud: tuple) -> str:
+        return _nom(graphe, noeud)
 
     # Découpe en tronçons : marche sur un pont, ou trajet vertical par une même liaison.
     troncons: list[dict] = []

@@ -14,7 +14,7 @@ Il faut [uv](https://docs.astral.sh/uv/). Depuis `app/back/` :
 
 ```
 uv sync                              # installe les dépendances
-uv run python -m app.importation     # construit navire.db depuis data/
+uv run python -m app.importation     # construit navire.db depuis data/ (environ 15 s, graphe du paquet hors ligne compris)
 uv run fastapi dev app/main.py       # API sur http://127.0.0.1:8000, documentation sur /docs
 ```
 
@@ -37,7 +37,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `BASE_DE_DONNEES` | `navire.db` | Fichier SQLite construit par l'import |
 | `ORIGINES_AUTORISEES` | `localhost`, tous ports | Expression régulière des origines autorisées à appeler l'API depuis un navigateur |
 
-## Routes (version 0.3)
+## Routes (version 0.4)
 
 | Route | Contenu |
 |---|---|
@@ -52,6 +52,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/traversees` | Traversées du navire : vrais départs, navire affecté fictif |
 | `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
 | `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, et à l'arrivée `type:toilettes` pour le plus proche |
+| `GET /navires/{code}/paquet` | Paquet hors ligne du navire : tout ce qui précède, plus le graphe de circulation au format du front. En-tête `ETag` : renvoyé dans `If-None-Match`, il donne `304` si rien n'a changé |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |

@@ -12,9 +12,21 @@ from pathlib import Path
 
 from sqlmodel import Session, SQLModel, create_engine
 
+from app import circulation, itineraires
 from app.config import DOSSIER_DATA
 from app.importation.svg import PlanPont, lire_plan, verifier_plan
-from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, Reservation, Traversee
+from app.modeles import (
+    Affectation,
+    Cabine,
+    Garage,
+    GrapheCirculation,
+    Liaison,
+    Lieu,
+    Navire,
+    Pont,
+    Reservation,
+    Traversee,
+)
 from app.sources import (
     DOMAINES,
     charger_domaine,
@@ -41,6 +53,7 @@ class Rapport:
     cabines_prises: int = 0
     domaines_fictifs_utilises: list[str] = field(default_factory=list)
     anomalies: list[str] = field(default_factory=list)
+    graphe: tuple[int, int] | None = None  # nœuds et arêtes du graphe de circulation, s'il a été calculé
 
 
 def hypothese_type(forme: str, largeur: float, hauteur: float) -> str:
@@ -107,8 +120,14 @@ def _etiquettes(element: dict) -> dict:
     }
 
 
-def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) -> Rapport:
-    """Reconstruit la base `chemin_base`. `actifs` : domaines dont le fictif est allumé."""
+def importer(
+    chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA, graphe_de_circulation: bool = False
+) -> Rapport:
+    """Reconstruit la base `chemin_base`. `actifs` : domaines dont le fictif est allumé.
+
+    `graphe_de_circulation` : calcule aussi le graphe compact du paquet hors ligne (une dizaine de
+    secondes). Sans lui, l'API le calcule à la première demande de paquet.
+    """
     rapport = Rapport()
 
     navire_json = lire_donnees(dossier / "reel" / "navire.json")
@@ -308,6 +327,13 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                 rapport.cabines_prises += 1
 
         session.commit()
+
+    if graphe_de_circulation:
+        with Session(moteur) as session:
+            graphe = circulation.graphe_de_circulation(itineraires.construire_reseau(session, code), code)
+            session.add(GrapheCirculation(navire_code=code, graphe=graphe))
+            session.commit()
+        rapport.graphe = (len(graphe["nodes"]), len(graphe["edges"]))
 
     moteur.dispose()
     rapport.cabines_par_pont = dict(sorted(Counter(c["pont"] for c in cabines).items()))
