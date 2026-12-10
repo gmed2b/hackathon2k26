@@ -11,6 +11,13 @@ import simd
 /// - Étage : altitude relative de CMAltimeter (baromètre).
 final class Mouvement {
   var pousser: (([String: Any]) -> Void)?
+  /// Chaque pas détecté (file des capteurs) : temps (s depuis le démarrage du téléphone, même
+  /// horloge qu'ARKit), longueur (m), cap de la marche dans le repère CoreMotion (rad).
+  var surPas: ((Double, Double, Double) -> Void)?
+  /// Chaque mesure du baromètre : temps (s), pression (hPa).
+  var surPression: ((Double, Double) -> Void)?
+  /// Les capteurs tournent-ils déjà ?
+  var enCours: Bool { demarre }
 
   private let gestionnaire = CMMotionManager()
   private let altimetre = CMAltimeter()
@@ -47,6 +54,7 @@ final class Mouvement {
     if CMAltimeter.isRelativeAltitudeAvailable() {
       altimetre.startRelativeAltitudeUpdates(to: file) { [weak self] d, _ in
         guard let d else { return }
+        self?.surPression?(d.timestamp, d.pressure.doubleValue * 10)
         self?.pousser?([
           "t": "altitude", "ts": d.timestamp * 1000, "relative": d.relativeAltitude.doubleValue,
           "source": "barometre", "pression": d.pressure.doubleValue * 10,
@@ -125,6 +133,7 @@ final class Mouvement {
       if let f = fouleeSysteme, moyenne > 0 { longueur = f * racine / moyenne }
       longueur = min(1.1, max(0.3, longueur))
       pousser?(["t": "pas", "ts": ts, "cap": cap, "longueur": longueur])
+      surPas?(m.timestamp, longueur, cap)
     }
   }
 }

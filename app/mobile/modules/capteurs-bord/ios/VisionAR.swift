@@ -17,6 +17,9 @@ final class VisionAR: NSObject, ARSessionDelegate {
   var capArriereCapteurs: (() -> Double?)?
   /// Chaque lecture de QR code avec sa pose (file ARKit). Utilisé par le guidage AR.
   var surQr: ((String, PoseQr?) -> Void)?
+  /// Chaque nouvelle image ARKit (≈ 30 Hz, file ARKit). Utilisé par le localisateur du guidage AR.
+  /// Ne pas garder l'image : ARKit en manque si on en retient plusieurs.
+  var surImage: ((ARFrame) -> Void)?
 
   let session = ARSession()
   private let file = DispatchQueue(label: "cf.ar", qos: .userInteractive)
@@ -111,6 +114,19 @@ final class VisionAR: NSObject, ARSessionDelegate {
     }
   }
 
+  /// Redémarre le suivi ARKit (nouveau repère). L'écart ARKit ↔ CoreMotion est recalculé.
+  func relancerSuivi() {
+    file.async {
+      guard self.enCours else { return }
+      self.session.run(self.configuration(), options: [.resetTracking])
+      self.precedente = nil
+      self.ecart = nil
+      self.verrouEcart.lock()
+      self.ecartPartage = nil
+      self.verrouEcart.unlock()
+    }
+  }
+
   func pause() {
     session.pause()
     file.async {
@@ -161,7 +177,9 @@ final class VisionAR: NSObject, ARSessionDelegate {
     let axe = t.columns.2
     let hx = Double(-axe.x)
     let hy = Double(axe.z)
-    if hypot(hx, hy) > 0.5, let capCM = capArriereCapteurs?() {
+    // Seulement en suivi normal : pendant une perte de suivi, l'écart reste figé (le
+    // localisateur s'en sert pour orienter les pas, et pour réancrer après un redémarrage).
+    if etat == "normal", hypot(hx, hy) > 0.5, let capCM = capArriereCapteurs?() {
       let d = angleNormalise(capCM - atan2(hy, hx))
       if let e = ecart {
         ecart = atan2((1 - 0.05) * sin(e) + 0.05 * sin(d), (1 - 0.05) * cos(e) + 0.05 * cos(d))
@@ -192,6 +210,8 @@ final class VisionAR: NSObject, ARSessionDelegate {
       dernierAltitude = frame.timestamp
       pousser?(["t": "altitude", "ts": ts, "relative": Double(p.y), "source": "ar"])
     }
+
+    surImage?(frame)
 
     let periode = scanIntensif ? 0.1 : (guidage ? 0.15 : 0.33)
     if frame.timestamp - dernierScan > periode {

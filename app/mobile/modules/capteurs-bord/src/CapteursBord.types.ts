@@ -20,36 +20,63 @@ export type CapteursBordViewProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** Position précise calculée par l'écran de réalité augmentée (repère du plan, mètres). */
-export type PositionAR = {
+/** Point de l'itinéraire, dans le repère du plan (m). Deux points consécutifs de niveaux
+ * différents sont un escalier ou un ascenseur (pas de flèches entre eux). */
+export type PointGuidage = { x: number; y: number; niveau: string };
+
+export type DestinationGuidage = {
+  nom: string;
   x: number;
   y: number;
   niveau: string;
-  /** Cap du plan (rad) vers lequel pointe la caméra, s'il est connu. */
-  cap?: number;
-  /** Écart type de la position (m) et du cap (degrés). */
-  precision: number;
-  precisionCap: number;
-  /** Dernier recalage : QR code vu par la caméra, ou estimation du module web. */
-  source: 'qr' | 'estime' | 'aucun';
-  /** Les flèches au sol sont affichées (position et cap assez sûrs). */
-  fleches: boolean;
-  repere?: string;
+  /** Milieu de la porte de la destination : l'arrivée et « la porte est à votre gauche » se jugent devant elle. */
+  porte?: { x: number; y: number } | null;
 };
 
-export type EtatSuiviAR = { etat: 'normal' | 'limite' | 'indisponible'; raison?: string };
+/** État de la position, envoyé environ 5 fois par seconde par l'écran de réalité augmentée. */
+export type EstimationGuidage = {
+  /** `inconnue` tant qu'aucun QR code n'a été lu ; `converge` = position sûre, flèches permises. */
+  etat: 'inconnue' | 'converge' | 'ambigu' | 'perdu';
+  /** Position sur le plan (m), absente si `inconnue`. */
+  x?: number;
+  y?: number;
+  niveau?: string;
+  /** Cap de la caméra sur le plan (rad, atan2(dy, dx), y vers le bas). */
+  cap?: number;
+  /** Rayon d'incertitude (m) calculé par le localisateur. */
+  rayon?: number;
+  /** Espace du plan où se trouve la position. */
+  espace?: string;
+  /** Suivi ARKit de la caméra. */
+  suivi: 'normal' | 'limite' | 'indisponible';
+  /** La caméra est perdue : la position avance avec les pas. */
+  repliMarche?: boolean;
+  /** Les flèches sont affichées. */
+  fleches: boolean;
+  /** Arrivé à destination. */
+  arrive: boolean;
+  /** Distance parcourue le long de l'itinéraire (m). */
+  abscisse?: number;
+};
 
-export type RepereAR = { id: string; distance?: number; cap: boolean };
+export type ArriveeGuidage = { destination: string; x?: number; y?: number; niveau?: string };
 
 export type GuidageARViewProps = {
   style?: StyleProp<ViewStyle>;
-  /** Itinéraire, repères, niveaux et espaces (JSON du message « ouvrir-ar »). */
-  donnees: string;
-  /** Dernière estimation du module web (JSON du message « estimation »), ou chaîne vide. */
-  estimation: string;
-  /** Place laissée en bas par l'interface (points), pour le mini-plan. */
+  /** Plan du lieu (cf-plan/1 ou cf-plan/2) : JSON en texte. */
+  plan?: string;
+  /** Ou chemin d'un fichier du plan sur le téléphone. */
+  cheminPlan?: string;
+  /** Itinéraire en points du plan, avec leur niveau. */
+  itineraire: PointGuidage[];
+  destination?: DestinationGuidage | null;
+  /** Consigne d'étape calculée par l'app (virage, escalier). L'écran la remplace près de la porte et à l'arrivée. */
+  consigne?: string | null;
+  /** Position de départ connue (touchée sur le plan), cap inconnu. Facultatif. */
+  depart?: { x: number; y: number; niveau: string; rayon?: number } | null;
+  /** Place laissée en bas par l'interface (points). */
   margeBas?: number;
-  onPosition?: (e: { nativeEvent: PositionAR }) => void;
-  onEtat?: (e: { nativeEvent: EtatSuiviAR }) => void;
-  onRepere?: (e: { nativeEvent: RepereAR }) => void;
+  onEstimation?: (e: { nativeEvent: EstimationGuidage }) => void;
+  onArrivee?: (e: { nativeEvent: ArriveeGuidage }) => void;
+  onFermer?: () => void;
 };

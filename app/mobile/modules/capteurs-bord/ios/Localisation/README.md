@@ -43,6 +43,7 @@ déplacement local précis ; le plan dit où l'on ne peut pas être.
 | `Localisateur.swift` | Le filtre et sa sortie (`Estimation`). |
 | `DetecteurEtage.swift` | Détecte un palier de hauteur (ARKit y ou altitude baro) et le signe du baromètre. |
 | `Session.swift` | Format `cf-session/1`, `EnregistreurSession`, `Rejoueur`. |
+| `PiloteLocalisation.swift` | Localisateur + détecteurs d'étage + enregistreur : **la même chaîne en direct (écran AR) et au rejeu**. `traiter(EvenementSession)`. |
 
 ## API publique
 
@@ -74,7 +75,7 @@ e.transformation  // TransformationPlan du groupe dominant : versPlan(_:), capPl
 e.flechesAutorisees   // == (etat == .converge)
 ```
 
-Conventions (les mêmes que `Calage.swift`) : plan = t + s·R(θ)·(x_ARKit, z_ARKit) ;
+Conventions (celles de l'ancien `Calage.swift` de la v1, retiré) : plan = t + s·R(θ)·(x_ARKit, z_ARKit) ;
 lacet = atan2(z, x) dans le plan horizontal ARKit ; cap plan = lacet + θ. L'orientation d'un
 repère sur le plan est le cap de la normale de son panneau (vers la personne qui le lit).
 
@@ -93,7 +94,12 @@ passer à `observerEtage`. Seuil = max(1,2 m ; 0,6 × plus petit dénivelé vert
   plan du navire).
 - **Manque dans les deux plans** : l'orientation des QR. Les tests l'injectent (hypothèse :
   le panneau d'entrée fait face au couloir de départ). Il faut la relever sur place et
-  l'ajouter au plan (`orientation` en degrés, ou `normale`).
+  l'ajouter au plan (`orientation` en radians, `orientation_deg`, ou `normale`) ; l'écran AR
+  accepte aussi un tableau de surcharge (`ORIENTATIONS_RELEVEES` dans `guidage-ar.tsx`).
+- **QR sans orientation** : accepté. Le QR donne la position seule (incertitude au moins
+  `sigmaRepereSansOrientation`, car sa position est celle du nœud, pas de l'affiche), le cap
+  est tiré sur 360° et se déduit de la marche (`distanceMinSansCap`), comme après un point
+  touché. Les hypothèses initiales restent dans l'espace du repère. Test : `testQrSansOrientation`.
 
 ### Session enregistrée (`cf-session/1`)
 
@@ -117,6 +123,7 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 | Mur ARKit | ±8°, 0,3 m, σ 0,15 m, étendue ≥ 0,8 m | hypothèse, peu testé |
 | Étage | tolérance ±30 % du dénivelé, baromètre exigé | hypothèse |
 | Cap inconnu | 8 m de marche avant `converge` | hypothèse (veille : ≈ 9,5 m sans repère) |
+| Repère sans orientation relevée : σ position minimal | 0,3 m | hypothèse (1 m et 2 m font pire en simulation) |
 | Sortie sûre | groupe ≥ 2 × second, ≥ 50 %, rayon ≤ 3 m | hypothèse |
 | Repli marche | après 1 s sans suivi ; σ longueur 7 %, cap 4° par pas | hypothèse |
 | Réinjection | σ 2 m, ±15° ; deux extinctions en 10 s → `perdu` | hypothèse |
@@ -127,7 +134,8 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 ## Résultats des tests (SIMULÉS)
 
 Lancer : `cd ../../tests-localisation && swift test` (debug) ou `swift test -c release`.
-`PLAN_FAC=data/fac/batiment.json` force le plan v1. 21 tests, tous verts sur les deux plans.
+`PLAN_FAC=data/fac/batiment.json` force le plan v1. 23 tests (5 ignorés selon le plan), tous verts
+sur le plan v2 au 10/12 au soir.
 
 Bruit simulé : ARKit court de 1,5 %, cap qui dérive (0,04°/m + marche aléatoire), bruit de
 pose 4 mm, QR vu à 1,2 m avec 4 cm et 2° d'erreur. Chiffres en release, plan v2 :
@@ -144,37 +152,41 @@ pose 4 mm, QR vu à 1,2 m avec 4 cm et 2° d'erreur. Chiffres en release, plan v
 | e. Rejeu de la fixture JSON | médiane 0,26 m, 95e centile 0,50 m |
 | Repli marche (ARKit perdu 6 m) | médiane 0,27 m, 95e centile 0,41 m, max 1,11 m |
 | Temps par mise à jour, 1000 particules | release : médiane 0,09 à 0,11 ms, 95e centile ≤ 0,14 ms ; debug : ≈ 1 ms (Mac, pas encore mesuré sur iPhone) |
+| f. QR d'entrée **sans orientation** dans le plan (v2), 6 tirages | 6/6 convergés et justes à l'arrivée au R+1 ; première convergence après 10,8 à 15,3 m ; **limite** : dans 5 tirages sur 6, 2 à 11 échantillons « converge » à plus de 2,5 m dans le colimaçon avant correction |
+| g. Pilote : enregistrement puis rejeu du fichier | même état et même niveau ; position à moins de 0,3 m (arrondis du fichier) |
 
 Sur le plan v1 (moins de murs), le départ sans QR converge plus lentement (2 tirages sur 12
 restent `ambigu`, sans flèches) : c'est le comportement voulu quand le plan ne tranche pas.
 
-## Brancher dans `GuidageAR.swift` (étape suivante)
+## Branchement dans l'écran AR (fait le 10/12, non essayé sur iPhone)
 
-1. **Création** : à `lirePlans`, `PlanLocalisation(json:)` sur le JSON du plan embarqué,
-   `CartePraticable(plan:)` hors du fil principal (≈ 0,1 s), puis `Localisateur`.
-2. **`miseAJour`** : `observerPose(temps: frame.timestamp, position: colonne 3 de
-   camera.transform, lacet: Geo.lacetCamera(colonne2:), suivi:)` avec `.normal`,
-   `.limite` (limited) ou `.indisponible` (notAvailable). PoseQr est en `simd_float3` : convertir en `Vecteur3` (Double).
-3. **`recevoirQr`** : `observerRepere(contenu, centre: pose.centre(taille:), normale:
-   pose.normale, temps:)`. Sans pose (QR mal vu), ne rien envoyer.
-4. **Mouvement** (`Mouvement.swift`) : chaque pas CMPedometer → `pas(longueur:cap:temps:)` ;
-   CMAltimeter → `DetecteurEtage.ajouterPression`, hauteur ARKit → `ajouterAltitude` ;
-   un événement → `observerEtage`.
-5. **ARPlaneAnchor vertical** (si activé) → `observerMur`. **Vision** (numéro de cabine
-   lu) → `observerNumeroPorte`. **Toucher sur la carte** → `initialiserParPointTouche`.
-6. Après `resetTracking` → `reancrer`.
-7. **Remplacer `fusionnerEstimation`** : `Calage(theta: e.transformation.theta)` et la
-   position `e.position`, interpolés sur 0,3 s pour éviter les sauts à l'écran.
-8. **Affichage** : flèches AR seulement si `e.flechesAutorisees` ; sinon « Position
-   approximative » avec un cercle de rayon `e.rayon` ou l'espace `e.espace` ; `perdu` →
-   demander de scanner un QR.
-9. **Debug** : un `EnregistreurSession` qui écrit tous les événements dans le dossier
-   Documents ; une session réelle de la fac se rejoue ensuite sur le Mac avec `Rejoueur`.
+`../LocalisationAR.swift` transforme les mesures en `EvenementSession` et les passe à un
+`PiloteLocalisation` sur une file à part (`cf.localisation`) ; `../VueGuidageAR.swift` affiche.
+
+1. **Création** : `charger(json:)` construit plan, carte et pilote hors du fil principal.
+2. **Poses** : chaque image ARKit (≈ 30 Hz, crochet `VisionAR.surImage`) → `.pose`, suivi
+   `.normal` / `.limite` / `.indisponible`.
+3. **QR** : poses du même QR moyennées (≥ 3 poses ou 0,8 s ; médiane du centre, normales à
+   moins de 10° de la moyenne) → `.repere` ; le même QR n'est repris qu'après 2 s. Sans pose,
+   rien.
+4. **Pas** (`Mouvement.surPas`) → `.pas`, cap converti dans le repère ARKit par l'écart
+   ARKit ↔ CoreMotion (figé quand le suivi est perdu) ; **baromètre** → `.barometre`.
+5. **Numéros de porte** (`../LecturePortes.swift`) → `.porte` : désactivé tant que le plan n'a
+   pas de `portes[].numero`. **Murs** ARKit → `.mur`, enregistrés mais pas appliqués
+   (`appliquerMurs = false`). **Point touché** : propriété `depart` de la vue → `.toucher`.
+6. Relocalisation de plus de 3 s → `resetTracking`, puis `.reancrage` (cap ancien = écart
+   figé − cap CoreMotion) avant la première pose du nouveau repère.
+7. `fusionnerEstimation` et le module web : supprimés. L'affichage glisse vers
+   `estimation.transformation` (échelle comprise) en 0,3 s, et saute après un réancrage.
+8. Flèches seulement si `flechesAutorisees` et suivi normal ; sinon « Position
+   approximative » ou « Scannez le QR code du panneau le plus proche ».
+9. **Enregistrement** : 5 touchers sur le titre ; `Documents/sessions/cf-session-….json`,
+   feuille de partage iOS.
 
 ## Pas encore fait
 
 - Aucune mesure réelle : tout est simulé. La première chose à faire à la fac est
   d'enregistrer des sessions et de les rejouer.
-- Lecture du texte des portes (Vision) et LiDAR : non branchés.
+- Lecture du texte des portes : codée, désactivée faute de numéros dans le plan. LiDAR : non branché.
 - Orientation des QR absente des plans.
 - `observerMur` peu testé ; l'ascenseur testé dans un seul scénario simulé.

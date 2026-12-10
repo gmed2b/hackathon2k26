@@ -30,6 +30,10 @@ public struct ReglagesLocalisateur {
   public var sigmaCapRepere = Geo.radians(3)
   public var sigmaCapRepereSurPlan = Geo.radians(2)
   public var distanceMaxRepere = 4.0
+  /// Repère **sans orientation relevée** : sa position sur le plan est celle du nœud voisin,
+  /// pas celle de l'affiche (plans v1 et v2 de la fac). Incertitude minimale de sa position.
+  /// Le cap reste inconnu : il se déduit de la marche, comme après un point touché.
+  public var sigmaRepereSansOrientation = 0.3
 
   // Numéro de porte.
   public var sigmaPorte = 0.5
@@ -449,13 +453,17 @@ public final class Localisateur {
     let a = repliMarche ? pointARKit : (ancre ?? pointARKit)
     let decalage = a - pointARKit
     let sp = repliMarche ? max(sigmaPosition, 1.0) : sigmaPosition
+    // Cap inconnu (repère sans orientation, numéro de porte) : comme pour un point touché, la
+    // caméra est dans le même espace que le repère (on lit une affiche dans la pièce où l'on est).
+    let espaceCible = theta == nil && reglages.toucherMemeEspace
+      ? carte.projeter(niveau: nn, cible).flatMap { carte.espace(niveau: nn, $0) } : nil
     for i in 0..<n {
       var p = cible, t = 0.0, s = 1.0
       for _ in 0..<30 {
         t = theta.map { Geo.angle($0 + alea.gauss(0, sigmaTheta)) } ?? alea.uniforme(-.pi, .pi)
         s = borneEchelle(alea.gauss(1, reglages.sigmaEchelleInitiale))
         p = cible + Vecteur2(alea.gauss(0, sp), alea.gauss(0, sp)) + s * Geo.tourner(decalage, t)
-        if carte.estPraticable(niveau: nn, p) { break }
+        if carte.estPraticable(niveau: nn, p), espaceCible == nil || carte.espace(niveau: nn, p) == espaceCible { break }
       }
       if !carte.estPraticable(niveau: nn, p) { p = carte.projeter(niveau: nn, p) ?? p }
       px[i] = p.x; py[i] = p.y; th[i] = t; sc[i] = s; nv[i] = nn
@@ -494,9 +502,11 @@ public final class Localisateur {
       + (centre.y - camY) * (centre.y - camY)).squareRoot()
     guard dist <= reglages.distanceMaxRepere else { return false }
     let rg = reglages
-    let sp = ((rg.sigmaRepereBase + rg.sigmaRepereParMetre * dist) * (rg.sigmaRepereBase + rg.sigmaRepereParMetre * dist)
+    let spReleve = ((rg.sigmaRepereBase + rg.sigmaRepereParMetre * dist) * (rg.sigmaRepereBase + rg.sigmaRepereParMetre * dist)
       + rg.sigmaRepereSurPlan * rg.sigmaRepereSurPlan).squareRoot()
     let st = (rg.sigmaCapRepere * rg.sigmaCapRepere + rg.sigmaCapRepereSurPlan * rg.sigmaCapRepereSurPlan).squareRoot()
+    // Sans orientation relevée, la position du repère vient du plan, pas du mur : plus large.
+    let sp = r.orientation == nil ? max(spReleve, rg.sigmaRepereSansOrientation) : spReleve
     var thetaObs: Double?
     if let nrm = normale, abs(nrm.y) < 0.5, let o = r.orientation, let an = Geo.lacet(nrm) {
       thetaObs = Geo.angle(o - an)

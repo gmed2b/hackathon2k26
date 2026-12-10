@@ -19,6 +19,8 @@ struct PoseQr {
   let camera: simd_float4x4
   /// Côté apparent du QR dans l'image (pixels) : sert à écarter les lectures trop lointaines.
   let coteApparent: Float
+  /// Instant de l'image (s depuis le démarrage du téléphone, horloge d'ARKit).
+  var tempsImage: TimeInterval? = nil
 
   var positionCamera: simd_float3 {
     simd_float3(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
@@ -118,7 +120,8 @@ enum CalculPoseQr {
     )
     let decalage = rotation * simd_float3(centreCam)
     let normale = simd_normalize(rotation * simd_float3(normaleCam))
-    return PoseQr(decalageUnitaire: decalage, normale: normale, camera: t, coteApparent: Float(cotes.reduce(0, +) / 4))
+    return PoseQr(decalageUnitaire: decalage, normale: normale, camera: t, coteApparent: Float(cotes.reduce(0, +) / 4),
+                  tempsImage: frame.timestamp)
   }
 
   /// Homographie H (à un facteur près, h33 = 1) telle que H·(X, Y, 1) ∝ (u, v, 1), par la méthode

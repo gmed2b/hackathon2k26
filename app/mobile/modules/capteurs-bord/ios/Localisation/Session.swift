@@ -182,73 +182,38 @@ public struct ResultatRejeu {
   public var horsPraticable: Int { echantillons.filter { !$0.praticable }.count }
 }
 
-/// Rejoue un enregistrement dans un localisateur neuf, avec le détecteur d'étage.
+/// Rejoue un enregistrement dans un localisateur neuf, avec le détecteur d'étage. Même chaîne
+/// que l'écran AR (`PiloteLocalisation`).
 public final class Rejoueur {
-  public let localisateur: Localisateur
-  public let detecteur: DetecteurEtage
-  public let detecteurBarometre: DetecteurEtage
+  public let pilote: PiloteLocalisation
+  public var localisateur: Localisateur { pilote.localisateur }
+  public var detecteur: DetecteurEtage { pilote.detecteur }
+  public var detecteurBarometre: DetecteurEtage { pilote.detecteurBarometre }
   /// Pression au niveau de référence et gradient (hPa par mètre) pour l'altitude barométrique.
-  public var gradientPression = 0.12
+  public var gradientPression: Double {
+    get { pilote.gradientPression }
+    set { pilote.gradientPression = newValue }
+  }
 
   public init(plan: PlanLocalisation, carte: CartePraticable? = nil, reglages: ReglagesLocalisateur = ReglagesLocalisateur(),
               graine: UInt64 = 1) {
-    localisateur = Localisateur(plan: plan, carte: carte, reglages: reglages, graine: graine)
-    detecteur = DetecteurEtage(plan: plan)
-    detecteurBarometre = DetecteurEtage(plan: plan)
-    // Altitude barométrique bruitée (0,03 hPa ≈ 0,25 m) : fenêtre et tolérance plus larges.
-    detecteurBarometre.fenetre = 2.0
-    detecteurBarometre.etendueStable = 1.5
+    pilote = PiloteLocalisation(plan: plan, carte: carte, reglages: reglages, graine: graine)
   }
 
   public func rejouer(_ session: SessionEnregistree, rappel: ((EvenementSession, Localisateur) -> Void)? = nil) -> ResultatRejeu {
     var r = ResultatRejeu()
     let loc = localisateur
-    var pressionReference: Double?
-    func mesurer(_ bloc: () -> Bool) {
-      let debut = DispatchTime.now().uptimeNanoseconds
-      let mis = bloc()
-      if mis { r.durees.append(Double(DispatchTime.now().uptimeNanoseconds - debut) / 1e9) }
-    }
-    func etage(_ e: DetecteurEtage.Evenement?) {
-      guard let e else { return }
-      let res = loc.observerEtage(deltaY: e.deltaY, signeBarometre: e.signeBarometre, temps: e.temps)
-      r.etages.append((e.temps, e.deltaY, res))
-      detecteur.caler()
-      detecteurBarometre.caler()
-    }
     for ev in session.evenements {
+      var chronometrer = false
       switch ev {
-      case .pose(let t, let p, let lacet, let suivi):
-        let s = Localisateur.Suivi(rawValue: suivi) ?? .limite
-        mesurer { loc.observerPose(temps: t, position: p, lacet: lacet, suivi: s) }
-        if s == .normal, !loc.arkitGele { etage(detecteur.ajouterAltitude(temps: t, y: p.y)) }
-      case .repere(let t, let id, let centre, let normale):
-        if loc.observerRepere(id, centre: centre, normale: normale, temps: t) {
-          detecteur.caler()
-          detecteurBarometre.caler()
-        }
-      case .porte(let t, let numero, let point):
-        loc.observerNumeroPorte(numero, point: point, temps: t)
-      case .mur(let t, let centre, let normale, let etendue):
-        loc.observerMur(centre: centre, normale: normale, etendue: etendue, temps: t)
-      case .pas(let t, let longueur, let cap):
-        mesurer { loc.pas(longueur: longueur, cap: cap, temps: t) }
-      case .barometre(let t, let hPa):
-        detecteur.ajouterPression(temps: t, hPa: hPa)
-        detecteurBarometre.ajouterPression(temps: t, hPa: hPa)
-        if pressionReference == nil { pressionReference = hPa }
-        let altitude = ((pressionReference ?? hPa) - hPa) / gradientPression
-        let e = detecteurBarometre.ajouterAltitude(temps: t, y: altitude)
-        // Le baromètre ne décide seul que dans un ascenseur, où ARKit est gelé.
-        if loc.arkitGele { etage(e) }
-      case .toucher(_, let x, let y, let niveau, let rayon):
-        loc.initialiserParPointTouche(Vecteur2(x, y), niveau: niveau, rayon: rayon ?? 1.5)
-        detecteur.caler()
-      case .reancrage(let t, let capAncien, let p, let lacet):
-        loc.reancrer(capDansAncienRepere: capAncien, position: p, lacet: lacet, temps: t)
-        detecteur.caler()
-      case .verite(let t, let x, let y, let niveau):
-        guard loc.initialise else { break }
+      case .pose, .pas: chronometrer = true
+      default: break
+      }
+      let debut = DispatchTime.now().uptimeNanoseconds
+      let res = pilote.traiter(ev)
+      if chronometrer, res.miseAJour { r.durees.append(Double(DispatchTime.now().uptimeNanoseconds - debut) / 1e9) }
+      if let e = res.etage { r.etages.append((ev.t, e.deltaY, e.resultat)) }
+      if case .verite(let t, let x, let y, let niveau) = ev, loc.initialise {
         let e = loc.estimation
         let v = Vecteur2(x, y)
         r.echantillons.append(EchantillonRejeu(

@@ -221,7 +221,18 @@ export default function Naviguer() {
               </Bandeau>
             ) : (
               <>
-                <SelecteurMode mode={mode} onMode={setMode} />
+                <SelecteurMode
+                  mode={mode}
+                  onMode={setMode}
+                  onRealiteAugmentee={
+                    source === 'fac'
+                      ? () =>
+                          router.push(
+                            `/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}` as never,
+                          )
+                      : undefined
+                  }
+                />
 
                 {mode === 'pas' ? (
                   <PasAPas
@@ -354,7 +365,16 @@ function EnTeteGuidage({
   );
 }
 
-function SelecteurMode({ mode, onMode }: { mode: ModeGuidage; onMode: (m: ModeGuidage) => void }) {
+function SelecteurMode({
+  mode,
+  onMode,
+  onRealiteAugmentee,
+}: {
+  mode: ModeGuidage;
+  onMode: (m: ModeGuidage) => void;
+  /** Ouvre l'écran de réalité augmentée (plan de la fac seulement) ; absent : bouton « Bientôt ». */
+  onRealiteAugmentee?: () => void;
+}) {
   const onglet = (m: ModeGuidage, titre: string, icone: string) => {
     const actif = mode === m;
     return (
@@ -374,17 +394,29 @@ function SelecteurMode({ mode, onMode }: { mode: ModeGuidage; onMode: (m: ModeGu
     <View style={styles.onglets} accessibilityRole="tablist">
       {onglet('pas', 'Pas à pas', 'footsteps-outline')}
       {onglet('plan', 'Plan', 'map-outline')}
-      <Pressable
-        disabled
-        accessibilityRole="tab"
-        accessibilityState={{ disabled: true, selected: false }}
-        accessibilityLabel="Réalité augmentée, bientôt disponible"
-        style={[styles.onglet, styles.ongletInactif]}
-      >
-        <Icone nom="scan-outline" taille={22} couleur={couleurs.texteSecondaire} />
-        <Text style={[styles.ongletTexte, { color: couleurs.texteSecondaire }]}>Réalité augmentée</Text>
-        <Text style={styles.bientot}>Bientôt</Text>
-      </Pressable>
+      {onRealiteAugmentee ? (
+        <Pressable
+          onPress={onRealiteAugmentee}
+          accessibilityRole="button"
+          accessibilityLabel="Réalité augmentée : ouvrir la caméra"
+          style={({ pressed }) => [styles.onglet, pressed && { opacity: 0.7 }]}
+        >
+          <Icone nom="scan-outline" taille={22} couleur={couleurs.marine} />
+          <Text style={styles.ongletTexte}>Réalité augmentée</Text>
+        </Pressable>
+      ) : (
+        <Pressable
+          disabled
+          accessibilityRole="tab"
+          accessibilityState={{ disabled: true, selected: false }}
+          accessibilityLabel="Réalité augmentée, bientôt disponible"
+          style={[styles.onglet, styles.ongletInactif]}
+        >
+          <Icone nom="scan-outline" taille={22} couleur={couleurs.texteSecondaire} />
+          <Text style={[styles.ongletTexte, { color: couleurs.texteSecondaire }]}>Réalité augmentée</Text>
+          <Text style={styles.bientot}>Bientôt</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
