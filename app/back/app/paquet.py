@@ -3,6 +3,12 @@ réseau à bord (règle 4 de CLAUDE.md).
 
 - Le paquet du navire : identité, ponts, cabines, lieux, garages, escaliers et ascenseurs, origine des
   données, et le graphe de circulation au format du front.
+- Le paquet du passager, préparé une fois ses cabines choisies : sa traversée, ses cabines, et ses
+  itinéraires calculés d'avance, avec et sans escalier. De chaque cabine vers chaque zone de garage
+  (s'il voyage avec un véhicule : on ne sait où il se garera qu'à l'embarquement), vers chaque lieu,
+  vers ses autres cabines, et retour. Il contient aussi le paquet du navire : un seul téléchargement.
+
+Aucune donnée nominative : la réservation n'est désignée que par son identifiant.
 
 Chaque paquet porte une empreinte de son contenu, aussi envoyée dans l'en-tête ETag : le téléphone la
 renvoie dans If-None-Match et reçoit 304 si rien n'a changé, sans tout retélécharger.
@@ -17,20 +23,26 @@ from datetime import datetime
 from fastapi import Request, Response
 from sqlmodel import Session, select
 
-from app import circulation, itineraires
+from app import circulation, itineraires, reservations
+from app.erreurs import ErreurApi
 from app.modeles import Cabine, Garage, GrapheCirculation, Liaison, Lieu, Navire, Pont
 from app.schemas import (
     CabineLecture,
     EtatSource,
     GarageLecture,
+    Itineraire,
     LiaisonLecture,
     LieuLecture,
     NavireDetail,
+    Passagers,
     PontLecture,
+    ReservationDuPaquet,
+    TraverseeLecture,
 )
 from app.sources import domaines_fictifs_actifs, etat_des_sources
 
 FORMAT_NAVIRE = "paquet-navire/1"
+FORMAT_PASSAGER = "paquet-passager/1"
 
 AVERTISSEMENT = (
     "Projet étudiant du hackathon de l'Université de Corse, pas une application officielle de Corsica Ferries. "
@@ -90,6 +102,83 @@ def paquet_navire(etat, s: Session, navire: Navire) -> dict:
     }
     etat.paquets[code] = _signer(FORMAT_NAVIRE, contenu)
     return etat.paquets[code]
+
+
+def _point(noeud: tuple) -> str:
+    return ":".join(noeud)
+
+
+def paquet_passager(etat, s: Session, reservation_id: str) -> dict:
+    reservation, traversee = reservations.charger(s, reservation_id)
+    cabines = reservations.cabines_choisies(s, reservation, traversee)
+    if not cabines:
+        raise ErreurApi(
+            409,
+            "CABINES_NON_CHOISIES",
+            "Le paquet hors ligne se prépare à partir des cabines choisies : choisissez-les d'abord.",
+            {"reservationId": reservation.id},
+        )
+    navire = s.get(Navire, traversee.navire_code)
+    du_navire = paquet_navire(etat, s, navire)
+    reseau = itineraires.reseau_du_navire(etat.reseaux, s, navire.code)
+    graphe = reseau.graphe
+
+    vehicule = reservation.details.get("vehicule")
+    garages = sorted(n for n in graphe if n[0] == "garage") if vehicule else []
+    lieux = sorted(n for n in graphe if n[0] == "lieu")
+    mes_cabines = [("cabine", c.numero) for c in cabines]
+
+    trajets: dict[tuple, dict] = {}
+    plus_proches: dict[str, dict] = {}
+    for cabine in mes_cabines:
+        proches: dict[str, dict[str, tuple]] = {}
+        autres = [c for c in mes_cabines if c != cabine]
+        for pmr in (False, True):
+            chemins, couts = itineraires.depuis(reseau, cabine, garages + lieux + autres, pmr)
+            for chemin in chemins.values():
+                for sens in (chemin, chemin[::-1]):  # l'aller, et le retour par le même chemin
+                    cle = (_point(sens[0]), _point(sens[-1]), pmr)
+                    if cle not in trajets:
+                        trajets[cle] = itineraires.decrire(reseau, sens, pmr)
+            # Le lieu le plus proche de chaque type ; en mode PMR, des toilettes accessibles seulement.
+            mode = "pmr" if pmr else "normal"
+            for lieu in lieux:
+                donnees = graphe.nodes[lieu]
+                if lieu not in couts or not donnees["type_lieu"]:
+                    continue
+                if pmr and donnees["type_lieu"] == "toilettes" and not donnees["accessible"]:
+                    continue
+                actuel = proches.setdefault(donnees["type_lieu"], {}).get(mode)
+                if actuel is None or couts[lieu] < couts[actuel]:
+                    proches[donnees["type_lieu"]][mode] = lieu
+        plus_proches[_point(cabine)] = {
+            type_: {mode: _point(lieu) for mode, lieu in sorted(modes.items())} for type_, modes in sorted(proches.items())
+        }
+
+    contenu = {
+        "reservation": _json(
+            ReservationDuPaquet(
+                reservation_id=reservation.id,
+                source=reservation.source,
+                categorie=reservation.categorie,
+                places_par_cabine=reservation.places_par_cabine,
+                passagers=Passagers(
+                    adultes=reservation.adultes,
+                    enfants=reservation.enfants,
+                    animaux=reservation.animaux,
+                    mobilite_reduite=reservation.mobilite_reduite,
+                ),
+                vehicule=vehicule,
+                traversee=TraverseeLecture.model_validate(traversee),
+                cabines=[CabineLecture.model_validate(c) for c in cabines],
+            )
+        ),
+        "itineraires": [_json(Itineraire.model_validate(trajets[cle])) for cle in sorted(trajets)],
+        "plusProches": plus_proches,
+        "navire": du_navire,
+    }
+    # Le paquet du navire compte par son empreinte : sa date de préparation n'y entre pas.
+    return _signer(FORMAT_PASSAGER, contenu, a_hacher={**contenu, "navire": du_navire["empreinte"]})
 
 
 def reponse(requete: Request, paquet: dict) -> Response:

@@ -118,3 +118,128 @@ def test_aucun_couloir_ne_traverse_une_cabine(client, graphe):
             for c in cabines[a["deck"]]:
                 dedans = c["x"] + 0.6 < x < c["x"] + c["largeur"] - 0.6 and c["y"] + 0.6 < y < c["y"] + c["hauteur"] - 0.6
                 assert not dedans, (a["id"], b["id"], c["numero"])
+
+
+# --- Paquet du passager ---
+
+GARAGES = [g["id"] for g in lire_donnees(DOSSIER_DATA / "reel" / "garages.json")]
+
+
+def choisir(client, reservation_id, nombre=1) -> list[str]:
+    disponibles = client.get(f"/reservation/{reservation_id}/cabines").json()["cabinesDisponibles"]
+    numeros = [c["numero"] for c in disponibles[:nombre]]
+    assert client.post(f"/reservation/{reservation_id}/cabines", json={"cabinesChoisies": numeros}).status_code == 200
+    return numeros
+
+
+def index(paquet) -> dict:
+    return {(i["depart"], i["arrivee"], i["pmr"]): i for i in paquet["itineraires"]}
+
+
+@pytest.fixture(scope="module")
+def famille(client):
+    (numero,) = choisir(client, "FAMILLE-001")
+    reponse = client.get("/reservation/FAMILLE-001/paquet")
+    assert reponse.status_code == 200
+    return numero, reponse
+
+
+def test_paquet_du_passager(client, famille, paquet_navire):
+    numero, reponse = famille
+    paquet = reponse.json()
+    assert paquet["format"] == "paquet-passager/1"
+    assert reponse.headers["etag"] == f'"{paquet["empreinte"]}"'
+    assert [c["numero"] for c in paquet["reservation"]["cabines"]] == [numero]
+    assert paquet["reservation"]["source"] == "fictif"
+    assert paquet["reservation"]["vehicule"] == "voiture"
+    assert paquet["navire"] == paquet_navire.json()  # un seul téléchargement pour tout le voyage
+    assert "persona" not in reponse.text  # aucune donnée sur la personne
+
+
+def test_de_la_voiture_a_la_cabine_et_retour_pour_chaque_zone(famille):
+    numero, reponse = famille
+    trajets = index(reponse.json())
+    for garage in GARAGES:
+        for pmr in (False, True):
+            assert (f"garage:{garage}", f"cabine:{numero}", pmr) in trajets
+            assert (f"cabine:{numero}", f"garage:{garage}", pmr) in trajets
+
+
+def test_vers_chaque_lieu_et_retour(client, famille):
+    numero, reponse = famille
+    trajets = index(reponse.json())
+    lieux = [l["id"] for l in client.get("/navires/MSE/lieux").json() if l["x"] is not None]
+    for lieu in lieux:
+        for pmr in (False, True):
+            assert (f"cabine:{numero}", f"lieu:{lieu}", pmr) in trajets
+            assert (f"lieu:{lieu}", f"cabine:{numero}", pmr) in trajets
+
+
+def test_memes_itineraires_que_l_api(client, famille):
+    numero, reponse = famille
+    trajets = index(reponse.json())
+    for depart, arrivee, pmr in [
+        ("garage:5C-5D", f"cabine:{numero}", False),
+        (f"cabine:{numero}", "garage:3A-3B", True),
+        (f"cabine:{numero}", "lieu:dolce-vita", False),
+    ]:
+        en_ligne = client.get("/navires/MSE/itineraire", params={"depart": depart, "arrivee": arrivee, "pmr": pmr}).json()
+        hors_ligne = trajets[(depart, arrivee, pmr)]
+        assert (hors_ligne["distanceM"], hors_ligne["dureeMin"]) == (en_ligne["distanceM"], en_ligne["dureeMin"])
+        assert hors_ligne.keys() == en_ligne.keys()  # même forme : le front les affiche de la même façon
+
+
+def test_jamais_d_escalier_en_pmr(famille):
+    _, reponse = famille
+    for trajet in reponse.json()["itineraires"]:
+        if trajet["pmr"]:
+            assert all(e["type"] != "escalier" for e in trajet["etapes"]), (trajet["depart"], trajet["arrivee"])
+
+
+def test_le_plus_proche_de_chaque_type(client, famille):
+    numero, reponse = famille
+    proches = reponse.json()["plusProches"][f"cabine:{numero}"]
+    accessibles = {f"lieu:{l['id']}" for l in client.get("/navires/MSE/lieux", params={"type": "toilettes"}).json() if l["details"].get("accessibles")}
+    assert proches["toilettes"]["pmr"] in accessibles
+    attendu = client.get("/navires/MSE/itineraire", params={"depart": f"cabine:{numero}", "arrivee": "type:toilettes"}).json()
+    assert proches["toilettes"]["normal"] == attendu["arrivee"]
+
+
+def test_paquet_inchange_puis_change(client, famille):
+    _, reponse = famille
+    etag = reponse.headers["etag"]
+    assert client.get("/reservation/FAMILLE-001/paquet", headers={"If-None-Match": etag}).status_code == 304
+    # Recalculé à l'identique : même empreinte, le téléphone ne retélécharge rien.
+    assert client.get("/reservation/FAMILLE-001/paquet").headers["etag"] == etag
+
+    disponibles = client.get("/reservation/FAMILLE-001/cabines").json()["cabinesDisponibles"]
+    autre = next(c["numero"] for c in disponibles if c["numero"] != famille[0])
+    client.post("/reservation/FAMILLE-001/cabines", json={"cabinesChoisies": [autre]})
+    try:
+        assert client.get("/reservation/FAMILLE-001/paquet", headers={"If-None-Match": etag}).status_code == 200
+    finally:
+        client.post("/reservation/FAMILLE-001/cabines", json={"cabinesChoisies": [famille[0]]})
+
+
+def test_sans_vehicule_pas_de_garage(client):
+    (numero,) = choisir(client, "SUITE-001")
+    paquet = client.get("/reservation/SUITE-001/paquet").json()
+    assert paquet["reservation"]["vehicule"] is None
+    assert not any("garage:" in i["depart"] + i["arrivee"] for i in paquet["itineraires"])
+    assert (f"cabine:{numero}", "lieu:sortie-pont-3", False) in index(paquet)
+
+
+def test_entre_les_cabines_d_un_groupe(client):
+    a, b = choisir(client, "EXEMPLE-001", 2)
+    trajets = index(client.get("/reservation/EXEMPLE-001/paquet").json())
+    assert {(f"cabine:{a}", f"cabine:{b}", False), (f"cabine:{b}", f"cabine:{a}", True)} <= trajets.keys()
+
+
+def test_paquet_avant_le_choix_des_cabines(client):
+    erreur = client.get("/reservation/CHIEN-001/paquet")
+    assert erreur.status_code == 409
+    assert erreur.json()["erreur"]["code"] == "CABINES_NON_CHOISIES"
+
+
+def test_paquet_d_une_reservation_inconnue(client):
+    assert client.get("/reservation/XYZ-999/paquet").json()["erreur"]["code"] == "RESERVATION_INCONNUE"

@@ -6,13 +6,21 @@ Les vraies réservations restent dans les systèmes de Corsica Ferries : ces rou
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlmodel import Session
 
-from app import reservations
+from app import paquet, reservations
 from app.db import session
 from app.modeles import Navire
-from app.schemas import CabineLecture, CabinesDeLaReservation, ChoixDeCabines, ConfirmationDuChoix, Passagers, TraverseeLecture
+from app.schemas import (
+    CabineLecture,
+    CabinesDeLaReservation,
+    ChoixDeCabines,
+    ConfirmationDuChoix,
+    PaquetPassager,
+    Passagers,
+    TraverseeLecture,
+)
 
 routeur = APIRouter(prefix="/reservation", tags=["Réservation (API simulée)"])
 SessionDep = Annotated[Session, Depends(session)]
@@ -65,3 +73,17 @@ def choisir_cabines(reservation_id: str, choix: ChoixDeCabines, s: SessionDep):
         statut="CONFIRMEE",
         cabines_choisies=[CabineLecture.model_validate(c) for c in choisies],
     )
+
+
+@routeur.get(
+    "/{reservation_id}/paquet",
+    response_model=PaquetPassager,
+    responses={
+        304: {"description": "Le paquet n'a pas changé depuis l'empreinte envoyée dans If-None-Match"},
+        404: ERREURS[404],
+        409: {"description": "CABINES_NON_CHOISIES : le paquet se prépare une fois les cabines choisies"},
+    },
+    summary="Paquet hors ligne du passager : ses cabines et ses itinéraires calculés d'avance, plus le paquet du navire",
+)
+def lire_paquet(reservation_id: str, requete: Request, s: SessionDep):
+    return paquet.reponse(requete, paquet.paquet_passager(requete.app.state, s, reservation_id))
