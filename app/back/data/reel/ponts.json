@@ -1,5 +1,5 @@
 {
-  "_description": "Les 12 ponts du Mega Serena et ce qu'on y trouve, d'après la légende et le profil du panneau de bord (source panneau-pont-10), les plans SVG (source plans-svg-mentor) et le plan d'aménagement du chantier (source plan-ga-chantier). « zone » : avant, milieu ou arrière du navire. « altitudeM » : hauteur du pont au-dessus de la ligne de base, en mètres ; lue sur le plan du chantier pour les ponts 6 à 12, estimée sur sa vue de profil pour les ponts 1 à 5 (à 0,3 m près). « cabinesPassagersPlanChantier » : nombre de cabines passagers du tableau des capacités du plan du chantier.",
+  "_description": "Les 12 ponts du Mega Serena et ce qu'on y trouve, d'après la légende et le profil du panneau de bord (source panneau-pont-10), les plans SVG (source plans-svg-mentor) et le plan d'aménagement du chantier (source plan-ga-chantier). « zone » : avant, milieu ou arrière du navire. « altitudeM » : hauteur du pont au-dessus de la ligne de base, en mètres, écrite sur le plan du chantier (ponts 6 à 12 seulement). « cabinesPassagersPlanChantier » : nombre de cabines passagers du tableau des capacités du plan du chantier.",
   "donnees": [
     {
       "numero": 12, "usage": null, "altitudeM": 34.15,
@@ -60,7 +60,7 @@
       "cabinesPassagersPlanChantier": 180,
       "lieux": ["boutique", "top-position"],
       "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "plan-ga-chantier"],
-      "remarque": "Le plan du chantier compte 180 cabines passagers, le SVG 172. Il dessine 8201 à 8205 et 8217 à 8219, absentes du SVG, et numérote la rangée haute du 2e quart deux cabines plus bas que le SVG (8259 du chantier = 8261 du SVG). Ses cabines 8401 à 8422 correspondent aux 22 cabines d'équipage de son tableau. À faire trancher par le mentor."
+      "remarque": "Le plan du chantier compte 180 cabines passagers, le SVG 172. Il dessine 8201 à 8205 et 8217 à 8219, absentes du SVG, et numérote la rangée haute du 2e quart deux cabines plus bas que le SVG (8259 du chantier = 8261 du SVG). Il dessine aussi 8401 à 8422, au nombre des 22 cabines d'équipage de son tableau. Le SVG, qui concorde avec l'application, reste la référence."
     },
     {
       "numero": 7, "usage": "cabines et réception", "planSvg": "MSE-DECK-7.svg", "altitudeM": 19.8,
@@ -71,7 +71,7 @@
       "cabinesPassagersPlanChantier": 219,
       "lieux": ["reception", "toilettes-pont-7", "zone-hygiene-animaux-pont-7"],
       "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "plan-ga-chantier"],
-      "remarque": "Le plan du chantier compte 219 cabines passagers, le SVG 218. Ses cabines 7201 à 7212, 7324 à 7326 et 7343, absentes du SVG, font exactement les 16 cabines d'équipage de son tableau. Autour du hall avant, le SVG place 7101 sur une case « VOID » du plan du chantier. À faire trancher par le mentor."
+      "remarque": "Le plan du chantier compte 219 cabines passagers, le SVG 218. Ses cabines 7201 à 7212, 7324 à 7326 et 7343, absentes du SVG, sont au nombre des 16 cabines d'équipage de son tableau. Autour du hall avant, le SVG place 7101 sur une case « VOID » du plan du chantier. Le SVG, qui concorde avec l'application, reste la référence."
     },
     {
       "numero": 6, "usage": "garage", "garages": ["6A-6B", "6C-6D", "6E-6F"], "altitudeM": 16.5,
@@ -80,31 +80,31 @@
       "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
     {
-      "numero": 5, "usage": "garage", "garages": ["5A-5B", "5C-5D", "5E-5F"], "altitudeM": 14.3,
+      "numero": 5, "usage": "garage", "garages": ["5A-5B", "5C-5D", "5E-5F"],
       "metresDeVoiesRemorques": 1124, "metresDeVoiesVoitures": 1400,
       "remarque": "Dont 325 mètres de voies pour marchandises dangereuses.",
-      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"]
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
     {
-      "numero": 4, "usage": "garage (voitures)", "altitudeM": 11.3,
+      "numero": 4, "usage": "garage (voitures)",
       "metresDeVoiesVoitures": 420,
-      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"],
-      "remarque": "Absent de la légende du panneau ; 420 mètres de voies pour voitures d'après le plan du chantier, sans doute un pont suspendu au-dessus du pont 3. Aucune zone de garage ni aucun escalier de couleur connus."
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"],
+      "remarque": "Absent de la légende du panneau ; 420 mètres de voies pour voitures d'après le tableau du plan du chantier. Aucune zone de garage ni aucun escalier de couleur connus : pas d'itinéraire vers ce pont."
     },
     {
-      "numero": 3, "usage": "garage et sortie", "garages": ["3A-3B", "3C-3D", "3E-3F"], "altitudeM": 9.0,
+      "numero": 3, "usage": "garage et sortie", "garages": ["3A-3B", "3C-3D", "3E-3F"],
       "metresDeVoiesRemorques": 1080, "metresDeVoiesVoitures": 1375,
       "lieux": ["sortie-pont-3"],
-      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"]
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
     {
-      "numero": 2, "usage": "cabines", "altitudeM": 6.0, "cabinesPassagersPlanChantier": 54,
-      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"],
+      "numero": 2, "usage": "cabines", "cabinesPassagersPlanChantier": 54,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"],
       "remarque": "54 cabines passagers selon le tableau du plan du chantier, sans plan connu (feuille 3/3 manquante)."
     },
     {
-      "numero": 1, "usage": null, "altitudeM": 2.2,
-      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "inconnu": ["usage"], "aVerifier": ["altitudeM"]
+      "numero": 1, "usage": null,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "inconnu": ["usage"]
     }
   ]
 }

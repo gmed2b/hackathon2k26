@@ -22,7 +22,7 @@ def main() -> int:
     print(f"Navire : {rapport.navire}")
     for pont, nombre in rapport.cabines_par_pont.items():
         print(f"  pont {pont} : {nombre} cabines")
-    print(f"Lieux : {rapport.lieux}, zones de garage : {rapport.garages}, points repérés : {rapport.qr_codes}")
+    print(f"Lieux : {rapport.lieux}, zones de garage : {rapport.garages}")
     print(
         f"Traversées du navire : {rapport.traversees_du_navire}, réservations : {rapport.reservations}, "
         f"cabines déjà prises : {rapport.cabines_prises}"

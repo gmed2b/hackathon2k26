@@ -51,8 +51,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/garages` | Zones de garage et escalier de même couleur |
 | `GET /navires/{code}/traversees` | Traversées du navire : vrais départs, navire affecté fictif |
 | `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
-| `GET /navires/{code}/qr-codes?pont=7` | Points repérés à bord (7A à 11F), très probablement les QR codes : à confirmer |
-| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, `qr:7B` (point scanné), et à l'arrivée `type:toilettes` pour le plus proche |
+| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, et à l'arrivée `type:toilettes` pour le plus proche |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |
@@ -113,7 +112,7 @@ Le plan reconstruit par le front (`plan-navire-mse.svg`, proue à droite) tourne
 
 **Pont 11** : son plan SVG est un schéma. Le bloc de cabines y est environ 61 m trop à l'arrière et 11 % trop long, et les rangées intérieures ne sont pas à leur place. L'import le recale sur le plan du chantier (`recalage` dans `GET /ponts`) : une échelle et une origine par axe, plus les 18 cabines intérieures placées une par une. Les coordonnées servies incluent ce recalage : pour ce pont, dessiner les cabines de l'API plutôt que le SVG brut.
 
-**Altitude** : `altitudeM` dans `GET /ponts` donne la hauteur de chaque pont (plan du chantier), pour l'idée « changer d'étage selon l'altitude ».
+**Altitude** : `altitudeM` dans `GET /ponts` donne la hauteur des ponts 6 à 12, écrite sur le plan du chantier, pour l'idée « changer d'étage selon l'altitude ». Celle des ponts 1 à 5 est inconnue (`null`).
 
 ## Organisation du code
 

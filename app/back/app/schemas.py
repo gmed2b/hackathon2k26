@@ -91,16 +91,6 @@ class GarageLecture(Etiquettes):
     sources: list[str]
 
 
-class QrCodeLecture(Etiquettes):
-    id: str = Field(description="libellé du point sur le plan, par exemple « 7B »")
-    pont: int
-    x: float
-    y: float
-    emplacement: str
-    sources: list[str]
-    details: dict
-
-
 class LiaisonLecture(Etiquettes):
     id: str
     type: str = Field(description="escalier, ascenseur ou parcours")

@@ -8,10 +8,9 @@
 |---|---|
 | `sources.json` | Les 14 sources consultées, avec lien et fiabilité |
 | `navire.json` | Identité et chiffres du navire : IMO, dimensions et capacités du plan du chantier, première traversée, lignes |
-| `ponts.json` | Les 12 ponts : usage, altitude, nombre de cabines, mètres de voies. Recalage du plan du pont 11 |
+| `ponts.json` | Les 12 ponts : usage, altitude (ponts 6 à 12), nombre de cabines, mètres de voies. Recalage du plan du pont 11 |
 | `garages.json` | Les 9 zones de garage, avec couleur, pictogramme, escalier et étendue le long du navire |
 | `liaisons.json` | Les 3 escaliers de couleur et les 3 ascenseurs, placés sur le plan du chantier, avec les ponts desservis ; le parcours jaune |
-| `qr-codes.json` | Les 34 points numérotés à la main sur le plan du chantier (7A à 11F), très probablement les QR codes du bord |
 | `lieux.json` | 23 lieux à bord, avec pont, zone, position lue sur le plan de l'application et description officielle |
 | `traversees.json` | 4 vrais départs Toulon ↔ Bastia du site officiel ; le navire de chaque départ reste inconnu |
 
@@ -64,27 +63,27 @@ Mehdi a reconstruit un plan vectoriel du navire (`plan-navire-mse.svg`, 10/12, �
 
 ## Ce qu'apporte le plan du chantier
 
-Plan d'aménagement général (« General Arrangement ») du Mega Serena, dessiné par Tekno Consulting pour Forship, le propriétaire, mis à jour « as built » le 11/12/2025, au 1:200. Scan de deux feuilles sur trois (ponts 6 à 12 et profil), annoté à la main, reçu le 10/12. **Document propriétaire** : il ne peut être ni reproduit ni communiqué sans l'autorisation de Forship. Il n'est donc pas versionné, et seules des mesures en sont tirées.
+Plan d'aménagement général (« General Arrangement ») du Mega Serena, dessiné par Tekno Consulting pour Forship, le propriétaire, mis à jour « as built » le 11/12/2025, au 1:200. Scan de deux feuilles sur trois (ponts 6 à 12 et profil), reçu le 10/12. **Document propriétaire** : il ne peut être ni reproduit ni communiqué sans l'autorisation de Forship. Il n'est donc pas versionné, et seules des mesures en sont tirées.
 
 On l'a recalé sur les SVG du mentor : leurs cabines s'y superposent mur pour mur sur la plus grande partie des ponts 7 et 8. Les numéros de couple de l'axe permettent de passer d'une feuille à l'autre.
 
 - **Escaliers et ascenseurs, placés sur le plan.** Chaque noyau est un hall avec une volée qui monte et une qui descend. L'avant a deux ascenseurs côte à côte, l'arrière un ascenseur de secours (« FIRE LIFT »). La gaine du milieu est au même endroit aux ponts 7 et 11. Les positions lues sur l'application étaient justes à 2 m près.
 - **Pont 11.** Le plan du chantier et l'application concordent ; le SVG est un schéma : bloc trop à l'arrière, 11 % trop long, rangées intérieures déplacées. L'import applique maintenant une échelle et une origine par axe, qui superposent exactement les deux rangées extérieures, et place les 18 cabines intérieures une par une.
-- **Altitude de chaque pont** au-dessus de la ligne de base : 16,5 m (pont 6) à 34,15 m (pont 12), écrits sur le plan. Les ponts 1 à 5 sont estimés sur le profil, à 0,3 m près.
+- **Altitude des ponts 6 à 12** au-dessus de la ligne de base : de 16,5 m à 34,15 m, écrits sur le plan. Celle des ponts 1 à 5 n'y est pas écrite : on ne l'estime pas.
 - **Dimensions et capacités** : 175,48 m, 30,82 m, 39 191 de jauge brute, 19,9 nœuds au maximum. Cabines passagers : 54 au pont 2, 219 au pont 7, 180 au pont 8, 42 au pont 11. Mètres de voies par pont de garage : le pont 4 porte 420 m de voies pour voitures.
-- **34 points numérotés à la main** (7A à 11F), avec un point à l'endroit exact : les trois halls et les coursives des ponts 7 et 8, les halls et les grands espaces des ponts 9 à 11. Très probablement les QR codes du bord, à confirmer. Ils servent de point de départ aux itinéraires (`qr:7B`).
+- **Non repris** : 34 points numérotés à la main sur le scan (7A à 11F). Ce sont peut-être les QR codes du bord, mais rien ne le confirme ; un itinéraire « depuis le point 7B » n'aurait de sens que s'ils l'étaient. Leurs positions mesurées restent dans l'historique git (commit 8309d23, fichier `data/reel/qr-codes.json`).
 
-**Écarts avec les SVG, à faire trancher par le mentor :**
-- Le plan du chantier dessine des cabines absentes des SVG : 7201 à 7212, 7324 à 7326 et 7343 au pont 7 (exactement les 16 cabines d'équipage de son tableau), 8401 à 8422 au pont 8 (les 22 d'équipage). Ces absences sont donc normales.
+**Écarts avec les SVG :**
+- Le plan du chantier dessine des cabines absentes des SVG : 7201 à 7212, 7324 à 7326 et 7343 au pont 7 et 8401 à 8422 au pont 8. Leur nombre correspond aux cabines d'équipage de son tableau (16 et 22).
 - Au pont 8, il dessine aussi 8201 à 8205 et 8217 à 8219, absentes du SVG : ce sont les 8 cabines passagers d'écart (180 contre 172). Dans ce quart du pont, sa rangée haute est numérotée deux cabines plus bas que le SVG (8259 du chantier = 8261 du SVG), et le SVG place 8259 et 8260 dans le hall d'escalier.
 - Au pont 7, le SVG place 7101 sur une case « VOID » du plan du chantier, juste après le hall avant.
-- Le plan date de décembre 2025, avant la fin de la refonte : le SVG, qui concorde avec l'application, est peut-être plus récent. On garde le SVG pour les cabines en attendant la réponse.
+- On garde le SVG pour les cabines : c'est lui qui concorde avec l'application officielle, et le plan du chantier date de décembre 2025, avant la fin de la refonte.
 
 ## Ce qui reste inconnu
 
 - **La position exacte des lieux** : placés d'après le plan de l'application, à quelques mètres près. Le pont 3 n'y a pas de pictogramme de sortie : sa position est estimée.
 - **Les toilettes accessibles** : déduites du pictogramme fauteuil roulant du plan, à vérifier.
-- **Les ponts 1 à 5 sur le plan du chantier** : la feuille 3/3 (garages, cabines du pont 2) manque.
+- **Les ponts 1 à 5 sur le plan du chantier** : la feuille 3/3 (garages, cabines du pont 2) manque, donc aussi leur altitude.
 - **Le type de chaque cabine** (hublot, PMR, chien, serrure connectée).
 - **Les horaires des restaurants et bars.**
 - **Le sens de « TOP POSITION »** (pont 8) et du parcours jaune vers la sortie du pont 3.

@@ -129,7 +129,7 @@
       "position": { "x": 167, "y": 1169 },
       "source": "a_verifier", "sources": ["panneau-pont-10", "app-plan-navire"],
       "aVerifier": ["position"], "inconnu": ["type", "description"],
-      "remarque": "Libellé jaune avec un pictogramme de piéton, relié à la sortie du pont 3. Sens à demander au mentor."
+      "remarque": "Libellé jaune avec un pictogramme de piéton, relié à la sortie du pont 3. Sens inconnu : affiché tel quel, comme sur le panneau et l'application."
     },
     {
       "id": "reception", "nom": "Réception", "libelle": "la réception", "nomSurLePanneau": "Reception", "type": "information", "pont": 7, "zone": "milieu",
