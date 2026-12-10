@@ -87,6 +87,50 @@ class GarageLecture(Etiquettes):
     sources: list[str]
 
 
+class TraverseeLecture(Etiquettes):
+    id: str
+    navire_code: str | None
+    depart: str
+    arrivee: str
+    date_depart: str
+    date_arrivee: str
+
+
+class Passagers(Schema):
+    adultes: int
+    enfants: int
+    animaux: int
+    mobilite_reduite: bool
+
+
+class CabinesDeLaReservation(Schema):
+    """Réponse de GET /reservation/{reservationId}/cabines (contrat d'API, section 1)."""
+
+    reservation_id: str
+    navire: str
+    passagers: Passagers
+    nb_cabines_a_choisir: int
+    cabines_disponibles: list[CabineLecture]
+    cabines_choisies: list[CabineLecture]
+    # Ajouts au contrat, utiles à l'écran « Votre réservation »
+    categorie: str = Field(description="type de cabine payé : les cabines proposées sont toutes de ce type")
+    places_par_cabine: int
+    traversee: TraverseeLecture
+    source: str = Field(description="fictif : réservation simulée pour la démo")
+
+
+class ChoixDeCabines(Schema):
+    """Corps de POST /reservation/{reservationId}/cabines (contrat d'API, section 2)."""
+
+    cabines_choisies: list[str] = Field(examples=[["7233"]])
+
+
+class ConfirmationDuChoix(Schema):
+    reservation_id: str
+    statut: str
+    cabines_choisies: list[CabineLecture]
+
+
 class EtatSource(Schema):
     domaine: str
     description: str

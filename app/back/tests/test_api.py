@@ -50,8 +50,16 @@ def test_lieux_et_garages(client):
 
 def test_sources(client):
     etats = {e["domaine"]: e for e in client.get("/sources").json()}
-    assert etats["cabines"]["statut"] == "reel"
-    assert etats["reservations"]["statut"] == "vide"  # pas encore de fichier fictif
+    assert etats["cabines"]["statut"] == "reel+fictif"
+    assert etats["traversees"]["statut"] == "reel+fictif"
+    assert etats["reservations"]["statut"] == "fictif"
+    assert etats["affluence"]["statut"] == "vide"
+
+
+def test_traversees(client):
+    traversees = client.get("/navires/MSE/traversees").json()
+    assert len(traversees) == 4
+    assert all(t["source"] == "reel" and t["champsFictifs"] == ["navire"] for t in traversees)
 
 
 def test_plans_servis(client):

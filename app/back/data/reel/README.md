@@ -12,6 +12,7 @@
 | `garages.json` | Les 9 zones de garage, avec couleur, pictogramme et escalier |
 | `liaisons.json` | Les 3 escaliers de couleur, les ascenseurs du pont 10, le parcours jaune |
 | `lieux.json` | 20 lieux à bord, avec pont, zone et description officielle |
+| `traversees.json` | 4 vrais départs Toulon ↔ Bastia du site officiel ; le navire de chaque départ reste inconnu |
 
 Format provisoire, fixé avec l'import. Chaque élément porte :
 - `source` : `reel` ou `a_verifier` ;

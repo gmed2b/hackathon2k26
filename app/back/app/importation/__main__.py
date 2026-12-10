@@ -23,6 +23,10 @@ def main() -> int:
     for pont, nombre in rapport.cabines_par_pont.items():
         print(f"  pont {pont} : {nombre} cabines")
     print(f"Lieux : {rapport.lieux}, zones de garage : {rapport.garages}")
+    print(
+        f"Traversées du navire : {rapport.traversees_du_navire}, réservations : {rapport.reservations}, "
+        f"cabines déjà prises : {rapport.cabines_prises}"
+    )
     if rapport.domaines_fictifs_utilises:
         print(f"Données fictives utilisées : {', '.join(rapport.domaines_fictifs_utilises)}")
     else:
