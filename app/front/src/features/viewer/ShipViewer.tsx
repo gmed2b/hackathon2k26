@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Box, Layers, Map as MapIcon, RotateCcw } from 'lucide-react';
+import { Box, Layers, Map as MapIcon, RotateCcw, Ship } from 'lucide-react';
 import type { ShipConfig } from '../../types/ship';
 import { useViewer, type CameraView, type DeckLayout } from '../../stores/viewerStore';
 import { hasWebGL } from '../../three/webgl';
@@ -9,6 +9,7 @@ import { Legend, type LegendKind } from './Legend';
 import type { PlanMarker, VisualsByDeck } from './types';
 
 const Ship3D = lazy(() => import('../../three/Ship3D'));
+const ShipModel3D = lazy(() => import('../../three/ShipModel3D'));
 
 interface Props {
   ship: ShipConfig;
@@ -35,6 +36,11 @@ interface Props {
   describe?: (numero: string) => { title: string; lines: string[] } | null;
   /** Molette = zoom du plan 2D (par défaut) ; à false, elle fait défiler la page. */
   wheelZoom?: boolean;
+  /**
+   * Contenu de la vue 3D : `plans` (volumes extrudés depuis les plans SVG, par défaut) ou `maquette`
+   * (maquette du navire de l'appli 3D de Mehdi, lieux et cabines épinglés).
+   */
+  scene3d?: 'plans' | 'maquette';
 }
 
 const CAMERAS: { id: CameraView; label: string }[] = [
@@ -44,8 +50,11 @@ const LAYOUTS: { id: DeckLayout; label: string }[] = [
   { id: 'stack', label: 'Empilés' }, { id: 'explode', label: 'Éclatés' }, { id: 'isolate', label: 'Pont seul' },
 ];
 
-export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom }: Props) {
+export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom, scene3d = 'plans' }: Props) {
   const v = useViewer();
+  // Maquette 3D : ponts écartés ou navire assemblé, et retour à la vue d'ensemble.
+  const [exploded, setExploded] = useState(true);
+  const [overview, setOverview] = useState(0);
   // `?webgl=off` force le repli 2D (démonstration, appareils faibles, tests).
   const webglOff = useApp().runtime.webgl === 'off' || !!forceWebglOff;
   const [failure, setFailure] = useState<string | null>(null);
@@ -99,7 +108,15 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
       </div>
     </div>
 
-    {is3d && <div className="fp-viewer__bar fp-viewer__bar--3d" role="toolbar" aria-label="Réglages de la vue 3D">
+    {is3d && scene3d === 'maquette' && <div className="fp-viewer__bar fp-viewer__bar--3d" role="toolbar" aria-label="Réglages de la vue 3D">
+      <div className="fp-segmented fp-segmented--sm" role="group" aria-label="Disposition des ponts">
+        <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}><Layers className="fp-icon" aria-hidden /> Ponts écartés</button>
+        <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}><Ship className="fp-icon" aria-hidden /> Navire assemblé</button>
+      </div>
+      <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={() => setOverview(n => n + 1)}><RotateCcw className="fp-icon" aria-hidden /> Vue d’ensemble</button>
+    </div>}
+
+    {is3d && scene3d === 'plans' && <div className="fp-viewer__bar fp-viewer__bar--3d" role="toolbar" aria-label="Réglages de la vue 3D">
       <div className="fp-segmented fp-segmented--sm" role="group" aria-label="Angle de caméra">
         {CAMERAS.map(c => <button key={c.id} type="button" aria-pressed={v.camera === c.id} onClick={() => v.setCamera(c.id)}>{c.label}</button>)}
       </div>
@@ -116,7 +133,13 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
     </div>}
 
     <div className="fp-stage" data-mode={is3d ? '3d' : '2d'}>
-      {is3d
+      {is3d && scene3d === 'maquette'
+        ? <Suspense fallback={<p className="fp-stage__caption" role="status">Chargement de la maquette 3D…</p>}>
+          <ShipModel3D deck={v.deck} visuals={visuals} focused={focused} exploded={exploded} overviewRevision={overview}
+            offeredDecks={decks.filter(d => d.status === 'plan').map(d => d.number)} insetLeft={overlay ? 372 : 0}
+            onCabin={onCabin} onDeck={v.setDeck} onFailure={onFailure} />
+        </Suspense>
+        : is3d
         ? <Suspense fallback={<p className="fp-stage__caption" role="status">Chargement de la vue 3D…</p>}>
           <Ship3D ship={ship} deck={v.deck} visuals={visuals} focused={focused} markers={markers}
             highlightDecks={highlightDecks} interactiveAll={interactiveAll} camera={v.camera} layout={v.layout} ghostUpper={v.ghostUpper}

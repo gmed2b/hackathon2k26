@@ -230,6 +230,8 @@
   background: linear-gradient(180deg, #f6f8fc 0%, #e7ecf5 100%); overflow: hidden;
 }
 .fp-root[data-embedded='true'] .fp-stage { height: clamp(380px, 62vh, 760px); }
+/* Maquette 3D de l'appli de Mehdi (Accueil3D) : elle remplit la scène ; ses propres styles sont préfixés .a3d. */
+.fp-ship-model { position: absolute; inset: 0; }
 .fp-stage__tools {
   position: absolute; z-index: 3; right: var(--fp-space-2); top: var(--fp-space-2); display: grid; gap: var(--fp-space-1);
 }

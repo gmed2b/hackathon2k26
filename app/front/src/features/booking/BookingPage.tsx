@@ -201,7 +201,7 @@ export function BookingPage() {
       {header}
       <div className="fp-choice__plan" ref={planRef}>
         <ShipViewer ship={config} visuals={view.visuals} focused={focused} onCabin={n => focusCabin(n)} deckBadge={badge} describe={describe}
-          decks={offeredDecks} wheelZoom={false} overlay={card}
+          decks={offeredDecks} wheelZoom={false} overlay={card} scene3d="maquette"
           description={<p>Les cabines proposées sont aussi listées sous le plan, avec leurs caractéristiques et un bouton de sélection.</p>} />
         <SelectionBar selectedCabins={view.selectedCabins} onFocus={n => { focusCabin(n, { openSheet: false }); planRef.current?.scrollIntoView({ block: 'start' }); }}
           onContinue={() => go('recap')} />

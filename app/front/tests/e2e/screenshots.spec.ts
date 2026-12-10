@@ -77,7 +77,8 @@ for (const vp of VIEWPORTS) {
       const button3d = page.getByRole('button', { name: /Vue 3D/ });
       if (await button3d.isDisabled()) test.skip(true, 'WebGL indisponible');
       await button3d.click();
-      await expect(page.locator('.fp-3d canvas')).toBeVisible();
+      await expect(page.locator('.fp-ship-model canvas')).toBeVisible();
+      await expect(page.locator('.fp-ship-model .a3d-chargement')).toHaveCount(0, { timeout: 20_000 });
       // Barre d'outils 3D et scène dans le cadre.
       await page.getByRole('toolbar', { name: 'Réglages de la vue 3D' }).evaluate(el => el.scrollIntoView({ block: 'start' }));
       await settle(page);
