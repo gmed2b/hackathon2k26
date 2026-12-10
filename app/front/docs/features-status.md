@@ -18,7 +18,13 @@ Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chr
 | Erreurs 400 (nombre, doublon), 404, 409 avec actualisation, réseau, format | ✅ | unit `api`, e2e « conflit HTTP 409 » |
 | Cabines de l'API absentes des plans signalées (EXEMPLE-001) | ✅ | e2e « réservation dont les cabines ne figurent pas… », unit `planData` |
 | Assistant explicable, critères non évaluables sans points | ✅ | unit `recommendation` |
-| Mobile : panneau du bas, barre de validation | ✅ | e2e « fiche en panneau, barre de validation » (390 × 844) |
+| Parcours en trois étapes (préférences → cabines → validation), aucun plan avant les questions | ✅ | unit `advisor` (parcours) · e2e « questions d’abord… » (écrit, à exécuter) |
+| Conseiller conversationnel local : type de cabine en premier (avec / sans hublot, suite), questions utiles seulement, réponses suggérées, phrases libres par mots-clés (négations comprises) | ✅ | unit `advisor` · e2e « conseiller… » (écrits, à exécuter) |
+| Écran « Notre conseil » : une proposition à la fois, raisons en clair, emplacement sur le plan officiel, autres possibilités | ✅ | unit `advisor` · vérifié dans le navigateur (1440 × 900, 390 × 844) |
+| Propositions de combinaisons de cabines (capacité, type, animal, PMR sur l'ensemble ; exigence impossible signalée) | ✅ | unit `advisor` |
+| Mode plan (choix libre) : ponts proposés seulement, fiche sous le plan, recherche / filtres / liste repliés | ✅ | e2e « mode plan… », « recherche… », « filtres… » (écrits, à exécuter) |
+| Écran de validation (relecture en clair, capacité, alertes, hors connexion) | ✅ | e2e « confirmation », « conflit », hors connexion (écrits, à exécuter) |
+| Mobile : panneau du bas, barre « Continuer » | ✅ | e2e « fiche en panneau… » (390 × 844, écrit, à exécuter) · vérifié dans le navigateur |
 | Clavier : lien d'évitement, cabines du plan, boutons | ✅ | e2e « navigation au clavier… » |
 | Sélection d'une cabine en cliquant dans la 3D | 🟡 | vérifiée manuellement, pas de test automatique |
 

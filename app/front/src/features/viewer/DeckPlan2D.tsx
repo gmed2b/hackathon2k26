@@ -19,6 +19,10 @@ interface Props {
   label?: string;
   /** Masque la mini-carte (aperçus compacts). */
   minimap?: boolean;
+  /** Infobulle au survol (souris) : titre et lignes courtes. */
+  describe?: (numero: string) => { title: string; lines: string[] } | null;
+  /** Molette = zoom (par défaut). À false, la molette fait défiler la page ; zoom au pincement ou Ctrl + molette. */
+  wheelZoom?: boolean;
 }
 
 const MAX_SCALE = 12;
@@ -30,7 +34,7 @@ const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-r
  * - Cadrage de lecture : la largeur du navire occupe la zone ; mini-carte pour la vue d'ensemble.
  * - Souris, molette, pincement, clavier (Tab entre cabines, Entrée/Espace, flèches pour se déplacer).
  */
-export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true }: Props) {
+export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true, describe, wheelZoom = true }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const zoom = useRef<ReactZoomPanPinchRef | null>(null);
@@ -39,6 +43,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; message?: string }>({ status: 'loading' });
   const [ready, setReady] = useState(0);
   const [visible, setVisible] = useState<Box | null>(null);
+  const [hover, setHover] = useState<{ numero: string; x: number; y: number } | null>(null);
   const deckInfo = ship.decks.find(d => d.number === deck);
   const plan = ship.plan.decks[String(deck)];
   const onCabinRef = useRef(onCabin);
@@ -115,13 +120,15 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
   }, [vb, size, orientation, plan, visuals, ship.deckViewBox, apply, readingScale]);
 
   // Cadrage initial à chaque nouveau pont / orientation.
-  const framedFor = useRef('');
+  const framedFor = useRef<{ key: string; W: number } | null>(null);
   useEffect(() => {
     if (state.status !== 'ready' || !orientation || !size) return;
-    // Recadrage aussi quand la largeur change nettement (rotation, redimensionnement), pas pour la barre d'adresse mobile.
-    const key = `${deck}-${orientation}-${ready}-${Math.round(size.W / 40)}`;
-    if (framedFor.current === key) return;
-    framedFor.current = key;
+    // Recadrage aussi quand la largeur change nettement (rotation, redimensionnement) ; pas pour une barre de
+    // défilement qui apparaît ou la barre d'adresse mobile, qui effaceraient le zoom choisi par le passager.
+    const key = `${deck}-${orientation}-${ready}`;
+    const last = framedFor.current;
+    if (last && last.key === key && Math.abs(last.W - size.W) < 80) return;
+    framedFor.current = { key, W: size.W };
     requestAnimationFrame(() => frameReading(false));
   }, [state.status, deck, orientation, ready, size, frameReading]);
 
@@ -131,6 +138,21 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     const overlay = overlayRef.current;
     if (!root || !overlay || state.status !== 'ready') return;
     overlay.replaceChildren();
+    // Repères Avant / Milieu / Arrière (tiers de la longueur du plan, même convention que les fiches).
+    const [, , dw, dh] = ship.deckViewBox;
+    const zones = svgEl('g', { class: 'fp-zones', 'aria-hidden': 'true' });
+    for (const y of [dh / 3, (2 * dh) / 3]) {
+      zones.appendChild(svgEl('line', { x1: -40, x2: -4, y1: y, y2: y }));
+      zones.appendChild(svgEl('line', { x1: dw + 4, x2: dw + 40, y1: y, y2: y }));
+    }
+    ([['AVANT', dh / 6], ['MILIEU', dh / 2], ['ARRIÈRE', (5 * dh) / 6]] as const).forEach(([text, y]) => {
+      for (const x of [-22, dw + 22]) {
+        const t = svgEl('text', { x, y, transform: `rotate(-90 ${x} ${y})` });
+        t.textContent = text;
+        zones.appendChild(t);
+      }
+    });
+    overlay.appendChild(zones);
     const byId = new Map(plan?.cabins.map(c => [c.id, c]));
     root.querySelectorAll<SVGGElement>('g.fp-cabin').forEach(g => {
       const numero = g.dataset.numero!;
@@ -168,7 +190,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       g.appendChild(t);
       overlay.appendChild(g);
     }
-  }, [visuals, focused, markers, deck, ready, state.status, interactiveAll, plan, orientation]);
+  }, [visuals, focused, markers, deck, ready, state.status, interactiveAll, plan, orientation, ship.deckViewBox]);
 
   const centerCabin = useCallback((numero: string, minScale: number) => {
     const cabin = plan?.cabins.find(c => c.id === numero);
@@ -222,7 +244,15 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       const [ox, oy] = toOuter(cabin.center, orientation);
       if (ox < visible.x || ox > visible.x + visible.w || oy < visible.y || oy > visible.y + visible.h) centerCabin(cabin.id, 1);
     }}
-    onKeyDown={onKeyDown}>
+    onKeyDown={onKeyDown}
+    onPointerMove={e => {
+      if (!describe || e.pointerType !== 'mouse' || e.buttons) { if (hover) setHover(null); return; }
+      const g = (e.target as Element).closest?.('g.fp-cabin') as SVGGElement | null;
+      const box = stage.current?.getBoundingClientRect();
+      if (!g || !box || g.getAttribute('tabindex') !== '0') { if (hover) setHover(null); return; }
+      setHover({ numero: g.dataset.numero!, x: e.clientX - box.left, y: e.clientY - box.top });
+    }}
+    onPointerLeave={() => setHover(null)}>
     {!hasPlan
       ? <div className="fp-stage__empty" role="status">
         <h3>Pont {deck} · plan non fourni</h3>
@@ -233,7 +263,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
         {state.status === 'loading' && <p className="fp-stage__caption" role="status">Chargement du plan du pont {deck}…</p>}
         {state.status === 'error' && <div className="fp-stage__empty" role="alert"><h3>Plan indisponible</h3><p>{state.message}</p></div>}
         {orientation && <TransformWrapper key={`${deck}-${orientation}`} ref={zoom} minScale={1} maxScale={MAX_SCALE}
-          doubleClick={{ mode: 'zoomIn', step: 0.7 }} wheel={{ step: 0.12 }} panning={{ velocityDisabled: true }}
+          doubleClick={{ mode: 'zoomIn', step: 0.7 }} wheel={wheelZoom ? { step: 0.12 } : { step: 0.12, activationKeys: ['Control', 'Meta'] }} panning={{ velocityDisabled: true }}
           onTransformed={(_, z) => { if (vb && size) setVisible(visibleBox(vb, size.W, size.H, z)); }}>
           {({ zoomIn, zoomOut, resetTransform }) => <>
             <div className="fp-stage__tools" aria-label="Commandes du plan">
@@ -253,8 +283,22 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
             const current = zoom.current?.instance.transformState;
             if (current && size) apply(centerOn(vb, size.W, size.H, point, current.scale), false);
           }} />}
+        {orientation && state.status === 'ready' && <div className="fp-stage__dir" data-orientation={orientation} aria-hidden>
+          <span>{orientation === 'horizontal' ? '← Arrière' : 'Avant ↑'}</span>
+          <span>{orientation === 'horizontal' ? 'Avant →' : 'Arrière ↓'}</span>
+        </div>}
+        {hover && (() => {
+          const info = describe?.(hover.numero);
+          if (!info || !size) return null;
+          const left = Math.min(hover.x + 14, size.W - 230);
+          const top = hover.y > size.H - 120 ? hover.y - 96 : hover.y + 16;
+          return <div className="fp-hovercard" style={{ left, top }} aria-hidden>
+            <strong>{info.title}</strong>
+            {info.lines.map(line => <span key={line}>{line}</span>)}
+          </div>;
+        })()}
         <p className="fp-stage__caption">
-          Plan officiel · pont {deck} · {orientation === 'horizontal' ? 'proue à droite' : 'proue en haut'} · glisser pour se déplacer, pincer ou molette pour zoomer
+          Plan officiel · pont {deck} · {orientation === 'horizontal' ? 'proue à droite' : 'proue en haut'} · glisser pour se déplacer, {wheelZoom ? 'pincer ou molette pour zoomer' : 'pincer ou Ctrl + molette pour zoomer'}
         </p>
       </>}
   </div>;

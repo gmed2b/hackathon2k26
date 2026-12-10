@@ -54,6 +54,21 @@
         "app/design/tableau-blanc"
       ],
       "port": 5190
+    },
+    {
+      "name": "front-enregistrement",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "app/front",
+        "run",
+        "dev:module",
+        "--",
+        "--port",
+        "5176",
+        "--strictPort"
+      ],
+      "port": 5176
     }
   ]
 }

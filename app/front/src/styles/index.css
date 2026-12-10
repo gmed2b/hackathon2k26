@@ -15,3 +15,5 @@
 
 @import './tokens.css' layer(base);
 @import './module.css' layer(components);
+@import './web.css' layer(components);
+@import './checkin.css' layer(components);

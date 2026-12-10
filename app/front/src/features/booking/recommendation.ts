@@ -16,7 +16,8 @@ export const PREFERENCES = [
   { id: 'lifts', label: 'Proche des ascenseurs', hint: 'Nécessite l’emplacement des ascenseurs' },
   { id: 'food', label: 'Proche des restaurants', hint: 'Écart de ponts avec les restaurants (signalétique)' },
   { id: 'together', label: 'Cabines proches les unes des autres', hint: 'Distance sur le plan entre cabines' },
-  { id: 'motion', label: 'Sensible aux mouvements du navire', hint: 'Position sur le plan et pont' },
+  { id: 'motion', label: 'Sensible au mal de mer', hint: 'Position sur le plan (milieu du navire) et hauteur du pont' },
+  { id: 'smartlock', label: 'Ouverture avec le téléphone', hint: 'Serrure connectée indiquée par la réservation' },
 ] as const;
 
 export type PreferenceId = typeof PREFERENCES[number]['id'];
@@ -48,6 +49,8 @@ export interface RecommendationContext {
   services: OnboardService[];
   /** Hauteur du plan (axe proue-poupe) pour le critère mouvements. */
   planLength: number;
+  /** Pont le plus bas parmi les cabines proposées (calculé par `recommend` si absent). */
+  lowestDeck?: number;
 }
 
 const NOT_EVALUABLE: Partial<Record<PreferenceId, string>> = {
@@ -111,26 +114,42 @@ function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): C
     }
     case 'motion': {
       if (!plan) return { id, verdict: 'non-evaluable', points: 0, reason: 'Emplacement absent des plans fournis.' };
-      const offset = Math.abs(plan.center[1] - ctx.planLength / 2) / (ctx.planLength / 2);
-      const central = offset < 0.33;
+      const m = motionFacts(cabin, plan, ctx);
+      const points = Number(m.central) + Number(m.low);
       return {
-        id, verdict: central ? 'partiel' : 'non', points: central ? 1 : 0,
-        reason: `${central ? 'Proche du milieu' : 'Éloignée du milieu'} du navire sur le plan (${Math.round(offset * 100)} % de la demi-longueur). `
-          + 'Indicatif : le tangage est en général plus faible au centre ; aucune mesure du navire n’est disponible.',
+        id, verdict: points === 2 ? 'oui' : points === 1 ? 'partiel' : 'non', points,
+        reason: `${m.central ? 'Proche du milieu' : 'Éloignée du milieu'} du navire sur le plan (${Math.round(m.offset * 100)} % de la demi-longueur), `
+          + `${m.low ? `sur le pont le plus bas proposé (${cabin.pont})` : `pont ${cabin.pont}, plus haut que le pont ${m.lowest}`}. `
+          + 'Indicatif : les mouvements se ressentent en général moins au centre et en bas du navire ; aucune mesure du navire n’est disponible.',
       };
     }
+    case 'smartlock':
+      return cabin.serrureConnectee
+        ? { id, verdict: 'oui', points: 1, reason: 'Serrure connectée : s’ouvre avec l’application mobile (selon la réservation).' }
+        : { id, verdict: 'non', points: 0, reason: 'Serrure classique : clé ou carte remise à bord.' };
   }
   return { id, verdict: 'non-evaluable', points: 0, reason: 'Critère inconnu.' };
 }
 
+/**
+ * Faits utilisés pour le mal de mer : position longitudinale (tiers central du plan)
+ * et hauteur relative du pont. Indication générale, pas une mesure du navire.
+ */
+export function motionFacts(cabin: Cabin, plan: PlanCabin, ctx: Pick<RecommendationContext, 'planLength' | 'lowestDeck'>) {
+  const offset = Math.abs(plan.center[1] - ctx.planLength / 2) / (ctx.planLength / 2);
+  const lowest = ctx.lowestDeck ?? cabin.pont;
+  return { offset, central: offset < 0.33, low: cabin.pont <= lowest, lowest };
+}
+
 /** Points maximum par critère (pondération documentée dans docs/architecture.md). */
-const MAX_POINTS: Record<PreferenceId, number> = { family: 2, pmr: 3, pet: 3, outside: 2, quiet: 2, lifts: 2, food: 2, together: 2, motion: 1 };
+export const MAX_POINTS: Record<PreferenceId, number> = { family: 2, pmr: 3, pet: 3, outside: 2, quiet: 2, lifts: 2, food: 2, together: 2, motion: 2, smartlock: 1 };
 
 /** Critères bloquants : une cabine incompatible est exclue (PMR, animal). */
 const HARD: PreferenceId[] = ['pmr', 'pet'];
 
-export function recommend(cabins: Cabin[], preferences: PreferenceId[], ctx: RecommendationContext): Recommendation[] {
+export function recommend(cabins: Cabin[], preferences: PreferenceId[], context: RecommendationContext): Recommendation[] {
   if (!preferences.length) return [];
+  const ctx: RecommendationContext = { ...context, lowestDeck: context.lowestDeck ?? Math.min(...cabins.map(c => c.pont)) };
   return cabins.map(cabin => {
     const criteria = preferences.map(id => evaluate(id, cabin, ctx));
     const blocking = criteria.find(c => HARD.includes(c.id) && c.verdict === 'non');

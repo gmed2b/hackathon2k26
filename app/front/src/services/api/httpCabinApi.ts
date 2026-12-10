@@ -1,7 +1,7 @@
 import type { CabinChoiceConfirmation, ReservationCabins } from '../../types/api';
 import { CabinApiError } from './errors';
 import type { CabinApi } from './types';
-import { isConfirmation, isErrorBody, isReservationCabins, isSafeReservationId } from './validate';
+import { isConfirmation, isErrorBody, isReservationCabins, isSafeReservationId, normalizeReservation } from './validate';
 
 /** Adaptateur REST : GET / POST /reservation/:id/cabines, contrat du hackathon. */
 export class HttpCabinApi implements CabinApi {
@@ -21,7 +21,7 @@ export class HttpCabinApi implements CabinApi {
   }
 
   getCabins(reservationId: string, options: { signal?: AbortSignal } = {}): Promise<ReservationCabins> {
-    return this.request(reservationId, 'GET', undefined, options.signal, isReservationCabins);
+    return this.request(reservationId, 'GET', undefined, options.signal, isReservationCabins).then(normalizeReservation);
   }
 
   chooseCabins(reservationId: string, numeros: string[], options: { signal?: AbortSignal } = {}): Promise<CabinChoiceConfirmation> {
