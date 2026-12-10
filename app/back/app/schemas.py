@@ -201,3 +201,32 @@ class PaquetNavire(EnteteDePaquet):
         "nodes { id, deck, x, y, kind, ref, label }, edges { from, to, kind, length, stepFree, ligneDroite }. "
         "Identifiants des points comme dans GET /itineraire : cabine:7233, lieu:dolce-vita, garage:5C-5D."
     )
+
+
+class ReservationDuPaquet(Schema):
+    """La réservation, sans aucune donnée nominative."""
+
+    reservation_id: str
+    source: str = Field(description="fictif : réservation simulée pour la démo")
+    categorie: str
+    places_par_cabine: int
+    passagers: Passagers
+    vehicule: str | None = Field(description="null : pas de véhicule, donc pas d'itinéraire vers le garage")
+    traversee: TraverseeLecture
+    cabines: list[CabineLecture] = Field(description="les cabines choisies")
+
+
+class PaquetPassager(EnteteDePaquet):
+    """Le paquet à télécharger avant d'embarquer : un seul fichier pour tout le voyage."""
+
+    reservation: ReservationDuPaquet
+    itineraires: list[Itineraire] = Field(
+        description="calculés d'avance, même forme que GET /itineraire, à retrouver par (depart, arrivee, pmr). "
+        "De chaque cabine vers chaque zone de garage (avec un véhicule), chaque lieu et les autres cabines, et retour, "
+        "avec et sans escalier"
+    )
+    plus_proches: dict[str, dict[str, dict[str, str]]] = Field(
+        description="pour chaque cabine, le lieu le plus proche de chaque type, en mode normal et pmr "
+        "(toilettes accessibles en pmr) : { \"cabine:7233\": { \"toilettes\": { \"normal\": \"lieu:…\", \"pmr\": \"lieu:…\" } } }"
+    )
+    navire: PaquetNavire

@@ -53,6 +53,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
 | `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, et à l'arrivée `type:toilettes` pour le plus proche |
 | `GET /navires/{code}/paquet` | Paquet hors ligne du navire : tout ce qui précède, plus le graphe de circulation au format du front. En-tête `ETag` : renvoyé dans `If-None-Match`, il donne `304` si rien n'a changé |
+| `GET /reservation/{id}/paquet` | Paquet hors ligne du passager : ses cabines, ses itinéraires calculés d'avance, et le paquet du navire. Même `ETag` |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |
@@ -103,7 +104,30 @@ Ce qui reste approximatif, et que la réponse dit (`aVerifier`, `avertissement`)
 - **Durée** : estimée à 1 m/s, escaliers et attente compris.
 - **Garage** : on ne donne pas de distance pour rejoindre l'escalier depuis sa zone, car on ne sait pas où est garée la voiture.
 
-Le graphe est construit au premier appel (environ 3 s), puis gardé en mémoire. Pour le mode hors ligne, l'idée est de calculer au check-in les itinéraires du passager (sa cabine ↔ les 9 zones de garage, avec et sans escalier) et de les mettre dans son paquet : pas de calcul d'itinéraire à faire sur le téléphone.
+Le graphe est construit au premier appel (environ 4 s), puis gardé en mémoire.
+
+### Le mode hors ligne
+
+On ne compte pas sur le réseau à bord : le téléphone télécharge un paquet avant d'embarquer, une fois les cabines choisies.
+
+**`GET /reservation/{id}/paquet`**, le paquet du passager, en un seul fichier (environ 700 Ko, 50 Ko compressé) :
+- `reservation` : traversée, passagers (des nombres, aucun nom), véhicule, cabines choisies ;
+- `itineraires` : calculés d'avance, même forme que `GET /itineraire`, à retrouver par `(depart, arrivee, pmr)`. De chaque cabine vers chacune des 9 zones de garage (s'il y a un véhicule : la zone n'est connue qu'à l'embarquement), vers chaque lieu et vers les autres cabines du groupe, et retour, avec et sans escalier. Pour une cabine : 128 itinéraires ;
+- `plusProches` : pour chaque cabine, le lieu le plus proche de chaque type (`toilettes`, `animaux`, `restaurant`…), en mode normal et PMR ;
+- `navire` : le paquet du navire ci-dessous.
+
+Erreurs : `404 RESERVATION_INCONNUE`, et `409 CABINES_NON_CHOISIES` tant que les cabines ne sont pas choisies.
+
+**`GET /navires/{code}/paquet`**, le paquet du navire, le même pour tous : ponts, cabines, lieux, garages, escaliers et ascenseurs, origine des données (comme `/sources`), et le **graphe de circulation**. Il permet au front de calculer sur le téléphone un itinéraire qui n'est pas dans le paquet, par exemple depuis une cabine où l'on a scanné un QR code :
+- **Format** : `NavigationGraph` du front (`front/src/types/navigation.ts`), avec le statut `brouillon` (calculé, pas validé par l'exploitant) et la source `deduit`. Identifiants des points comme dans `GET /itineraire` : `cabine:7233`, `lieu:dolce-vita`, `garage:5C-5D`, plus `palier:escalier-rouge:7` et `couloir:7:12`.
+- **Ajouts au format** : le type de nœud `garage`, et `ligneDroite: true` sur les arêtes des ponts sans plan.
+- **Taille** : 1 759 nœuds au lieu des 24 000 du graphe complet. On garde les couloirs empruntés par les plus courts chemins entre escaliers, lieux et cabines, et on les redresse en segments qui ne traversent aucune cabine. Sur 400 paires de points, la marche est 1,4 % plus longue en moyenne qu'avec le graphe complet, et au pire 14 % (`app/circulation.py`).
+- **Longueurs** : en unités du plan. Pour un escalier ou un ascenseur, c'est un coût équivalent.
+- **`stepFree`** : vrai partout sauf dans les escaliers. Il veut dire « sans escalier » ; les seuils et les portes ne sont pas vérifiés.
+
+**Mise à jour** : chaque paquet porte une `empreinte`, aussi dans l'en-tête `ETag`. Le téléphone la renvoie dans `If-None-Match` : `304` si rien n'a changé, sinon le nouveau paquet (cabine changée, données corrigées). La date `genereLe` n'entre pas dans l'empreinte.
+
+Le graphe compact est calculé par l'import (une dizaine de secondes) et rangé dans la base. Après un nouvel import, relancer l'API : elle garde le réseau et le paquet du navire en mémoire.
 
 ### Repère des coordonnées, pour le front
 
@@ -124,6 +148,8 @@ app/
   sources.py           registre des domaines, interrupteur DONNEES_FICTIVES, fusion réel / fictif
   reservations.py      règles du choix de cabine
   itineraires.py       graphe du navire et itinéraires pas à pas
+  circulation.py       graphe compact du paquet hors ligne, au format du front
+  paquet.py            paquets hors ligne du navire et du passager, empreinte et ETag
   modeles.py           tables SQLite
   schemas.py           formes des réponses (camelCase, comme le contrat)
   erreurs.py           erreurs au format du contrat
@@ -133,7 +159,7 @@ app/
     importer.py        reconstruit la base depuis data/
 scripts/
   generer_fictif.py    génère data/fictif/ avec une graine fixe
-tests/                 plans, fusion réel / fictif, générateur, API, choix de cabine, itinéraires
+tests/                 plans, fusion réel / fictif, générateur, API, choix de cabine, itinéraires, paquets
 ```
 
 Les coordonnées sont en unités des plans SVG : environ 10 unités par mètre, la proue en haut (y croît de la proue vers la poupe).

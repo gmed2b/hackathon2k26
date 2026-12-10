@@ -98,7 +98,7 @@ Toutes ne seront pas faites. Aucune ne demande PostgreSQL ou Java.
 
 | Idée | Ce que le back doit faire | Effet sur le choix |
 |---|---|---|
-| Mode hors ligne | Produire le paquet JSON versionné : cabines, lieux, graphe, QR codes, météo | Principal moteur : un back qui compile des données |
+| Mode hors ligne | Produire le paquet JSON versionné : cabines, lieux, graphe, QR codes, météo. Fait : paquet du navire (graphe compris) et paquet du passager (itinéraires calculés d'avance), avec empreinte et `ETag`. Restent les QR codes et la météo | Principal moteur : un back qui compile des données |
 | Intranet du bateau avec le portail | Faire tourner la même API sur une machine à bord, sans internet | SQLite et un seul processus : rien à changer |
 | État de la mer (Open-Meteo) | Récupérer la prévision de la traversée en construisant le paquet | Lisible hors ligne ; valorise l'open data (critère n° 9). L'offre gratuite est réservée à l'usage non commercial : un vrai déploiement demanderait leur offre payante. Citer la source (licence CC BY 4.0) |
 | Altitude pour changer d'étage | Stocker la hauteur de chaque pont (fait : `altitudeM`, plan du chantier) | Une page web n'a pas accès au baromètre : la mesure doit venir de l'application React Native, recalée à chaque scan de QR code |
