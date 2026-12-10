@@ -1,0 +1,108 @@
+/*
+ * Design tokens — module Corsica Ferries.
+ * Valeurs MESURÉES (getComputedStyle) sur https://www.corsica-ferries.fr le 10/12/2026,
+ * détail et méthode dans docs/design-audit.md. Les valeurs marquées [décision] ne sont pas
+ * mesurées : elles complètent le système (états de cabine, accessibilité) et sont justifiées
+ * dans l'audit. Tous les tokens sont scopés sur .fp-root : rien ne fuit vers le site hôte.
+ */
+.fp-root {
+  /* ---- Couleurs de marque (mesurées) ---- */
+  --fp-navy: #252b6a;            /* rgb(37,43,106) — texte principal, liens, header (2 076 occurrences) */
+  --fp-navy-deep: #00206e;       /* rgb(0,32,110) — titres et bordures du bandeau cookies, focus */
+  --fp-navy-80: rgb(37 43 106 / 0.8); /* bandeaux sur image et formulaire de réservation */
+  --fp-yellow: #ffed00;          /* rgb(255,237,0) — bouton principal .btn-primary, header logo */
+  --fp-yellow-hover: #e6d400;    /* rgb(230,212,0) — survol du bouton principal du bandeau cookies */
+  --fp-white: #ffffff;
+  --fp-black: #000000;           /* texte courant des pages de contenu */
+
+  /* ---- Fonds et bordures (mesurés) ---- */
+  --fp-bg: #ffffff;
+  --fp-bg-soft: #f1f3f8;         /* rgb(241,243,248) */
+  --fp-bg-lavender: #dce0ec;     /* rgb(220,224,236) — bouton « Étape précédente », « Rechercher avec l'IA » */
+  --fp-bg-secondary-hover: #eef1f8; /* rgb(238,241,248) — survol bouton secondaire */
+  --fp-border: #dbdcdd;          /* rgb(219,220,221) */
+  --fp-border-strong: #bec1d4;   /* rgb(190,193,212) */
+  --fp-border-block: #aaa6a6;    /* rgb(170,166,166) — encadrés .block-text-border */
+  --fp-input-border: #767676;    /* rgb(118,118,118) — champs GWT */
+  --fp-text-muted: #4a4f7a;      /* [décision] navy éclairci, contraste 7,8:1 sur blanc */
+  --fp-deck-fill: #fffff0;       /* remplissage du pont dans les SVG fournis (path6762) */
+
+  /* ---- États de cabine [décision] — inspirés de la légende de l'écran GWT (vidéo), ---- */
+  /* ---- doublés d'un pictogramme et d'un motif : jamais la couleur seule.            ---- */
+  --fp-cabin-available: #2e7d32;       /* disponible : vert, 5,1:1 avec texte blanc et avec le pont */
+  --fp-cabin-available-ink: #ffffff;
+  --fp-cabin-selected: var(--fp-yellow);
+  --fp-cabin-selected-ink: var(--fp-navy);
+  --fp-cabin-recommended: #1f5fbf;     /* recommandée : bleu, contour pointillé + étoile */
+  --fp-cabin-unavailable: #d9dbe3;     /* non proposée : gris + hachures */
+  --fp-cabin-unavailable-ink: #4a4f7a;
+  --fp-cabin-focus: var(--fp-navy-deep);
+  --fp-success: #2e7d32;
+  --fp-warning-bg: #fff8c4;
+  --fp-error: #b3261e;
+  --fp-error-bg: #fdecea;
+  --fp-info-bg: #eef1f8;
+
+  /* ---- Typographie (mesurée) ---- */
+  --fp-font: 'Montserrat', 'Montserrat Variable', Arial, sans-serif;
+  --fp-fs-xs: 0.75rem;     /* 12px — libellés « Aller / Retour » */
+  --fp-fs-sm: 0.875rem;    /* 14px — corps de texte, boutons, labels (taille la plus fréquente) */
+  --fp-fs-md: 1rem;        /* 16px — boutons du bandeau cookies */
+  --fp-fs-lg: 1.25rem;     /* 20px — « RÉSERVER MON FERRY » (600, capitales) */
+  --fp-fs-xl: 1.375rem;    /* 22px — titres de section de l'accueil (500, capitales) */
+  --fp-fs-2xl: 1.625rem;   /* 26px — titres H2 des pages de contenu (700, capitales) */
+  --fp-fs-3xl: 1.925rem;   /* 30.8px — H1 des pages de contenu (700, capitales) */
+  --fp-fw-regular: 400;
+  --fp-fw-medium: 500;
+  --fp-fw-semibold: 600;
+  --fp-fw-bold: 700;
+  --fp-lh-tight: 1.2;      /* 26.4px / 22px mesuré sur .main-title */
+  --fp-lh-body: 1.6;       /* 21.95px / 13.72px mesuré sur les paragraphes de contenu */
+  --fp-tracking-caps: 0;   /* aucun interlettrage mesuré */
+
+  /* ---- Formes (mesurées) ---- */
+  --fp-radius-none: 0;     /* boutons du bandeau cookies */
+  --fp-radius-xs: 2px;     /* .btn-full-yellow */
+  --fp-radius-sm: 3px;     /* .btn-primary, sélecteurs du formulaire (25 occurrences) */
+  --fp-radius-md: 4px;
+  --fp-radius-lg: 8px;     /* carte du bandeau cookies */
+  --fp-radius-pill: 999px; /* pastilles et boutons ronds (50 %) */
+  --fp-border-w: 2px;      /* boutons et champs */
+
+  /* ---- Ombres (mesurées) ---- */
+  --fp-shadow-sm: 0 2px 8px 0 rgb(99 99 99 / 0.2);
+  --fp-shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.1);
+  --fp-shadow-lg: 0 5px 15px 0 rgb(0 0 0 / 0.25);
+  --fp-shadow-card: 3px 2px 10px 0 #dce0ec;
+  --fp-shadow-modal: 0 3px 9px 0 rgb(0 0 0 / 0.5);
+
+  /* ---- Espacements (mesurés : 12, 13, 15, 16, 20, 30, 40 px) ---- */
+  --fp-space-1: 4px;
+  --fp-space-2: 8px;
+  --fp-space-3: 12px;      /* padding .btn-primary */
+  --fp-space-4: 16px;      /* padding du formulaire de réservation */
+  --fp-space-5: 20px;      /* padding horizontal des boutons cookies, marge sous titres */
+  --fp-space-6: 30px;
+  --fp-space-7: 40px;      /* padding des bandeaux titre */
+
+  /* ---- Composants (mesurés) ---- */
+  --fp-control-h: 44px;    /* hauteur .btn-primary (44,67 px) — aussi cible tactile minimale */
+  --fp-control-h-lg: 50px; /* hauteur boutons cookies */
+  --fp-input-h: 48px;      /* champs du check-in */
+  --fp-header-h: 98px;     /* header desktop */
+  --fp-header-h-mobile: 60px; /* header mobile fixe */
+  --fp-focus-ring: 3px solid var(--fp-navy-deep); /* outline mesuré sur .cfcmp-btn:focus-visible */
+  --fp-focus-offset: 2px;
+  --fp-transition: 0.4s;   /* transition des boutons .btn-primary */
+  --fp-accent-bar-w: 40px; /* [décision] soulignement jaune sous les titres (motif observé, non mesuré) */
+  --fp-accent-bar-h: 3px;
+
+  /* ---- Mise en page ---- */
+  --fp-content-max: 1920px; /* max-width de <main> */
+  --fp-panel-w: 360px;
+  --fp-filters-w: 280px;
+}
+
+/* Points de rupture relevés dans la feuille de style (à reprendre dans les media queries) :
+ * 480px, 600px, 768px (303 règles), 960px (163 règles), 1150px, 1280px.
+ */

@@ -1,0 +1,163 @@
+import type { Cabin, Passengers } from '../../types/api';
+import type { PlanCabin } from '../../types/ship';
+import type { OnboardService } from '../../types/services';
+
+/**
+ * Assistant de choix de cabine — score explicable.
+ * Chaque critère renvoie un verdict ET sa justification, ou « non évaluable »
+ * quand les données nécessaires n'existent pas. Aucune donnée n'est inventée.
+ */
+export const PREFERENCES = [
+  { id: 'family', label: 'Voyage en famille', hint: 'Capacité suffisante pour répartir vos passagers' },
+  { id: 'pmr', label: 'Mobilité réduite', hint: 'Cabines indiquées accessibles par la réservation' },
+  { id: 'pet', label: 'Voyage avec un animal', hint: 'Cabines acceptant les animaux' },
+  { id: 'outside', label: 'Cabine extérieure', hint: 'Type « extérieure » fourni par la réservation' },
+  { id: 'quiet', label: 'Cabine calme', hint: 'Nécessite des données acoustiques' },
+  { id: 'lifts', label: 'Proche des ascenseurs', hint: 'Nécessite l’emplacement des ascenseurs' },
+  { id: 'food', label: 'Proche des restaurants', hint: 'Écart de ponts avec les restaurants (signalétique)' },
+  { id: 'together', label: 'Cabines proches les unes des autres', hint: 'Distance sur le plan entre cabines' },
+  { id: 'motion', label: 'Sensible aux mouvements du navire', hint: 'Position sur le plan et pont' },
+] as const;
+
+export type PreferenceId = typeof PREFERENCES[number]['id'];
+export type Verdict = 'oui' | 'non' | 'partiel' | 'non-evaluable';
+
+export interface CriterionResult {
+  id: PreferenceId;
+  verdict: Verdict;
+  points: number;
+  reason: string;
+}
+
+export interface Recommendation {
+  cabin: Cabin;
+  score: number;
+  /** Score maximal atteignable avec les critères évaluables. */
+  max: number;
+  criteria: CriterionResult[];
+  excluded: string | null;
+}
+
+export interface RecommendationContext {
+  passengers: Passengers;
+  required: number;
+  /** Cabine localisée sur un plan (pont + numéro exacts), sinon undefined. */
+  locate: (cabin: Cabin) => PlanCabin | undefined;
+  /** Cabines déjà sélectionnées (pour le critère de proximité). */
+  selected: Cabin[];
+  services: OnboardService[];
+  /** Hauteur du plan (axe proue-poupe) pour le critère mouvements. */
+  planLength: number;
+}
+
+const NOT_EVALUABLE: Partial<Record<PreferenceId, string>> = {
+  quiet: 'Non évaluable : aucune donnée acoustique ni d’emplacement des sources de bruit (bars, machines).',
+  lifts: 'Non évaluable : l’emplacement des ascenseurs n’est pas fourni dans les plans.',
+};
+
+function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): CriterionResult {
+  const missing = NOT_EVALUABLE[id];
+  if (missing) return { id, verdict: 'non-evaluable', points: 0, reason: missing };
+  const plan = ctx.locate(cabin);
+  switch (id) {
+    case 'family': {
+      const people = ctx.passengers.adultes + ctx.passengers.enfants;
+      const need = Math.ceil(people / Math.max(1, ctx.required));
+      return cabin.capacite >= need
+        ? { id, verdict: 'oui', points: 2, reason: `${cabin.capacite} places : permet de répartir ${people} passagers dans ${ctx.required} cabine(s).` }
+        : { id, verdict: 'non', points: 0, reason: `${cabin.capacite} places, il en faut ${need} par cabine en moyenne.` };
+    }
+    case 'pmr':
+      return cabin.accessiblePMR
+        ? { id, verdict: 'oui', points: 3, reason: 'Indiquée accessible PMR par la réservation.' }
+        : { id, verdict: 'non', points: 0, reason: 'Non indiquée accessible PMR.' };
+    case 'pet':
+      return cabin.animauxAcceptes
+        ? { id, verdict: 'oui', points: 3, reason: 'Animaux acceptés selon la réservation.' }
+        : { id, verdict: 'non', points: 0, reason: 'Animaux non acceptés.' };
+    case 'outside':
+      return cabin.type === 'exterieure'
+        ? { id, verdict: 'oui', points: 2, reason: 'Type « extérieure » fourni par la réservation.' }
+        : { id, verdict: 'non', points: 0, reason: `Type « ${cabin.type} » : le hublot n’est pas garanti par les données.` };
+    case 'food': {
+      const decks = [...new Set(ctx.services.filter(s => s.category === 'restaurant').map(s => s.deck))];
+      if (!decks.length) return { id, verdict: 'non-evaluable', points: 0, reason: 'Non évaluable : aucun restaurant référencé.' };
+      const gap = Math.min(...decks.map(d => Math.abs(d - cabin.pont)));
+      const verdict: Verdict = gap <= 1 ? 'partiel' : 'non';
+      return {
+        id, verdict, points: gap === 0 ? 2 : gap === 1 ? 1 : 0,
+        reason: `Restaurants au pont ${decks.join(', ')} (signalétique) : ${gap === 0 ? 'même pont' : `${gap} pont(s) d’écart`}. Distance horizontale non évaluable (positions non fournies).`,
+      };
+    }
+    case 'together': {
+      const others = ctx.selected.filter(s => s.numero !== cabin.numero);
+      if (!others.length) return { id, verdict: 'non-evaluable', points: 0, reason: 'Sélectionnez une première cabine pour comparer les distances.' };
+      if (!plan) return { id, verdict: 'non-evaluable', points: 0, reason: 'Emplacement de cette cabine absent des plans fournis.' };
+      const distances = others.map(o => {
+        const p = ctx.locate(o);
+        if (!p || o.pont !== cabin.pont) return null;
+        return Math.hypot(p.center[0] - plan.center[0], p.center[1] - plan.center[1]);
+      });
+      if (distances.every(d => d === null)) {
+        return { id, verdict: 'non', points: 0, reason: 'Pas sur le même pont que votre sélection (ou emplacement inconnu).' };
+      }
+      const nearest = Math.min(...distances.filter((d): d is number => d !== null));
+      // 40 unités ≈ largeur d'une cabine sur le plan.
+      const cabinsAway = Math.round(nearest / 40);
+      return {
+        id, verdict: cabinsAway <= 3 ? 'oui' : 'partiel', points: cabinsAway <= 3 ? 2 : 1,
+        reason: `Même pont que votre sélection, à environ ${cabinsAway} largeur(s) de cabine sur le plan.`,
+      };
+    }
+    case 'motion': {
+      if (!plan) return { id, verdict: 'non-evaluable', points: 0, reason: 'Emplacement absent des plans fournis.' };
+      const offset = Math.abs(plan.center[1] - ctx.planLength / 2) / (ctx.planLength / 2);
+      const central = offset < 0.33;
+      return {
+        id, verdict: central ? 'partiel' : 'non', points: central ? 1 : 0,
+        reason: `${central ? 'Proche du milieu' : 'Éloignée du milieu'} du navire sur le plan (${Math.round(offset * 100)} % de la demi-longueur). `
+          + 'Indicatif : le tangage est en général plus faible au centre ; aucune mesure du navire n’est disponible.',
+      };
+    }
+  }
+  return { id, verdict: 'non-evaluable', points: 0, reason: 'Critère inconnu.' };
+}
+
+/** Points maximum par critère (pondération documentée dans docs/architecture.md). */
+const MAX_POINTS: Record<PreferenceId, number> = { family: 2, pmr: 3, pet: 3, outside: 2, quiet: 2, lifts: 2, food: 2, together: 2, motion: 1 };
+
+/** Critères bloquants : une cabine incompatible est exclue (PMR, animal). */
+const HARD: PreferenceId[] = ['pmr', 'pet'];
+
+export function recommend(cabins: Cabin[], preferences: PreferenceId[], ctx: RecommendationContext): Recommendation[] {
+  if (!preferences.length) return [];
+  return cabins.map(cabin => {
+    const criteria = preferences.map(id => evaluate(id, cabin, ctx));
+    const blocking = criteria.find(c => HARD.includes(c.id) && c.verdict === 'non');
+    const evaluable = criteria.filter(c => c.verdict !== 'non-evaluable');
+    const max = evaluable.reduce((sum, c) => sum + MAX_POINTS[c.id], 0);
+    return {
+      cabin,
+      criteria,
+      score: criteria.reduce((sum, c) => sum + c.points, 0),
+      max,
+      excluded: blocking ? blocking.reason : null,
+    };
+  }).filter(r => !r.excluded && r.score > 0)
+    .sort((a, b) => b.score / (b.max || 1) - a.score / (a.max || 1) || b.score - a.score
+      || a.cabin.numero.localeCompare(b.cabin.numero, 'fr', { numeric: true }));
+}
+
+/** Critères impossibles à évaluer pour l'ensemble de la sélection de préférences. */
+export function unevaluable(preferences: PreferenceId[]): { id: PreferenceId; reason: string }[] {
+  return preferences.flatMap(id => (NOT_EVALUABLE[id] ? [{ id, reason: NOT_EVALUABLE[id]! }] : []));
+}
+
+/** Préférences pré-cochées à partir de la réservation (données réelles de l'API). */
+export function suggestedPreferences(p: Passengers): PreferenceId[] {
+  const out: PreferenceId[] = [];
+  if (p.enfants > 0) out.push('family');
+  if (p.animaux > 0) out.push('pet');
+  if (p.mobiliteReduite) out.push('pmr');
+  return out;
+}

@@ -1,0 +1,7847 @@
+{
+ "ship": "MSE",
+ "shipName": "Mega Serena",
+ "generatedBy": "scripts/import-ship.ts — ne pas modifier à la main",
+ "background": {
+  "file": "plans/MSE-Background.svg",
+  "sha256": "f8735915165affc47655b652d0ed995ee4466ee744736f70092ec76786d1d3ed",
+  "viewBox": [
+   -45,
+   -200,
+   420,
+   2017.9396
+  ]
+ },
+ "decks": {
+  "7": {
+   "deck": 7,
+   "source": {
+    "file": "plans/MSE-DECK-7.svg",
+    "sha256": "5863875596534eb50f3e725e94b490d402e693d1fda8db872bf78f8e9f53f5dc",
+    "bytes": 142368
+   },
+   "viewBox": [
+    0,
+    0,
+    330,
+    1750
+   ],
+   "cabinCount": 218,
+   "cabins": [
+    {
+     "id": "7101",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      466.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      481.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7102",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      435.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      450.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7103",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      404.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      419.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7104",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      373.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      388.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7105",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      342.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      357.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7106",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      311.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      326.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7107",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      280.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      295.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7108",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      249.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      264.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7109",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      218.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      233.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7110",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      187.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      202.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7111",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      156.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      171.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7112",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      125.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      140.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7113",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      264,
+      74.5,
+      57,
+      50
+     ],
+     "center": [
+      292.5,
+      99.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7115",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      435,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      450
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7116",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      404,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      419
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7117",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7118",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7119",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7120",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7121",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7122",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7123",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7124",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7125",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      217,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      240.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7126",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      170,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      193.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7127",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      122,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      145.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7129",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7130",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7131",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7132",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7133",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7134",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7135",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      156,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      171
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7136",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7137",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7138",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7139",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7140",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7141",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7142",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7143",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      156,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      171
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7144",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      118,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7145",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      404,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      419
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7146",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7147",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7148",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7149",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7150",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7151",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7152",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      76,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7154",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      466.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      481.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7155",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      435.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      450.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7156",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      404.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      419.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7157",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      373.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      388.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7158",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      342.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      357.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7159",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      311.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      326.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7160",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      280.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      295.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7161",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      249.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      264.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7162",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      218.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      233.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7163",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      187.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      202.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7164",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      156.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      171.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7165",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      125.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      140.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7166",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      74.5,
+      67,
+      50
+     ],
+     "center": [
+      39.5,
+      99.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7213",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      715,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      735
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7214",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      715,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      735
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7215",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      715,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      735
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7216",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      159,
+      715,
+      25,
+      40
+     ],
+     "center": [
+      171.5,
+      735
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7217",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      159,
+      674,
+      25,
+      40
+     ],
+     "center": [
+      171.5,
+      694
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7218",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      674,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      694
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7219",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      674,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      694
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7220",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      674,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      694
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7221",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      613,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      633
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7222",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      613,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      633
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7223",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      613,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      633
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7224",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      159,
+      613,
+      25,
+      40
+     ],
+     "center": [
+      171.5,
+      633
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7225",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      159,
+      572,
+      25,
+      40
+     ],
+     "center": [
+      171.5,
+      592
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7226",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      572,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      592
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7227",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      572,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      592
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7228",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      572,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      592
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7229",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      510,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      530
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7230",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      510,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      530
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7231",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      510,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      530
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7232",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      159,
+      510,
+      25,
+      40
+     ],
+     "center": [
+      171.5,
+      530
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7233",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      807,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      822
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7234",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      776,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      791
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7235",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      745,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      760
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7236",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      714,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      729
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7237",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      683,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      698
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7238",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      621,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      636
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7239",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      590,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      605
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7240",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      559,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      574
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7241",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      528,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      543
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7242",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      497,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      512
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7243",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      838.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      853.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7244",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      807.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      822.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7245",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      776.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      791.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7246",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      745.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      760.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7247",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      714.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      729.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7248",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      683.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      698.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7249",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      652.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      667.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7250",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      621.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      636.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7251",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      590.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      605.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7252",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      559.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      574.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7253",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      528.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      543.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7254",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      497.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      512.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7301",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      993.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1008.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7302",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1055.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1070.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7303",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1086.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1101.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7304",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1117.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1132.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7305",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1148.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1163.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7306",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1179.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1194.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7307",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1210.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1225.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7308",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1272.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1287.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7309",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1303.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1318.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7310",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      1271,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      1291
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7311",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      1271,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      1291
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7312",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      1271,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      1291
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7313",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      222,
+      1221,
+      39.98,
+      29.99
+     ],
+     "center": [
+      241.99,
+      1235.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7314",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      222,
+      1190,
+      39.98,
+      29.99
+     ],
+     "center": [
+      241.99,
+      1204.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7315",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      222,
+      1159,
+      39.98,
+      29.99
+     ],
+     "center": [
+      241.99,
+      1173.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7316",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      222,
+      1128,
+      39.98,
+      29.99
+     ],
+     "center": [
+      241.99,
+      1142.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7317",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      222,
+      1097,
+      39.98,
+      29.99
+     ],
+     "center": [
+      241.99,
+      1111.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7318",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      1056,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      1076
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7319",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      1056,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      1076
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7320",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      1056,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      1076
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7321",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      185,
+      986,
+      25,
+      40
+     ],
+     "center": [
+      197.5,
+      1006
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7322",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      211,
+      986,
+      25,
+      40
+     ],
+     "center": [
+      223.5,
+      1006
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7323",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      237,
+      986,
+      25,
+      40
+     ],
+     "center": [
+      249.5,
+      1006
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7327",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      900,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      915
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7328",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      931,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      946
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7329",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      962,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      977
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7330",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      993,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1008
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7331",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1024,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1038.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7332",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1055,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1069.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7333",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1086,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1100.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7334",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1117,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1131.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7335",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1148,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1162.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7336",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1179,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1193.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7337",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1210,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1224.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7338",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1241,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1255.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7339",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1272,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1286.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7340",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      78,
+      1303,
+      39.98,
+      29.99
+     ],
+     "center": [
+      97.99,
+      1318
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7341",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      900.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      915.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7342",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      931.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      946.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7344",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1055.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1070.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7345",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1086.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1101.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7346",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1117.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1132.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7347",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1148.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1163.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7348",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1179.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1194.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7349",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1210.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1225.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7350",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1272.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1287.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7351",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1303.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1318.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7401",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1365.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1380.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7402",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1427.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1442.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7403",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1458.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1473.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7404",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1489.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1504.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7405",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1520.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1535.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7406",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1551.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1566.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7407",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1582.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1597.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7408",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1613.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1628.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7409",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1675.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1690.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7410",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      1706.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      1721.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7411",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1365,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1380
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7412",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1396,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1411
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7413",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7414",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1458,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1473
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7415",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1489,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1504
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7416",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1520,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1535
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7417",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1551,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1566
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7418",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1582,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1597
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7419",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1613,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1628
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7420",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1644,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1659
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7421",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1675,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1690
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7422",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      218,
+      1706,
+      39.98,
+      29.99
+     ],
+     "center": [
+      237.99,
+      1721
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7423",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1365,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1380
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7424",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1396,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1411
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7425",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7426",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1458,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1473
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7427",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1489,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1504
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7428",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1520,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1535
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7429",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1551,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1566
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7430",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1582,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1597
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7431",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1613,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1628
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7432",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1644,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1659
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7433",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1675,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1690
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7434",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "droite",
+     "bbox": [
+      176,
+      1706,
+      39.98,
+      29.99
+     ],
+     "center": [
+      195.99,
+      1721
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7435",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1365,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1380
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7436",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1396,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1411
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7437",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7438",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1458,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1473
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7439",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1489,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1504
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7440",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1520,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1535
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7441",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1551,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1566
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7442",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1582,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1597
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7443",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1613,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1628
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7444",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1644,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1659
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7445",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1675,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1690
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7446",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      116,
+      1706,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1721
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7447",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7448",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1458,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1473
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7449",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1489,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1504
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7450",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1520,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1535
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7451",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1551,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1566
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7452",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1582,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1597
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7453",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1613,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1628
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7454",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1644,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1659
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7455",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1675,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1690
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7456",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      74,
+      1706,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1721
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "7457",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1365.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1380.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7458",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1427.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1442.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7459",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1458.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1473.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7460",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1489.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1504.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7461",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1520.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1535.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7462",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1551.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1566.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7463",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1613.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1628.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7464",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1644.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1659.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7465",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1675.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1690.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "7466",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "gauche-4",
+     "bbox": [
+      6,
+      1706.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1721.5
+     ],
+     "portholeGlyph": true
+    }
+   ],
+   "anomalies": []
+  },
+  "8": {
+   "deck": 8,
+   "source": {
+    "file": "plans/MSE-DECK-8 (2).svg",
+    "sha256": "720a50514d0ae2ea459039d12d7af55b7a13c2e2d7e7d068e5fb69b603f28b0f",
+    "bytes": 106318
+   },
+   "viewBox": [
+    0,
+    0,
+    330,
+    1750
+   ],
+   "cabinCount": 172,
+   "cabins": [
+    {
+     "id": "8101",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      466.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      481.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8102",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      435.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      450.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8103",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      404.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      419.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8104",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      373.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      388.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8105",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      342.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      357.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8106",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      311.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      326.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8107",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      280.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      295.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8108",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      249.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      264.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8109",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      218.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      233.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8110",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      187.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      202.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8111",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      156.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      171.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8112",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      125.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      140.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8113",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      264,
+      74.5,
+      57,
+      50
+     ],
+     "center": [
+      292.5,
+      99.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8115",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      435,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      450
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8116",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      404,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      419
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8117",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8118",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8119",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8120",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8121",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8122",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8123",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8124",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8125",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      217,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      240.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8126",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      170,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      193.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8127",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      122,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      145.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8129",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8130",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8131",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8132",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8133",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8134",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8135",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      156,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      171
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8136",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "droite",
+     "bbox": [
+      178,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8137",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8138",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8139",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8140",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8141",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8142",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8143",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      156,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      171
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8144",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      118,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      137.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8145",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8146",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      342,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      357
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8147",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      311,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      326
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8148",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      280,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      295
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8149",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      249,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      264
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8150",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      218,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      233
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8151",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      187,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      202
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8152",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      76,
+      125,
+      39.98,
+      29.99
+     ],
+     "center": [
+      95.99,
+      140
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8153",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "centre",
+     "bbox": [
+      75,
+      75,
+      47,
+      29.99
+     ],
+     "center": [
+      98.5,
+      90
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8155",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      466.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      481.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8156",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      435.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      450.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8157",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      404.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      419.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8158",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      373.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      388.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8159",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      342.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      357.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8160",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      311.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      326.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8161",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      280.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      295.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8162",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      249.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      264.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8163",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      218.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      233.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8164",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      187.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      202.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8165",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      156.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      171.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8166",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      125.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      140.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8167",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "AV",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      74.5,
+      67,
+      50
+     ],
+     "center": [
+      39.5,
+      99.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8206",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      807.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      822.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8207",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      776.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      791.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8208",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      745.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      760.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8209",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      714.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      729.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8210",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      683.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      698.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8211",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      652.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      667.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8212",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      621.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      636.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8213",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      590.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      605.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8214",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      559.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      574.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8215",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      528.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      543.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8216",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      281,
+      497.5,
+      40,
+      30
+     ],
+     "center": [
+      301,
+      512.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8220",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      745,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      765
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8221",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      745,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      765
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8222",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      745,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      765
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8223",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      745,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      765
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8224",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      684,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      704
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8225",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      684,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      704
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8226",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      684,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      704
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8227",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      684,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      704
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8228",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      643,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      663
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8229",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      643,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      663
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8230",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      643,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      663
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8231",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      643,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      663
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8232",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      580,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      600
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8233",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      580,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      600
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8234",
+     "zone": "centre",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      580,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      600
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8235",
+     "zone": "centre",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      580,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      600
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8236",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      539,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      559
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8237",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      539,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      559
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8238",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      539,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      559
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8239",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      539,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      559
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8240",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      155,
+      485,
+      25,
+      40
+     ],
+     "center": [
+      167.5,
+      505
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8241",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      181,
+      485,
+      25,
+      40
+     ],
+     "center": [
+      193.5,
+      505
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8242",
+     "zone": "avant",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      207,
+      485,
+      25,
+      40
+     ],
+     "center": [
+      219.5,
+      505
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8243",
+     "zone": "avant",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      233,
+      485,
+      25,
+      40
+     ],
+     "center": [
+      245.5,
+      505
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8244",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      901,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      916
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8245",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      870,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      885
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8246",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      839,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      854
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8247",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      808,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      823
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8248",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      777,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      792
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8249",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      746,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      761
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8250",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      715,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      730
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8251",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      684,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      699
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8252",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      653,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      668
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8253",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      622,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      637
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8254",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      591,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      606
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8255",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      560,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      575
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8256",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      529,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      544
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8257",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      498,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      513
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8258",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "centre",
+     "bbox": [
+      74,
+      467,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      482
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8259",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      900.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      915.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8260",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      869.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      884.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8261",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      838.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      853.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8262",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      807.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      822.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8263",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      776.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      791.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8264",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      745.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      760.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8265",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      714.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      729.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8266",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      683.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      698.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8267",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      652.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      667.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8268",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      621.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      636.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8269",
+     "zone": "centre",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      590.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      605.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8270",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      559.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      574.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8271",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      528.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      543.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8272",
+     "zone": "avant",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      6,
+      497.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      512.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8423",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8424",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1404,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1419
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8425",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1435,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1450
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8426",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1466,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1481
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8427",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1497,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1512
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8428",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1528,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1543
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8429",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1559,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1574
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8430",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1590,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1605
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8431",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1621,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1636
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8432",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1652,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1667
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8433",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1683,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1698
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8434",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      178,
+      1714,
+      39.98,
+      29.99
+     ],
+     "center": [
+      197.99,
+      1729
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8435",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1373,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1388
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8436",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1404,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1419
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8437",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1435,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1450
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8438",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1466,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1481
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8439",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1497,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1512
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8440",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1528,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1543
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8441",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1559,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1574
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8442",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1590,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1605
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8443",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1621,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1636
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8444",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1652,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1667
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8445",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1683,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1698
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8446",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      116,
+      1714,
+      39.98,
+      29.99
+     ],
+     "center": [
+      135.99,
+      1729
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8447",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1435,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1450
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8448",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1466,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1481
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8449",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1497,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1512
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8450",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1528,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1543
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8451",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1559,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1574
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8452",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1590,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1605
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8453",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1621,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1636
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8454",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1652,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1667
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8455",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1683,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1698
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8456",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      74,
+      1714,
+      39.98,
+      29.99
+     ],
+     "center": [
+      93.99,
+      1729
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "8457",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1372.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1387.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8458",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1434.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1449.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8459",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1465.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1480.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8460",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1496.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1511.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8461",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1527.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1542.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8462",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1558.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1573.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8463",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1589.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1604.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8464",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1620.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1635.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8465",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1682.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1697.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "8466",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "AR",
+     "groupLabel": "",
+     "bbox": [
+      6,
+      1713.5,
+      40,
+      30
+     ],
+     "center": [
+      26,
+      1728.5
+     ],
+     "portholeGlyph": true
+    }
+   ],
+   "anomalies": []
+  },
+  "11": {
+   "deck": 11,
+   "source": {
+    "file": "plans/MSE-DECK-11 (2).svg",
+    "sha256": "f05a04cb3df5475b5662f5cadd843c761ded7eb1889597f443cd0a613feea33f",
+    "bytes": 42553
+   },
+   "viewBox": [
+    0,
+    0,
+    330,
+    1750
+   ],
+   "cabinCount": 42,
+   "cabins": [
+    {
+     "id": "1151",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1500.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1515.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1152",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1469.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1484.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1153",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1438.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1453.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1154",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1407.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1422.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1155",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1376.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1391.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1156",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1345.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1360.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1157",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1314.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1329.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1158",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1283.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1298.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1159",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1252.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1267.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1160",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1221.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1236.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1161",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1190.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1205.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1162",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      8,
+      1159.5,
+      40,
+      30
+     ],
+     "center": [
+      28,
+      1174.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1163",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1241,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1255.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1164",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1272,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1286.99
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1165",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1303,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1318
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1166",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1334,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1349
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1167",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1365,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1380
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1168",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1396,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1411
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1169",
+     "zone": "arriere",
+     "side": "gauche",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      70,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      89.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1170",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      112,
+      1427,
+      39.98,
+      29.99
+     ],
+     "center": [
+      131.99,
+      1442
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1171",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      112,
+      1396,
+      39.98,
+      29.99
+     ],
+     "center": [
+      131.99,
+      1411
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1172",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      112,
+      1365,
+      39.98,
+      29.99
+     ],
+     "center": [
+      131.99,
+      1380
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1173",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      112,
+      1334,
+      39.98,
+      29.99
+     ],
+     "center": [
+      131.99,
+      1349
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1174",
+     "zone": "arriere",
+     "side": "centre",
+     "layer": "CE1",
+     "groupLabel": "gauche",
+     "bbox": [
+      112,
+      1303,
+      39.98,
+      29.99
+     ],
+     "center": [
+      131.99,
+      1318
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1175",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1314,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1329
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1176",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1345,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1360
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1177",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1376,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1391
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1178",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1407,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1422
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1179",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1438,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1453
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1180",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      220,
+      1469,
+      39.98,
+      29.99
+     ],
+     "center": [
+      239.99,
+      1484
+     ],
+     "portholeGlyph": false
+    },
+    {
+     "id": "1181",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1500.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1515.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1182",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1469.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1484.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1183",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1438.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1453.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1184",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1407.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1422.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1185",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1376.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1391.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1186",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1345.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1360.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1187",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1314.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1329.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1188",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1283.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1298.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1189",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1252.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1267.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1190",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1221.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1236.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1191",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1190.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1205.5
+     ],
+     "portholeGlyph": true
+    },
+    {
+     "id": "1192",
+     "zone": "arriere",
+     "side": "droite",
+     "layer": "CE1",
+     "groupLabel": "droite",
+     "bbox": [
+      279,
+      1159.5,
+      40,
+      30
+     ],
+     "center": [
+      299,
+      1174.5
+     ],
+     "portholeGlyph": true
+    }
+   ],
+   "anomalies": []
+  }
+ }
+}

@@ -1,0 +1,17 @@
+/*
+ * Point d'entrée des styles.
+ * - Tailwind v4 SANS preflight (aucun reset global) et avec le préfixe « fp: »
+ *   (ex. fp:flex) pour éviter toute collision avec les classes du site hôte.
+ * - Police Montserrat auto-hébergée (licence OFL), sous-ensemble latin : disponible hors connexion.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(fp);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(fp);
+
+@import '@fontsource/montserrat/latin-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/montserrat/latin-700.css';
+
+@import './tokens.css' layer(base);
+@import './module.css' layer(components);
