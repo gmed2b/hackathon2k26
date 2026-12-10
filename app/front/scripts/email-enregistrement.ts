@@ -5,7 +5,7 @@
  *
  *   npm run email                       # FAMILLE-001
  *   npm run email -- CHIEN-001
- *   npm run email -- PMR-001 --site http://localhost:5176 --api http://127.0.0.1:8000 --to moi@example.com
+ *   npm run email -- PMR-001 --site http://localhost:5176 --api http://127.0.0.1:8000 --to moi@example.com,toi@example.com
  *
  * Écrit dans artifacts/emails/ :
  *   enregistrement-<id>.eml   s'ouvre dans Mail (double-clic), logo intégré ;
@@ -28,7 +28,8 @@ function option(name: string, fallback: string): string {
 const reservationId = process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--')) ?? 'FAMILLE-001';
 const site = option('site', 'http://localhost:5176').replace(/\/$/, '');
 const api = option('api', 'http://127.0.0.1:8000').replace(/\/$/, '');
-const to = option('to', 'vous@example.com');
+/** Destinataires affichés, séparés par des virgules. */
+const to = option('to', 'vous@example.com').split(',').map(a => a.trim()).filter(Boolean);
 
 interface BackendReservation {
   reservationId: string;
@@ -169,7 +170,7 @@ const stamp = `${Date.now().toString(36)}.${data.reservationId}`;
 const [rel, alt] = [`rel-${stamp}`, `alt-${stamp}`];
 const eml = [
   `From: ${header('Corsica Ferries (prototype)')} <prototype@example.com>`,
-  `To: <${to}>`,
+  `To: ${to.map(a => `<${a}>`).join(', ')}`,
   `Subject: ${header(subject)}`,
   `Date: ${new Date().toUTCString()}`,
   `Message-ID: <${stamp}@example.com>`,
