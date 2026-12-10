@@ -1,0 +1,29 @@
+[
+ {
+  "niveau": "RDC",
+  "path": "fonds/RDC-redresse.jpg",
+  "at": [
+   -3.128,
+   -45.682
+  ],
+  "width": 41.3712
+ },
+ {
+  "niveau": "R1",
+  "path": "fonds/R1-redresse.jpg",
+  "at": [
+   -1.531,
+   -45.231
+  ],
+  "width": 39.4011
+ },
+ {
+  "niveau": "R2",
+  "path": "fonds/R2-redresse.jpg",
+  "at": [
+   -6.582,
+   -48.869
+  ],
+  "width": 45.7455
+ }
+]

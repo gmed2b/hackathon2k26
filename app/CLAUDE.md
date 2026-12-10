@@ -22,7 +22,7 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 3. **Tranche verticale avant tout.** Un parcours complet qui marche, même moche, avant d'embellir quoi que ce soit.
 4. **Fonctionne hors-ligne.** On ne compte pas sur le réseau à bord : les données du navire et de l'itinéraire sont téléchargées avant l'embarquement.
 5. **Pas de faux.** Ce qui est simulé dans la démo est marqué comme tel dans le code et dans `SPEC.md`. Aucun chiffre inventé dans l'interface ni dans les textes.
-6. **Charte graphique Corsica Ferries.** Couleurs, polices et ton : voir [docs/recherche/entreprise-et-charte.md](docs/recherche/entreprise-et-charte.md). Ce n'est pas une application officielle de Corsica Ferries : ne jamais le laisser croire.
+6. **Charte graphique Corsica Ferries.** Couleurs, polices et ton : voir [docs/recherche/entreprise-et-charte.md](docs/recherche/entreprise-et-charte.md). L'app mobile s'appelle « Corsica Ferries » et porte le logo officiel (`mobile/assets/marque/`), comme l'app que la compagnie intégrerait. On n'écrit plus « prototype » dans l'interface (décision du capitaine, 10/12/2026). Elle n'est publiée sur aucun store.
 7. **Petits commits, souvent** (au moins un par heure), message en français qui dit ce qui change.
 8. **Aucun secret dans le dépôt** (clés, mots de passe, `.env`).
 

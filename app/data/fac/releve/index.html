@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Relevé de la fac</title>
+<meta name="claude:search" content="Fiche de relevé sur le terrain pour un bâtiment : trois plans d'étage annotés avec des cotes à mesurer, des points photo fléchés et des questions. On saisit chaque mesure dans un champ, on coche les photos prises, puis on copie toutes les réponses d'un bouton. Ressemble à un carnet de géomètre ou à une fiche d'état des lieux.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE travail de terrain, clair et sans fioritures
+   IDEA un carnet de géomètre : le plan annoté en haut, la liste à cocher dessous
+   PICTURE le plan de l'étage annoté (C rouge, P bleu, V vert, ? orange), en pleine largeur
+   COLOUR blanc, encre, rouge cote #dc1e28 en accent, bleu photo, vert panneau, orange question
+   TYPE Hanken Grotesk 700 + Hanken Grotesk
+   LAYOUT une colonne : onglets d'étage collants, plan, puis lignes de saisie ; deux colonnes au-dessus de 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f1f1ef);--mute:light-dark(#5b5b58,#a9a9a4);--line:light-dark(#dcdcd8,#333331);--field:light-dark(#f4f4f1,#1f1f1e);--c:#dc1e28;--p:#1d5bdc;--v:#008c46;--q:#d86f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:20px max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;font-size:14px}
+.k{display:inline-block;color:#fff;font-weight:700;border-radius:6px;padding:0 7px;font-size:14px;line-height:22px;white-space:nowrap}
+.kc{background:var(--c)}.kp{background:var(--p)}.kv{background:var(--v)}.kq{background:var(--q)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(4vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.etage{border-top:1px solid var(--line)}
+.grid{display:grid;gap:20px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.plan{position:sticky;top:70px}}
+.plan img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
+.plan a{font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{font-weight:500}
+.row .d{grid-column:2;color:var(--mute);font-size:15px}
+.row .att{white-space:nowrap}
+.row input[type=text]{grid-column:2;font:16px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%;margin-top:4px}
+.row label.chk{grid-column:2;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--p);flex:none}
+.prio{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
+.outil{background:var(--field);border-radius:10px;padding:14px 16px;margin-top:14px}
+.outil ul{margin:6px 0 0;padding-left:20px}
+.envoi{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:700 16px "Hanken Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#etat{font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:160px;font:14px ui-monospace,Menlo,monospace;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;display:none}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Relevé de la fac</h1>
+  <p class="lead">De quoi caler le plan au centimètre et préparer le parcours de démo. Commencez par la <b>priorité 1</b> (environ 20 min), le reste ensuite. Vos saisies restent sur ce téléphone, puis <b>Copier mes réponses</b> en bas, à coller dans la conversation.</p>
+  <div class="leg"><span><span class="k kc">C</span> cote à mesurer</span><span><span class="k kp">P</span> photo, prise dans le sens de la flèche</span><span><span class="k kv">V</span> panneau d'évacuation</span><span><span class="k kq">?</span> question</span></div>
+  <div class="outil">
+    <b>Comment mesurer</b>
+    <ul>
+      <li>App <b>Mesures</b> de l'iPhone 15 Pro (LiDAR) : fiable jusqu'à environ 5 m. Au-delà : télémètre laser ou mètre ruban, ou bien plusieurs morceaux bout à bout, en marquant le sol.</li>
+      <li>Mur à mur, faces intérieures, au ras du sol (sans compter la plinthe). Notez en mètres avec deux décimales : 24,10.</li>
+      <li>La valeur « attendue » est celle que donne le plan à l'échelle estimée. Un écart de plus de 15 % ? Vérifiez que vous mesurez bien entre les bons murs.</li>
+      <li>Photos : téléphone à hauteur des yeux, à l'horizontale, prises dans l'ordre P1 → P12. Je les retrouverai par l'heure.</li>
+    </ul>
+  </div>
+</header>
+<nav aria-label="Étages"><a href="#parcours">Parcours</a><a href="#rdc">RDC</a><a href="#r1">R+1</a><a href="#r2">R+2</a><a href="#bonus">Bonus LiDAR</a></nav>
+<main id="contenu"></main>
+<div class="envoi">
+  <button id="copier" type="button">Copier mes réponses</button>
+  <button id="voir" class="sec" type="button">Afficher le texte</button>
+  <span id="etat" role="status"></span>
+  <textarea id="texte" aria-label="Réponses au format texte" readonly></textarea>
+</div>
+<script>
+{
+const ETAGES = [
+  {id:'parcours', nom:'Le parcours de démo', intro:'Le bâtiment joue le navire. Dites-moi quels lieux jouent quels rôles et ce qui sera ouvert demain entre 10 h et 15 h.', items:[
+    ['?A','q','Garage (départ) : le hall d\'entrée près du panneau V1 ?','Oui, ou indiquez un autre endroit.','',1],
+    ['?B','q','Cabine : la salle du conseil au R+1 ?','Elle doit avoir une porte avec une plaque lisible.','',1],
+    ['?C','q','Restaurant : l\'amphithéâtre du RDC ?','Ou une autre salle accessible demain.','',1],
+    ['?D','q','Portes ouvertes demain 10 h-15 h, ascenseur utilisable ?','Listez ce qui est fermé à clé ou interdit.','',1],
+    ['?E','q','Photos des plaques de porte du parcours','Une photo nette de chaque plaque (numéro ou nom de salle) : elles serviront à la lecture de texte.','',2]
+  ]},
+  {id:'rdc', nom:'Rez-de-chaussée', img:'releve-rdc.jpg', items:[
+    ['C1','c','Grande salle de cours nord : longueur intérieure, ouest → est','Cote d\'échelle principale.','≈ 24 m',1],
+    ['C3','c','Hall d\'accueil : largeur, de la cloison côté toilettes à la façade vitrée est','','≈ 6 m',1],
+    ['C4','c','Hall : longueur, du mur au pied de l\'ascenseur à la façade sud','','≈ 15 m',1],
+    ['?1','q','Ascenseur : dessert-il RDC, R+1 et R+2 ? De quel côté s\'ouvre la porte ?','Plus la largeur de la porte palière et les dimensions intérieures de la cabine.','',1],
+    ['?2','q','Petit escalier près des toilettes : nombre de marches RDC → R+1, hauteur d\'une marche, profondeur d\'une marche','Donne la hauteur d\'étage. Monte-t-il jusqu\'au R+2 ?','≈ 17 cm × 29 cm',1],
+    ['V1','v','Panneau d\'évacuation « Vous êtes ici »','Photo de face, bien droite, tout le panneau dans le cadre. Largeur et hauteur du cadre en cm, hauteur du bas du panneau au-dessus du sol, et direction vers laquelle il regarde.','',1],
+    ['C2','c','Grande salle de cours : largeur, nord → sud','','≈ 10 m',2],
+    ['C5','c','Couloir le long des toilettes : de la porte du hall à la porte de l\'amphi','','≈ 9,5 m',2],
+    ['C6','c','Amphithéâtre : largeur intérieure le long du mur sud','','≈ 14 m',2],
+    ['C1b','c','Contrôle : de la porte de l\'ascenseur (centre) à la porte d\'entrée principale du hall (centre)','','',2],
+    ['C1c','c','Largeur libre de la double porte de la salle de cours (côté hall) et de la porte du bloc toilettes','','≈ 1,4 m et 0,9 m',2],
+    ['?3','q','Grand escalier à l\'est : intérieur ou extérieur, accessible, quels étages ?','','',2],
+    ['P1','p','Depuis la porte d\'entrée est, vers l\'intérieur du hall','','',1],
+    ['P2','p','Dans le hall, face à l\'ascenseur','','',1],
+    ['P3','p','Face au pied du petit escalier','','',1],
+    ['P4','p','Début du couloir côté hall, vers l\'amphi','','',2],
+    ['P5','p','Devant la porte de l\'amphi','','',2],
+    ['P6','p','Côté hall, face à la porte de la grande salle','','',2],
+    ['P7','p','Au pied du grand escalier est','','',2]
+  ]},
+  {id:'r1', nom:'1er étage (R+1)', img:'releve-r1.jpg', items:[
+    ['C7','c','Salle du conseil (grande table) : largeur intérieure','','≈ 6 m',1],
+    ['C8','c','Salle du conseil : longueur intérieure','Le plan hésite entre deux limites : dites aussi où s\'arrête la salle.','11 à 15 m',1],
+    ['?5','q','Le petit escalier arrive-t-il ici ? Nombre de marches R+1 → R+2','','',1],
+    ['?4','q','Ascenseur au R+1 : de quel côté s\'ouvre la porte ?','','',1],
+    ['V2','v','Panneau d\'évacuation du R+1 : où est-il ?','Même chose que V1 : photo de face, taille du cadre, hauteur, direction.','',1],
+    ['C9','c','Couloir qui longe la salle du conseil : longueur','','≈ 15 m',2],
+    ['C10','c','Salle nord-ouest (tables) : longueur intérieure','','≈ 13 m',2],
+    ['?6','q','Escalier nord : quels étages relie-t-il ?','','',2],
+    ['?9','q','À l\'ouest, l\'étage avance-t-il au-dessus du RDC ? Oui ou non, de combien ?','','≈ 0,5 m',2],
+    ['P8','p','En haut du petit escalier, vers le couloir','','',1],
+    ['P11','p','Face à la porte de la salle du conseil, plaque visible','','',1],
+    ['P9','p','En sortant de l\'ascenseur','','',2],
+    ['P10','p','Début du couloir, vers le sud','','',2]
+  ]},
+  {id:'r2', nom:'2e étage (R+2)', img:'releve-r2.jpg', items:[
+    ['?7','q','La boîte au bout du couloir est-elle l\'ascenseur ? De quel côté s\'ouvre la porte ?','','',1],
+    ['V3','v','Panneau d\'évacuation du R+2 : où est-il ?','Photo de face, taille du cadre, hauteur, direction.','',2],
+    ['C11','c','Salle de cours ouest : longueur intérieure, nord → sud','','≈ 16 m',2],
+    ['C12','c','Couloir : de la porte de l\'ascenseur à la porte de la salle','','≈ 12 m',2],
+    ['?8','q','Escalier près de la salle : d\'où vient-il, où va-t-il ?','','',2],
+    ['P12','p','En sortant de l\'ascenseur, vers l\'ouest le long du couloir','','',2]
+  ]},
+  {id:'bonus', nom:'Bonus LiDAR (si vous avez 10 min)', intro:'Votre iPhone 15 Pro a un LiDAR : un scan du parcours vérifie le plan au centimètre près. Avec une app de scan 3D gratuite (par exemple « 3d Scanner App », mode LiDAR), marchez lentement le long du hall RDC puis du couloir du R+1, téléphone devant vous. Exportez en OBJ ou USDZ et envoyez le fichier au Mac par AirDrop.', items:[
+    ['S1','p','Scan du hall RDC (de l\'entrée à l\'ascenseur)','','',2],
+    ['S2','p','Scan du couloir R+1 (de l\'escalier à la salle du conseil)','','',2]
+  ]}
+];
+const CLE = 'releve-fac-v1';
+let saisies = {};
+try { saisies = JSON.parse(localStorage.getItem(CLE) || '{}') || {}; } catch (e) { saisies = {}; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ligne = ([id, t, titre, detail, attendu, prio]) => {
+  const k = `<span class="k k${t}">${esc(id)}</span>`;
+  const att = attendu ? ` <span class="att">· attendu ${esc(attendu)}</span>` : '';
+  const pr = prio === 1 ? ' <span class="prio">priorité 1</span>' : '';
+  const champ = t === 'p'
+    ? `<label class="chk"><input type="checkbox" id="f-${esc(id)}" data-id="${esc(id)}"> Photo prise</label>`
+    : `<input type="text" id="f-${esc(id)}" data-id="${esc(id)}" autocomplete="off" placeholder="${t === 'c' ? 'ex. 24,10 m' : 'Votre réponse'}" aria-label="${esc(id)} : ${esc(titre)}">`;
+  return `<div class="row">${k}<div class="t">${esc(titre)}${pr}</div>${detail || attendu ? `<div class="d">${esc(detail)}${att}</div>` : ''}${champ}</div>`;
+};
+const tri = items => [...items].sort((a, b) => a[5] - b[5]);
+document.getElementById('contenu').innerHTML = ETAGES.map(e => `
+  <section class="band etage" id="${e.id}">
+    <h2>${esc(e.nom)}</h2>
+    ${e.intro ? `<p class="lead">${esc(e.intro)}</p>` : ''}
+    ${e.img ? `<div class="grid"><div class="plan"><img src="${e.img}" alt="Plan d'évacuation ${esc(e.nom)} annoté avec les cotes, photos et questions" loading="lazy"><a href="${e.img}">Ouvrir le plan en grand</a></div><div>${tri(e.items).map(ligne).join('')}</div></div>` : tri(e.items).map(ligne).join('')}
+  </section>`).join('');
+for (const el of document.querySelectorAll('[data-id]')) {
+  const v = saisies[el.dataset.id];
+  if (el.type === 'checkbox') el.checked = !!v; else if (v) el.value = v;
+  el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+    saisies[el.dataset.id] = el.type === 'checkbox' ? el.checked : el.value;
+    try { localStorage.setItem(CLE, JSON.stringify(saisies)); } catch (e) {}
+    majEtat();
+  });
+}
+const texte = () => ETAGES.map(e => `## ${e.nom}\n` + tri(e.items).map(([id, t, titre]) => {
+  const v = saisies[id];
+  const r = t === 'p' ? (v ? 'prise' : '—') : (v && String(v).trim() ? String(v).trim() : '—');
+  return `${id} (${titre}) : ${r}`;
+}).join('\n')).join('\n\n');
+const etat = document.getElementById('etat');
+const majEtat = () => {
+  const tous = ETAGES.flatMap(e => e.items);
+  const faits = tous.filter(([id]) => saisies[id] && String(saisies[id]).trim()).length;
+  etat.textContent = `${faits} sur ${tous.length} renseignés`;
+};
+majEtat();
+const zone = document.getElementById('texte');
+document.getElementById('copier').addEventListener('click', async () => {
+  zone.value = texte();
+  try { await navigator.clipboard.writeText(zone.value); etat.textContent = 'Copié : collez-le dans la conversation.'; }
+  catch (e) { zone.style.display = 'block'; zone.select(); etat.textContent = 'Copie refusée : sélectionnez le texte ci-dessous.'; }
+});
+document.getElementById('voir').addEventListener('click', () => {
+  zone.value = texte();
+  zone.style.display = zone.style.display === 'block' ? 'none' : 'block';
+});
+}
+</script>
+</body>
+</html>
