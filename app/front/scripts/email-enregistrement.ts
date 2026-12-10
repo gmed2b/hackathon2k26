@@ -6,6 +6,7 @@
  *   npm run email                       # FAMILLE-001
  *   npm run email -- CHIEN-001
  *   npm run email -- PMR-001 --site http://localhost:5176 --api http://127.0.0.1:8000 --to moi@example.com,toi@example.com
+ *   npm run email -- FAMILLE-001 --from moi@gmail.com --to a@example.com   # expéditeur : votre propre adresse
  *
  * Écrit dans artifacts/emails/ :
  *   enregistrement-<id>.eml   s'ouvre dans Mail (double-clic), logo intégré ;
@@ -28,6 +29,8 @@ function option(name: string, fallback: string): string {
 const reservationId = process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--')) ?? 'FAMILLE-001';
 const site = option('site', 'http://localhost:5176').replace(/\/$/, '');
 const api = option('api', 'http://127.0.0.1:8000').replace(/\/$/, '');
+/** Expéditeur affiché : votre propre adresse si le mail est réellement envoyé (jamais une adresse de Corsica Ferries). */
+const from = option('from', 'prototype@example.com');
 /** Destinataires affichés, séparés par des virgules. */
 const to = option('to', 'vous@example.com').split(',').map(a => a.trim()).filter(Boolean);
 
@@ -169,7 +172,7 @@ const logo = readFileSync(join(root, 'src/assets/brand/corsica-ferries-logo.png'
 const stamp = `${Date.now().toString(36)}.${data.reservationId}`;
 const [rel, alt] = [`rel-${stamp}`, `alt-${stamp}`];
 const eml = [
-  `From: ${header('Corsica Ferries (prototype)')} <prototype@example.com>`,
+  `From: ${header('Corsica Ferries (prototype)')} <${from}>`,
   `To: ${to.map(a => `<${a}>`).join(', ')}`,
   `Subject: ${header(subject)}`,
   `Date: ${new Date().toUTCString()}`,
