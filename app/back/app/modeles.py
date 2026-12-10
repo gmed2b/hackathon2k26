@@ -78,6 +78,48 @@ class Lieu(SQLModel, table=True):
     details: dict = _objet()  # nom sur le panneau, remarques…
 
 
+class Traversee(SQLModel, table=True):
+    id: str = Field(primary_key=True)  # par exemple « TLN-BIA-2026-12-12 »
+    navire_code: str | None = Field(default=None, foreign_key="navire.code")
+    depart: str
+    arrivee: str
+    date_depart: str  # date et heure locales, format ISO
+    date_arrivee: str
+    source: str = "reel"
+    sources: list = _liste()
+    a_verifier: list = _liste()
+    champs_fictifs: list = _liste()
+
+
+class Reservation(SQLModel, table=True):
+    """Une réservation à enregistrer. Simulée : les vraies restent dans les systèmes de Corsica Ferries."""
+
+    id: str = Field(primary_key=True)
+    traversee_id: str = Field(foreign_key="traversee.id")
+    adultes: int
+    enfants: int
+    animaux: int
+    mobilite_reduite: bool
+    categorie: str  # type de cabine payé : le passager ne choisit que parmi celui-ci
+    places_par_cabine: int
+    nb_cabines: int
+    source: str = "fictif"
+    details: dict = _objet()  # persona, véhicule
+
+
+class Affectation(SQLModel, table=True):
+    """Une cabine prise sur une traversée.
+
+    La clé (traversée, cabine) interdit à la base elle-même de donner deux fois la même cabine
+    sur la même traversée : si deux passagers la valident en même temps, le second est refusé.
+    `reservation_id` vide : cabine prise par un autre passager (occupation simulée).
+    """
+
+    traversee_id: str = Field(primary_key=True, foreign_key="traversee.id")
+    numero: str = Field(primary_key=True)
+    reservation_id: str | None = Field(default=None, index=True, foreign_key="reservation.id")
+
+
 class Garage(SQLModel, table=True):
     navire_code: str = Field(primary_key=True, foreign_key="navire.code")
     id: str = Field(primary_key=True)  # par exemple « 5C-5D »

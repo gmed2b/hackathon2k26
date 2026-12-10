@@ -7,8 +7,16 @@ from sqlmodel import Session, select
 
 from app.db import session
 from app.erreurs import ErreurApi
-from app.modeles import Cabine, Garage, Lieu, Navire, Pont
-from app.schemas import CabineLecture, GarageLecture, LieuLecture, NavireDetail, NavireResume, PontLecture
+from app.modeles import Cabine, Garage, Lieu, Navire, Pont, Traversee
+from app.schemas import (
+    CabineLecture,
+    GarageLecture,
+    LieuLecture,
+    NavireDetail,
+    NavireResume,
+    PontLecture,
+    TraverseeLecture,
+)
 
 routeur = APIRouter(prefix="/navires", tags=["Navire"])
 SessionDep = Annotated[Session, Depends(session)]
@@ -70,6 +78,13 @@ def lister_lieux(
     if type is not None:
         requete = requete.where(Lieu.type == type)
     return [LieuLecture.model_validate(l) for l in s.exec(requete.order_by(Lieu.pont.desc(), Lieu.id))]
+
+
+@routeur.get("/{code}/traversees", response_model=list[TraverseeLecture], summary="Traversées assurées par le navire")
+def lister_traversees(code: str, s: SessionDep):
+    navire = _navire(s, code)
+    requete = select(Traversee).where(Traversee.navire_code == navire.code).order_by(Traversee.date_depart)
+    return [TraverseeLecture.model_validate(t) for t in s.exec(requete)]
 
 
 @routeur.get("/{code}/garages", response_model=list[GarageLecture], summary="Zones de garage et escalier de même couleur")

@@ -8,13 +8,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import create_engine
 
 from app import config
-from app.erreurs import ErreurApi, gerer_erreur_api
-from app.routes import etat, navires
+from app.erreurs import ErreurApi, gerer_erreur_api, gerer_requete_invalide
+from app.routes import etat, navires, reservations
 
 DESCRIPTION = """
 API du prototype « Navire interactif » (hackathon Université de Corse, défi Corsica Ferries).
@@ -43,8 +44,10 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         allow_headers=["Content-Type"],
     )
     app.add_exception_handler(ErreurApi, gerer_erreur_api)
+    app.add_exception_handler(RequestValidationError, gerer_requete_invalide)
     app.include_router(etat.routeur)
     app.include_router(navires.routeur)
+    app.include_router(reservations.routeur)
     app.mount("/plans", StaticFiles(directory=config.DOSSIER_DATA / "plans"), name="plans")
     return app
 

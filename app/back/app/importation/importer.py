@@ -14,7 +14,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 from app.config import DOSSIER_DATA
 from app.importation.svg import PlanPont, lire_plan, verifier_plan
-from app.modeles import Cabine, Garage, Lieu, Navire, Pont
+from app.modeles import Affectation, Cabine, Garage, Lieu, Navire, Pont, Reservation, Traversee
 from app.sources import (
     DOMAINES,
     charger_domaine,
@@ -36,6 +36,9 @@ class Rapport:
     cabines_par_pont: dict[int, int] = field(default_factory=dict)
     lieux: int = 0
     garages: int = 0
+    traversees_du_navire: int = 0
+    reservations: int = 0
+    cabines_prises: int = 0
     domaines_fictifs_utilises: list[str] = field(default_factory=list)
     anomalies: list[str] = field(default_factory=list)
 
@@ -113,10 +116,30 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     ponts = charger_domaine("ponts", actifs, dossier)
     lieux = charger_domaine("lieux", actifs, dossier)
     garages = charger_domaine("garages", actifs, dossier)
+    traversees = charger_domaine("traversees", actifs, dossier)
+    reservations = charger_domaine("reservations", actifs, dossier)
+    occupation = charger_domaine("occupation", actifs, dossier)
 
-    for nom, elements in (("cabines", cabines), ("ponts", ponts), ("lieux", lieux), ("garages", garages)):
+    domaines = {
+        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages,
+        "traversees": traversees, "reservations": reservations, "occupation": occupation,
+    }
+    for nom, elements in domaines.items():
         if any(e["source"] == "fictif" or e["champsFictifs"] for e in elements):
             rapport.domaines_fictifs_utilises.append(nom)
+
+    # Une réservation n'a de sens que sur une traversée de ce navire.
+    traversees_du_navire = {t["id"] for t in traversees if t.get("navire") == code}
+    numeros_cabines = {c["numero"] for c in cabines}
+    for r in reservations:
+        if r["traversee"] not in traversees_du_navire:
+            rapport.anomalies.append(f"réservation {r['id']} : la traversée {r['traversee']} n'est pas assurée par {code}")
+    reservations = [r for r in reservations if r["traversee"] in traversees_du_navire]
+    occupation = [o for o in occupation if o["traversee"] in traversees_du_navire]
+    for o in occupation:
+        inconnues = sorted(set(o["cabinesPrises"]) - numeros_cabines)
+        if inconnues:
+            rapport.anomalies.append(f"occupation {o['traversee']} : cabines inconnues {', '.join(inconnues)}")
 
     chemin_base.parent.mkdir(parents=True, exist_ok=True)
     chemin_base.unlink(missing_ok=True)
@@ -201,10 +224,47 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                 )
             )
 
+        for t in traversees:
+            session.add(
+                Traversee(
+                    id=t["id"],
+                    navire_code=t.get("navire"),
+                    depart=t["depart"],
+                    arrivee=t["arrivee"],
+                    date_depart=t["dateDepart"],
+                    date_arrivee=t["dateArrivee"],
+                    **_etiquettes(t),
+                )
+            )
+
+        for r in reservations:
+            session.add(
+                Reservation(
+                    id=r["id"],
+                    traversee_id=r["traversee"],
+                    adultes=r["passagers"]["adultes"],
+                    enfants=r["passagers"]["enfants"],
+                    animaux=r["passagers"]["animaux"],
+                    mobilite_reduite=r["passagers"]["mobiliteReduite"],
+                    categorie=r["cabines"]["categorie"],
+                    places_par_cabine=r["cabines"]["placesParCabine"],
+                    nb_cabines=r["cabines"]["nombre"],
+                    source=r["source"],
+                    details={"persona": r.get("persona"), "vehicule": r.get("vehicule")},
+                )
+            )
+
+        for o in occupation:
+            for numero in sorted(set(o["cabinesPrises"]) & numeros_cabines):
+                session.add(Affectation(traversee_id=o["traversee"], numero=numero))
+                rapport.cabines_prises += 1
+
         session.commit()
 
     moteur.dispose()
     rapport.cabines_par_pont = dict(sorted(Counter(c["pont"] for c in cabines).items()))
     rapport.lieux = len(lieux)
     rapport.garages = len(garages)
+    rapport.traversees_du_navire = len(traversees_du_navire)
+    rapport.reservations = len(reservations)
     return rapport
