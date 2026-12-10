@@ -8,7 +8,7 @@ Projet du hackathon de l'Université de Corse, défi Corsica Ferries : *facilite
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine, front-end, intégration, pitch | `front/`, intégration sur `main` |
+| Mehdi | Capitaine, front-end, mobile, intégration, pitch | `front/` (module web), `mobile/` (app hôte iOS), `data/` (plans), intégration sur `main` |
 | L3 | Back-end et données | `back/` |
 | M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `design/`, `docs/` |
 | M2 | Idéation, UX/UI, maquettes, direction visuelle | `design/` |
@@ -44,6 +44,8 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 ## Ressources
 
 - Produit : [SPEC.md](SPEC.md)
+- Prototype de repérage (architecture, lancement, test à la fac) : [docs/prototype-reperage.md](docs/prototype-reperage.md)
+- Contrat app mobile ↔ module web : [docs/contrat-pont-natif.md](docs/contrat-pont-natif.md)
 - Recherches : [docs/recherche/](docs/recherche/)
 - Guide de l'équipe (méthode, pitch, jury) : `../comment-gagner-un-hackathon.md`
 - Plans de ponts, photos, modèles 3D : `../references/README.md`

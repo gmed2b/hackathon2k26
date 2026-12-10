@@ -30,7 +30,14 @@ Preuves et chiffres : voir `docs/recherche/`.
 
 ## 4. L'existant
 
-L'app officielle (onglet « À bord ») montre déjà le plan du pont en scannant un QR code à bord, ouvre la cabine avec le téléphone, et permet de choisir sa cabine 7 jours avant le départ, sans plan visuel. Sur le Mega Victoria, un « Parking Memo » (QR codes au garage) aide à retrouver sa voiture. Détail : [docs/recherche/app-corsica-ferries.md](docs/recherche/app-corsica-ferries.md).
+Confirmé par les coaches (10/12/2026) :
+- le choix de cabine se fait au check-in dans **l'application web**, sur des **plans SVG 2D** pont par pont. Exemples fournis : `docs/fournis/MSE-DECK-*.svg` (Mega Serena), où chaque cabine est un groupe `<g data-name="1151">` cliquable ;
+- à bord, un **QR code** figure sur le plan affiché à chaque pont, en général près des escaliers (« SCAN & GO »), et ouvre l'application mobile ;
+- l'application mobile est en **React Native**.
+
+Format de l'API mock : `docs/fournis/exemple-api-cabines.json` (`GET` puis `POST /reservation/{id}/cabines`). Les fichiers de `docs/fournis/` ne sont pas versionnés tant que le dépôt est public.
+
+L'app officielle (onglet « À bord ») montre aussi le plan du pont après le scan d'un QR code, ouvre la cabine avec le téléphone, et permet de choisir sa cabine 7 jours avant le départ. Sur le Mega Victoria, un « Parking Memo » (QR codes au garage) aide à retrouver sa voiture. Détail : [docs/recherche/app-corsica-ferries.md](docs/recherche/app-corsica-ferries.md).
 
 **On ne refait pas ça.** On réutilise leurs briques (QR codes à bord, Parking Memo, plans par navire) et on les relie en un seul parcours calculé pour chaque passager : voiture → cabine → voiture, plus le choix visuel de la cabine.
 
@@ -57,3 +64,9 @@ L'app officielle (onglet « À bord ») montre déjà le plan du pont en scannan
 ## 8. Ce qui est simulé dans la démo
 
 *(à tenir à jour : tout ce qui est factice doit être listé ici et dit au jury)*
+
+- **Le navire est joué par le bâtiment de la fac.** Plan relevé sur les plans d'évacuation (RDC, R+1, R+2), à l'échelle approximative ; les salles jouent les lieux du navire (l'entrée = « Garage 3A », la salle du conseil = « Cabine 7213 », l'amphithéâtre = « Restaurant »). Voir `data/fac/batiment.json`.
+- **L'app mobile hôte** (`mobile/`) remplace l'app de la compagnie : même architecture (React Native, WebView), mais ce n'est pas leur app.
+- **Le bouton « Simuler le parcours »** rejoue des capteurs simulés le long de l'itinéraire. Un bandeau « SIMULATION » l'indique à l'écran. Le vrai repérage ne s'en sert pas.
+- **L'affluence** ne compte que les téléphones où le module est ouvert (ceux de l'équipe pendant la démo).
+- **Les QR codes** sont imprimés et collés par l'équipe aux paliers de la fac.

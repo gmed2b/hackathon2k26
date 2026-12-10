@@ -1,0 +1,431 @@
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-700.css';
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --cf-jaune: #ffed00;
+  --cf-marine: #252b6a;
+  --cf-marine-2: #3a4189;
+  --fond: #f5f6fb;
+  --texte: #1c2050;
+  --gris: #6b6f8f;
+  --rayon: 18px;
+  --ombre: 0 8px 30px rgba(37, 43, 106, 0.16);
+  --haut: env(safe-area-inset-top, 0px);
+  --bas: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Montserrat, -apple-system, system-ui, sans-serif;
+  font-weight: 500;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#carte {
+  position: fixed;
+  inset: 0;
+}
+
+#carte canvas {
+  display: block;
+  touch-action: none;
+}
+
+.etiquettes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.etiquette-espace {
+  font-size: 10px;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+.etiquette-lieu {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cf-marine);
+  background: var(--cf-jaune);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(37, 43, 106, 0.2);
+}
+
+.entete {
+  position: fixed;
+  top: calc(var(--haut) + 10px);
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.entete-texte {
+  flex: 1;
+  background: var(--cf-marine);
+  color: #fff;
+  border-radius: var(--rayon);
+  padding: 12px 16px;
+  box-shadow: var(--ombre);
+  min-width: 0;
+}
+
+.titre {
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sous-titre {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.pastille-niveau {
+  border: 0;
+  background: var(--cf-jaune);
+  color: var(--cf-marine);
+  border-radius: var(--rayon);
+  min-width: 74px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: var(--ombre);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.pastille-niveau small {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.pastille-niveau.change {
+  animation: pulsation 0.9s ease 2;
+}
+
+@keyframes pulsation {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.badge-simulation {
+  position: fixed;
+  top: calc(var(--haut) + 84px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e5007d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--bas) + 196px);
+  left: 50%;
+  transform: translate(-50%, -10px);
+  background: var(--cf-marine);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--ombre);
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.bouton-recentrer {
+  position: fixed;
+  right: 14px;
+  bottom: calc(var(--bas) + 210px);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  color: var(--cf-marine);
+  font-size: 22px;
+  box-shadow: var(--ombre);
+}
+
+.feuille {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--bas) + 10px);
+  background: #fff;
+  border-radius: 22px;
+  padding: 14px 14px 12px;
+  box-shadow: var(--ombre);
+}
+
+.consigne {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.icone-consigne {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--cf-marine);
+  display: grid;
+  place-items: center;
+}
+
+.icone-consigne svg {
+  width: 32px;
+  height: 32px;
+}
+
+.distance {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--cf-marine);
+  line-height: 1.1;
+}
+
+.instruction {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--gris);
+  margin: 10px 2px 10px;
+  min-height: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bouton {
+  border: 0;
+  border-radius: 14px;
+  background: #eceef7;
+  color: var(--cf-marine);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 13px 14px;
+}
+
+.bouton.principal {
+  flex: 1;
+  background: var(--cf-jaune);
+}
+
+.bouton.icone {
+  width: 48px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.bouton.large {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.bouton.ar {
+  margin: 4px 0 10px;
+  background: var(--cf-marine);
+  color: var(--cf-jaune);
+  font-size: 16px;
+  padding: 15px 14px;
+}
+
+.bouton:active {
+  transform: scale(0.97);
+}
+
+.panneau {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--bas) + 10px);
+  max-height: 70vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: var(--ombre);
+}
+
+.panneau-titre {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fermer {
+  border: 0;
+  background: #eceef7;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  color: var(--cf-marine);
+}
+
+.groupe {
+  font-size: 12px;
+  color: var(--gris);
+  margin: 12px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.destination {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: #f5f6fb;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 6px;
+  font: inherit;
+  text-align: left;
+  color: var(--texte);
+}
+
+.destination b {
+  display: block;
+  color: var(--cf-marine);
+}
+
+.destination small {
+  color: var(--gris);
+}
+
+.destination .pastille {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--cf-jaune);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 2px;
+  font-size: 14px;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cf-marine);
+}
+
+.mention {
+  font-size: 11px;
+  color: var(--gris);
+  margin: 14px 2px 0;
+}
+
+.capteurs {
+  position: fixed;
+  top: calc(var(--haut) + 116px);
+  left: 12px;
+  margin: 0;
+  background: rgba(28, 32, 80, 0.88);
+  color: #dfe3ff;
+  font: 11px/1.45 ui-monospace, Menlo, monospace;
+  padding: 10px 12px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.mode-pointage #carte {
+  cursor: crosshair;
+}
+
+/* ---------------------------------------------------------------- accueil 3D du navire */
+.accueil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--fond);
+}
+
+.accueil-vue {
+  position: absolute;
+  inset: 0;
+}
+
+.accueil .feuille .instruction {
+  font-size: 18px;
+}
+
+.accueil .feuille .meta {
+  margin-top: 4px;
+}
+
+.mention-accueil {
+  margin: 10px 2px 0;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.pastille-niveau.navire {
+  background: #fff;
+}
+
+.toast,
+.capteurs {
+  z-index: 40;
+}
