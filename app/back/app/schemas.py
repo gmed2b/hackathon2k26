@@ -39,7 +39,8 @@ class PontLecture(Etiquettes):
     plan_svg: str | None = Field(description="fichier servi sous /plans/, s'il existe")
     largeur_plan: float | None
     hauteur_plan: float | None
-    decalage_y: float = Field(description="recalage du plan le long du navire, déjà inclus dans les coordonnées : pour superposer le SVG brut, le décaler d'autant")
+    altitude_m: float | None = Field(description="hauteur du pont au-dessus de la ligne de base, en mètres")
+    recalage: dict = Field(description="correction du plan SVG (pont 11), déjà incluse dans les coordonnées des cabines : dessiner ce pont à partir des cabines de l'API")
     sources: list[str]
     details: dict
 
@@ -88,6 +89,16 @@ class GarageLecture(Etiquettes):
     y_min: float | None = Field(description="étendue de la zone le long du navire")
     y_max: float | None
     sources: list[str]
+
+
+class QrCodeLecture(Etiquettes):
+    id: str = Field(description="libellé du point sur le plan, par exemple « 7B »")
+    pont: int
+    x: float
+    y: float
+    emplacement: str
+    sources: list[str]
+    details: dict
 
 
 class LiaisonLecture(Etiquettes):

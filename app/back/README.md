@@ -51,7 +51,8 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/garages` | Zones de garage et escalier de même couleur |
 | `GET /navires/{code}/traversees` | Traversées du navire : vrais départs, navire affecté fictif |
 | `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
-| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, et à l'arrivée `type:toilettes` pour le plus proche |
+| `GET /navires/{code}/qr-codes?pont=7` | Points repérés à bord (7A à 11F), très probablement les QR codes : à confirmer |
+| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, `qr:7B` (point scanné), et à l'arrivée `type:toilettes` pour le plus proche |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |
@@ -110,7 +111,9 @@ Toutes les positions servies (cabines, lieux, garages, escaliers, tracés) sont 
 
 Le plan reconstruit par le front (`plan-navire-mse.svg`, proue à droite) tourne ce repère d'un quart de tour : dans le groupe `pont-N`, un point (x, y) de l'API se dessine en `(1750 - y, x)`. Les cabines y tombent exactement. Pour les lieux, garages, escaliers et le pont 11, mieux vaut lire les positions dans l'API que les recopier : on n'a ainsi qu'une seule source, et les tracés d'itinéraire tombent juste.
 
-**Pont 11** : son plan SVG place le bloc de cabines environ 61 m trop à l'arrière par rapport au plan de l'application et au panneau de bord. L'import le recale (`decalageY` = -610 dans `GET /ponts`) : les coordonnées servies incluent ce décalage. Pour superposer le SVG brut, le décaler d'autant.
+**Pont 11** : son plan SVG est un schéma. Le bloc de cabines y est environ 61 m trop à l'arrière et 11 % trop long, et les rangées intérieures ne sont pas à leur place. L'import le recale sur le plan du chantier (`recalage` dans `GET /ponts`) : une échelle et une origine par axe, plus les 18 cabines intérieures placées une par une. Les coordonnées servies incluent ce recalage : pour ce pont, dessiner les cabines de l'API plutôt que le SVG brut.
+
+**Altitude** : `altitudeM` dans `GET /ponts` donne la hauteur de chaque pont (plan du chantier), pour l'idée « changer d'étage selon l'altitude ».
 
 ## Organisation du code
 
