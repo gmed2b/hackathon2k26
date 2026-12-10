@@ -3,6 +3,7 @@
   "_regles": [
     "Une réservation par persona, toutes sur la traversée TLN-BIA-2026-12-12.",
     "La catégorie de cabine est celle payée à la réservation : le passager ne choisit que parmi elle (briefing du mentor).",
+    "Cabines attribuées par défaut (cabines.parDefaut) : le site réel en attribue une que le passager peut changer (vidéo d'enregistrement). Sa règle n'est pas connue : tirées au hasard parmi les cabines compatibles et libres, graine 2026.",
     "Identifiants lisibles pour la démo ; en production, l'accès passerait par la session du site de réservation."
   ],
   "donnees": [
@@ -19,7 +20,11 @@
       "cabines": {
         "categorie": "interieure",
         "placesParCabine": 4,
-        "nombre": 2
+        "nombre": 2,
+        "parDefaut": [
+          "7434",
+          "8423"
+        ]
       },
       "vehicule": "voiture"
     },
@@ -36,7 +41,10 @@
       "cabines": {
         "categorie": "exterieure",
         "placesParCabine": 4,
-        "nombre": 1
+        "nombre": 1,
+        "parDefaut": [
+          "8466"
+        ]
       },
       "vehicule": "voiture"
     },
@@ -53,7 +61,10 @@
       "cabines": {
         "categorie": "interieure",
         "placesParCabine": 2,
-        "nombre": 1
+        "nombre": 1,
+        "parDefaut": [
+          "7327"
+        ]
       },
       "vehicule": "voiture"
     },
@@ -70,7 +81,10 @@
       "cabines": {
         "categorie": "exterieure",
         "placesParCabine": 2,
-        "nombre": 1
+        "nombre": 1,
+        "parDefaut": [
+          "7459"
+        ]
       },
       "vehicule": "voiture"
     },
@@ -87,7 +101,10 @@
       "cabines": {
         "categorie": "suite",
         "placesParCabine": 2,
-        "nombre": 1
+        "nombre": 1,
+        "parDefaut": [
+          "8113"
+        ]
       },
       "vehicule": null
     }

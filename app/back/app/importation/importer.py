@@ -321,10 +321,22 @@ def importer(
                 )
             )
 
+        prises: dict[str, set[str]] = {}
         for o in occupation:
             for numero in sorted(set(o["cabinesPrises"]) & numeros_cabines):
                 session.add(Affectation(traversee_id=o["traversee"], numero=numero))
+                prises.setdefault(o["traversee"], set()).add(numero)
                 rapport.cabines_prises += 1
+
+        # Cabines attribuées par défaut : le passager peut les garder ou en choisir d'autres.
+        for r in reservations:
+            for numero in r["cabines"].get("parDefaut", []):
+                deja = prises.setdefault(r["traversee"], set())
+                if numero not in numeros_cabines or numero in deja:
+                    rapport.anomalies.append(f"réservation {r['id']} : cabine par défaut {numero} inconnue ou déjà prise")
+                    continue
+                session.add(Affectation(traversee_id=r["traversee"], numero=numero, reservation_id=r["id"], par_defaut=True))
+                deja.add(numero)
 
         session.commit()
 
