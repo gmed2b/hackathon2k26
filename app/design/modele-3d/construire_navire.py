@@ -153,6 +153,39 @@ def contour_coque(z, pas=1.0):
     return bas + haut
 
 
+# Livrée : textures de outils/livree.py, projetées de côté (mêmes bornes que LIVREE dans ce script-là)
+LIVREE = (-15.0, 167.0, 6.0, 20.0)   # x0, x1, z0, z1
+
+
+def materiau_image(nom, fichier, alpha=False):
+    m = bpy.data.materials.get(nom)
+    if m:
+        return m
+    m = bpy.data.materials.new(nom); m.use_nodes = True
+    nt = m.node_tree; p = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(ICI / "textures" / fichier))
+    nt.links.new(t.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.32
+    p.inputs["Coat Weight"].default_value = 0.35
+    if alpha:
+        nt.links.new(t.outputs["Alpha"], p.inputs["Alpha"])
+    m.diffuse_color = (*srgb("#FFD200"), 1)
+    return m
+
+
+def uv_livree(o):
+    """UV par projection latérale : matériau 0 = tribord (avant à droite), 2 = bâbord (avant à gauche)."""
+    x0, x1, z0, z1 = LIVREE
+    me = o.data
+    lay = me.uv_layers.new(name="UVMap")
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            u = (co.x - x0) / (x1 - x0)
+            lay.data[li].uv = (1 - u if poly.material_index == 2 else u, (co.z - z0) / (z1 - z0))
+
+
 def carene():
     Z = [0.0, 0.25, 0.6, 1.1, 1.7, 2.4, 3.2, 4.1, 5.0, 5.9, 6.8, 7.8, 8.8, 9.9, 11.2, 12.6, 14.0, 15.2, 16.5, 18.1, 19.8]
     TRANCHES = [(0.0, 8.8, 3, "Carene_oeuvres_vives"), (8.8, 14.0, 3, "Coque_pont_3"), (14.0, 16.5, 5, "Coque_pont_5"),
@@ -178,15 +211,19 @@ def carene():
             if not (z0 <= zc < z1):
                 continue
             m = 1 if zc < TIRANT_EAU else 0
-            for j in range(N):
-                mb.face([v((i, j, 0)), v((i, j + 1, 0)), v((i + 1, j + 1, 0)), v((i + 1, j, 0))], m)
+            for j in range(N):   # côté 0 : y > 0, bâbord (matériau 2) ; côté 1 : tribord (matériau 0)
+                mb.face([v((i, j, 0)), v((i, j + 1, 0)), v((i + 1, j + 1, 0)), v((i + 1, j, 0))], m or 2)
                 mb.face([v((i, j, 1)), v((i + 1, j, 1)), v((i + 1, j + 1, 1)), v((i, j + 1, 1))], m)
             mb.face([v((i, 0, 0)), v((i + 1, 0, 0)), v((i + 1, 0, 1)), v((i, 0, 1))], m)      # tableau arrière
         if z0 == 0.0:
             for j in range(N):
                 mb.face([v((0, j, 0)), v((0, j, 1)), v((0, j + 1, 1)), v((0, j + 1, 0))], 1)    # fond plat
-        mb.objet(nom, C["Coque"], ["peinture_jaune", "antifouling"], lisse=True, parent=PIVOT[p], souder=True,
-                 props={"pont": p, "source": "profil GA ; formes sous flottaison reconstruites"})
+        o = mb.objet(nom, C["Coque"], [materiau_image("livree_tribord", "livree-tribord.png"), "antifouling",
+                                       materiau_image("livree_babord", "livree-babord.png")],
+                     lisse=True, parent=PIVOT[p], souder=True,
+                     props={"pont": p, "source": "profil GA ; formes sous flottaison reconstruites",
+                            "livree": "textures/livree-*.png (outils/livree.py)"})
+        uv_livree(o)
 
 
 carene()
@@ -217,6 +254,17 @@ mb.objet("Rampe_arriere_et_porte_laterale", C["Coque"], ["metal_peint_gris"], pa
 CABINES = {}
 for c in json.loads((ICI / "donnees" / "cabines-ga.json").read_text()):
     CABINES.setdefault(c["pont"], []).append(c)
+# 8126 et 8127 (proposées au check-in, absentes de l'OCR) : l'interpolation de outils/cabines_m.py les a prolongées
+# dans l'axe de la rangée 8120-8125, au-delà du pont. Sur le plan du check-in, elles forment avec 8125 une rangée
+# transversale de trois cabines de même forme : on les pose à côté de 8125, vers l'axe (source « svg-relatif »,
+# comme 8125 : position à vérifier).
+_c8 = {c["numero"]: c for c in CABINES.get(8, [])}
+for k, n in enumerate(("8126", "8127"), 1):
+    c, ref = _c8.get(n), _c8.get("8125")
+    if c and ref and c["source"] == "interpole" and c["x"] > ref["x"] + 5:
+        h = ref["y_haut"] - ref["y_bas"]
+        c.update(x=ref["x"], l=ref["l"], y=round(ref["y"] + k * h, 2), y_haut=round(ref["y_haut"] + k * h, 2),
+                 y_bas=round(ref["y_bas"] + k * h, 2), source="svg-relatif")
 COLLS = {k: C[k] for k in ("Ponts", "Facades", "Cloisons", "Cabines", "Mobilier", "Equipements_ponts", "Salles", "Garages", "Vehicules")}
 # Cabines « vitrines » meublées (les autres n'ont que leur sol cliquable et leur porte) : sur les ponts 7 et 8,
 # une extérieure et une intérieure vers le milieu du navire, plus la plus grande (suite probable).
@@ -281,8 +329,40 @@ def loft_superellipse(nom, sections, coll, m_cote, m_haut, n=48, expo=4.0, paren
 
 
 # Cheminée : base 40,0–62,8 m au pont 12, sommet 45,5–60,4 m à 44 m (vue longitudinale), largeur 9,5 m (pont 12)
-loft_superellipse("Cheminee", [(34.15, 51.4, 11.4, 4.75), (39.0, 52.2, 9.8, 4.4), (42.6, 52.8, 7.9, 3.95), (44.0, 52.95, 7.45, 3.8)],
-                  C["Equipements"], "peinture_jaune", "metal_noir", parent=PIVOT[12])
+# Bandes relevées sur les photos du Mega Serena (front/src/three/livreeReelle.ts, Momo) : bleu marine jusqu'à
+# 17 % de la hauteur, jaune jusqu'à 63 %, noir au-dessus.
+SECTIONS_CHEMINEE = [(34.15, 51.4, 11.4, 4.75), (39.0, 52.2, 9.8, 4.4), (42.6, 52.8, 7.9, 3.95), (44.0, 52.95, 7.45, 3.8)]
+
+
+def section_cheminee(z):
+    for s0, s1 in zip(SECTIONS_CHEMINEE, SECTIONS_CHEMINEE[1:]):
+        if z <= s1[0]:
+            t = (z - s0[0]) / (s1[0] - s0[0])
+            return tuple([z] + [lerp(s0[k], s1[k], t) for k in (1, 2, 3)])
+    return SECTIONS_CHEMINEE[-1]
+
+
+Z_MARINE, Z_NOIR = lerp(34.15, 44.0, 0.17), lerp(34.15, 44.0, 0.63)
+for nom, za, zb, mat in (("Cheminee_base", 34.15, Z_MARINE, "peinture_marine"), ("Cheminee", Z_MARINE, Z_NOIR, "peinture_jaune"),
+                         ("Cheminee_haut", Z_NOIR, 44.0, "metal_noir")):
+    zs = [za] + [s[0] for s in SECTIONS_CHEMINEE if za < s[0] < zb] + [zb]
+    loft_superellipse(nom, [section_cheminee(z) for z in zs], C["Equipements"], mat, "metal_noir", parent=PIVOT[12])
+# Tête de Maure de chaque côté de la cheminée (sur les Corsica Ferries depuis 1989), 4 m de haut (zone relevée
+# par Momo sur les photos), posée à 4 cm du flanc qui rentre de 4,61 m (z 36,1) à 4,26 m (z 40,1) de demi-largeur.
+mb = Maillage()
+for sg in (-1, 1):
+    xa, xb, za, zb, ya, yb = 50.2, 54.2, 36.1, 40.1, 4.65, 4.30
+    q = [(xa, sg * ya, za), (xb, sg * ya, za), (xb, sg * yb, zb), (xa, sg * yb, zb)]
+    b0 = len(mb.v); mb.v += q
+    mb.face([b0, b0 + 1, b0 + 2, b0 + 3] if sg < 0 else [b0 + 3, b0 + 2, b0 + 1, b0], 0)
+o = mb.objet("Cheminee_tete_de_maure", C["Equipements"], [materiau_image("tete_de_maure", "tete-maure-cheminee.png", alpha=True)],
+             parent=PIVOT[12], props={"source": "logo officiel (app/mobile/assets/marque) ; taille et place d'après photos"})
+lay = o.data.uv_layers.new(name="UVMap")
+for poly in o.data.polygons:
+    for li in poly.loop_indices:
+        co = o.data.vertices[o.data.loops[li].vertex_index].co
+        u = (co.x - 50.2) / 4.0
+        lay.data[li].uv = (u if co.y < 0 else 1 - u, (co.z - 36.1) / 4.0)
 loft_superellipse("Cheminee_coiffe", [(42.6, 52.8, 7.95, 4.0), (44.05, 52.95, 7.5, 3.85)], C["Equipements"], "metal_noir", "metal_noir",
                   parent=PIVOT[12])
 mb = Maillage()  # treillis d'échappement au sommet (jusqu'à environ 48 m)

@@ -87,6 +87,7 @@ TABLE = {
     "peinture_rouge": ("#A3262A", 0.45, 0.0, {}),
     "peinture_verte": ("#2E6B4F", 0.5, 0.0, {}),
     "peinture_bleue": ("#1F4E8C", 0.45, 0.0, {}),
+    "peinture_marine": ("#252B6A", 0.4, 0.0, {"coat": 0.3}),   # bleu marine de la charte (cheminée)
     "antifouling": ("#7A2A22", 0.7, 0.0, {}),
     # verres, eau, lumière
     "verre": ("#DDE8EE", 0.02, 0.0, {"transmission": 1.0, "ior": 1.45}),

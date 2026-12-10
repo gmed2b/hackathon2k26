@@ -15,7 +15,7 @@ for nom in ("Environnement", "Calques_plan"):
     if nom in lc.children:
         lc.children[nom].exclude = True
 options = dict(filepath=sortie, export_format="GLB", use_visible=True, export_apply=True, export_extras=True,
-               export_cameras=False, export_lights=False, export_yup=True, export_texcoords=False)
+               export_cameras=False, export_lights=False, export_yup=True, export_texcoords=True)
 try:
     bpy.ops.export_scene.gltf(export_gpu_instances=True, **options)
 except TypeError:                     # exportateur sans l'option : instances dupliquées

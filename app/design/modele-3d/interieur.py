@@ -455,6 +455,8 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines, cages_sup=None, vit
         zones.append({"genre": "ensembles_table_chaises", "orientation": "vers_tables", "x0": min(xs_), "y0": min(ys_),
                       "x1": max(xs_), "y1": max(ys_), "_region": r["id"]})
     for z in zones:
+        if z["genre"] in ("lits", "wc_lavabos"):
+            continue   # intérieur des cabines : seules les cabines vitrines sont meublées (aménagement type)
         bz = (min(z["x0"], z["x1"]), min(z["y0"], z["y1"]), max(z["x0"], z["x1"]), max(z["y0"], z["y1"]))
         dedans = [c for c in candidats if dans_boite(c["cx"], c["cy"], bz, 0.1) and not c.get("_pris")]
         if "_region" in z:   # repli : seulement les cellules de cette salle, de taille de meuble
