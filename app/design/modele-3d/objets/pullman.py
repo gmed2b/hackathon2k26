@@ -9,7 +9,8 @@ Objets :
 
 Conventions : origine au centre de l'empreinte au sol, Z = 0 au sol, assise tournée vers -Y, mètres.
 Tout tient dans [-largeur/2, largeur/2] x [-profondeur/2, profondeur/2] : le constructeur passe des
-paramètres, il ne met jamais à l'échelle.
+paramètres, il ne met jamais à l'échelle. Une largeur imposée fixe le nombre de places (on répète le
+fauteuil au pas de 0,52 à 0,66 m, on ne l'étire pas) ; une profondeur trop courte redresse le dossier.
 
 Cotes de référence : assise 0,45 m, manchettes 0,645 m (0,20 au-dessus de l'assise), profondeur d'assise
 0,46 à 0,50 m, dossier incliné de 18° (pullman) ou 13° (attente), pas de 0,55 à 0,60 m par place,
@@ -205,7 +206,8 @@ def _disposition(places, largeur, marge, pas_nominal, pas_min, pas_max, fixe=Fal
     """Nombre de places et pas pour une largeur imposée (marge = ce qui dépasse des places : accoudoirs d'about).
     On répète le module au lieu de l'étirer : si le pas sort de [pas_min, pas_max], on ajoute ou on retire des
     places ; s'il reste trop grand (une seule place dans une large empreinte), la rangée est centrée.
-    places=None : 3 places sans largeur imposée, sinon autant que la largeur en contient au pas nominal.
+    places=None : 3 places sans largeur imposée, sinon autant que la largeur en contient au pas nominal ;
+    un nombre de places donné (compté sur le plan) est tenu jusqu'à 0,06 m sous le pas mini (sièges plus serrés).
     Renvoie (places, pas, largeur réellement occupée)."""
     if largeur is None:
         n = max(1, int(places or 3))
@@ -213,9 +215,10 @@ def _disposition(places, largeur, marge, pas_nominal, pas_min, pas_max, fixe=Fal
     utile = largeur - marge
     n = max(1, int(places)) if places else max(1, round(utile / pas_nominal))
     if not fixe:
+        mini = pas_min - 0.06 if places else pas_min
         if utile / n > pas_max:
             n = math.ceil(utile / pas_max - 1e-9)
-        if n > 1 and utile / n < pas_min:
+        if n > 1 and utile / n < mini:
             n = max(1, math.floor(utile / pas_min + 1e-9))
     pas = min(pas_max, utile / n)
     return n, pas, n * pas + marge
@@ -301,7 +304,7 @@ def _rangee_pullman(p, n, pas, profondeur, hauteur, inclinaison, repose_jambes, 
     T_ass = rot_x(-PENTE_ASSISE, (0, y_av, z_base))
     profil_assise = _arrondir([(y_av, z_base), (y_ar, z_base), (y_ar, Z_ASSISE - 0.012),
                                ((y_av + y_ar) / 2, Z_ASSISE + 0.004), (y_av, Z_ASSISE)],
-                              [0.03, 0.03, 0.035, 0.25, 0.05], seg=2)
+                              [0.03, 0.03, 0.035, 0.25, 0.05], seg=[1, 1, 2, 2, 2])
     yb = (y_av + y_ar) / 2 + 0.02  # poutre sous le centre de gravité
 
     # ---- repose-jambes : charnière sous le nez de l'assise ; 0 = replié (légèrement rentré), jusqu'à 75° = déplié
@@ -310,16 +313,18 @@ def _rangee_pullman(p, n, pas, profondeur, hauteur, inclinaison, repose_jambes, 
     while th > 0 and hy - 0.052 * math.cos(math.radians(th)) - 0.275 * math.sin(math.radians(th)) < -P / 2 + 0.004:
         th -= 1.0  # on n'ouvre pas plus que l'empreinte ne le permet
     M_rj = translation(0, hy, hz) @ rot_x(-th)
-    profil_rj = _arrondir([(-0.052, -0.275), (-0.012, -0.275), (-0.012, -0.012), (-0.052, -0.012)], 0.016, seg=2)
+    profil_rj = _arrondir([(-0.052, -0.275), (-0.012, -0.275), (-0.012, -0.012), (-0.052, -0.012)], 0.016,
+                          seg=[2, 1, 1, 2])
 
     # ---- profils du dossier (repère local)
     profil_coque = _arrondir([(-0.03, -0.03), (0.03, -0.03), (0.056, 0.35 * Ld), (0.05, 0.72 * Ld),
                               (0.035, Ld), (-0.03, Ld)], [0.02, 0.02, 0, 0, 0.05, 0.02], seg=2)
     # coussin de dossier : soutien lombaire au tiers bas, puis creux des omoplates (cotes proportionnelles)
     profil_dos = _arrondir([(-0.025, 0.01), (-0.06, 0.02), (-0.118, 0.335 * Lc), (-0.10, 0.67 * Lc),
-                            (-0.088, Lc - 0.01), (-0.025, Lc)], [0.02, 0.03, 0.12, 0.15, 0.035, 0.02], seg=2)
+                            (-0.088, Lc - 0.01), (-0.025, Lc)], [0.02, 0.03, 0.12, 0.15, 0.035, 0.02],
+                           seg=[1, 1, 2, 2, 2, 1])
     tete = [(-0.115, Lc + 0.012), (-0.128, Ld - 0.06), (-0.10, Ld - 0.004), (-0.025, Ld - 0.004), (-0.025, Lc + 0.008)]
-    profil_tete = _arrondir(tete, [0.03, 0.05, 0.04, 0.02, 0.02], seg=2)
+    profil_tete = _arrondir(tete, [0.03, 0.05, 0.04, 0.02, 0.02], seg=[2, 2, 2, 1, 1])
     # têtière : housse blanche posée sur l'avant et le dessus de l'appui-tête
     f = (0.07 - 0.012) / (Ld - 0.06 - Lc - 0.012)
     debut = (tete[0][0] + f * (tete[1][0] - tete[0][0]), Lc + 0.07)
@@ -477,7 +482,7 @@ def creer_rangee_attente(places=None, largeur=None, profondeur=0.64, hauteur=0.8
     ys = yf + prof
     ligne = _arrondir([(yf + 0.015, 0.40), (yf, 0.442), (yf + 0.07, 0.455), (ys, z_creux),
                        (ys + (0.60 - z_creux) * math.tan(a) - 0.012, 0.60), (ys + recul, H - 0.004)],
-                      [0, 0.02, 0.06, 0.10, 0.15, 0], seg=2, ferme=False)
+                      [0, 0.02, 0.06, 0.10, 0.15, 0], seg=[2, 2, 2, 3, 3, 2], ferme=False)
 
     def galbe(xr, y, z):
         k = 1 - xr * xr
@@ -493,13 +498,20 @@ def creer_rangee_attente(places=None, largeur=None, profondeur=0.64, hauteur=0.8
     yb = (yf + ys) / 2 + 0.04
     z_pt = 0.35  # dessus de la poutre
     s_lim = _abscisses(ligne)
-    s_garn = s_lim[[i for i, q in enumerate(ligne) if q[1] >= 0.4549][0]] if coussins else 0
-    garniture = _decaler_ligne(_sous_ligne(ligne, s_garn + 0.01, s_lim[-1] - 0.045), e / 2 + 0.014) if coussins else None
+    garniture = None
+    if coussins:
+        # la garniture commence juste derrière le nez d'assise (fin du congé avant) et s'arrête sous le haut du dossier
+        s_nez = next(s for s, q in zip(s_lim, ligne) if q[0] >= yf + 0.02 and q[1] >= 0.44)
+        garniture = _decaler_ligne(_sous_ligne(ligne, s_nez + 0.012, s_lim[-1] - 0.045), e / 2 + 0.014)
+        rg = (ws - 0.05) / ws  # la garniture suit le galbe de la coque sous elle
+
+        def galbe_garniture(xr, y, z):
+            return galbe(xr * rg, y, z)
     for xs in x_sie:
         _coque_mince(p, ligne, e, xs - ws / 2, xs + ws / 2, coque, rayon=0.05, galbe=galbe, n_milieu=3)
         if coussins:
             _coque_mince(p, garniture, 0.028, xs - ws / 2 + 0.025, xs + ws / 2 - 0.025, tissu, rayon=0.035,
-                         galbe=lambda xr, y, z: (0.016 * (1 - xr * xr) * max(0.0, min(1.0, (z - 0.48) / 0.12)), 0.0))
+                         galbe=galbe_garniture, n_milieu=1)
         # console d'assise : relie la poutre au dessous de la coque
         y0, y1 = yb - 0.07, yb + 0.07
         p.extrusion_profil([(y0, z_pt - 0.005), (y1, z_pt - 0.005), (y1, z_dessous(y1)), (y0, z_dessous(y0))],
@@ -515,7 +527,7 @@ def creer_rangee_attente(places=None, largeur=None, profondeur=0.64, hauteur=0.8
                           (yf + 0.20, 0.607), (yf + 0.12, 0.607), (yb - 0.025, 0.46)],
                          [0, 0, 0.12, 0.02, 0.02, 0.12], seg=2)
         manchette = _arrondir([(yf + 0.05, 0.605), (ys + 0.01, 0.605), (ys + 0.01, 0.635), (yf + 0.05, 0.635)],
-                              0.014, seg=2)
+                              0.014, seg=[1, 1, 2, 2])
         for xa in x_lim:
             p.extrusion_profil(bras, xa - 0.012, xa + 0.012, structure)
             _coussin(p, manchette, xa - 0.025, xa + 0.025, 0.012, "plastique_noir", seg=1)
@@ -542,10 +554,10 @@ CATALOGUE = {
 
 VARIANTES = [
     ("siege_pullman", {}),
-    ("siege_pullman", {"inclinaison": 32.0, "repose_jambes": 70.0, "tablette_ouverte": True, "profondeur": 1.10,
+    ("siege_pullman", {"inclinaison": 32.0, "repose_jambes": 70.0, "tablette_ouverte": True, "profondeur": 1.25,
                        "tissu": "tissu_gris"}),
     ("rangee_pullman", {"places": 3}),
-    ("rangee_pullman", {"places": 5, "largeur": 2.95, "tissu": "tissu_bleu", "coque": "plastique_blanc"}),
+    ("rangee_pullman", {"largeur": 2.95, "tissu": "tissu_bleu", "coque": "plastique_blanc"}),  # 5 places déduites
     ("rangee_pullman_dos_a_dos", {"places": 3}),
     ("rangee_attente", {"places": 4}),
     ("rangee_attente", {"places": 3, "coussins": True, "coque": "plastique_noir"}),

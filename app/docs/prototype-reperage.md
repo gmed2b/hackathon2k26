@@ -6,12 +6,12 @@ Le prototype guide un passager pas à pas, d'un étage à l'autre, sans GPS, ave
 
 ```
 mobile/  App hôte iOS (React Native, Expo)   ← joue le rôle de l'app de la compagnie
-  ├─ WebView ─────────────► front/           Module web : plan 3D, itinéraire, repérage
+  ├─ WebView ─────────────► front-3d/          Module web : plan 3D, itinéraire, repérage
   └─ modules/capteurs-bord  Module natif Swift : capteurs du téléphone
 data/fac/batiment.json      Plan du bâtiment (format cf-plan/1, le même que pour un navire)
 ```
 
-- **`front/`** contient toute l'intelligence : le plan en 3D (Three.js), le calcul d'itinéraire, le filtre de repérage et les consignes. Il marche aussi seul dans un navigateur, avec moins de capteurs.
+- **`front-3d/`** contient toute l'intelligence : le plan en 3D (Three.js), le calcul d'itinéraire, le filtre de repérage et les consignes. Il marche aussi seul dans un navigateur, avec moins de capteurs.
 - **`mobile/`** est volontairement mince : une WebView, le module natif et le relais entre les deux. C'est ce qu'une app React Native existante aurait à ajouter pour accueillir le module ([contrat du pont](contrat-pont-natif.md)).
 - Le module web est **embarqué dans l'app** (un seul fichier HTML) : rien ne passe par le réseau à bord.
 
@@ -39,7 +39,7 @@ La veille complète (API, précision attendue, cadre CNIL) est dans [recherche/c
 
 6. **Le guidage en réalité augmentée** prend le relais quand la personne le demande. Un écran natif dessine l'itinéraire au sol. Il se cale sur les QR codes vus par la caméra, sur les murs et sur l'estimation du filtre. Puis il renvoie au module une position précise, dix fois par seconde. Détails : [reperage-ar.md](reperage-ar.md).
 
-Code : `front/src/moteur/` (`filtre.ts`, `etage.ts`, `reperage.ts`, `itineraire.ts`, `guidage-ar.ts`). Tests : `front/test/reperage.test.ts`, `front/test/guidage-ar.test.ts`.
+Code : `front-3d/src/moteur/` (`filtre.ts`, `etage.ts`, `reperage.ts`, `itineraire.ts`, `guidage-ar.ts`). Tests : `front-3d/test/reperage.test.ts`, `front-3d/test/guidage-ar.test.ts`.
 
 ### Précision : ce qu'on sait et ce qu'on ne sait pas encore
 
@@ -53,7 +53,7 @@ Sur des parcours **simulés** (`npm test`), l'écart médian entre la position c
 cd app/front && npm install && npm run dev -- --port 5180
 ```
 
-Le bouton « Simuler le parcours (démo) » rejoue des capteurs simulés le long de l'itinéraire, avec un bandeau « SIMULATION ».
+Le module s'ouvre sur le navire en 3D ; `?plan` ouvre directement sur le plan de la fac. La page `/accueil.html` montre le composant 3D seul, avec des boutons de test. Le bouton « Simuler le parcours (démo) » rejoue des capteurs simulés le long de l'itinéraire, avec un bandeau « SIMULATION ».
 
 ### L'app dans le simulateur iOS
 
@@ -106,7 +106,7 @@ EQUIPE_APPLE=XXXXXXXXXX app/mobile/outils/installer-iphone.sh
 
 ### Ce qu'on montre au jury
 
-Le parcours réel à la fac, avec les chiffres mesurés, puis la même app sur le plan du navire. La simulation ne sert qu'en secours, et le bandeau « SIMULATION » le dit à l'écran.
+L'app s'ouvre sur le Mega Serena en 3D, ponts écartés. On touche un lieu (Dolce Vita, pont 9), puis « Y aller en réalité augmentée » : la fac joue le navire, et l'écran le dit (« démonstration : amphithéâtre de la fac »). Ensuite le parcours réel à la fac, avec les chiffres mesurés. La simulation ne sert qu'en secours, et le bandeau « SIMULATION » le dit à l'écran.
 
 ## Régénérer les données
 
@@ -115,4 +115,6 @@ Le parcours réel à la fac, avec les chiffres mesurés, puis la même app sur l
 | `batiment.json` et `plan-*.svg` | `.venv/bin/python releve_fac.py` |
 | `batiment.glb`, `batiment.blend`, `rendu-isometrique.png` | `/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender_fac.py` |
 | `qr-codes-a-imprimer.pdf` | `.venv/bin/python qr_fac.py` |
+| `navire/mega-serena-accueil.glb` (accueil 3D, 745 Ko) | `node app/data/outils/alleger_navire.mjs`, depuis la racine du dépôt |
+| `front-3d/src/plan/navire-mse.ts` (lieux du navire en mètres) | `node app/data/outils/lieux_navire_mse.mjs`, depuis la racine du dépôt |
 | Module web embarqué dans l'app | `cd app/front && npm run embarquer` |

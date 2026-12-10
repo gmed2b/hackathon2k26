@@ -8,7 +8,7 @@ Projet du hackathon de l'Université de Corse, défi Corsica Ferries : *facilite
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine, front-end, mobile, intégration, pitch | `front/` (module web), `mobile/` (app hôte iOS), `data/` (plans), intégration sur `main` |
+| Mehdi | Capitaine, front-end, mobile, intégration, pitch | `front-3d/` (module web three.js ; `front/` = front React de l’équipe), `mobile/` (app hôte iOS), `data/` (plans), intégration sur `main` |
 | L3 | Back-end et données | `back/` |
 | M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `design/`, `docs/` |
 | M2 | Idéation, UX/UI, maquettes, direction visuelle | `design/` |
@@ -17,7 +17,7 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 
 ## Règles pour les agents
 
-1. **Reste dans ton dossier.** L'agent de Mehdi touche `front/`, l'agent du L3 touche `back/`. Personne ne modifie le dossier de l'autre. Les fichiers partagés (`SPEC.md`, `docs/contrat-api.md`) se changent seulement après accord des deux.
+1. **Reste dans ton dossier.** L'agent de Mehdi touche `front-3d/`, l'agent du L3 touche `back/`. Personne ne modifie le dossier de l'autre. Les fichiers partagés (`SPEC.md`, `docs/contrat-api.md`) se changent seulement après accord des deux.
 2. **Le contrat d'API d'abord.** Le front et le back communiquent uniquement par ce qui est écrit dans [docs/contrat-api.md](docs/contrat-api.md). On l'écrit ensemble avant de coder. Tant que le back n'est pas prêt, le front lit des données factices au même format.
 3. **Tranche verticale avant tout.** Un parcours complet qui marche, même moche, avant d'embellir quoi que ce soit.
 4. **Fonctionne hors-ligne.** On ne compte pas sur le réseau à bord : les données du navire et de l'itinéraire sont téléchargées avant l'embarquement.

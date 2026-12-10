@@ -6,7 +6,7 @@ Comment l'écran de réalité augmentée sait-il où dessiner les flèches ? Cet
 
 | Moment | Vue | Où elle tourne |
 |---|---|---|
-| Ouverture de l'app | Le navire en 3D, ponts écartés : où sont les restaurants, les bars, les cabines, et « vous êtes probablement ici » | Module web (WebView), Three.js |
+| Ouverture de l'app | Le navire en 3D, ponts écartés : où sont les restaurants, les bars, les garages, sa cabine, et le pont où l'on est | Module web (WebView), Three.js |
 | Choix d'une destination | Le plan de l'étage, l'itinéraire, le temps de marche | Module web |
 | « Y aller en réalité augmentée » | La caméra, des chevrons jaunes au sol, le panneau de la destination, un mini-plan en bas | **Écran natif de l'app hôte** (ARKit + RealityKit) |
 | Retour au plan | Le plan, avec la position précise que l'AR vient de mesurer | Module web |
@@ -86,6 +86,14 @@ Seul fait établi : les QR de la fac font **12,5 cm de côté** sans la marge bl
 - **Peu de détails visibles** (couloir uniforme, lumière faible) : ARKit le signale, l'écran demande de viser le sol ou les murs.
 - **La batterie** : caméra et AR consomment. L'AR ne s'ouvre que pour aller quelque part, puis on revient au plan.
 
+## L'accueil 3D et la démonstration à la fac
+
+L'accueil montre le vrai Mega Serena (`data/navire/mega-serena-accueil.glb`, tiré du modèle de `design/modele-3d`) et ses 28 lieux relevés sur les captures de l'app officielle, convertis en mètres. Ces emplacements sont approximatifs (écart de l'ordre de 2 à 3 m entre les sources) : l'épingle et la mention en bas de l'écran le disent.
+
+On ne peut marcher qu'à la fac. Chaque lieu du navire qui a une doublure à la fac y mène (`front-3d/src/plan/demo-navire.ts`, marqué « démonstration ») : Dolce Vita → amphithéâtre, Lido Beach Bar → grande salle R+2, toilettes → toilettes du RDC, garage Hippocampe → entrée, cabine 7213 → salle du conseil. L'étage de la fac où l'on est s'affiche comme un pont (RDC → pont 3, R+1 → pont 7, R+2 → pont 8), avec la mention « démonstration ». Un lieu sans doublure s'affiche sans bouton de guidage.
+
+Toucher « Y aller en réalité augmentée » avant d'être situé lance d'abord le scan d'un QR code ; l'écran AR s'ouvre dès que l'itinéraire est calculé. Si l'itinéraire est recalculé pendant l'AR (nouveau QR code, détour), le module renvoie le tracé et l'écran AR le remplace sans se fermer.
+
 ## Tester sans iPhone
 
-`front/outils/hote-simule.html` joue l'app hôte autour du module web dans un navigateur (`npm run dev`, puis `http://localhost:5180/outils/hote-simule.html`). Il montre les messages échangés et peut envoyer une position AR **simulée** : on vérifie le contrat sans caméra. Le simulateur iOS ne fait pas d'ARKit : l'écran AR y affiche « La réalité augmentée n'est pas disponible ».
+`front-3d/outils/hote-simule.html` joue l'app hôte autour du module web dans un navigateur (`npm run dev`, puis `http://localhost:5180/outils/hote-simule.html`). Il montre les messages échangés et peut envoyer une position AR **simulée** : on vérifie le contrat sans caméra. Le simulateur iOS ne fait pas d'ARKit : l'écran AR y affiche « La réalité augmentée n'est pas disponible ».

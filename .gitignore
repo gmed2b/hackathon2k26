@@ -11,8 +11,8 @@ node_modules/
 .venv/
 
 # Fichiers générés (se reconstruisent : voir app/docs/prototype-reperage.md)
-app/front/dist/
-app/front/dist-embarque/
+app/front-3d/dist/
+app/front-3d/dist-embarque/
 app/mobile/src/web/module-web.ts
 app/data/fac/qr/
 *.blend1

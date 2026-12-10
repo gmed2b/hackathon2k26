@@ -1,6 +1,6 @@
 // Produit le GLB allégé du Mega Serena pour l'écran d'accueil du module web (vue éclatée).
 //
-// Lancer depuis la racine du dépôt (les dépendances viennent de app/front/node_modules) :
+// Lancer depuis la racine du dépôt (les dépendances viennent de app/front-3d/node_modules) :
 //   npm --prefix app/front install          # une fois, pour @gltf-transform et meshoptimizer
 //   node app/data/outils/alleger_navire.mjs [--plans] [--beaux-meubles]
 //
@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url'
 
 const ici = dirname(fileURLToPath(import.meta.url))
 const app = resolve(ici, '../..')
-const requiert = createRequire(resolve(app, 'front/package.json'))
+const requiert = createRequire(resolve(app, 'front-3d/package.json'))
 const { NodeIO } = requiert('@gltf-transform/core')
 const { ALL_EXTENSIONS } = requiert('@gltf-transform/extensions')
 const { join, weld, prune, dedup, simplifyPrimitive, meshopt, getBounds } = requiert('@gltf-transform/functions')

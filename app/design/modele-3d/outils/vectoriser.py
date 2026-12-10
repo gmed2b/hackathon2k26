@@ -120,6 +120,61 @@ def cercle(pts):
     return cx, cy, r, res
 
 
+def decouper_arcs(polys):
+    """Cherche les arcs de porte (rayon 0,5 à 1,15 m, balayage 55 à 115°) à l'intérieur des polylignes.
+
+    À 1:200, l'arc d'une porte est souvent soudé au mur ou au vantail dans le squelette : on le cherche par
+    fenêtre glissante (rapport longueur / corde d'un arc, puis ajustement de cercle) et on coupe la polyligne
+    autour. Renvoie (nouvelles polylignes, indices des arcs dans cette liste, cercles des arcs).
+    """
+    sortie, arcs, cercles = [], [], {}
+    for q in polys:
+        n = len(q)
+        if n < 12:
+            sortie.append(q)
+            continue
+        cum = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(q[:, 0]), np.diff(q[:, 1])))])
+        trouves = []
+        i = 0
+        while i <= n - 12:
+            meilleur = None
+            for j in range(i + 11, min(n, i + 50), 2):
+                L = cum[j] - cum[i]
+                ch = math.hypot(q[j][0] - q[i][0], q[j][1] - q[i][1])
+                if ch < 1:
+                    continue
+                ratio = L / ch
+                if ratio > 1.3:
+                    break
+                if ratio < 1.035:
+                    continue
+                cx, cy, r, res = cercle(q[i:j + 1])
+                if not (0.5 * S <= r <= 1.15 * S) or res > 1.0:
+                    continue
+                a0 = math.atan2(q[i][1] - cy, q[i][0] - cx); a1 = math.atan2(q[j][1] - cy, q[j][0] - cx)
+                bal = abs((a1 - a0 + math.pi) % (2 * math.pi) - math.pi)
+                if math.radians(55) <= bal <= math.radians(115):
+                    meilleur = (j, cx, cy, r)
+            if meilleur:
+                trouves.append((i, meilleur[0], meilleur[1:]))
+                i = meilleur[0]
+            else:
+                i += 2
+        if not trouves:
+            sortie.append(q)
+            continue
+        debut = 0
+        for i, j, cer in trouves:
+            if i - debut >= 2:
+                sortie.append(q[debut:i + 1])
+            arcs.append(len(sortie)); cercles[len(sortie)] = cer
+            sortie.append(q[i:j + 1])
+            debut = j
+        if n - 1 - debut >= 2:
+            sortie.append(q[debut:])
+    return sortie, arcs, cercles
+
+
 def longueur(p):
     return float(np.sum(np.hypot(np.diff(p[:, 0]), np.diff(p[:, 1]))))
 
@@ -192,19 +247,13 @@ def traiter(p, GA, travail):
     polys = garde
 
     # portes : arcs de cercle
+    polys, candidats, cercles = decouper_arcs(polys)
     portes, arcs_idx = [], set()
-    for i, q in enumerate(polys):
-        L = longueur(q)
-        if not (0.6 * S <= L <= 2.0 * S) or len(q) < 10:
-            continue
-        cx, cy, r, res = cercle(q)
-        if not (0.5 * S <= r <= 1.15 * S) or res > 1.3:
-            continue
+    for i in candidats:
+        q = polys[i]
+        cx, cy, r = cercles[i]
         a0 = math.atan2(q[0][1] - cy, q[0][0] - cx); a1 = math.atan2(q[-1][1] - cy, q[-1][0] - cx)
         balayage = abs((a1 - a0 + math.pi) % (2 * math.pi) - math.pi)
-        corde = math.hypot(q[0][0] - q[-1][0], q[0][1] - q[-1][1])
-        if not (math.radians(55) <= balayage <= math.radians(110)) or L < 1.05 * corde:
-            continue
         arcs_idx.add(i)
         # vantail : l'extrémité de l'arc reliée à la charnière par un trait d'encre
         def encre_le_long(p0, p1):
@@ -215,6 +264,20 @@ def traiter(p, GA, travail):
                 if 0 <= yy < Hc and 0 <= xx < Wc and cv2.dilate(ink_net[max(0, yy - 1):yy + 2, max(0, xx - 1):xx + 2], None).any():
                     v += 1
             return v / n_
+        # une table ronde est un cercle complet : l'encre continue au-delà de l'arc
+        # (plus longue suite continue d'encre sur le cercle, en dehors de l'arc et de ses abords)
+        mi = a0 + ((a1 - a0 + math.pi) % (2 * math.pi) - math.pi) / 2
+        suite, plus_longue, vus = 0, 0, 0
+        for t in mi + math.pi + np.linspace(-math.pi + balayage / 2 + 0.5, math.pi - balayage / 2 - 0.5, 60):
+            xx, yy = int(round(cx + r * math.cos(t))), int(round(cy + r * math.sin(t)))
+            vus += 1
+            if 1 <= yy < Hc - 1 and 1 <= xx < Wc - 1 and ink_net[yy - 1:yy + 2, xx - 1:xx + 2].any():
+                suite += 1; plus_longue = max(plus_longue, suite)
+            else:
+                suite = 0
+        if vus and plus_longue / vus > 0.4:
+            arcs_idx.discard(i)
+            continue
         e0, e1 = q[0], q[-1]
         f0, f1 = encre_le_long((cx, cy), e0), encre_le_long((cx, cy), e1)
         vantail, jambage = (e0, e1) if f0 >= f1 else (e1, e0)
@@ -334,9 +397,42 @@ def traiter(p, GA, travail):
         regions.append({"id": rid, "aire_m2": round(a / S ** 2, 2), "teinte": teinte,
                         "repere": [m_x(x + rx), m_y(y + ry)],
                         "poly": [[m_x(x + px), m_y(y + py)] for px, py in ap]})
+    # enclaves : une « salle » sans porte entourée à plus de 85 % par une seule autre salle est un meuble ou un îlot
+    # dessiné (comptoir, table, canapé, jardinière…), pas une pièce : ses traits ne font pas cloison
+    noyau = np.ones((3, 3), np.uint8)
+    pts_portes = [(d["_px"][0], d["_px"][1]) for d in portes] + [tuple(d["_px"][3]) for d in portes]
+    for rg in regions:
+        if rg["aire_m2"] > 40:
+            continue
+        m_ = (lab_regions == rg["id"]).astype(np.uint8)
+        ys, xs = np.nonzero(m_)
+        y0_, y1_, x0_, x1_ = max(0, ys.min() - 12), ys.max() + 13, max(0, xs.min() - 12), xs.max() + 13
+        sub = m_[y0_:y1_, x0_:x1_]
+        anneau = cv2.dilate(sub, noyau, iterations=9) - cv2.dilate(sub, noyau, iterations=4)
+        vals = lab_regions[y0_:y1_, x0_:x1_][anneau > 0]
+        vals = np.where(coque[y0_:y1_, x0_:x1_][anneau > 0] == 0, -1, vals)
+        vals = vals[vals != 0]
+        if len(vals) < 10:
+            continue
+        ids, nb_ = np.unique(vals, return_counts=True)
+        k = int(np.argmax(nb_))
+        if ids[k] <= 0 or nb_[k] / len(vals) < 0.85:
+            continue
+        proche = cv2.dilate(sub, noyau, iterations=8)
+        porte = any(0 <= int(py) - y0_ < proche.shape[0] and 0 <= int(px) - x0_ < proche.shape[1] and proche[int(py) - y0_, int(px) - x0_]
+                    for px, py in pts_portes)
+        if porte:
+            continue
+        rg["enclave_dans"] = int(ids[k])
+    parent_de = {rg["id"]: rg["enclave_dans"] for rg in regions if "enclave_dans" in rg}
+
     # classement des traits : une cloison sépare deux salles (ou une salle et l'extérieur) ;
     # un trait bordé des deux côtés par la même salle ou par de petites cellules est du mobilier, un escalier, un texte
     reg = lab_regions.copy()
+    for rid, par in parent_de.items():
+        while par in parent_de:
+            par = parent_de[par]
+        reg[lab_regions == rid] = par
     reg[coque == 0] = -1
     def etiquette(x_, y_):
         xi, yi = int(round(x_)), int(round(y_))
@@ -377,8 +473,25 @@ def traiter(p, GA, travail):
         circ = float(a) / max(1.0, math.pi * (max(rw, rh) / 2) ** 2)
         cellules.append({"cx": m_x(x + rcx), "cy": m_y(y + rcy), "l": round(float(rw) / S, 2), "p": round(float(rh) / S, 2),
                          "angle": round(-float(ang), 1), "aire_m2": round(float(a) / S ** 2, 3), "rondeur": round(circ, 2), "salle": parent})
+    segs = []
+    for mur in murs:
+        if mur["type"] == "cloison":
+            segs += list(zip(mur["pts"], mur["pts"][1:]))
+    segs += list(zip(contour, contour[1:] + contour[:1]))
+    def dist_seg(pt, a_, b_):
+        ax, ay = a_; bx, by = b_; px, py = pt
+        dx, dy = bx - ax, by - ay
+        L2 = dx * dx + dy * dy
+        t = 0 if L2 == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L2))
+        return math.hypot(px - ax - t * dx, py - ay - t * dy)
+    gardees = []
     for d in portes:
-        d.pop("_px")
+        dh = min(dist_seg(d["charniere"], a_, b_) for a_, b_ in segs) if segs else 9
+        dj = min(dist_seg(d["jambage"], a_, b_) for a_, b_ in segs) if segs else 9
+        if dh <= 0.35:
+            d.pop("_px")
+            gardees.append(d)
+    portes = gardees
     res = {"pont": p, "echelle_px_m": S, "cadre_m": [X_MIN, X_MAX, Y_MIN, Y_MAX], "contour": contour,
            "murs": murs, "portes": portes, "ilots": sortie_ilots, "cellules": cellules, "regions": regions}
     (ICI.parent / "donnees" / f"plan-pont-{p}.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))

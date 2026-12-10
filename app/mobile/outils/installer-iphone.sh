@@ -14,7 +14,7 @@ export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 POD=$([ -x /opt/homebrew/bin/pod ] && echo /opt/homebrew/bin/pod || echo pod)
 
 echo "1/4 Module web embarqué"
-(cd ../front && npm run --silent embarquer)
+(cd ../front-3d && npm run --silent embarquer)
 
 echo "2/4 Projet iOS"
 [ -d ios ] || npx expo prebuild -p ios --no-install
