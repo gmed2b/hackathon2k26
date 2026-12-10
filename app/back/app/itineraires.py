@@ -1,4 +1,4 @@
-"""Itinéraires à bord : de la voiture à la cabine, et retour.
+"""Itinéraires à bord : de la voiture à la cabine, et retour ; vers un lieu, ou le plus proche d'un type.
 
 Le navire devient un graphe :
 - sur les ponts dessinés (7, 8, 11), on marche dans l'espace libre entre les cabines, découpé
@@ -22,7 +22,7 @@ import networkx as nx
 from sqlmodel import Session, select
 
 from app.erreurs import ErreurApi
-from app.modeles import Cabine, Garage, Liaison
+from app.modeles import Cabine, Garage, Liaison, Lieu
 
 UNITES_PAR_METRE = 10.4  # la coque fait environ 321 unités de large sur les plans, pour 30,80 m
 CASE = 5.0  # côté d'une case de la grille de marche, en unités
@@ -106,6 +106,7 @@ def construire_reseau(s: Session, code: str) -> Reseau:
         if l.type in ("escalier", "ascenseur") and l.x is not None
     }
     garages = list(s.exec(select(Garage).where(Garage.navire_code == code)))
+    lieux = list(s.exec(select(Lieu).where(Lieu.navire_code == code)))
 
     par_pont: dict[int, list[Cabine]] = defaultdict(list)
     for c in cabines:
@@ -147,16 +148,46 @@ def construire_reseau(s: Session, code: str) -> Reseau:
             poids = ESCALIER_PAR_PONT * nb if l.type == "escalier" else ASCENSEUR_ATTENTE + ASCENSEUR_PAR_PONT * nb
             graphe.add_edge(("palier", l.id, a), ("palier", l.id, b), weight=poids, type=l.type, liaison=l.id)
 
-    # Ponts publics sans plan : on va en ligne droite d'un palier à l'autre. Dans les garages, on ne
-    # traverse pas le pont entre les véhicules : on quitte la zone par l'escalier ou l'ascenseur de sa
-    # couleur, comme l'indique la signalétique.
-    ponts_garages = {g.pont for g in garages}
-    for pont, noeuds in paliers.items():
-        if pont in grilles or pont in ponts_garages:
+    # Lieux : sur un pont dessiné, reliés à la grille ; ailleurs, en ligne droite (juste après).
+    lieux_hors_grille: dict[int, list[tuple]] = defaultdict(list)
+    for l in lieux:
+        if l.x is None:
             continue
-        for a, b in combinations(noeuds, 2):
-            poids = _distance(graphe.nodes[a]["pos"], graphe.nodes[b]["pos"]) * DETOUR
-            graphe.add_edge(a, b, weight=poids, type="marche")
+        noeud = ("lieu", l.id)
+        graphe.add_node(
+            noeud,
+            pont=l.pont,
+            pos=(l.x, l.y),
+            libelle=l.details.get("libelle") or l.nom,
+            type_lieu=l.type,
+            zone=l.zone,
+            accessible=bool(l.details.get("accessibles")),
+            position_a_verifier="position" in (l.a_verifier or []),
+        )
+        if l.pont in grilles:
+            relier_a_la_grille(noeud, l.pont, (l.x, l.y))
+        else:
+            lieux_hors_grille[l.pont].append(noeud)
+
+    def ligne_droite(a: tuple, b: tuple) -> None:
+        poids = _distance(graphe.nodes[a]["pos"], graphe.nodes[b]["pos"]) * DETOUR
+        graphe.add_edge(a, b, weight=poids, type="marche")
+
+    # Ponts publics sans plan : en ligne droite entre paliers et lieux. Dans les garages, on ne
+    # traverse pas le pont entre les véhicules : on quitte la zone par l'escalier ou l'ascenseur de sa
+    # couleur, comme l'indique la signalétique. Un lieu du garage (la sortie) suit la même règle.
+    ponts_garages = {g.pont for g in garages}
+    for pont in set(paliers) | set(lieux_hors_grille):
+        if pont in grilles:
+            continue
+        if pont in ponts_garages:
+            for lieu in lieux_hors_grille.get(pont, []):
+                for palier in paliers.get(pont, []):
+                    if liaisons[palier[1]].zone == graphe.nodes[lieu]["zone"]:
+                        ligne_droite(lieu, palier)
+            continue
+        for a, b in combinations(paliers.get(pont, []) + lieux_hors_grille.get(pont, []), 2):
+            ligne_droite(a, b)
 
     for g in garages:
         if g.x is None:
@@ -173,28 +204,24 @@ def construire_reseau(s: Session, code: str) -> Reseau:
 
 # --- Calcul et description d'un itinéraire ---
 
-TYPES_DE_POINT = {"cabine": "la cabine", "garage": "le garage"}
+TYPES_DE_POINT = {"cabine": "la cabine", "garage": "le garage", "lieu": "le lieu"}
 
 
-def lire_point(texte: str) -> tuple[str, str]:
-    """« cabine:7233 » ou « garage:5C-5D » -> nœud du graphe."""
+def lire_point(texte: str, arrivee: bool = False) -> tuple[str, str]:
+    """« cabine:7233 », « garage:5C-5D », « lieu:dolce-vita » -> nœud du graphe.
+
+    À l'arrivée seulement, « type:toilettes » demande le lieu de ce type le plus proche.
+    """
     type_, _, identifiant = texte.partition(":")
-    if type_ not in TYPES_DE_POINT or not identifiant:
-        raise ErreurApi(
-            400,
-            "POINT_INVALIDE",
-            f"Point « {texte} » invalide : attendu cabine:NUMERO ou garage:ZONE.",
-            {"point": texte},
-        )
+    permis = [*TYPES_DE_POINT, "type"] if arrivee else list(TYPES_DE_POINT)
+    if type_ not in permis or not identifiant:
+        attendu = "cabine:NUMERO, garage:ZONE, lieu:ID" + (" ou type:TYPE" if arrivee else "")
+        raise ErreurApi(400, "POINT_INVALIDE", f"Point « {texte} » invalide : attendu {attendu}.", {"point": texte})
     return (type_, identifiant)
 
 
 def _arrondi(metres: float) -> int:
     return max(5, 5 * round(metres / 5))
-
-
-def _nom_point(noeud: tuple) -> str:
-    return f"{TYPES_DE_POINT[noeud[0]]} {noeud[1]}"
 
 
 def _simplifier(points: list[tuple[float, float]]) -> list[list[float]]:
@@ -213,13 +240,40 @@ def _simplifier(points: list[tuple[float, float]]) -> list[list[float]]:
 
 def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], pmr: bool) -> dict:
     graphe = reseau.graphe
-    for point in (depart, arrivee):
-        if point not in graphe:
-            raise ErreurApi(404, "POINT_INCONNU", f"{_nom_point(point).capitalize()} n'existe pas sur ce navire.", {"point": ":".join(point)})
+
+    def nom(noeud: tuple) -> str:
+        if noeud[0] == "lieu" and noeud in graphe:
+            return graphe.nodes[noeud]["libelle"]
+        return f"{TYPES_DE_POINT[noeud[0]]} {noeud[1]}"
+
+    def inconnu(point: tuple) -> ErreurApi:
+        return ErreurApi(404, "POINT_INCONNU", f"{nom(point)[0].upper()}{nom(point)[1:]} n'existe pas sur ce navire.", {"point": ":".join(point)})
+
+    if depart not in graphe:
+        raise inconnu(depart)
+    if arrivee[0] == "type":
+        # Le plus proche d'un type ; en mode PMR, des toilettes accessibles seulement.
+        cibles = {
+            n
+            for n, d in graphe.nodes(data=True)
+            if n[0] == "lieu" and d["type_lieu"] == arrivee[1] and (not pmr or arrivee[1] != "toilettes" or d["accessible"])
+        }
+        if not cibles:
+            raise ErreurApi(
+                404,
+                "POINT_INCONNU",
+                f"Aucun lieu de type « {arrivee[1]} »" + (" accessible" if pmr and arrivee[1] == "toilettes" else "") + " sur ce navire.",
+                {"point": ":".join(arrivee)},
+            )
+    elif arrivee not in graphe:
+        raise inconnu(arrivee)
+    else:
+        cibles = {arrivee}
 
     vue = nx.subgraph_view(graphe, filter_edge=lambda a, b: graphe[a][b]["type"] != "escalier") if pmr else graphe
     try:
-        chemin = nx.shortest_path(vue, depart, arrivee, weight="weight")
+        # Graphe non orienté : partir des cibles vers le départ donne la cible la plus proche.
+        _, chemin = nx.multi_source_dijkstra(vue, cibles, target=depart, weight="weight")
     except nx.NetworkXNoPath:
         raise ErreurApi(
             404,
@@ -227,6 +281,8 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
             "Aucun itinéraire trouvé" + (" sans escalier." if pmr else "."),
             {"depart": ":".join(depart), "arrivee": ":".join(arrivee), "pmr": pmr},
         ) from None
+    chemin.reverse()
+    arrivee = chemin[-1]
 
     # Découpe en tronçons : marche sur un pont, ou trajet vertical par une même liaison.
     troncons: list[dict] = []
@@ -275,15 +331,15 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
         suivant = troncons[n + 1] if n + 1 < len(troncons) else None
         if t["type"] == "marche":
             distance: int | None = _arrondi(t["distance"])
-            but = reseau.liaisons[suivant["liaison"]].nom if suivant else _nom_point(arrivee)
+            but = reseau.liaisons[suivant["liaison"]].nom if suivant else nom(arrivee)
             if meme_couleur(t["debut"], t["fin"]):
                 distance = None
-                texte = f"Depuis {_nom_point(depart)}, rejoignez {but} : même couleur que votre zone."
+                texte = f"Depuis {nom(depart)}, rejoignez {but} : même couleur que votre zone."
             elif meme_couleur(t["fin"], t["debut"]):
                 distance = None
-                texte = f"Au pont {t['pont']}, rejoignez votre zone, {_nom_point(arrivee)}."
+                texte = f"Au pont {t['pont']}, rejoignez votre zone, {nom(arrivee)}."
             elif n == 0:
-                texte = f"Depuis {_nom_point(depart)}, rejoignez {but} (environ {distance} m)."
+                texte = f"Depuis {nom(depart)}, rejoignez {but} (environ {distance} m)."
             else:
                 texte = f"Au pont {t['pont']}, rejoignez {but} (environ {distance} m)."
             etapes.append({"type": "marche", "pont": t["pont"], "texte": texte, "distanceM": distance, "trace": _simplifier(t["points"])})
@@ -297,7 +353,7 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
     cout_total = nx.path_weight(graphe, chemin, weight="weight")
     a_verifier = sorted(
         {t["liaison"] for t in troncons if t["type"] != "marche"}
-        | {":".join(p) for p in (depart, arrivee) if p[0] == "garage"}
+        | {":".join(p) for p in (depart, arrivee) if p[0] == "garage" or (p[0] == "lieu" and graphe.nodes[p]["position_a_verifier"])}
     )
     return {
         "depart": ":".join(depart),

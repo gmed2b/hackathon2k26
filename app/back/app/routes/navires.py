@@ -108,21 +108,28 @@ def lister_liaisons(code: str, s: SessionDep):
     "/{code}/itineraire",
     response_model=Itineraire,
     responses={400: {"description": "POINT_INVALIDE"}, 404: {"description": "POINT_INCONNU ou ITINERAIRE_IMPOSSIBLE"}},
-    summary="Itinéraire pas à pas entre deux points du navire (voiture, cabine)",
+    summary="Itinéraire pas à pas entre deux points du navire (voiture, cabine, lieu)",
 )
 def calculer_itineraire(
     code: str,
     requete: Request,
     s: SessionDep,
-    depart: Annotated[str, Query(description="cabine:NUMERO ou garage:ZONE", examples=["garage:5C-5D"])],
-    arrivee: Annotated[str, Query(description="cabine:NUMERO ou garage:ZONE", examples=["cabine:7233"])],
-    pmr: Annotated[bool, Query(description="sans aucun escalier")] = False,
+    depart: Annotated[str, Query(description="cabine:NUMERO, garage:ZONE ou lieu:ID", examples=["garage:5C-5D"])],
+    arrivee: Annotated[
+        str,
+        Query(
+            description="cabine:NUMERO, garage:ZONE, lieu:ID, ou type:TYPE pour le lieu de ce type le plus proche "
+            "(toilettes, animaux, restaurant…). La réponse donne le lieu choisi dans « arrivee ».",
+            examples=["cabine:7233", "lieu:dolce-vita", "type:toilettes"],
+        ),
+    ],
+    pmr: Annotated[bool, Query(description="sans aucun escalier ; avec type:toilettes, des toilettes accessibles")] = False,
 ):
     navire = _navire(s, code)
     reseaux = requete.app.state.reseaux
     if navire.code not in reseaux:  # construit au premier appel (quelques secondes), puis gardé en mémoire
         reseaux[navire.code] = itineraires.construire_reseau(s, navire.code)
     resultat = itineraires.calculer(
-        reseaux[navire.code], itineraires.lire_point(depart), itineraires.lire_point(arrivee), pmr
+        reseaux[navire.code], itineraires.lire_point(depart), itineraires.lire_point(arrivee, arrivee=True), pmr
     )
     return Itineraire.model_validate(resultat)

@@ -51,7 +51,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/garages` | Zones de garage et escalier de même couleur |
 | `GET /navires/{code}/traversees` | Traversées du navire : vrais départs, navire affecté fictif |
 | `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
-| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont |
+| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont. Points : `cabine:7233`, `garage:5C-5D`, `lieu:dolce-vita`, et à l'arrivée `type:toilettes` pour le plus proche |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |
@@ -93,7 +93,8 @@ Le navire est un graphe (`app/itineraires.py`) :
 - **Ponts publics sans plan (9, 10)** : on va en ligne droite d'un escalier à l'autre, avec un détour forfaitaire de 20 %.
 - **Garages (3, 5, 6)** : on ne traverse pas le pont entre les véhicules. On quitte sa zone par l'escalier ou l'ascenseur de sa couleur, et on y revient de même, comme l'indique la signalétique du bord.
 - **Entre deux ponts** : escalier (8 m de marche équivalents par pont) ou ascenseur (20 m d'attente, plus 2 m par pont). Au-delà de trois ponts, l'ascenseur gagne.
-- **Mode PMR** (`pmr=true`) : jamais d'escalier.
+- **Mode PMR** (`pmr=true`) : jamais d'escalier ; avec `type:toilettes`, seulement des toilettes accessibles.
+- **Lieux** : `lieu:dolce-vita` va au Dolce Vita ; `type:toilettes` (ou `animaux`, `restaurant`, `bar`…) va au lieu de ce type le plus proche, et la réponse dit lequel dans `arrivee`. Exemple, pour un passager avec chien : `arrivee=type:animaux`.
 
 Ce qui reste approximatif, et que la réponse dit (`aVerifier`, `avertissement`) :
 - **Position des escaliers, ascenseurs et zones de garage** : lue sur le plan de l'application officielle.
@@ -102,6 +103,12 @@ Ce qui reste approximatif, et que la réponse dit (`aVerifier`, `avertissement`)
 - **Garage** : on ne donne pas de distance pour rejoindre l'escalier depuis sa zone, car on ne sait pas où est garée la voiture.
 
 Le graphe est construit au premier appel (environ 3 s), puis gardé en mémoire. Pour le mode hors ligne, l'idée est de calculer au check-in les itinéraires du passager (sa cabine ↔ les 9 zones de garage, avec et sans escalier) et de les mettre dans son paquet : pas de calcul d'itinéraire à faire sur le téléphone.
+
+### Repère des coordonnées, pour le front
+
+Toutes les positions servies (cabines, lieux, garages, escaliers, tracés) sont dans le repère des plans SVG du mentor : `x` de 0 à 330 en travers du navire (0 = bâbord, à gauche quand on regarde vers la proue), `y` de 0 à 1750 le long du navire (0 = proue). Environ 10,4 unités par mètre.
+
+Le plan reconstruit par le front (`plan-navire-mse.svg`, proue à droite) tourne ce repère d'un quart de tour : dans le groupe `pont-N`, un point (x, y) de l'API se dessine en `(1750 - y, x)`. Les cabines y tombent exactement. Pour les lieux, garages, escaliers et le pont 11, mieux vaut lire les positions dans l'API que les recopier : on n'a ainsi qu'une seule source, et les tracés d'itinéraire tombent juste.
 
 **Pont 11** : son plan SVG place le bloc de cabines environ 61 m trop à l'arrière par rapport au plan de l'application et au panneau de bord. L'import le recale (`decalageY` = -610 dans `GET /ponts`) : les coordonnées servies incluent ce décalage. Pour superposer le SVG brut, le décaler d'autant.
 

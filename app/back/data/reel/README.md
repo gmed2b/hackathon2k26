@@ -11,7 +11,7 @@
 | `ponts.json` | Les 12 ponts et leur usage : garages, cabines, espaces publics. Recalage du plan du pont 11 |
 | `garages.json` | Les 9 zones de garage, avec couleur, pictogramme, escalier et étendue le long du navire |
 | `liaisons.json` | Les 3 escaliers de couleur et les 3 ascenseurs, avec position et ponts desservis ; le parcours jaune |
-| `lieux.json` | 20 lieux à bord, avec pont, zone et description officielle |
+| `lieux.json` | 23 lieux à bord, avec pont, zone, position lue sur le plan de l'application et description officielle |
 | `traversees.json` | 4 vrais départs Toulon ↔ Bastia du site officiel ; le navire de chaque départ reste inconnu |
 
 Format provisoire, fixé avec l'import. Chaque élément porte :
@@ -47,13 +47,24 @@ Capture de l'écran « Plan du navire » de l'application Corsica Ferries (ongle
   - avant, bleu : ponts 3 à 10 ;
   - milieu, rouge : ponts 3 à 11, seul ascenseur du pont 11 ;
   - arrière, vert : ponts 3 à 8.
-- **Les ponts 9 et 10 dessinés en entier**, avec leurs lieux. Ils serviront à placer les restaurants et bars.
+- **Les ponts 9 et 10 dessinés en entier**, avec leurs lieux. Chaque lieu est placé sur son logo ou son pictogramme. Le plan montre aussi deux Sweet Café et trois blocs de toilettes au pont 9, là où le panneau n'en cite qu'un.
 
 La capture n'est pas versionnée (droits de Corsica Ferries) : seules ses mesures sont ici.
 
+## Comparaison avec le plan reconstruit du front
+
+Mehdi a reconstruit un plan vectoriel du navire (`plan-navire-mse.svg`, 10/12, « document de travail, non officiel ») à partir des mêmes sources : les SVG du mentor et le plan de l'application. Comparaison :
+
+- **Cabines** : identiques aux nôtres, à un quart de tour près (proue à droite).
+- **Pont 11** : il le recale lui aussi, de 659 unités au lieu de 610. Les deux confirment que le SVG du pont 11 est mal placé.
+- **Lieux et garages** : ses positions sont toutes 3 à 5 m plus à l'avant que les nôtres. Superposées à la capture de l'application, les nôtres tombent sur les logos et les siennes à côté ; idem pour le pont 11. On garde donc les nôtres.
+- **Nouveau chez lui** : un « Pont soleil et piscines » au pont 11. Il ne figure ni sur le panneau ni dans nos sources : non repris tant qu'on ne sait pas d'où il vient.
+- **Absent chez lui** : escaliers et ascenseurs, zone A-B du pont 5.
+
 ## Ce qui reste inconnu
 
-- **La position exacte des lieux** dans chaque pont : on ne connaît que leur zone, parfois à vérifier. Le plan de l'application permet maintenant de les placer.
+- **La position exacte des lieux** : placés d'après le plan de l'application, à quelques mètres près. Le pont 3 n'y a pas de pictogramme de sortie : sa position est estimée.
+- **Les toilettes accessibles** : déduites du pictogramme fauteuil roulant du plan, à vérifier.
 - **Le type de chaque cabine** (hublot, PMR, chien, serrure connectée).
 - **Les horaires des restaurants et bars.**
 - **Le sens de « TOP POSITION »** (pont 8) et du parcours jaune vers la sortie du pont 3.
