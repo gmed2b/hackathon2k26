@@ -1,0 +1,52 @@
+{
+  "_description": "Les 12 ponts du Mega Serena et ce qu'on y trouve, d'après la légende et le profil du panneau de bord (source panneau-pont-10) et les plans SVG (source plans-svg-mentor). « zone » : avant, milieu ou arrière du navire.",
+  "donnees": [
+    { "numero": 12, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] },
+    {
+      "numero": 11, "usage": "cabines et bar extérieur", "planSvg": "MSE-DECK-11.svg",
+      "cabines": { "de": 1151, "a": 1192, "nombre": 42 },
+      "lieux": ["lido-beach-bar"],
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+    },
+    {
+      "numero": 10, "usage": "espaces publics",
+      "lieux": ["palace-dancing-bar", "toilettes-pont-10", "zone-hygiene-animaux-pont-10"],
+      "vueDeDessus": "visible sur le panneau de bord : à redessiner (statut a_verifier)",
+      "source": "reel", "sources": ["panneau-pont-10"]
+    },
+    {
+      "numero": 9, "usage": "espaces publics",
+      "lieux": ["yellows", "riviera-lounge", "sweet-cafe", "dolce-vita", "main-street-burger", "salle-jeux-enfants", "salle-jeux-video", "wellness-spa", "fauteuils-pullman", "toilettes-pont-9"],
+      "source": "reel", "sources": ["panneau-pont-10"]
+    },
+    {
+      "numero": 8, "usage": "cabines et boutique", "planSvg": "MSE-DECK-8.svg",
+      "cabines": {
+        "de": 8101, "a": 8466, "nombre": 172,
+        "zoneSelonCentaine": { "81": "1er quart (avant)", "82": "2e quart", "84": "4e quart (arrière)" },
+        "remarque": "Aucune cabine 83xx : le 3e quart du pont accueille la boutique, comme le montre le profil du panneau."
+      },
+      "lieux": ["boutique", "top-position"],
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+    },
+    {
+      "numero": 7, "usage": "cabines et réception", "planSvg": "MSE-DECK-7.svg",
+      "cabines": {
+        "de": 7101, "a": 7466, "nombre": 218,
+        "zoneSelonCentaine": { "71": "1er quart (avant)", "72": "2e quart", "73": "3e quart", "74": "4e quart (arrière)" }
+      },
+      "lieux": ["reception", "toilettes-pont-7", "zone-hygiene-animaux-pont-7"],
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+    },
+    { "numero": 6, "usage": "garage", "garages": ["6A-6B", "6C-6D", "6E-6F"], "source": "reel", "sources": ["panneau-pont-10"] },
+    { "numero": 5, "usage": "garage", "garages": ["5A-5B", "5C-5D", "5E-5F"], "source": "reel", "sources": ["panneau-pont-10"] },
+    { "numero": 4, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"], "remarque": "Présent sur le profil, absent de la légende." },
+    {
+      "numero": 3, "usage": "garage et sortie", "garages": ["3A-3B", "3C-3D", "3E-3F"],
+      "lieux": ["sortie-pont-3"],
+      "source": "reel", "sources": ["panneau-pont-10"]
+    },
+    { "numero": 2, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] },
+    { "numero": 1, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] }
+  ]
+}

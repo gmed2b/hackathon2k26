@@ -1,0 +1,123 @@
+{
+  "_description": "Lieux à bord du Mega Serena. Le nom et le pont viennent de la légende du panneau de bord (source panneau-pont-10). La zone est lue sur le profil, plus flou : d'où « aVerifier ». Les descriptions résument les pages officielles de Corsica Ferries, communes à toute la flotte. Les champs listés dans « inconnu » seront complétés par la couche fictive, avec leur étiquette.",
+  "donnees": [
+    {
+      "id": "lido-beach-bar", "nom": "Lido Beach Bar", "type": "bar", "pont": 11, "zone": "arrière",
+      "description": "Bar en plein air : boissons fraîches, snacks, sandwichs.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires"]
+    },
+    {
+      "id": "palace-dancing-bar", "nom": "Palace Dancing Bar", "type": "bar", "pont": 10, "zone": "arrière",
+      "description": null,
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "inconnu": ["position", "horaires", "description"],
+      "remarque": "Zone confirmée par le profil et par le plan du pont 10."
+    },
+    {
+      "id": "toilettes-pont-10", "nom": "Toilettes", "type": "toilettes", "pont": 10, "zone": "arrière",
+      "accessibles": true,
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone", "accessibles"], "inconnu": ["position"]
+    },
+    {
+      "id": "zone-hygiene-animaux-pont-10", "nom": "Zone hygiène animaux", "nomSurLePanneau": "Pet Toilet", "type": "animaux", "pont": 10, "zone": "milieu",
+      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-animaux"],
+      "aVerifier": ["zone"], "inconnu": ["position"],
+      "remarque": "Le pictogramme est dessiné sur le pont extérieur du plan du pont 10."
+    },
+    {
+      "id": "yellows", "nom": "Yellow's", "type": "self-service", "pont": 9, "zone": null,
+      "description": "Self-service : entrées, plats, desserts, petit-déjeuner, plats sans gluten.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "inconnu": ["zone", "position", "horaires"]
+    },
+    {
+      "id": "riviera-lounge", "nom": "Riviera Lounge", "type": "bar", "pont": 9, "zone": null,
+      "description": "Bar à cocktails, avec en-cas salés ou sucrés et planches à partager.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "inconnu": ["zone", "position", "horaires"]
+    },
+    {
+      "id": "sweet-cafe", "nom": "Sweet Café", "type": "café", "pont": 9, "zone": null,
+      "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "inconnu": ["zone", "position", "horaires"]
+    },
+    {
+      "id": "dolce-vita", "nom": "Dolce Vita", "nomSurLePanneau": "Dolce Vita Restaurant", "type": "restaurant", "pont": 9, "zone": null,
+      "description": "Restaurant brasserie de cuisine italienne.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "inconnu": ["zone", "position", "horaires"]
+    },
+    {
+      "id": "main-street-burger", "nom": "Main Street Burger", "type": "restaurant", "pont": 9, "zone": null,
+      "description": "Burgers maison.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
+      "inconnu": ["zone", "position", "horaires"]
+    },
+    {
+      "id": "salle-jeux-enfants", "nom": "Salle de jeux enfants", "nomSurLePanneau": "Children Play Room", "type": "enfants", "pont": 9, "zone": "avant",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires"]
+    },
+    {
+      "id": "salle-jeux-video", "nom": "Salle de jeux vidéo", "nomSurLePanneau": "Video Games Room", "type": "enfants", "pont": 9, "zone": "avant",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires"]
+    },
+    {
+      "id": "wellness-spa", "nom": "Wellness SPA", "type": "détente", "pont": 9, "zone": "avant",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires", "description"]
+    },
+    {
+      "id": "fauteuils-pullman", "nom": "Fauteuils Pullman 901 à 930", "nomSurLePanneau": "Pullman Seats 901 - 930", "type": "fauteuils", "pont": 9, "zone": "avant",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position"]
+    },
+    {
+      "id": "toilettes-pont-9", "nom": "Toilettes", "type": "toilettes", "pont": 9, "zone": null,
+      "accessibles": true,
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["accessibles"], "inconnu": ["zone", "position"]
+    },
+    {
+      "id": "boutique", "nom": "Boutique", "nomSurLePanneau": "Boutique Shop", "type": "boutique", "pont": 8, "zone": "milieu",
+      "description": "Produits du terroir corse, parfums et cosmétiques.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-boutique", "plans-svg-mentor"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires"],
+      "remarque": "Dans le 3e quart du pont 8, là où il n'y a aucune cabine 83xx."
+    },
+    {
+      "id": "top-position", "nom": "TOP POSITION", "type": null, "pont": 8, "zone": "milieu",
+      "source": "a_verifier", "sources": ["panneau-pont-10"],
+      "inconnu": ["type", "position", "description"],
+      "remarque": "Libellé jaune avec un pictogramme de piéton, relié à la sortie du pont 3. Sens à demander au mentor."
+    },
+    {
+      "id": "reception", "nom": "Réception", "nomSurLePanneau": "Reception", "type": "information", "pont": 7, "zone": "milieu",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position", "horaires"],
+      "remarque": "Au niveau de l'escalier rouge sur le profil."
+    },
+    {
+      "id": "toilettes-pont-7", "nom": "Toilettes", "type": "toilettes", "pont": 7, "zone": null,
+      "accessibles": true,
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["accessibles"], "inconnu": ["zone", "position"]
+    },
+    {
+      "id": "zone-hygiene-animaux-pont-7", "nom": "Zone hygiène animaux", "nomSurLePanneau": "Pet Toilet", "type": "animaux", "pont": 7, "zone": null,
+      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
+      "source": "reel", "sources": ["panneau-pont-10", "cf-animaux"],
+      "inconnu": ["zone", "position"]
+    },
+    {
+      "id": "sortie-pont-3", "nom": "Sortie", "nomSurLePanneau": "EXIT", "type": "sortie", "pont": 3, "zone": "arrière",
+      "source": "reel", "sources": ["panneau-pont-10"],
+      "aVerifier": ["zone"], "inconnu": ["position"]
+    }
+  ]
+}

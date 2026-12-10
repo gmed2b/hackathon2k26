@@ -4,7 +4,7 @@
 
 ## 1. Pourquoi
 
-Les plans reçus ne donnent que les cabines des ponts 7, 8 et 11 : numéro, forme, position (détail dans [CHOIX-TECHNIQUES.md](CHOIX-TECHNIQUES.md), section 4). Il manque tout le reste du parcours : types de cabines, escaliers fiables, lieux à bord, garages, QR codes, traversées et réservations.
+Les plans reçus ne donnent que les cabines des ponts 7, 8 et 11 : numéro, forme, position (détail dans [CHOIX-TECHNIQUES.md](CHOIX-TECHNIQUES.md), section 4). Il manquait tout le reste du parcours : types de cabines, escaliers fiables, lieux à bord, garages, QR codes, traversées et réservations. La recherche du 10/12 a comblé une partie de ces manques avec des sources réelles, rangées dans [data/reel/](data/reel/) : ponts, lieux, garages, escaliers. Le fictif ne complète plus que ce qui reste inconnu.
 
 Sans données, ni le front ni le back n'avancent. Avec des données inventées mal rangées, on risque de les montrer au jury comme vraies, ou de ne plus savoir les retirer. D'où trois règles : **tout ce qui est inventé est rangé à part, étiqueté à chaque niveau, et remplaçable domaine par domaine.**
 
@@ -26,18 +26,18 @@ Une donnée `deduit` calculée à partir d'une donnée `fictif` reste fictive : 
 | Domaine (fichier) | Ce qu'on invente | Sur quoi on s'appuie | Remplacé par |
 |---|---|---|---|
 | **Attributs des cabines** (`cabines-attributs.json`) | **Type** : côté coque → `exterieure`, au centre → `interieure` (`a_verifier`) ; quelques `suite` (`fictif`). **Capacité**, **PMR**, **animaux acceptés**, **serrure connectée** (`fictif`) : quelques cabines PMR par pont près d'un ascenseur, un bloc de cabines pour chien sur un pont, une partie des cabines à serrure connectée | Forme des cabines dans les SVG ; page officielle Cabines : interne 2 ou 4 lits, externe 2 ou 4 lits ou lit double, luxe 2 ou 3 couchages, cabines chien au sol en linoléum, cabines PMR | La liste des types fournie par le mentor |
-| **Escaliers et ascenseurs** (`liaisons.json`) | Les positions en commentaire dans les SVG, gardées si elles ne chevauchent aucune cabine (`a_verifier`), plus ce qu'il faut pour relier chaque pont aux autres (`fictif`) | Les cages d'escalier sont alignées d'un pont à l'autre | Positions réelles (mentor, ou plans de ponts) |
-| **Ponts manquants** (`ponts.json`) | Un pont public et un ou deux ponts garages, en rectangles simples dans le même cadre 330 × 1750 que les vrais ponts. Hauteur de chaque pont : environ 3 m | Hauteurs mesurées sur le plan technique du **Mega Express** (2,7 à 3,2 m par pont), pas du Mega Serena | Les SVG des ponts manquants |
-| **Lieux et fiches identité** (`lieux.json`) | Restaurant, self, bar, boutique, réception, espace enfants, chenil, pont extérieur, toilettes : position, horaires, description. Noms génériques, jamais les noms commerciaux d'autres navires de la flotte | Rien de réel : fichier écrit à la main, que M1 et M2 peuvent rédiger | La liste et le plan des lieux du mentor |
-| **Garages** (`garages.json`) | Zones de garage codées par couleur et par animal | Panneau 2023 du **Mega Victoria** ; rien ne dit que le Mega Serena suit ce système | Le plan des garages |
-| **QR codes à bord** (`qr-codes.json`) | Un QR code par palier d'escalier et par lieu, identifiant du type `MSE-07-ESC-A` | L'app officielle utilise déjà des QR codes à bord ; leur liste n'est pas publique | La vraie liste des QR codes |
-| **Traversées** (`traversees.json`) | Quelques traversées du Mega Serena, dont Toulon → Bastia. Dates et horaires inventés | Sa première traversée, Toulon → Bastia, le 28/05/2026 (voir `docs/recherche/`) | Les systèmes de Corsica Ferries (hors périmètre) |
+| **Escaliers et ascenseurs** (`liaisons.json`) | Seulement leur position exacte dans chaque pont, en partant des positions en commentaire dans les SVG quand elles ne chevauchent aucune cabine | **Réel** : trois escaliers, bleu à l'avant, rouge au milieu, vert à l'arrière, et deux ascenseurs au pont 10 ([data/reel/liaisons.json](data/reel/liaisons.json)) | Les positions réelles (mentor) |
+| **Ponts sans plan** (`ponts.json`) | Le dessin des ponts 3, 5, 6, 9 et 10 : rectangles simples dans le même cadre 330 × 1750 que les vrais ponts, lieux placés dans leur vraie zone. Hauteur de chaque pont : environ 3 m | **Réel** : quels ponts existent et ce qu'ils contiennent ([data/reel/ponts.json](data/reel/ponts.json)). Le pont 10 peut être redessiné d'après le panneau de bord (`a_verifier`). Hauteurs : plan technique du **Mega Express** (2,7 à 3,2 m par pont), pas du Mega Serena | Les SVG de ces ponts |
+| **Lieux et fiches identité** (`lieux.json`) | Seulement ce qui manque : position exacte dans la zone, horaires, quelques descriptions | **Réel** : 20 lieux avec leur vrai nom, leur pont, souvent leur zone, et une description officielle ([data/reel/lieux.json](data/reel/lieux.json)). Les textes manquants peuvent être rédigés par M1 et M2 | Le plan des lieux du mentor |
+| **Garages** (`garages.json`) | Seulement la position exacte de chaque zone dans son pont | **Réel** : 9 zones sur les ponts 3, 5 et 6, avec couleur, pictogramme, zone et escalier ([data/reel/garages.json](data/reel/garages.json)) | Le plan des garages |
+| **QR codes à bord** (`qr-codes.json`) | Un QR code par palier d'escalier et par lieu, identifiant du type `MSE-07-ESC-ROUGE` | L'app officielle utilise déjà des QR codes à bord ; leur liste n'est pas publique | La vraie liste des QR codes |
+| **Traversées** (`traversees.json`) | Le navire affecté à chaque départ : on rattache au Mega Serena quelques vrais départs | **Réel** : lignes, dates et heures du site officiel (Toulon ↔ Bastia, Livourne ↔ Bastia), qui ne disent pas quel navire assure le départ | Les systèmes de Corsica Ferries (hors périmètre) |
 | **Réservations et occupation** (`reservations.json`) | Une réservation par persona (famille, passager à mobilité réduite, passager avec chien) et `EXEMPLE-001` du contrat. Cabines déjà prises tirées au hasard pour chaque traversée, avec un taux réglable | Le défi demande lui-même une API simulée | Le vrai système de réservation (le défi l'exclut) |
 | **Affluence** (`affluence.json`), seulement si l'idée est retenue | Fréquentation par zone au fil de la traversée | Rien | Comptage des scans de QR codes sur l'intranet du bord |
 
 **Ce qui n'est pas inventé** :
 - **Les calculs** (couloirs, graphe des déplacements, distances, atouts de chaque cabine pour la recommandation) ont le statut `deduit` et se recalculent seuls à chaque import. Si l'on éteint les lieux fictifs, la distance « cabine → restaurant » disparaît avec eux.
-- **Les distances en mètres** reposent sur une échelle estimée : le Mega Serena mesure 175 m, ce qui donne environ une dizaine d'unités SVG par mètre, à recalculer à l'import. Les distances s'affichent donc arrondies et précédées de « environ ».
+- **Les distances en mètres** reposent sur une échelle estimée : la coque fait environ 321 unités de large dans les SVG pour 30,80 m réels, soit environ 10 unités par mètre. Les distances s'affichent donc arrondies et précédées de « environ ».
 - **La météo** est réelle (Open-Meteo). Pour travailler hors ligne, on peut garder un instantané d'une vraie réponse : il reste `reel`, avec sa date.
 
 ## 4. Comment c'est étiqueté
@@ -53,7 +53,7 @@ Trois niveaux, pour qu'une donnée fictive ne perde jamais son étiquette :
      "donnees": []
    }
    ```
-3. **La donnée.** Chaque élément porte son champ `source`, conservé dans la base, dans l'API et dans le paquet hors ligne.
+3. **La donnée.** Chaque élément porte son champ `source`, conservé dans la base, dans l'API et dans le paquet hors ligne. S'il mélange réel et inventé, il porte aussi la liste de ses champs inventés (`champsFictifs`) et de ses champs douteux (`aVerifier`).
 
 Ce qui en découle :
 - **Côté API** : `GET /sources` donne, pour chaque domaine, son statut et le fichier utilisé. Le paquet hors ligne contient la même liste.
@@ -62,13 +62,15 @@ Ce qui en découle :
 
 ## 5. Comment on l'éteint ou le remplace
 
-**Priorité des sources.** Pour chaque domaine, l'import prend la première source disponible :
+**Priorité des sources, champ par champ.** La recherche du 10/12 l'a montré : le réel arrive par morceaux. On connaît le vrai nom et le pont du Dolce Vita, mais pas sa position exacte. L'import fusionne donc les deux couches élément par élément, grâce au même identifiant (`dolce-vita`) dans `data/reel/` et `data/fictif/` :
 
-1. `data/reel/<domaine>.json` : une vraie source, au même format que le fichier fictif ;
-2. `data/fictif/<domaine>.json` : si les données fictives sont allumées pour ce domaine ;
-3. rien : le domaine reste vide.
+1. chaque champ présent dans `data/reel/` l'emporte ;
+2. un champ que le réel déclare `inconnu` est pris dans `data/fictif/`, si les données fictives sont allumées pour ce domaine ;
+3. sinon, le champ reste vide.
 
-Remplacer une donnée fictive revient donc à **déposer un fichier dans `data/reel/`**. Si le mentor envoie un CSV, un petit convertisseur le met au même format. Le statut passe à `reel` et l'étiquette « Donnée fictive » disparaît d'elle-même, sans changer le code.
+L'élément garde la liste de ses champs inventés (`champsFictifs`), et l'écran n'étiquette que ceux-là : « position approximative » sur le Dolce Vita, plutôt qu'un restaurant entier marqué comme faux.
+
+Remplacer une donnée fictive revient donc à **compléter `data/reel/`**. Si le mentor envoie un CSV, un petit convertisseur le met au même format. Le champ passe à `reel` et son étiquette disparaît d'elle-même, sans changer le code.
 
 **Un seul interrupteur**, la variable `DONNEES_FICTIVES` :
 
@@ -108,4 +110,9 @@ Les fichiers générés sont versionnés. Le front peut s'en servir comme donné
 - **Avec Mehdi** :
   - ajouter le champ `source` aux objets de l'API. C'est un ajout, compatible avec le contrat actuel, mais [contrat-api.md](../docs/contrat-api.md) est un fichier partagé ;
   - faire pointer la section 8 de SPEC.md vers ce document.
-- **Avec le mentor** : chaque réponse remplace un fichier fictif (types de cabines, escaliers, ponts manquants, garages, lieux, QR codes).
+- **Avec le mentor** : chaque réponse remplace des champs fictifs. À demander en priorité :
+  - le type de chaque cabine ;
+  - la position des escaliers, ascenseurs et lieux ;
+  - les plans des ponts 3, 5, 6, 9 et 10 ;
+  - les QR codes ;
+  - le sens de « TOP POSITION » sur le panneau du pont 8.
