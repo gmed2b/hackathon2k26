@@ -28,6 +28,8 @@ export interface BookingState {
   focused: string | null;
   load: (reservationId?: string) => Promise<void>;
   toggle: (numero: string) => void;
+  /** Remplace la sélection (proposition du conseiller), dans la limite de la réservation. */
+  setSelection: (numeros: string[]) => void;
   clearSelection: () => void;
   setFilters: (patch: Partial<CabinFilters>) => void;
   resetFilters: () => void;
@@ -107,6 +109,15 @@ export const useBooking = create<BookingState>((set, get) => ({
     }
     set({ selected: next, submit: { status: 'idle' }, notice: null });
     emit({ type: 'selection:changed', payload: { reservationId: data.reservationId, cabins: next, required: max } });
+  },
+
+  setSelection(numeros) {
+    const { data, submit } = get();
+    if (!data || submit.status === 'sending') return;
+    const available = new Set(data.cabinesDisponibles.map(c => c.numero));
+    const next = [...new Set(numeros)].filter(n => available.has(n)).slice(0, data.nbCabinesAChoisir);
+    set({ selected: next, submit: { status: 'idle' }, notice: null });
+    emit({ type: 'selection:changed', payload: { reservationId: data.reservationId, cabins: next, required: data.nbCabinesAChoisir } });
   },
 
   clearSelection() {

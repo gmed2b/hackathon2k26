@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { addFromList, openBooking } from './helpers';
+import { addFromList, goToRecap, openBooking, openManual, BOOKING_TITLE } from './helpers';
 
 test.describe('Intégration et hors connexion', () => {
   test('mode intégré : ni en-tête ni pied de page du module', async ({ page }) => {
@@ -16,7 +16,8 @@ test.describe('Intégration et hors connexion', () => {
     const state = page.locator('#state');
     await expect(state).toContainText('Module prêt (booking)');
     const frame = page.frameLocator('#module');
-    await frame.getByRole('button', { name: 'Ajouter la cabine 7141 à la sélection' }).click();
+    await openManual(frame);
+    await addFromList(frame, '7141');
     await expect(state).toContainText('Sélection en cours : 7141 / 2');
     await page.locator('[data-command="host:set-reservation"]').click();
     await expect(frame.getByText('Réservation EXEMPLE-001')).toBeVisible();
@@ -26,15 +27,19 @@ test.describe('Intégration et hors connexion', () => {
     await openBooking(page);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
-    await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
+    await openManual(page);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1, name: 'Choisissez vos cabines' })).toBeVisible();
-    await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
-    await expect(page.locator('.fp-header').getByText('Hors connexion')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
+    // L'accueil et le conseiller marchent sans connexion ; le plan aussi.
+    await page.getByRole('button', { name: /^Trouver ma cabine/ }).click();
+    await expect(page.getByRole('region', { name: 'Votre conseiller cabine' })).toBeVisible();
+    await openManual(page);
+    await expect(page.locator('.fp-topbar').getByText('Hors connexion')).toBeVisible();
     await addFromList(page, '7140');
     await addFromList(page, '7141');
     // Hors connexion, la validation est désactivée et l'explication affichée.
+    await goToRecap(page);
     await expect(page.getByRole('button', { name: 'Valider mes cabines' })).toBeDisabled();
     await expect(page.getByText('La confirmation est impossible hors connexion.').first()).toBeVisible();
     await expect(page.getByText('Choix enregistré — simulation')).toHaveCount(0);

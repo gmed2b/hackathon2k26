@@ -35,7 +35,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 |---|---|---|
 | `DONNEES_FICTIVES` | `toutes` | `aucune` pour n'importer que le réel, ou une liste comme `lieux,garages` |
 | `BASE_DE_DONNEES` | `navire.db` | Fichier SQLite construit par l'import |
-| `ORIGINES_AUTORISEES` | `localhost`, tous ports | Expression régulière des origines autorisées à appeler l'API depuis un navigateur |
+| `ORIGINES_AUTORISEES` | `localhost` et `127.0.0.1`, tous ports | Expression régulière des origines autorisées à appeler l'API depuis un navigateur. Déployé, y mettre l'origine qui sert le module (dans une iframe, c'est celle du module, pas celle de la page hôte), par exemple `https://module\.exemple\.fr` |
 
 ## Routes (version 0.4)
 
@@ -77,8 +77,10 @@ Règles :
 - un nouveau choix remplace le précédent ;
 - deux passagers ne peuvent jamais obtenir la même cabine : la clé (traversée, cabine) de la table `Affectation` le garantit dans la base elle-même, et un test simule deux validations simultanées.
 
-**Ajouts au contrat** (à valider avec le front), tous facultatifs à lire :
-- `categorie`, `placesParCabine`, `traversee` et `source` dans la réponse de `GET` ;
+**Cabine attribuée par défaut** : comme sur le site réel (vidéo d'enregistrement), chaque réservation arrive avec une cabine attribuée d'office, dans `cabinesChoisies`, avec `statut: "ATTRIBUEE_PAR_DEFAUT"`. Le passager la garde ou en choisit une autre ; un choix validé passe le statut à `CONFIRMEE`. La vraie règle d'attribution n'est pas connue : la nôtre est tirée au hasard parmi les cabines compatibles et libres (`cabines.parDefaut` dans `data/fictif/reservations.json`).
+
+**Ajouts au contrat**, tous facultatifs à lire, écrits dans [../docs/contrat-api.md](../docs/contrat-api.md) :
+- `statut`, `vehicule`, `categorie`, `placesParCabine`, `traversee` et `source` dans la réponse de `GET` ;
 - les étiquettes `source`, `aVerifier`, `champsFictifs` et la position sur le plan dans chaque cabine.
 
 Les codes d'erreur sont exactement ceux du contrat.
@@ -108,7 +110,7 @@ Le graphe est construit au premier appel (environ 4 s), puis gardé en mémoire.
 
 ### Le mode hors ligne
 
-On ne compte pas sur le réseau à bord : le téléphone télécharge un paquet avant d'embarquer, une fois les cabines choisies.
+On ne compte pas sur le réseau à bord : le téléphone télécharge un paquet avant d'embarquer.
 
 **`GET /reservation/{id}/paquet`**, le paquet du passager, en un seul fichier (environ 700 Ko, 50 Ko compressé) :
 - `reservation` : traversée, passagers (des nombres, aucun nom), véhicule, cabines choisies ;
@@ -116,7 +118,7 @@ On ne compte pas sur le réseau à bord : le téléphone télécharge un paquet 
 - `plusProches` : pour chaque cabine, le lieu le plus proche de chaque type (`toilettes`, `animaux`, `restaurant`…), en mode normal et PMR ;
 - `navire` : le paquet du navire ci-dessous.
 
-Erreurs : `404 RESERVATION_INCONNUE`, et `409 CABINES_NON_CHOISIES` tant que les cabines ne sont pas choisies.
+Erreurs : `404 RESERVATION_INCONNUE`, et `409 CABINES_NON_CHOISIES` si aucune cabine n'est attribuée. Une réservation a toujours une cabine attribuée par défaut : son paquet est prêt avant même que le passager change de cabine.
 
 **`GET /navires/{code}/paquet`**, le paquet du navire, le même pour tous : ponts, cabines, lieux, garages, escaliers et ascenseurs, origine des données (comme `/sources`), et le **graphe de circulation**. Il permet au front de calculer sur le téléphone un itinéraire qui n'est pas dans le paquet, par exemple depuis une cabine où l'on a scanné un QR code :
 - **Format** : `NavigationGraph` du front (`front/src/types/navigation.ts`), avec le statut `brouillon` (calculé, pas validé par l'exploitant) et la source `deduit`. Identifiants des points comme dans `GET /itineraire` : `cabine:7233`, `lieu:dolce-vita`, `garage:5C-5D`, plus `palier:escalier-rouge:7` et `couloir:7:12`.

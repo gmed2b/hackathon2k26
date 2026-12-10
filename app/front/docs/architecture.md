@@ -61,7 +61,15 @@ module/index.html ─► src/app/main.tsx ─► <App> (src/app/App.tsx)
 
 `bookingStore` orchestre : `load` (GET, instantané IndexedDB, préférences pré-cochées depuis la réservation), `toggle` (limite stricte + message), `confirm` (validation locale dans le même ordre que le serveur, POST, 409 → retrait des cabines perdues et rechargement), `cancel`. Chaque changement émet un événement vers l'hôte.
 
-`useBookingView` dérive l'affichage : cabines filtrées, localisation exacte sur les plans, états visuels par pont, nombre de cabines proposées par pont, cabines non localisées (signalées), recommandations.
+`useBookingView` dérive l'affichage : cabines filtrées, localisation exacte sur les plans, états visuels par pont, nombre de cabines proposées par pont, cabines non localisées (signalées), recommandations et propositions du conseiller.
+
+### Conseiller cabine (`src/features/booking/advisor`, `src/stores/advisorStore.ts`)
+
+Le choix de cabine est un **parcours en trois écrans** (`BookingPage`) : `questions` (`CabinAdvisor`) → `conseils` (`AdviceView`) → `recap` (`RecapView`), plus `plan` pour le choix libre (`ShipViewer` limité aux ponts proposés, `SelectionBar` « Continuer »). L'écran courant, l'écran de retour et la proposition affichée vivent dans `advisorStore` (remis à zéro si la réservation change).
+
+Agent conversationnel **local** : aucun appel réseau, aucune clé d'API, fonctionne hors connexion. `questions.ts` construit les questions utiles à la réservation, **le type de cabine d'abord** (avec / sans hublot, suite, avec le nombre disponible ; pas posée s'il n'y a qu'un type), puis proximité, animal, accessibilité, mal de mer, une priorité — une seule réponse par question. Il suggère les réponses connues par la réservation, comprend quelques phrases libres par mots-clés (négations comprises : « pas de fauteuil », « sans hublot ») et répète ce qu'il a compris, puis traduit les réponses en critères. `combos.ts` évalue des **combinaisons** de cabines (autant que la réservation en demande) : capacité, type choisi, animal et PMR sont des exigences sur l'ensemble ; une exigence impossible est annoncée, jamais cachée. Énumération exhaustive jusqu'à 60 000 combinaisons, sinon graines gloutonnes. Trois propositions sans cabine commune quand c'est possible.
+
+Un vrai modèle de langage pourrait remplacer la compréhension par mots-clés, mais seulement via le back-end (clé jamais dans le front, réseau absent à bord) : le moteur de critères resterait le même, pour que chaque conseil reste justifié par les données.
 
 ### API (`src/services/api`)
 
@@ -77,10 +85,11 @@ module/index.html ─► src/app/main.tsx ─► <App> (src/app/App.tsx)
 | Voyage en famille (capacité) | 2 | API | non |
 | Mobilité réduite | 3 | API (`accessiblePMR`) | **oui** |
 | Animal | 3 | API (`animauxAcceptes`) | **oui** |
-| Cabine extérieure | 2 | API (`type`) | non |
+| Cabine extérieure | 2 | API (`type`) ; devient une exigence du conseiller quand un type est choisi à la première question | non |
 | Proche des restaurants | 2 | écart de ponts (signalétique) — distance horizontale non évaluable | non |
 | Cabines proches entre elles | 2 | distance sur le plan, même pont | non |
-| Sensible aux mouvements | 1 | position longitudinale sur le plan (indicatif) | non |
+| Sensible aux mouvements | 2 | milieu du navire sur le plan + pont le plus bas proposé (indicatif) | non |
+| Serrure connectée | 1 | API (`serrureConnectee`) | non |
 | Calme | — | **non évaluable** (aucune donnée acoustique) | — |
 | Proche des ascenseurs | — | **non évaluable** (ascenseurs absents des plans) | — |
 

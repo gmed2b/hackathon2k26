@@ -152,6 +152,11 @@ class CabinesDeLaReservation(Schema):
     cabines_disponibles: list[CabineLecture]
     cabines_choisies: list[CabineLecture]
     # Ajouts au contrat, utiles à l'écran « Votre réservation »
+    statut: str = Field(
+        description="ATTRIBUEE_PAR_DEFAUT : cabinesChoisies contient la cabine attribuée d'office, que le passager "
+        "peut garder ou changer ; CONFIRMEE : choix validé ; A_CHOISIR : aucune cabine"
+    )
+    vehicule: str | None = Field(description="voiture, ou null sans véhicule")
     categorie: str = Field(description="type de cabine payé : les cabines proposées sont toutes de ce type")
     places_par_cabine: int
     traversee: TraverseeLecture
@@ -208,12 +213,13 @@ class ReservationDuPaquet(Schema):
 
     reservation_id: str
     source: str = Field(description="fictif : réservation simulée pour la démo")
+    statut: str = Field(description="ATTRIBUEE_PAR_DEFAUT ou CONFIRMEE, comme dans GET /reservation/{id}/cabines")
     categorie: str
     places_par_cabine: int
     passagers: Passagers
     vehicule: str | None = Field(description="null : pas de véhicule, donc pas d'itinéraire vers le garage")
     traversee: TraverseeLecture
-    cabines: list[CabineLecture] = Field(description="les cabines choisies")
+    cabines: list[CabineLecture] = Field(description="les cabines de la réservation : choisies, ou attribuées par défaut")
 
 
 class PaquetPassager(EnteteDePaquet):

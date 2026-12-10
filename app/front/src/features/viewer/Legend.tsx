@@ -6,7 +6,7 @@ export function Legend({ kind = 'booking' }: { kind?: LegendKind }) {
     {kind === 'booking' && <>
       <li><span className="fp-swatch fp-swatch--available" aria-hidden>123</span>Proposée pour votre réservation</li>
       <li><span className="fp-swatch fp-swatch--selected" aria-hidden>✓</span>Votre sélection</li>
-      <li><span className="fp-swatch fp-swatch--recommended" aria-hidden>★</span>Recommandée par l’assistant</li>
+      <li><span className="fp-swatch fp-swatch--recommended" aria-hidden>★</span>Proposée par le conseiller</li>
     </>}
     {kind === 'navigation' && <>
       <li><span className="fp-swatch fp-swatch--marker" aria-hidden>A</span>Votre position</li>

@@ -50,3 +50,22 @@ def test_chaque_reservation_a_le_choix(dossier):
     for r in lire(dossier, "reservations.json")["donnees"]:
         libres = [n for n, a in attributs.items() if compatible(r, a, types[n]) and n not in prises[r["traversee"]]]
         assert len(libres) >= LIBRES_MINIMUM, r["id"]
+
+
+def test_cabines_attribuees_par_defaut(dossier):
+    """Compatibles, libres, et jamais la même pour deux réservations : comme si le passager l'avait choisie."""
+    generer(dossier)
+    cabines = [c for p in (lire_plan(f) for f in (dossier / "plans").glob("*-DECK-*.svg")) for c in p.cabines]
+    types = {c.numero: hypothese_type(c.forme, c.largeur, c.hauteur) for c in cabines}
+    attributs = {a["numero"]: a for a in lire(dossier, "cabines-attributs.json")["donnees"]}
+    prises = {o["traversee"]: set(o["cabinesPrises"]) for o in lire(dossier, "occupation.json")["donnees"]}
+    resas = lire(dossier, "reservations.json")["donnees"]
+    toutes = [n for r in resas for n in r["cabines"]["parDefaut"]]
+    assert len(toutes) == len(set(toutes))
+    for r in resas:
+        assert len(r["cabines"]["parDefaut"]) == r["cabines"]["nombre"], r["id"]
+        for n in r["cabines"]["parDefaut"]:
+            assert compatible(r, attributs[n], types[n]) and n not in prises[r["traversee"]], (r["id"], n)
+        autres = set(toutes) - set(r["cabines"]["parDefaut"])
+        libres = [n for n, a in attributs.items() if compatible(r, a, types[n]) and n not in prises[r["traversee"]] | autres]
+        assert len(libres) >= LIBRES_MINIMUM, r["id"]  # il reste le choix, même après les attributions des autres

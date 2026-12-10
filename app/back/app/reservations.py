@@ -5,7 +5,9 @@ Règles (briefing du mentor et règles du prototype) :
 - une cabine doit avoir assez de places, être accessible si un passager est à mobilité réduite,
   accepter les animaux si la réservation en compte ;
 - une cabine prise par un autre passager sur la même traversée n'est jamais proposée ;
-- la base elle-même refuse deux fois la même cabine sur une traversée (clé de la table Affectation).
+- la base elle-même refuse deux fois la même cabine sur une traversée (clé de la table Affectation) ;
+- comme sur le site réel, une cabine est attribuée par défaut (vidéo d'enregistrement) : le passager
+  la garde, ou en choisit une autre. Un choix validé remplace l'attribution par défaut.
 """
 
 from __future__ import annotations
@@ -56,6 +58,20 @@ def cabines_choisies(s: Session, reservation: Reservation, traversee: Traversee)
     )
     requete = select(Cabine).where(Cabine.navire_code == traversee.navire_code, Cabine.numero.in_(numeros))
     return list(s.exec(requete.order_by(Cabine.numero)))
+
+
+def statut(s: Session, reservation: Reservation) -> str:
+    """A_CHOISIR, ATTRIBUEE_PAR_DEFAUT (cabine attribuée d'office) ou CONFIRMEE (choix validé)."""
+    attributions = list(
+        s.exec(
+            select(Affectation.par_defaut).where(
+                Affectation.traversee_id == reservation.traversee_id, Affectation.reservation_id == reservation.id
+            )
+        )
+    )
+    if not attributions:
+        return "A_CHOISIR"
+    return "ATTRIBUEE_PAR_DEFAUT" if all(attributions) else "CONFIRMEE"
 
 
 def _indisponibles(numeros: list[str]) -> ErreurApi:

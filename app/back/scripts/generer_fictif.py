@@ -122,6 +122,22 @@ def occupation(
     return resultat
 
 
+def attribuer_par_defaut(
+    resas: list[dict], attributs: list[dict], types: dict[str, str], occupees: list[dict], rng: random.Random
+) -> None:
+    """Ajoute à chaque réservation ses cabines attribuées par défaut, compatibles et libres sur sa traversée.
+
+    Deux réservations n'ont jamais la même : une cabine attribuée est prise pour les autres.
+    """
+    index = {a["numero"]: a for a in attributs}
+    prises = {o["traversee"]: set(o["cabinesPrises"]) for o in occupees}
+    for r in resas:
+        deja_prises = prises[r["traversee"]]
+        libres = [n for n in index if compatible(r, index[n], types[n]) and n not in deja_prises]
+        r["cabines"]["parDefaut"] = sorted(rng.sample(libres, r["cabines"]["nombre"]))
+        deja_prises.update(r["cabines"]["parDefaut"])
+
+
 def generer(dossier: Path = DOSSIER_DATA, taux_occupation: float = 0.6, graine: int = GRAINE) -> dict[str, int]:
     rng = random.Random(graine)
     plans = [lire_plan(f) for f in sorted((dossier / "plans").glob(f"{NAVIRE}-DECK-*.svg"))]
@@ -150,17 +166,20 @@ def generer(dossier: Path = DOSSIER_DATA, taux_occupation: float = 0.6, graine: 
     )
 
     resas = reservations(attributs, types)
+    occupees = occupation(traversees, attributs, types, resas, taux_occupation, rng)
+    # Tirées après l'occupation : ajouter les cabines par défaut n'a pas changé occupation.json.
+    attribuer_par_defaut(resas, attributs, types, occupees, rng)
     _ecrire(
         dossier / "fictif" / "reservations.json",
         [
             f"Une réservation par persona, toutes sur la traversée {TRAVERSEE_DEMO}.",
             "La catégorie de cabine est celle payée à la réservation : le passager ne choisit que parmi elle (briefing du mentor).",
+            "Cabines attribuées par défaut (cabines.parDefaut) : le site réel en attribue une que le passager peut changer "
+            f"(vidéo d'enregistrement). Sa règle n'est pas connue : tirées au hasard parmi les cabines compatibles et libres, graine {graine}.",
             "Identifiants lisibles pour la démo ; en production, l'accès passerait par la session du site de réservation.",
         ],
         resas,
     )
-
-    occupees = occupation(traversees, attributs, types, resas, taux_occupation, rng)
     _ecrire(
         dossier / "fictif" / "occupation.json",
         [
