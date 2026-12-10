@@ -2,10 +2,11 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EnTete } from '../../../composants/EnTete';
+import { ecrireDemoFac } from '../../../explorer/reglages';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { Icone } from '../../../composants/Icone';
 import { useDonnees } from '../../../donnees';
@@ -230,7 +231,16 @@ export default function Naviguer() {
                           router.push(
                             `/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}` as never,
                           )
-                      : undefined
+                      : () =>
+                          // La réalité augmentée a besoin des murs du lieu : seul le plan de la fac les a.
+                          Alert.alert(
+                            'Réalité augmentée',
+                            'Le guidage en réalité augmentée se fait pour l’instant dans le bâtiment de la fac, qui joue le navire. Passer en démonstration fac ?',
+                            [
+                              { text: 'Annuler', style: 'cancel' },
+                              { text: 'Passer en démo fac', onPress: () => ecrireDemoFac(true) },
+                            ],
+                          )
                   }
                 />
 
