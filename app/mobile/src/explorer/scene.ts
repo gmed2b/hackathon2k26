@@ -25,7 +25,7 @@ import type { NiveauExplo, SourceExplo } from './sources';
 
 /**
  * Scène de l'explorateur : three.js sur WebGPU natif (react-native-webgpu + WebGPURenderer).
- * Portage de l'accueil 3D web (front-3d/src/carte/accueil3d.ts) : un groupe par pont, ponts
+ * Portage de l'accueil 3D web (ancien front-3d, repris dans front/src/three/maquette/accueil3d.ts) : un groupe par pont, ponts
  * écartés et inclinés (vue éclatée) ou pont choisi vu de dessus (vue pont), mêmes couleurs.
  * La caméra est pilotée de l'extérieur par un EtatCamera (camera.ts) : gestes de carte.
  */

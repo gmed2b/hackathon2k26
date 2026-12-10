@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
 import glbUrl from '../../../data/navire/mega-serena-accueil.glb?url';
-import { Accueil3D } from '../../../front-3d/src/carte/accueil3d';
+import { Accueil3D } from './maquette/accueil3d';
 import { appliquerLivreeReelle } from './livreeReelle';
 import { cabinFromPinId, cabinPinId, cabinPins, cabinsToPin, placePins } from '../features/viewer/shipModelPins';
 import type { VisualsByDeck } from '../features/viewer/types';
 
 /**
- * Vue 3D du choix de cabine : la maquette du Mega Serena de Mehdi (`app/front-3d`, composant Accueil3D),
+ * Vue 3D du choix de cabine : la maquette du Mega Serena de Mehdi (`maquette/accueil3d.ts`, reprise de l'ancien front-3d),
  * ponts éclatés, lieux du navire épinglés, et les cabines utiles au choix (affichée, choisies, conseillées).
  * Le composant de Mehdi est utilisé tel quel ; ce fichier le relie au choix de cabine et lui donne,
  * une fois chargé, la livrée réelle du navire (`livreeReelle.ts`).

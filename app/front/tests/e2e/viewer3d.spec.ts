@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { deckTab, openBooking } from './helpers';
 
-// Choix de cabine : maquette 3D de l'appli 3D de Mehdi (Accueil3D, app/front-3d).
+// Choix de cabine : maquette 3D de l'appli 3D de Mehdi (Accueil3D, src/three/maquette).
 const model = (page: Page) => page.locator('.fp-ship-model');
 
 const canvas = (page: Page) => page.locator('.fp-3d canvas');

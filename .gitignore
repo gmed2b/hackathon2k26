@@ -10,10 +10,7 @@ app/docs/fournis/
 node_modules/
 .venv/
 
-# Fichiers générés (se reconstruisent : voir app/docs/prototype-reperage.md)
-app/front-3d/dist/
-app/front-3d/dist-embarque/
-app/mobile/src/web/module-web.ts
+# Fichiers générés (se reconstruisent)
 app/data/fac/qr/
 *.blend1
 # GLB de travail du modèle 3D (≈ 50 Mo) : se régénère depuis mega-serena.blend avec exporter_glb.py ;

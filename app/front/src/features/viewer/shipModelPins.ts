@@ -1,5 +1,5 @@
 /**
- * Épingles de la maquette 3D de Mehdi (`app/front-3d`, composant Accueil3D) pour le choix de cabine.
+ * Épingles de la maquette 3D de Mehdi (`src/three/maquette/accueil3d.ts`, reprise de l'ancien front-3d) pour le choix de cabine.
  *
  * - Lieux du navire : `LIEUX_MSE` (services et garages), repris tels quels de l'appli 3D.
  * - Cabines : positions relevées sur le plan général du navire (`app/design/modele-3d/donnees/cabines-ga.json`,
@@ -9,8 +9,8 @@
  * Aucun fichier de l'appli 3D n'est modifié : on importe ses données et son composant.
  */
 import cabinesGa from '../../../../design/modele-3d/donnees/cabines-ga.json';
-import { LIEUX_MSE } from '../../../../front-3d/src/plan/navire-mse';
-import type { LieuAccueil } from '../../../../front-3d/src/carte/accueil3d';
+import { LIEUX_MSE } from '../../three/maquette/navire-mse';
+import type { LieuAccueil } from '../../three/maquette/accueil3d';
 import type { VisualsByDeck } from './types';
 
 /** Cabine du relevé du plan général. `source` : `ocr` (numéro et position lus sur le plan), sinon position estimée. */

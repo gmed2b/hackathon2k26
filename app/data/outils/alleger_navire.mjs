@@ -1,7 +1,7 @@
 // Produit le GLB allégé du Mega Serena pour l'écran d'accueil du module web (vue éclatée).
 //
-// Lancer depuis la racine du dépôt (les dépendances viennent de app/front-3d/node_modules) :
-//   npm --prefix app/front-3d install       # une fois, pour @gltf-transform et meshoptimizer
+// Lancer depuis la racine du dépôt (les dépendances viennent de app/data/outils/node_modules) :
+//   npm --prefix app/data/outils install    # une fois, pour @gltf-transform et meshoptimizer
 //   node app/data/outils/alleger_navire.mjs [--plein]
 //
 // Entrée  : app/design/modele-3d/mega-serena.glb (modèle v2 : tous les ponts, cloisons, mobilier, garages)
@@ -12,7 +12,9 @@
 //      chaque couche à part dans Accueil3D :
 //        Pont_N_sol         dalle, sols des salles, zones et marquage des garages ;
 //        Pont_N_cloisons    cloisons et portes relevées sur le plan, encaissements des garages ;
-//        Pont_N_cabines     sol de chaque cabine numérotée ;
+//        Pont_N_cabines     un nœud par cabine, « Cabine_<numéro> », jamais fusionné : origine au centre du sol,
+//                           extras numero, pont, exterieure, proposee_checkin, vitrine, largeur_m, profondeur_m… ;
+//                           plus l'aménagement des quelques cabines « vitrines » (fusionné) ;
 //        Pont_N_mobilier    meubles (instances GPU), îlots dessinés, véhicules ;
 //        Pont_N_equipements escaliers, ascenseurs, comptoirs, canots, cheminée, mât… ;
 //        Pont_N_facade      façades, vitrages, garde-corps, tranche de coque du pont ;
@@ -33,7 +35,7 @@ import { fileURLToPath } from 'node:url'
 
 const ici = dirname(fileURLToPath(import.meta.url))
 const app = resolve(ici, '../..')
-const requiert = createRequire(resolve(app, 'front-3d/package.json'))
+const requiert = createRequire(resolve(app, 'data/outils/package.json'))
 const { NodeIO } = requiert('@gltf-transform/core')
 const { ALL_EXTENSIONS } = requiert('@gltf-transform/extensions')
 const { join, weld, prune, dedup, instance, simplifyPrimitive, compactPrimitive, createInstanceNodes, meshopt, getBounds } =
@@ -82,6 +84,15 @@ function role(noeud) {
   return 'sol'
 }
 
+// L'export Blender pose parfois un lot d'instances GPU sur le nœud du pont lui-même (canots du pont 11) :
+// le lot passe dans un nœud à part, rangé avec les équipements du pont.
+for (const pont of ponts) {
+  const lot = pont.getExtension('EXT_mesh_gpu_instancing')
+  if (!pont.getMesh() || !lot) continue
+  const n = doc.createNode(`${pont.getName()}_lot`).setMesh(pont.getMesh()).setExtension('EXT_mesh_gpu_instancing', lot)
+  pont.setMesh(null).setExtension('EXT_mesh_gpu_instancing', null)
+  pont.addChild(n)
+}
 for (const pont of ponts) {
   for (const enfant of [...pont.listChildren()]) {
     if (enfant.getName() === 'Carene_oeuvres_vives') { deplacer(enfant, coque); continue }
@@ -123,6 +134,43 @@ for (const m of maillagesCabines) {
   }
 }
 
+// Équipements et mobilier allégés : plus de petits détails dans les équipements (boutons, écrans, miroirs,
+// mains courantes des ascenseurs et escaliers…). Cheminée, mât, canots et véhicules gardent les leurs.
+const exclu = (n) => /^(Cheminee|Mat_|Canot|Vehicules_)/.test(n.getName())
+const meublesEtEquipements = new Map()   // maillage → rôle du groupe
+for (const p of ponts) {
+  for (const g of p.listChildren()) {
+    const r = g.getExtras()?.role
+    if (r !== 'equipements' && r !== 'mobilier') continue
+    const visiter = (n) => {
+      if (exclu(n)) return
+      if (n.getMesh()) meublesEtEquipements.set(n.getMesh(), r)
+      n.listChildren().forEach(visiter)
+    }
+    g.listChildren().forEach(visiter)
+  }
+}
+let detailsRetires = 0
+for (const [m, r] of meublesEtEquipements) {
+  if (r !== 'equipements') continue
+  const prims = m.listPrimitives()
+  const gardes = prims.filter((q) => !DETAILS.test(q.getMaterial()?.getName() ?? ''))
+  if (!gardes.length) continue
+  for (const q of prims) if (!gardes.includes(q)) { m.removePrimitive(q); detailsRetires++ }
+}
+const trianglesDe = (m) => m.listPrimitives().reduce((s, q) => s + (q.getIndices()?.getCount() ?? 0) / 3, 0)
+function sloppy(prim, ratio, erreur) {
+  const idx = prim.getIndices()
+  if (!idx) return
+  const src = new Uint32Array(idx.getArray())
+  const cible = Math.max(12, Math.floor((src.length * ratio) / 3) * 3)
+  if (cible >= src.length) return
+  const [dst] = MeshoptSimplifier.simplifySloppy(src, prim.getAttribute('POSITION').getArray(), 3, null, cible, erreur)
+  if (dst.length < 3) return
+  idx.setArray(idx.getArray() instanceof Uint16Array ? new Uint16Array(dst) : dst)
+  compactPrimitive(prim)
+}
+
 const usages = new Map()
 for (const n of racine.listNodes()) {
   const m = n.getMesh()
@@ -131,14 +179,18 @@ for (const n of racine.listNodes()) {
 let simplifies = 0
 if (!PLEIN) {
   for (const [m, nb] of usages) {
-    if (nb < 2) continue
-    // Objets très répétés (lits, voitures) : ~200 triangles chacun suffisent à l'échelle du navire entier.
-    const tris = m.listPrimitives().reduce((s, p) => s + (p.getIndices()?.getCount() ?? 0) / 3, 0)
-    const cible = nb >= 20 ? 200 : 600
+    // Objets très répétés (chaises, lits, voitures) : ~150 triangles chacun suffisent à l'échelle du navire ;
+    // objets uniques du mobilier et des équipements (banquettes, comptoirs, cages) : 1200 au plus.
+    if (nb < 2 && !meublesEtEquipements.has(m)) continue
+    const tris = trianglesDe(m)
+    const cible = nb >= 20 ? 150 : nb >= 2 ? 500 : 1200
     if (tris <= cible) continue
     for (const prim of m.listPrimitives()) {
       simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: cible / tris, error: nb >= 20 ? 0.06 : 0.03, lockBorder: false })
     }
+    // pièces détachées (pieds, coussins, marches) : la simplification classique bute dessus, on finit en « sloppy »
+    const reste = trianglesDe(m)
+    if (reste > cible * 2) for (const prim of m.listPrimitives()) sloppy(prim, cible / reste, 0.05)
     simplifies++
   }
 }
@@ -147,7 +199,40 @@ for (const prim of racine.listMeshes().flatMap((m) => m.listPrimitives())) {
 }
 
 // ---------------------------------------------------------------- 3. instances, fusion
-await doc.transform(prune({ keepLeaves: true, keepExtras: true }), dedup(), weld(), instance({ min: 2 }))
+await doc.transform(prune({ keepLeaves: true, keepExtras: true }), dedup(), weld())
+// Sols de cabine : deux cabines de même taille ont le même maillage après dedup(). On redonne à chacune son
+// propre objet Mesh (les données restent partagées) pour qu'instance() ne les regroupe pas : chaque cabine
+// doit rester un nœud cliquable.
+const estCabine = (n) => /^Cabine_\d+$/.test(n.getName())
+const dejaVus = new Set()
+for (const n of racine.listNodes()) {
+  if (!estCabine(n) || !n.getMesh()) continue
+  if (dejaVus.has(n.getMesh())) n.setMesh(n.getMesh().clone())
+  dejaVus.add(n.getMesh())
+}
+// instance() range ses lots à la racine de la scène : un maillage par parent d'abord (données partagées),
+// puis chaque lot revient sous son parent, sinon il ne suivrait pas son pont dans la vue éclatée.
+const parentDe = new Map()
+const parMaillage = new Map()
+for (const n of racine.listNodes()) {
+  const m = n.getMesh()
+  const par = n.listParents().find((q) => q.propertyType === 'Node')
+  if (!m || !par || n.getExtension('EXT_mesh_gpu_instancing')) continue
+  if (!parMaillage.has(m)) parMaillage.set(m, new Map())
+  const parents = parMaillage.get(m)
+  if (!parents.has(par)) parents.set(par, parents.size === 0 ? m : m.clone())
+  n.setMesh(parents.get(par))
+  parentDe.set(parents.get(par), par)
+}
+await doc.transform(instance({ min: 2 }))
+const identite = (mat) => mat.every((v, i) => Math.abs(v - (i % 5 === 0 ? 1 : 0)) < 1e-6)
+for (const n of scene.listChildren()) {
+  const par = n.getExtension('EXT_mesh_gpu_instancing') && parentDe.get(n.getMesh())
+  if (!par) continue
+  if (!identite(par.getWorldMatrix())) { console.warn(`lot laissé à la racine (parent déplacé) : ${par.getName()}`); continue }
+  scene.removeChild(n)
+  par.addChild(n)
+}
 // Cabines : variantes presque toutes uniques, les instancier coûterait des centaines d'appels de dessin.
 // On les met à plat sous leur parent pour que join() les fusionne par matériau.
 const produit = (a, b) => {
@@ -170,14 +255,15 @@ for (const g of groupesCabines) {
     lot.dispose()
   }
 }
-await doc.transform(join({ keepNamed: false, keepMeshes: false }), weld(), prune({ keepLeaves: true, keepExtras: true }))
+await doc.transform(join({ keepNamed: false, keepMeshes: false, filter: (n) => !estCabine(n) }), weld(),
+  prune({ keepLeaves: true, keepExtras: true }))
 
 const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 for (const pont of ponts) {
   for (const g of pont.listChildren()) {
     if (g.getName().endsWith('_reperes')) continue
     for (const n of g.listChildren()) {
-      if (!n.getMesh() || n.getExtension('EXT_mesh_gpu_instancing')) continue
+      if (!n.getMesh() || n.getExtension('EXT_mesh_gpu_instancing') || estCabine(n)) continue
       const mats = [...new Set(n.getMesh().listPrimitives().map((p) => p.getMaterial()?.getName() ?? 'sans'))]
       n.setName(`${g.getName()}_${slug(mats.join(' '))}`).setExtras({})
     }
@@ -212,6 +298,7 @@ for (const n of racine.listNodes()) {
   }
 }
 console.log(`Écrit : ${SORTIE}`)
+console.log(`  équipements : ${detailsRetires} primitives de détail retirées`)
 console.log(`  aménagement des cabines : ${maillagesCabines.size} variantes, ${Math.round(triCabAvant)} → ${Math.round(triCabApres)} triangles uniques`)
 console.log(`  ${(statSync(SORTIE).size / 1024 / 1024).toFixed(2)} Mo, ${racine.listNodes().length} nœuds, ${primitives} primitives (≈ appels de dessin), ` +
   `${Math.round(triangles)} triangles affichés dont ${Math.round(triInstances)} en instances, ${simplifies} maillages répétés simplifiés`)

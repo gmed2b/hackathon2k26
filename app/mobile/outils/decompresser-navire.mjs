@@ -1,6 +1,6 @@
 // Décompresse le GLB allégé du Mega Serena (EXT_meshopt_compression) pour l'app mobile :
 // Hermes n'a pas WebAssembly, le décodeur meshopt de three.js ne peut donc pas tourner dans l'app.
-// Les dépendances viennent de app/front-3d/node_modules (npm --prefix app/front-3d install).
+// Les dépendances viennent de app/data/outils/node_modules (npm --prefix app/data/outils install).
 //
 // Lancer depuis app/ :  node mobile/outils/decompresser-navire.mjs
 import { createRequire } from 'node:module'
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const ici = dirname(fileURLToPath(import.meta.url))
 const app = resolve(ici, '../..')
-const require = createRequire(resolve(app, 'front-3d/package.json'))
+const require = createRequire(resolve(app, 'data/outils/package.json'))
 const { NodeIO } = require('@gltf-transform/core')
 const { ALL_EXTENSIONS, EXTMeshoptCompression } = require('@gltf-transform/extensions')
 const { MeshoptDecoder } = require('meshoptimizer')

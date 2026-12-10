@@ -1,0 +1,12 @@
+{
+  "name": "outils-donnees",
+  "private": true,
+  "description": "Dépendances des scripts Node de app/data/outils et de app/mobile/outils (allègement et décompression des GLB). Installer une fois : npm --prefix app/data/outils install",
+  "type": "module",
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.1.1"
+  }
+}

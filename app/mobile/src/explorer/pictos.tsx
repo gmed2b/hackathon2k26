@@ -3,7 +3,7 @@ import { SvgXml } from 'react-native-svg';
 
 /**
  * Pictogrammes des lieux (SVG 24 × 24, trait en currentColor), repris de l'accueil 3D web
- * (front-3d/src/carte/pictos-lieux.ts), plus « voiture » et « sortie ».
+ * (front/src/three/maquette/pictos-lieux.ts), plus « voiture » et « sortie ».
  */
 const T = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const P = 'fill="currentColor" stroke="none"';
