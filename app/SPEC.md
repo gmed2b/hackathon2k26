@@ -5,25 +5,18 @@
 
 ## 1. Le défi
 
-> **Corsica Ferries, aider les passagers à choisir leur cabine et à se repérer à bord**
->
-> Concevoir et développer une application web qui permet au passager de :
-> - visualiser le navire pour choisir sa cabine lors de la réservation ;
-> - se repérer et se déplacer facilement à bord.
->
-> Les plans du navire vous seront donnés. L'application web devra pouvoir s'intégrer aux outils existants de l'entreprise.
-> Le choix de la représentation vous appartient (plan 2D interactif ou modèle 3D).
+Texte officiel complet : [docs/defi.md](docs/defi.md). L'essentiel :
 
-Ce que ça impose :
-- **Une application web**, pas une app native. Elle doit pouvoir s'intégrer à leur site de réservation et à leur app mobile (affichage dans une vue web), donc un module autonome qu'on peut brancher sur leurs données.
-- **Deux volets notés** : le choix de la cabine pendant la réservation, et l'orientation à bord.
-- **Les plans sont fournis** : on part de ces plans, pas des photos trouvées en ligne. À savoir au plus vite : quel navire, quel format (image, PDF, DWG).
-- **2D ou 3D au choix** : c'est à nous de justifier ce choix (lisibilité, performance sur téléphone, coût pour toute la flotte).
-
-Infos reçues le 10/12/2026 :
-- **Règlement** : aucune contrainte (IA et code préparé à l'avance autorisés).
-- **Jury** : pas encore connu.
-- **Le mentor fournit les plans du navire et la stack technique.** On attend ces deux éléments avant de choisir la stack et d'écrire le contrat d'API.
+- **Mission** : une application web pour (1) visualiser le navire et choisir sa cabine au check-in en connaissance de cause, (2) se repérer et se déplacer à bord. Fullstack : des plans CSV à une base de données, une API REST, puis le front.
+- **Fourni** : les plans de chaque pont en CSV, une vidéo du choix de cabine actuel au check-in, des coaches (informatique et exploitation des navires).
+- **Contraintes** :
+  - le moteur de réservation est en **GWT** (Java compilé en JavaScript, serveur Java), le reste du site en HTML généré côté serveur : on s'y intègre **sans reconstruire le moteur** ;
+  - disponibilités et réservations restent dans leurs systèmes : on fait une **API mock** qui donne les cabines disponibles et le nombre de cabines à choisir, et qui reçoit les numéros choisis ;
+  - à bord, l'app s'affiche dans l'**application mobile existante via une webview**.
+- **Représentation 2D ou 3D** au choix, à justifier. **Le rendu graphique du navire n'est pas évalué en soi.**
+- **Livrables** : synthèse de la réflexion, prototype fullstack (même partiel), démo du parcours du choix de cabine à l'orientation à bord, présentation de l'architecture et de l'intégration.
+- **Barème, par ordre d'importance** : 1 réflexion et scénarios d'usage, 2 expérience utilisateur, 3 intégration dans l'écosystème (avec descriptif détaillé), 4 structuration et clarté du code, 5 nouvelles fonctionnalités, 6 avancement du prototype, 7 mobilité (responsive, hors connexion), 8 sécurité, 9 open data, 10 réponse complète au cahier des charges.
+- **Règlement** : IA autorisée, mais chaque choix doit pouvoir être expliqué et défendu à l'oral. Jury pas encore connu. Le mentor fournit les plans.
 
 ## 2. Le problème
 
