@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { addFromList, advisorRegion, goToRecap, openBooking, BOOKING_TITLE } from './helpers';
+import { addFromList, advisorRegion, goToRecap, openBooking, openHelp, BOOKING_TITLE } from './helpers';
 
 test.describe('Intégration et hors connexion', () => {
   test('mode intégré : ni en-tête ni pied de page du module', async ({ page }) => {
@@ -32,7 +32,9 @@ test.describe('Intégration et hors connexion', () => {
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
     // Le conseiller et le plan marchent sans connexion.
+    await openHelp(page);
     await expect(advisorRegion(page)).toBeVisible();
+    await page.keyboard.press('Escape');
     await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
     await expect(page.locator('.fp-topbar').getByText('Hors connexion')).toBeVisible();
     await addFromList(page, '7140');

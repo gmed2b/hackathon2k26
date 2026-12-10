@@ -3,6 +3,7 @@ import { Accessibility, BedDouble, KeyRound, MapPin, PawPrint, Rotate3d, Users }
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import { useBooking } from '../../stores/bookingStore';
+import { ChooseCabinButton } from './ChooseCabinButton';
 import { describePlace } from '../navigation/positioning';
 import { typeLabel } from './filters';
 import type { Recommendation } from './recommendation';
@@ -26,7 +27,7 @@ function Spec({ on, icon, children }: { on: boolean; icon: React.ReactNode; chil
 }
 
 export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, onShowOnPlan, compact }: Props) {
-  const { selected, toggle, data, submit } = useBooking();
+  const { selected } = useBooking();
   const [touring, setTouring] = useState(false);
 
   if (!numero) {
@@ -50,8 +51,6 @@ export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, on
   }
 
   const isSelected = selected.includes(cabin.numero);
-  const max = data?.nbCabinesAChoisir ?? 0;
-  const full = !isSelected && selected.length >= max;
   const showcase = showcaseFor(cabin.type);
 
   return <section className="fp-panel fp-details" aria-live="polite" aria-label={`Cabine ${cabin.numero}`}>
@@ -82,10 +81,7 @@ export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, on
     </details>}
     </div>
     <div className="fp-details__actions fp-stack">
-      <button type="button" className={`fp-btn fp-btn--lg fp-btn--block ${isSelected ? 'fp-btn--outline' : 'fp-btn--primary'}`}
-        onClick={() => toggle(cabin.numero)} disabled={submit.status === 'sending'} aria-pressed={isSelected}>
-        {isSelected ? 'Retirer de ma sélection' : full ? `Limite atteinte (${max})` : 'Choisir cette cabine'}
-      </button>
+      <ChooseCabinButton numero={cabin.numero} large />
       {plan && onShowOnPlan && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={() => onShowOnPlan(cabin)}>
         <MapPin className="fp-icon" aria-hidden /> Centrer sur le plan
       </button>}

@@ -41,6 +41,8 @@ interface Props {
    * (maquette du navire de l'appli 3D de Mehdi, lieux et cabines épinglés).
    */
   scene3d?: 'plans' | 'maquette';
+  /** Cadrage du plan 2D à l'ouverture d'un pont (voir DeckPlan2D). */
+  initialView?: 'reading' | 'overview';
 }
 
 const CAMERAS: { id: CameraView; label: string }[] = [
@@ -50,7 +52,7 @@ const LAYOUTS: { id: DeckLayout; label: string }[] = [
   { id: 'stack', label: 'Empilés' }, { id: 'explode', label: 'Éclatés' }, { id: 'isolate', label: 'Pont seul' },
 ];
 
-export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom, scene3d = 'plans' }: Props) {
+export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom, scene3d = 'plans', initialView }: Props) {
   const v = useViewer();
   // Maquette 3D : ponts écartés ou navire assemblé, et retour à la vue d'ensemble.
   const [exploded, setExploded] = useState(true);
@@ -149,7 +151,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
           </p>
         </Suspense>
         : <DeckPlan2D ship={ship} deck={v.deck} visuals={visuals.get(v.deck)} focused={focused} markers={markers}
-          interactiveAll={interactiveAll} onCabin={onCabin} describe={describe} wheelZoom={wheelZoom} />}
+          interactiveAll={interactiveAll} onCabin={onCabin} describe={describe} wheelZoom={wheelZoom} initialView={initialView} />}
       {overlay && <div className="fp-stage__overlay">{overlay}</div>}
     </div>
     {below}

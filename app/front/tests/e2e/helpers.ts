@@ -6,16 +6,24 @@ export const deckTab = (page: Page, n: number) =>
 export const planCabins = (page: Page) => page.locator('.fp-plan g.fp-cabin');
 export const planCabin = (page: Page, numero: string) => page.locator(`.fp-plan g.fp-cabin[data-numero="${numero}"]`);
 
-export const BOOKING_TITLE = /^(Choisissons vo(tre cabine|s cabines)|Choisir mon emplacement cabine)$/;
+export const BOOKING_TITLE = /^(Choisissez vo(tre cabine|s cabines)|Choisir mon emplacement cabine)$/;
 
 export const advisorRegion = (page: Page | FrameLocator) => page.getByRole('region', { name: 'Votre conseiller cabine' });
 
-/** Ouvre le choix de cabine : le plan et le conseiller sont côte à côte dès l'arrivée. */
+/**
+ * Ouvre le choix de cabine. Page autonome : étape 1 « Choisissez votre cabine », le plan en grand,
+ * le conseiller dans le panneau « Besoin d'aide ? » (voir openHelp). Intégré : plan et conseiller côte à côte.
+ */
 export async function openBooking(page: Page, query = '') {
   await page.goto(`/module/booking${query}`);
   await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
-  await expect(advisorRegion(page)).toBeVisible();
   await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
+}
+
+/** Page autonome : « Besoin d'aide ? » (barre du haut) fait monter le conseiller. */
+export async function openHelp(page: Page) {
+  await page.getByRole('button', { name: 'Besoin d’aide ?' }).click();
+  await expect(advisorRegion(page)).toBeVisible();
 }
 
 /** Déplie « Rechercher un numéro, filtrer ou voir la liste des cabines » (si besoin). */

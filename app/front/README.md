@@ -6,8 +6,8 @@ Reprise du parcours d'enregistrement en ligne de corsica-ferries.fr, à l'étape
 
 1. **Le mail** (`npm run email -- FAMILLE-001`) : « Votre traversée approche · Choisissez votre cabine », récapitulatif tiré du back, bouton **Choisir ma cabine**.
 2. **La réservation déjà chargée** (`/module/booking?reservationId=FAMILLE-001`) : bandeau en carte d'embarquement (horaires, ports, passagers, catégorie payée).
-3. **Le choix** : plan 2D officiel (SVG du mentor) ou maquette 3D du Mega Serena (livrée réelle), et à côté le **conseiller** qui pose une question à la fois et fait suivre le plan. Seules les cabines proposées par le back pour cette réservation sont sélectionnables.
-4. **La validation** : relecture en clair, `POST /reservation/{id}/cabines`, confirmation affichée comme une simulation.
+3. **Étape 1, Votre cabine** : plan 2D officiel (SVG du mentor) ou maquette 3D du Mega Serena (livrée réelle), ouvert sur la cabine attribuée ; le **conseiller** (« Besoin d'aide ? ») pose une question à la fois et fait suivre le plan. Seules les cabines proposées par le back pour cette réservation sont sélectionnables.
+4. **Étape 2, Récapitulatif**, puis **étape 3, Confirmation** : `POST /reservation/{id}/cabines`, confirmation affichée comme une simulation.
 
 ## Lancer
 

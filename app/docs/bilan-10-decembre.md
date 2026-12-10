@@ -26,8 +26,8 @@
 | back | `uv run pytest` | 196 tests réussis |
 | back | API lancée, `GET /reservation/FAMILLE-001/cabines` et `/paquet` | 200 (49 cabines proposées, 8466 attribuée par défaut, paquet de 700 Ko) |
 | front | `npm run build` | réussi |
-| front | `npm test` (Vitest) | 95 tests réussis |
-| front | `npm run test:e2e` (Playwright, build de production) | 22 tests réussis |
+| front | `npm test` (Vitest) | 96 tests réussis (après la fusion de Mélissa, 22 h 30) |
+| front | `npm run test:e2e` (Playwright, build de production) | 23 tests réussis |
 | mobile | `npx tsc --noEmit` | aucune erreur |
 | mobile | tests de navigation, lint, build iOS | **non relancés ce soir** |
 
@@ -46,7 +46,8 @@
 
 - **Le mail** « Votre traversée approche · Choisissez votre cabine » (`npm run email`), tiré du back, plusieurs destinataires, lien direct vers le choix.
 - **La réservation déjà chargée** : bandeau en carte d'embarquement, rien à ressaisir.
-- **Un seul écran** : plan 2D officiel (SVG non modifiés) à gauche, **conseiller** à droite qui pose une question à la fois (type de cabine d'abord, animal, PMR, mal de mer, cabines côte à côte), comprend des phrases libres par mots-clés, et fait suivre le plan à chaque réponse (pont, centrage, fiche ★).
+- **Parcours en étapes comme sur corsica-ferries.fr** (page autonome, Mélissa, 22 h 31) : 1 Votre cabine → 2 Récapitulatif → 3 Confirmation « Bon voyage ! ». Le plan s'ouvre sur le navire entier et sur la cabine déjà attribuée, zoome en douceur sur la cabine cliquée, et propose « Choisir celle-ci à la place de … ». En mode intégré, un seul écran.
+- **Conseiller** dans un panneau « Besoin d'aide ? » : une question à la fois (type de cabine d'abord, animal, PMR, mal de mer, cabines côte à côte), phrases libres comprises par mots-clés, le plan suit chaque réponse (pont, centrage, fiche ★).
 - **Maquette 3D** du Mega Serena (modèle de Mehdi, livrée réelle de Momo), ponts écartés ou assemblés, lieux et cabines proposées épinglés. Repli 2D sans WebGL.
 - Fiche de cabine avec photos d'illustration et visite panoramique, recherche, filtres, sélection limitée au nombre de cabines, validation relue en clair, erreurs du contrat (400, 404, 409, réseau).
 - **Intégration** : mode `embedded=true` sans en-tête, CSS isolé, `postMessage` à origine contrôlée, page hôte GWT simulée.

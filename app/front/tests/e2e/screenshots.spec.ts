@@ -28,6 +28,9 @@ async function planReady(page: Page) {
 
 async function advisorReady(page: Page) {
   await planReady(page);
+  // Page autonome : le conseiller monte avec « Besoin d'aide ? ».
+  const help = page.getByRole('button', { name: 'Besoin d’aide ?' });
+  if (await help.count()) await help.click();
   await expect(page.getByRole('region', { name: 'Votre conseiller cabine' }).getByRole('button', { name: /^Avec hublot/ })).toBeVisible();
 }
 

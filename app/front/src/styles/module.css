@@ -290,6 +290,9 @@
 .fp-plan .fp-mark circle { stroke: var(--fp-white); stroke-width: 1.5; }
 .fp-plan .fp-mark text { font: 800 9px var(--fp-font); fill: var(--fp-white); text-anchor: middle; dominant-baseline: central; }
 .fp-plan .fp-marker-pin { animation: fp-pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+/* Cabine choisie : un anneau s'en échappe, pour la retrouver d'un coup d'œil même plan dézoomé. */
+.fp-plan .fp-sel-halo { fill: none; stroke: var(--fp-navy); stroke-width: 2.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: fp-sel-halo 2s ease-out infinite; }
+@keyframes fp-sel-halo { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
 @keyframes fp-pulse { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
 
 /* Scène 3D */
@@ -311,6 +314,7 @@
   padding: 2px 6px; border-radius: var(--fp-radius-pill); white-space: nowrap; pointer-events: none;
 }
 .fp-stage__tools--bottom { top: auto; bottom: 44px; display: flex; }
+.fp-stage__tool-label { display: none; }
 .fp-viewer__bar--3d { justify-content: flex-start; padding: var(--fp-space-2); background: var(--fp-bg-soft); border-radius: var(--fp-radius-sm); }
 .fp-segmented--sm button { min-height: 34px; min-width: 0; padding: 0 var(--fp-space-2); }
 .fp-check--inline { min-height: 36px; font-size: var(--fp-fs-xs); }

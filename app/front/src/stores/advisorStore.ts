@@ -10,8 +10,9 @@ export interface ChatEntry {
 }
 
 /**
- * Écrans du choix de cabine : « choix » (le plan et le conseiller côte à côte, le plan suit les
- * conseils à chaque réponse) puis « recap » (vérification et validation).
+ * Écrans du choix de cabine : « choix » (le plan ; le conseiller, à côté ou dans le panneau
+ * « Besoin d'aide », fait suivre ses conseils au plan à chaque réponse) puis « recap »
+ * (récapitulatif, vérification et validation).
  */
 export type BookingScreen = 'choix' | 'recap';
 export type AdvisorPhase = 'asking' | 'done';
@@ -27,6 +28,8 @@ interface AdvisorState {
   preview: number;
   /** Dernière proposition annoncée dans la conversation (numéros joints par « + »). */
   announced: string;
+  /** Panneau « Besoin d'aide » (le conseiller) ouvert, en page autonome. */
+  helpOpen: boolean;
   bind: (reservationId: string) => void;
   answer: (id: QuestionId, values: string[], entries: Omit<ChatEntry, 'id'>[]) => void;
   /** Applique plusieurs réponses d'un coup (phrase libre comprise par l'agent). */
@@ -39,6 +42,7 @@ interface AdvisorState {
   restart: () => void;
   go: (screen: BookingScreen) => void;
   setPreview: (index: number) => void;
+  setHelp: (open: boolean) => void;
 }
 
 let seq = 0;
@@ -49,6 +53,7 @@ const fresh = { phase: 'asking' as const, screen: 'choix' as BookingScreen, answ
 export const useAdvisor = create<AdvisorState>((set, get) => ({
   reservationId: null,
   ...fresh,
+  helpOpen: false,
   bind: reservationId => {
     if (get().reservationId !== reservationId) set({ reservationId, ...fresh });
   },
@@ -61,4 +66,5 @@ export const useAdvisor = create<AdvisorState>((set, get) => ({
   restart: () => set({ ...fresh, screen: get().screen }),
   go: screen => set({ screen }),
   setPreview: preview => set({ preview }),
+  setHelp: helpOpen => set({ helpOpen }),
 }));

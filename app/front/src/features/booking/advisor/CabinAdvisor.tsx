@@ -35,6 +35,8 @@ interface Props {
   focused: string | null;
   onShow: (numero: string) => void;
   onChoose: (combo: Combo) => void;
+  /** Dans le panneau « Besoin d'aide ? » : bouton pour le refermer. */
+  onClose?: () => void;
 }
 
 const numbers = (combo: Combo) => combo.cabins.map(c => c.numero).join(' et ');
@@ -44,7 +46,7 @@ const numbers = (combo: Combo) => combo.cabins.map(c => c.numero).join(' et ');
  * libre). Dès la première réponse, il annonce la cabine qu'il conseille et le plan s'y déplace ;
  * chaque réponse suivante affine le conseil.
  */
-export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose }: Props) {
+export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose, onClose }: Props) {
   const { answers, log, answer, merge, say, finish, restart, announce, announced } = useAdvisor();
   const questions = useMemo(() => buildQuestions(ctx), [ctx]);
   const pending = questions.filter(q => !answers[q.id]);
@@ -124,6 +126,9 @@ export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose }: Props) 
       {current && <span className="fp-advisor__step">Question {step} sur {questions.length}</span>}
       {log.length > 0 && <button type="button" className="fp-advisor__restart" onClick={restart} aria-label="Recommencer les questions" title="Recommencer">
         <RotateCcw className="fp-icon" aria-hidden />
+      </button>}
+      {onClose && <button type="button" className="fp-advisor__restart fp-advisor__close" onClick={onClose} aria-label="Fermer l’aide" title="Fermer">
+        <X className="fp-icon" aria-hidden />
       </button>}
     </header>
     <div className="fp-advisor__progress" aria-hidden><span style={{ width: `${((step - 1) / questions.length) * 100}%` }} /></div>

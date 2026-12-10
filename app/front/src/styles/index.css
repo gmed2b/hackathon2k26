@@ -18,5 +18,5 @@
 @import './module.css' layer(components);
 @import './web.css' layer(components);
 @import './checkin.css' layer(components);
-/* Page autonome seulement : habillage moderne (voir l'en-tête du fichier). */
-@import './modern.css' layer(components);
+/* Page autonome seulement : parcours en étapes à l'allure de corsica-ferries.fr (voir l'en-tête du fichier). */
+@import './parcours.css' layer(components);
