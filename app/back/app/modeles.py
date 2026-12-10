@@ -140,22 +140,6 @@ class Garage(SQLModel, table=True):
     champs_fictifs: list = _liste()
 
 
-class QrCode(SQLModel, table=True):
-    """Un point repéré à bord (7A, 8B…), très probablement un QR code : point de départ d'un itinéraire."""
-
-    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
-    id: str = Field(primary_key=True)
-    pont: int = Field(index=True)
-    x: float
-    y: float
-    emplacement: str
-    source: str = "a_verifier"
-    sources: list = _liste()
-    a_verifier: list = _liste()
-    champs_fictifs: list = _liste()
-    details: dict = _objet()
-
-
 class Liaison(SQLModel, table=True):
     """Un escalier ou un ascenseur, avec les ponts qu'il dessert."""
 

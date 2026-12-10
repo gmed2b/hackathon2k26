@@ -97,8 +97,9 @@ def test_pont_11_recale(client):
 def test_altitude_des_ponts(client):
     ponts = {p["numero"]: p for p in client.get("/navires/MSE/ponts").json()}
     assert ponts[7]["altitudeM"] == 19.8 and ponts[11]["altitudeM"] == 30.5
-    altitudes = [ponts[n]["altitudeM"] for n in sorted(ponts)]
-    assert altitudes == sorted(altitudes)
+    connues = [ponts[n]["altitudeM"] for n in sorted(ponts) if ponts[n]["altitudeM"] is not None]
+    assert connues == sorted(connues) and len(connues) == 7  # ponts 6 à 12, écrits sur le plan du chantier
+    assert all(ponts[n]["altitudeM"] is None for n in range(1, 6))  # pas d'estimation
 
 
 def test_liaisons(client):
@@ -170,30 +171,3 @@ def test_lieux_refuses(client, depart, arrivee, code, statut):
     assert reponse.status_code == statut
     assert reponse.json()["erreur"]["code"] == code
 
-
-# --- Depuis un point repéré (QR code) ---
-
-QR = lire_donnees(DOSSIER_DATA / "reel" / "qr-codes.json")
-
-
-def test_points_reperes(client):
-    points = client.get("/navires/MSE/qr-codes").json()
-    assert len(points) == len(QR) == 34
-    assert {p["pont"] for p in points} == {7, 8, 9, 10, 11}
-    assert all(p["source"] == "a_verifier" and "nature" in p["aVerifier"] for p in points)
-    assert [p["id"] for p in client.get("/navires/MSE/qr-codes", params={"pont": 9}).json()] == ["9A", "9B", "9C", "9D", "9E", "9F"]
-
-
-@pytest.mark.parametrize("pmr", [False, True])
-@pytest.mark.parametrize("point", QR, ids=[q["id"] for q in QR])
-def test_depuis_chaque_point(client, point, pmr):
-    reponse = itineraire(client, f"qr:{point['id']}", "garage:5C-5D", pmr)
-    assert reponse.status_code == 200, reponse.json()
-    resultat = reponse.json()
-    assert resultat["etapes"][0]["texte"].startswith(f"Depuis le point {point['id']}")
-    assert f"qr:{point['id']}" in resultat["aVerifier"]
-
-
-def test_du_point_scanne_a_la_cabine(client):
-    etapes = itineraire(client, "qr:7B", "cabine:7233").json()["etapes"]
-    assert len(etapes) == 1 and etapes[0]["pont"] == 7  # même pont : on marche

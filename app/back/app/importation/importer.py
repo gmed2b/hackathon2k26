@@ -14,7 +14,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 from app.config import DOSSIER_DATA
 from app.importation.svg import PlanPont, lire_plan, verifier_plan
-from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, QrCode, Reservation, Traversee
+from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, Reservation, Traversee
 from app.sources import (
     DOMAINES,
     charger_domaine,
@@ -36,7 +36,6 @@ class Rapport:
     cabines_par_pont: dict[int, int] = field(default_factory=dict)
     lieux: int = 0
     garages: int = 0
-    qr_codes: int = 0
     traversees_du_navire: int = 0
     reservations: int = 0
     cabines_prises: int = 0
@@ -137,13 +136,12 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     lieux = charger_domaine("lieux", actifs, dossier)
     garages = charger_domaine("garages", actifs, dossier)
     liaisons = charger_domaine("liaisons", actifs, dossier)
-    qr_codes = charger_domaine("qr-codes", actifs, dossier)
     traversees = charger_domaine("traversees", actifs, dossier)
     reservations = charger_domaine("reservations", actifs, dossier)
     occupation = charger_domaine("occupation", actifs, dossier)
 
     domaines = {
-        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages, "liaisons": liaisons, "qr-codes": qr_codes,
+        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages, "liaisons": liaisons,
         "traversees": traversees, "reservations": reservations, "occupation": occupation,
     }
     for nom, elements in domaines.items():
@@ -255,21 +253,6 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                 )
             )
 
-        for q in qr_codes:
-            x, y = _position(q)
-            session.add(
-                QrCode(
-                    navire_code=code,
-                    id=q["id"],
-                    pont=q["pont"],
-                    x=x,
-                    y=y,
-                    emplacement=q["emplacement"],
-                    details={k: v for k, v in q.items() if k == "remarque"},
-                    **_etiquettes(q),
-                )
-            )
-
         colonnes_liaison = {"id", "type", "nom", "couleur", "zone", "position", "ponts"}
         for l in liaisons:
             x, y = _position(l)
@@ -330,7 +313,6 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     rapport.cabines_par_pont = dict(sorted(Counter(c["pont"] for c in cabines).items()))
     rapport.lieux = len(lieux)
     rapport.garages = len(garages)
-    rapport.qr_codes = len(qr_codes)
     rapport.traversees_du_navire = len(traversees_du_navire)
     rapport.reservations = len(reservations)
     return rapport

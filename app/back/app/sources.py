@@ -51,7 +51,7 @@ DOMAINES: dict[str, Domaine] = {
         Domaine("lieux", "Lieux à bord et fiches identité", "reel/lieux.json", "fictif/lieux.json"),
         Domaine("garages", "Zones de garage", "reel/garages.json", "fictif/garages.json"),
         Domaine("liaisons", "Escaliers, ascenseurs et parcours", "reel/liaisons.json", "fictif/liaisons.json"),
-        Domaine("qr-codes", "Points repérés à bord, probablement les QR codes", "reel/qr-codes.json", "fictif/qr-codes.json"),
+        Domaine("qr-codes", "QR codes à bord", None, "fictif/qr-codes.json"),
         Domaine("traversees", "Traversées : vrais départs, navire affecté", "reel/traversees.json", "fictif/traversees.json"),
         Domaine("reservations", "Réservations à enregistrer (API simulée)", None, "fictif/reservations.json"),
         Domaine("occupation", "Cabines déjà prises par d'autres passagers", None, "fictif/occupation.json", cle="traversee"),

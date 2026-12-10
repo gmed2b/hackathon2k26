@@ -44,13 +44,13 @@
       "position": { "x": 167, "y": 1334 }, "ponts": [3, 5, 6, 7, 8],
       "source": "reel", "sources": ["app-plan-navire", "plan-ga-chantier"],
       "aVerifier": ["position", "ponts"],
-      "remarque": "Marqué « FIRE LIFT » (ascenseur de secours) sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
+      "remarque": "Gaine d'ascenseur au même endroit sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
     },
     {
       "id": "parcours-jaune", "type": "parcours", "nom": "le parcours jaune", "couleur": "jaune",
       "de": { "pont": 3, "lieu": "sortie-pont-3" }, "vers": { "pont": 8, "lieu": "top-position" },
       "source": "a_verifier", "sources": ["panneau-pont-10"],
-      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Peut-être le parcours des passagers à pied : à confirmer. Pas utilisé pour les itinéraires."
+      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Sens inconnu. Pas utilisé pour les itinéraires."
     }
   ]
 }

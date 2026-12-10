@@ -22,7 +22,7 @@ import networkx as nx
 from sqlmodel import Session, select
 
 from app.erreurs import ErreurApi
-from app.modeles import Cabine, Garage, Liaison, Lieu, QrCode
+from app.modeles import Cabine, Garage, Liaison, Lieu
 
 UNITES_PAR_METRE = 10.4  # la coque fait environ 321 unités de large sur les plans, pour 30,80 m
 CASE = 5.0  # côté d'une case de la grille de marche, en unités
@@ -107,7 +107,6 @@ def construire_reseau(s: Session, code: str) -> Reseau:
     }
     garages = list(s.exec(select(Garage).where(Garage.navire_code == code)))
     lieux = list(s.exec(select(Lieu).where(Lieu.navire_code == code)))
-    qr_codes = list(s.exec(select(QrCode).where(QrCode.navire_code == code)))
 
     par_pont: dict[int, list[Cabine]] = defaultdict(list)
     for c in cabines:
@@ -170,15 +169,6 @@ def construire_reseau(s: Session, code: str) -> Reseau:
         else:
             lieux_hors_grille[l.pont].append(noeud)
 
-    # Points repérés (QR codes) : reliés comme les lieux.
-    for q in qr_codes:
-        noeud = ("qr", q.id)
-        graphe.add_node(noeud, pont=q.pont, pos=(q.x, q.y), zone=None, position_a_verifier=True)
-        if q.pont in grilles:
-            relier_a_la_grille(noeud, q.pont, (q.x, q.y))
-        else:
-            lieux_hors_grille[q.pont].append(noeud)
-
     def ligne_droite(a: tuple, b: tuple) -> None:
         poids = _distance(graphe.nodes[a]["pos"], graphe.nodes[b]["pos"]) * DETOUR
         graphe.add_edge(a, b, weight=poids, type="marche")
@@ -214,7 +204,7 @@ def construire_reseau(s: Session, code: str) -> Reseau:
 
 # --- Calcul et description d'un itinéraire ---
 
-TYPES_DE_POINT = {"cabine": "la cabine", "garage": "le garage", "lieu": "le lieu", "qr": "le point"}
+TYPES_DE_POINT = {"cabine": "la cabine", "garage": "le garage", "lieu": "le lieu"}
 
 
 def lire_point(texte: str, arrivee: bool = False) -> tuple[str, str]:
@@ -225,7 +215,7 @@ def lire_point(texte: str, arrivee: bool = False) -> tuple[str, str]:
     type_, _, identifiant = texte.partition(":")
     permis = [*TYPES_DE_POINT, "type"] if arrivee else list(TYPES_DE_POINT)
     if type_ not in permis or not identifiant:
-        attendu = "cabine:NUMERO, garage:ZONE, lieu:ID, qr:ID" + (" ou type:TYPE" if arrivee else "")
+        attendu = "cabine:NUMERO, garage:ZONE, lieu:ID" + (" ou type:TYPE" if arrivee else "")
         raise ErreurApi(400, "POINT_INVALIDE", f"Point « {texte} » invalide : attendu {attendu}.", {"point": texte})
     return (type_, identifiant)
 
@@ -363,7 +353,7 @@ def calculer(reseau: Reseau, depart: tuple[str, str], arrivee: tuple[str, str], 
     cout_total = nx.path_weight(graphe, chemin, weight="weight")
     a_verifier = sorted(
         {t["liaison"] for t in troncons if t["type"] != "marche"}
-        | {":".join(p) for p in (depart, arrivee) if p[0] in ("garage", "qr") or (p[0] == "lieu" and graphe.nodes[p]["position_a_verifier"])}
+        | {":".join(p) for p in (depart, arrivee) if p[0] == "garage" or (p[0] == "lieu" and graphe.nodes[p]["position_a_verifier"])}
     )
     return {
         "depart": ":".join(depart),
