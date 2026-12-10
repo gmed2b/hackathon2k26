@@ -2,3 +2,22 @@
 .claude/settings.local.json
 # Audio de la vidéo source, retéléchargeable avec yt-dlp
 sources/video/video.wav
+
+# Fichiers remis par Corsica Ferries : à ne pas publier tant que le dépôt est public
+app/docs/fournis/
+
+# Dépendances et environnements
+node_modules/
+.venv/
+
+# Fichiers générés (se reconstruisent : voir app/docs/prototype-reperage.md)
+app/front/dist/
+app/front/dist-embarque/
+app/mobile/src/web/module-web.ts
+app/data/fac/qr/
+*.blend1
+
+# Maquettes FigCraft : elles embarquent des images de app/docs/fournis/ et des photos Corsica Ferries.
+# Se régénèrent avec : python3 app/design/maquettes/generer_maquettes.py
+app/design/maquettes/corsica-ferries.figcraft
+app/design/maquettes/rendus/

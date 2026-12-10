@@ -1,0 +1,28 @@
+{
+  "name": "corsica-ferries-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Module web Corsica Ferries : carte 3D, itinéraire et repérage à bord. Affiché dans la WebView de l'app mobile.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "embarquer": "tsc --noEmit && vite build --mode embarque && node outils/embarquer.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

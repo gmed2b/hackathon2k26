@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Corsica Ferries",
+    "slug": "corsica-ferries",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F6FB",
+    "ios": {
+      "bundleIdentifier": "com.hackathon2k26.corsicaferries",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "La caméra lit les QR codes des panneaux et mesure vos déplacements pour vous situer sur le plan.",
+        "NSMotionUsageDescription": "Les capteurs de mouvement comptent vos pas et détectent les changements d'étage pour vous guider.",
+        "NSBluetoothAlwaysUsageDescription": "Le Bluetooth estime l'affluence de façon anonyme pour vous proposer un chemin moins chargé.",
+        "NSLocationWhenInUseUsageDescription": "La localisation sert uniquement à lire les balises Bluetooth installées à bord.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.hackathon2k26.corsicaferries",
+      "adaptiveIcon": {
+        "backgroundColor": "#252B6A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-dev-client"]
+  }
+}

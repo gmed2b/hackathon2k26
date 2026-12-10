@@ -1,0 +1,1710 @@
+{
+ "format": "cf-plan/1",
+ "id": "fac-demo",
+ "nom": "Bâtiment de la fac (démonstration du repérage)",
+ "type": "batiment",
+ "unite": "m",
+ "repere": "x vers l'est, y vers le sud, origine au coin nord-ouest ; altitude en mètres au-dessus du RDC",
+ "precision": "relevé approximatif sur photos des plans d'évacuation ; échelle estimée 0.025 m/px ; hauteur d'étage estimée 3.6 m ; à recaler sur place",
+ "niveaux": [
+  {
+   "id": "RDC",
+   "nom": "Rez-de-chaussée",
+   "ordre": 0,
+   "altitude": 0.0
+  },
+  {
+   "id": "R1",
+   "nom": "1er étage",
+   "ordre": 1,
+   "altitude": 3.6
+  },
+  {
+   "id": "R2",
+   "nom": "2e étage",
+   "ordre": 2,
+   "altitude": 7.2
+  }
+ ],
+ "espaces": [
+  {
+   "id": "rdc-salle-1",
+   "niveau": "RDC",
+   "type": "salle",
+   "nom": "Salle de cours RDC",
+   "polygone": [
+    [
+     0.62,
+     0.75
+    ],
+    [
+     22.5,
+     0.75
+    ],
+    [
+     22.5,
+     9.88
+    ],
+    [
+     0.62,
+     9.88
+    ]
+   ]
+  },
+  {
+   "id": "rdc-hall",
+   "niveau": "RDC",
+   "type": "hall",
+   "nom": "Hall d'accueil",
+   "polygone": [
+    [
+     22.5,
+     0.75
+    ],
+    [
+     27.88,
+     0.75
+    ],
+    [
+     27.88,
+     24.25
+    ],
+    [
+     22.5,
+     24.25
+    ]
+   ]
+  },
+  {
+   "id": "rdc-amphi",
+   "niveau": "RDC",
+   "type": "amphi",
+   "nom": "Amphithéâtre",
+   "polygone": [
+    [
+     0.88,
+     10.38
+    ],
+    [
+     12.75,
+     10.38
+    ],
+    [
+     12.75,
+     24.25
+    ],
+    [
+     0.88,
+     24.25
+    ]
+   ]
+  },
+  {
+   "id": "rdc-circulation",
+   "niveau": "RDC",
+   "type": "couloir",
+   "nom": "Circulation amphi",
+   "polygone": [
+    [
+     12.75,
+     10.0
+    ],
+    [
+     13.88,
+     10.0
+    ],
+    [
+     13.88,
+     24.25
+    ],
+    [
+     12.75,
+     24.25
+    ]
+   ]
+  },
+  {
+   "id": "rdc-couloir-nord",
+   "niveau": "RDC",
+   "type": "couloir",
+   "nom": "Couloir nord",
+   "polygone": [
+    [
+     13.88,
+     10.0
+    ],
+    [
+     22.5,
+     10.0
+    ],
+    [
+     22.5,
+     12.12
+    ],
+    [
+     13.88,
+     12.12
+    ]
+   ]
+  },
+  {
+   "id": "rdc-sanitaires",
+   "niveau": "RDC",
+   "type": "sanitaires",
+   "nom": "Toilettes",
+   "polygone": [
+    [
+     13.88,
+     12.12
+    ],
+    [
+     19.5,
+     12.12
+    ],
+    [
+     19.5,
+     22.12
+    ],
+    [
+     13.88,
+     22.12
+    ]
+   ]
+  },
+  {
+   "id": "rdc-escalier-b",
+   "niveau": "RDC",
+   "type": "escalier",
+   "nom": "Escalier B",
+   "polygone": [
+    [
+     19.62,
+     15.38
+    ],
+    [
+     22.5,
+     15.38
+    ],
+    [
+     22.5,
+     22.12
+    ],
+    [
+     19.62,
+     22.12
+    ]
+   ]
+  },
+  {
+   "id": "rdc-couloir-sud",
+   "niveau": "RDC",
+   "type": "couloir",
+   "nom": "Couloir sud",
+   "polygone": [
+    [
+     13.88,
+     22.12
+    ],
+    [
+     22.5,
+     22.12
+    ],
+    [
+     22.5,
+     24.25
+    ],
+    [
+     13.88,
+     24.25
+    ]
+   ]
+  },
+  {
+   "id": "rdc-ascenseur",
+   "niveau": "RDC",
+   "type": "ascenseur",
+   "nom": "Ascenseur",
+   "polygone": [
+    [
+     23.62,
+     8.0
+    ],
+    [
+     26.0,
+     8.0
+    ],
+    [
+     26.0,
+     10.0
+    ],
+    [
+     23.62,
+     10.0
+    ]
+   ]
+  },
+  {
+   "id": "r1-wc-ouest",
+   "niveau": "R1",
+   "type": "sanitaires",
+   "nom": "Toilettes ouest",
+   "polygone": [
+    [
+     1.52,
+     1.25
+    ],
+    [
+     4.17,
+     1.25
+    ],
+    [
+     4.17,
+     9.87
+    ],
+    [
+     1.52,
+     9.87
+    ]
+   ]
+  },
+  {
+   "id": "r1-salle-1",
+   "niveau": "R1",
+   "type": "salle",
+   "nom": "Salle de cours R+1",
+   "polygone": [
+    [
+     4.17,
+     1.25
+    ],
+    [
+     15.67,
+     1.25
+    ],
+    [
+     15.67,
+     6.88
+    ],
+    [
+     4.17,
+     6.88
+    ]
+   ]
+  },
+  {
+   "id": "r1-salle-nord",
+   "niveau": "R1",
+   "type": "salle",
+   "nom": "Salle nord R+1",
+   "polygone": [
+    [
+     15.67,
+     1.25
+    ],
+    [
+     22.68,
+     1.25
+    ],
+    [
+     22.68,
+     8.03
+    ],
+    [
+     15.67,
+     8.03
+    ]
+   ]
+  },
+  {
+   "id": "r1-escalier-a",
+   "niveau": "R1",
+   "type": "escalier",
+   "nom": "Escalier A",
+   "polygone": [
+    [
+     7.85,
+     6.88
+    ],
+    [
+     14.17,
+     6.88
+    ],
+    [
+     14.17,
+     9.99
+    ],
+    [
+     7.85,
+     9.99
+    ]
+   ]
+  },
+  {
+   "id": "r1-couloir",
+   "niveau": "R1",
+   "type": "couloir",
+   "nom": "Couloir R+1",
+   "polygone": [
+    [
+     14.17,
+     8.03
+    ],
+    [
+     23.72,
+     8.03
+    ],
+    [
+     23.72,
+     9.99
+    ],
+    [
+     14.17,
+     9.99
+    ]
+   ]
+  },
+  {
+   "id": "r1-ascenseur",
+   "niveau": "R1",
+   "type": "ascenseur",
+   "nom": "Ascenseur",
+   "polygone": [
+    [
+     23.72,
+     8.15
+    ],
+    [
+     25.9,
+     8.15
+    ],
+    [
+     25.9,
+     9.87
+    ],
+    [
+     23.72,
+     9.87
+    ]
+   ]
+  },
+  {
+   "id": "r1-couloir-est",
+   "niveau": "R1",
+   "type": "couloir",
+   "nom": "Couloir est",
+   "polygone": [
+    [
+     22.68,
+     9.87
+    ],
+    [
+     26.59,
+     9.87
+    ],
+    [
+     26.59,
+     23.9
+    ],
+    [
+     22.68,
+     23.9
+    ]
+   ]
+  },
+  {
+   "id": "r1-degagement",
+   "niveau": "R1",
+   "type": "couloir",
+   "nom": "Dégagement",
+   "polygone": [
+    [
+     19.81,
+     10.1
+    ],
+    [
+     22.68,
+     10.1
+    ],
+    [
+     22.68,
+     18.61
+    ],
+    [
+     19.81,
+     18.61
+    ]
+   ]
+  },
+  {
+   "id": "r1-escalier-b",
+   "niveau": "R1",
+   "type": "escalier",
+   "nom": "Escalier B",
+   "polygone": [
+    [
+     19.81,
+     18.61
+    ],
+    [
+     22.68,
+     18.61
+    ],
+    [
+     22.68,
+     21.83
+    ],
+    [
+     19.81,
+     21.83
+    ]
+   ]
+  },
+  {
+   "id": "r1-amphi-haut",
+   "niveau": "R1",
+   "type": "amphi",
+   "nom": "Amphithéâtre (haut)",
+   "polygone": [
+    [
+     6.58,
+     10.1
+    ],
+    [
+     19.69,
+     10.1
+    ],
+    [
+     19.69,
+     23.9
+    ],
+    [
+     6.58,
+     23.9
+    ]
+   ]
+  },
+  {
+   "id": "r1-passage-ouest",
+   "niveau": "R1",
+   "type": "couloir",
+   "nom": "Passage ouest",
+   "polygone": [
+    [
+     1.29,
+     10.1
+    ],
+    [
+     6.58,
+     10.1
+    ],
+    [
+     6.58,
+     24.13
+    ],
+    [
+     1.29,
+     24.13
+    ]
+   ]
+  },
+  {
+   "id": "r1-salle-conseil",
+   "niveau": "R1",
+   "type": "salle",
+   "nom": "Salle du conseil",
+   "polygone": [
+    [
+     26.59,
+     9.87
+    ],
+    [
+     31.77,
+     9.87
+    ],
+    [
+     31.77,
+     23.79
+    ],
+    [
+     26.59,
+     23.79
+    ]
+   ]
+  },
+  {
+   "id": "r2-salle-1",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Salle de cours R+2",
+   "polygone": [
+    [
+     3.89,
+     1.88
+    ],
+    [
+     12.82,
+     1.88
+    ],
+    [
+     12.82,
+     16.33
+    ],
+    [
+     3.89,
+     16.33
+    ]
+   ]
+  },
+  {
+   "id": "r2-escalier-a",
+   "niveau": "R2",
+   "type": "escalier",
+   "nom": "Escalier A",
+   "polygone": [
+    [
+     9.53,
+     7.17
+    ],
+    [
+     11.99,
+     7.17
+    ],
+    [
+     11.99,
+     9.75
+    ],
+    [
+     9.53,
+     9.75
+    ]
+   ]
+  },
+  {
+   "id": "r2-salle-sud",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Salle sud R+2",
+   "polygone": [
+    [
+     3.77,
+     16.45
+    ],
+    [
+     12.82,
+     16.45
+    ],
+    [
+     12.82,
+     22.56
+    ],
+    [
+     3.77,
+     22.56
+    ]
+   ]
+  },
+  {
+   "id": "r2-bureau-1",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Bureau 1",
+   "polygone": [
+    [
+     12.93,
+     1.88
+    ],
+    [
+     16.57,
+     1.88
+    ],
+    [
+     16.57,
+     8.11
+    ],
+    [
+     12.93,
+     8.11
+    ]
+   ]
+  },
+  {
+   "id": "r2-bureau-2",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Bureau 2",
+   "polygone": [
+    [
+     16.69,
+     1.88
+    ],
+    [
+     22.57,
+     1.88
+    ],
+    [
+     22.57,
+     8.11
+    ],
+    [
+     16.69,
+     8.11
+    ]
+   ]
+  },
+  {
+   "id": "r2-couloir",
+   "niveau": "R2",
+   "type": "couloir",
+   "nom": "Couloir R+2",
+   "polygone": [
+    [
+     12.82,
+     8.11
+    ],
+    [
+     23.74,
+     8.11
+    ],
+    [
+     23.74,
+     9.99
+    ],
+    [
+     12.82,
+     9.99
+    ]
+   ]
+  },
+  {
+   "id": "r2-ascenseur",
+   "niveau": "R2",
+   "type": "ascenseur",
+   "nom": "Ascenseur",
+   "polygone": [
+    [
+     23.74,
+     7.99
+    ],
+    [
+     25.86,
+     7.99
+    ],
+    [
+     25.86,
+     9.99
+    ],
+    [
+     23.74,
+     9.99
+    ]
+   ]
+  },
+  {
+   "id": "r2-grande-salle",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Grande salle R+2",
+   "polygone": [
+    [
+     13.05,
+     9.99
+    ],
+    [
+     30.91,
+     9.99
+    ],
+    [
+     30.91,
+     22.32
+    ],
+    [
+     13.05,
+     22.32
+    ]
+   ]
+  }
+ ],
+ "noeuds": [
+  {
+   "id": "rdc-entree",
+   "niveau": "RDC",
+   "x": 26.25,
+   "y": 23.0,
+   "type": "lieu",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-hall-s",
+   "niveau": "RDC",
+   "x": 25.0,
+   "y": 22.0,
+   "type": "passage",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-hall-m",
+   "niveau": "RDC",
+   "x": 25.0,
+   "y": 16.5,
+   "type": "passage",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-hall-n",
+   "niveau": "RDC",
+   "x": 25.0,
+   "y": 11.5,
+   "type": "passage",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-hall-h",
+   "niveau": "RDC",
+   "x": 25.0,
+   "y": 5.0,
+   "type": "passage",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-asc",
+   "niveau": "RDC",
+   "x": 24.8,
+   "y": 9.0,
+   "type": "ascenseur",
+   "espace": "rdc-ascenseur"
+  },
+  {
+   "id": "rdc-porte-salle-1",
+   "niveau": "RDC",
+   "x": 22.62,
+   "y": 4.0,
+   "type": "porte",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-salle-1",
+   "niveau": "RDC",
+   "x": 11.5,
+   "y": 5.25,
+   "type": "lieu",
+   "espace": "rdc-salle-1"
+  },
+  {
+   "id": "rdc-vest-b",
+   "niveau": "RDC",
+   "x": 23.38,
+   "y": 16.38,
+   "type": "porte",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-palier-b",
+   "niveau": "RDC",
+   "x": 21.0,
+   "y": 17.62,
+   "type": "palier",
+   "espace": "rdc-escalier-b"
+  },
+  {
+   "id": "rdc-porte-nord",
+   "niveau": "RDC",
+   "x": 22.38,
+   "y": 11.12,
+   "type": "porte",
+   "espace": "rdc-couloir-nord"
+  },
+  {
+   "id": "rdc-couloir-n-e",
+   "niveau": "RDC",
+   "x": 20.75,
+   "y": 11.0,
+   "type": "passage",
+   "espace": "rdc-couloir-nord"
+  },
+  {
+   "id": "rdc-couloir-n-o",
+   "niveau": "RDC",
+   "x": 15.0,
+   "y": 11.0,
+   "type": "passage",
+   "espace": "rdc-couloir-nord"
+  },
+  {
+   "id": "rdc-circ-h",
+   "niveau": "RDC",
+   "x": 13.3,
+   "y": 11.0,
+   "type": "passage",
+   "espace": "rdc-circulation"
+  },
+  {
+   "id": "rdc-porte-amphi-n",
+   "niveau": "RDC",
+   "x": 12.5,
+   "y": 11.5,
+   "type": "porte",
+   "espace": "rdc-amphi"
+  },
+  {
+   "id": "rdc-amphi",
+   "niveau": "RDC",
+   "x": 7.5,
+   "y": 17.25,
+   "type": "lieu",
+   "espace": "rdc-amphi"
+  },
+  {
+   "id": "rdc-porte-amphi-s",
+   "niveau": "RDC",
+   "x": 12.5,
+   "y": 23.0,
+   "type": "porte",
+   "espace": "rdc-amphi"
+  },
+  {
+   "id": "rdc-circ-b",
+   "niveau": "RDC",
+   "x": 13.3,
+   "y": 23.25,
+   "type": "passage",
+   "espace": "rdc-circulation"
+  },
+  {
+   "id": "rdc-couloir-s-o",
+   "niveau": "RDC",
+   "x": 15.0,
+   "y": 23.25,
+   "type": "passage",
+   "espace": "rdc-couloir-sud"
+  },
+  {
+   "id": "rdc-couloir-s-e",
+   "niveau": "RDC",
+   "x": 20.75,
+   "y": 23.25,
+   "type": "passage",
+   "espace": "rdc-couloir-sud"
+  },
+  {
+   "id": "rdc-porte-sud",
+   "niveau": "RDC",
+   "x": 22.5,
+   "y": 23.0,
+   "type": "porte",
+   "espace": "rdc-hall"
+  },
+  {
+   "id": "rdc-porte-sanitaires",
+   "niveau": "RDC",
+   "x": 16.5,
+   "y": 12.25,
+   "type": "porte",
+   "espace": "rdc-sanitaires"
+  },
+  {
+   "id": "rdc-sanitaires",
+   "niveau": "RDC",
+   "x": 16.75,
+   "y": 17.25,
+   "type": "lieu",
+   "espace": "rdc-sanitaires"
+  },
+  {
+   "id": "r1-palier-a",
+   "niveau": "R1",
+   "x": 10.95,
+   "y": 8.49,
+   "type": "palier",
+   "espace": "r1-escalier-a"
+  },
+  {
+   "id": "r1-couloir-1",
+   "niveau": "R1",
+   "x": 14.63,
+   "y": 9.07,
+   "type": "passage",
+   "espace": "r1-couloir"
+  },
+  {
+   "id": "r1-couloir-2",
+   "niveau": "R1",
+   "x": 17.39,
+   "y": 9.07,
+   "type": "passage",
+   "espace": "r1-couloir"
+  },
+  {
+   "id": "r1-couloir-3",
+   "niveau": "R1",
+   "x": 21.99,
+   "y": 9.07,
+   "type": "passage",
+   "espace": "r1-couloir"
+  },
+  {
+   "id": "r1-asc",
+   "niveau": "R1",
+   "x": 24.8,
+   "y": 9.0,
+   "type": "ascenseur",
+   "espace": "r1-ascenseur"
+  },
+  {
+   "id": "r1-porte-salle-1",
+   "niveau": "R1",
+   "x": 12.79,
+   "y": 7.11,
+   "type": "porte",
+   "espace": "r1-salle-1"
+  },
+  {
+   "id": "r1-salle-1",
+   "niveau": "R1",
+   "x": 9.8,
+   "y": 4.12,
+   "type": "lieu",
+   "espace": "r1-salle-1"
+  },
+  {
+   "id": "r1-porte-salle-nord",
+   "niveau": "R1",
+   "x": 17.39,
+   "y": 8.03,
+   "type": "porte",
+   "espace": "r1-salle-nord"
+  },
+  {
+   "id": "r1-salle-nord",
+   "niveau": "R1",
+   "x": 19.23,
+   "y": 4.58,
+   "type": "lieu",
+   "espace": "r1-salle-nord"
+  },
+  {
+   "id": "r1-est-n",
+   "niveau": "R1",
+   "x": 24.64,
+   "y": 10.79,
+   "type": "passage",
+   "espace": "r1-couloir-est"
+  },
+  {
+   "id": "r1-est-m",
+   "niveau": "R1",
+   "x": 24.64,
+   "y": 17.0,
+   "type": "passage",
+   "espace": "r1-couloir-est"
+  },
+  {
+   "id": "r1-est-s",
+   "niveau": "R1",
+   "x": 24.64,
+   "y": 22.52,
+   "type": "passage",
+   "espace": "r1-couloir-est"
+  },
+  {
+   "id": "r1-porte-conseil",
+   "niveau": "R1",
+   "x": 26.59,
+   "y": 13.09,
+   "type": "porte",
+   "espace": "r1-salle-conseil"
+  },
+  {
+   "id": "r1-salle-conseil",
+   "niveau": "R1",
+   "x": 29.12,
+   "y": 16.77,
+   "type": "lieu",
+   "espace": "r1-salle-conseil"
+  },
+  {
+   "id": "r1-degagement-n",
+   "niveau": "R1",
+   "x": 21.3,
+   "y": 11.71,
+   "type": "passage",
+   "espace": "r1-degagement"
+  },
+  {
+   "id": "r1-degagement-s",
+   "niveau": "R1",
+   "x": 21.3,
+   "y": 17.0,
+   "type": "passage",
+   "espace": "r1-degagement"
+  },
+  {
+   "id": "r1-palier-b",
+   "niveau": "R1",
+   "x": 21.19,
+   "y": 19.07,
+   "type": "palier",
+   "espace": "r1-escalier-b"
+  },
+  {
+   "id": "r1-porte-amphi",
+   "niveau": "R1",
+   "x": 19.81,
+   "y": 11.71,
+   "type": "porte",
+   "espace": "r1-amphi-haut"
+  },
+  {
+   "id": "r1-amphi-haut",
+   "niveau": "R1",
+   "x": 13.14,
+   "y": 17.0,
+   "type": "lieu",
+   "espace": "r1-amphi-haut"
+  },
+  {
+   "id": "r2-palier-a",
+   "niveau": "R2",
+   "x": 10.75,
+   "y": 8.46,
+   "type": "palier",
+   "espace": "r2-escalier-a"
+  },
+  {
+   "id": "r2-porte-salle-1",
+   "niveau": "R2",
+   "x": 12.82,
+   "y": 9.05,
+   "type": "porte",
+   "espace": "r2-salle-1"
+  },
+  {
+   "id": "r2-salle-1",
+   "niveau": "R2",
+   "x": 7.53,
+   "y": 4.58,
+   "type": "lieu",
+   "espace": "r2-salle-1"
+  },
+  {
+   "id": "r2-salle-sud",
+   "niveau": "R2",
+   "x": 8.23,
+   "y": 19.39,
+   "type": "lieu",
+   "espace": "r2-salle-sud"
+  },
+  {
+   "id": "r2-couloir-1",
+   "niveau": "R2",
+   "x": 13.87,
+   "y": 9.05,
+   "type": "passage",
+   "espace": "r2-couloir"
+  },
+  {
+   "id": "r2-couloir-2",
+   "niveau": "R2",
+   "x": 17.16,
+   "y": 9.05,
+   "type": "passage",
+   "espace": "r2-couloir"
+  },
+  {
+   "id": "r2-couloir-3",
+   "niveau": "R2",
+   "x": 20.92,
+   "y": 9.05,
+   "type": "passage",
+   "espace": "r2-couloir"
+  },
+  {
+   "id": "r2-couloir-4",
+   "niveau": "R2",
+   "x": 23.04,
+   "y": 9.05,
+   "type": "passage",
+   "espace": "r2-couloir"
+  },
+  {
+   "id": "r2-asc",
+   "niveau": "R2",
+   "x": 24.8,
+   "y": 9.0,
+   "type": "ascenseur",
+   "espace": "r2-ascenseur"
+  },
+  {
+   "id": "r2-bureau-1",
+   "niveau": "R2",
+   "x": 14.81,
+   "y": 5.05,
+   "type": "lieu",
+   "espace": "r2-bureau-1"
+  },
+  {
+   "id": "r2-bureau-2",
+   "niveau": "R2",
+   "x": 19.75,
+   "y": 5.05,
+   "type": "lieu",
+   "espace": "r2-bureau-2"
+  },
+  {
+   "id": "r2-porte-grande-salle",
+   "niveau": "R2",
+   "x": 21.86,
+   "y": 9.99,
+   "type": "porte",
+   "espace": "r2-grande-salle"
+  },
+  {
+   "id": "r2-grande-salle",
+   "niveau": "R2",
+   "x": 21.86,
+   "y": 16.1,
+   "type": "lieu",
+   "espace": "r2-grande-salle"
+  }
+ ],
+ "liaisons": [
+  {
+   "de": "rdc-entree",
+   "a": "rdc-hall-s",
+   "mode": "marche",
+   "longueur": 1.6
+  },
+  {
+   "de": "rdc-hall-s",
+   "a": "rdc-hall-m",
+   "mode": "marche",
+   "longueur": 5.5
+  },
+  {
+   "de": "rdc-hall-m",
+   "a": "rdc-hall-n",
+   "mode": "marche",
+   "longueur": 5.0
+  },
+  {
+   "de": "rdc-hall-n",
+   "a": "rdc-hall-h",
+   "mode": "marche",
+   "longueur": 6.5
+  },
+  {
+   "de": "rdc-hall-n",
+   "a": "rdc-asc",
+   "mode": "marche",
+   "longueur": 2.51
+  },
+  {
+   "de": "rdc-hall-h",
+   "a": "rdc-porte-salle-1",
+   "mode": "marche",
+   "longueur": 2.58
+  },
+  {
+   "de": "rdc-porte-salle-1",
+   "a": "rdc-salle-1",
+   "mode": "marche",
+   "longueur": 11.19
+  },
+  {
+   "de": "rdc-hall-m",
+   "a": "rdc-vest-b",
+   "mode": "marche",
+   "longueur": 1.62
+  },
+  {
+   "de": "rdc-vest-b",
+   "a": "rdc-palier-b",
+   "mode": "marche",
+   "longueur": 2.68
+  },
+  {
+   "de": "rdc-hall-n",
+   "a": "rdc-porte-nord",
+   "mode": "marche",
+   "longueur": 2.65
+  },
+  {
+   "de": "rdc-porte-nord",
+   "a": "rdc-couloir-n-e",
+   "mode": "marche",
+   "longueur": 1.63
+  },
+  {
+   "de": "rdc-couloir-n-e",
+   "a": "rdc-couloir-n-o",
+   "mode": "marche",
+   "longueur": 5.75
+  },
+  {
+   "de": "rdc-couloir-n-o",
+   "a": "rdc-circ-h",
+   "mode": "marche",
+   "longueur": 1.7
+  },
+  {
+   "de": "rdc-circ-h",
+   "a": "rdc-porte-amphi-n",
+   "mode": "marche",
+   "longueur": 0.94
+  },
+  {
+   "de": "rdc-porte-amphi-n",
+   "a": "rdc-amphi",
+   "mode": "marche",
+   "longueur": 7.62
+  },
+  {
+   "de": "rdc-amphi",
+   "a": "rdc-porte-amphi-s",
+   "mode": "marche",
+   "longueur": 7.62
+  },
+  {
+   "de": "rdc-porte-amphi-s",
+   "a": "rdc-circ-b",
+   "mode": "marche",
+   "longueur": 0.84
+  },
+  {
+   "de": "rdc-circ-h",
+   "a": "rdc-circ-b",
+   "mode": "marche",
+   "longueur": 12.25
+  },
+  {
+   "de": "rdc-circ-b",
+   "a": "rdc-couloir-s-o",
+   "mode": "marche",
+   "longueur": 1.7
+  },
+  {
+   "de": "rdc-couloir-s-o",
+   "a": "rdc-couloir-s-e",
+   "mode": "marche",
+   "longueur": 5.75
+  },
+  {
+   "de": "rdc-couloir-s-e",
+   "a": "rdc-porte-sud",
+   "mode": "marche",
+   "longueur": 1.77
+  },
+  {
+   "de": "rdc-porte-sud",
+   "a": "rdc-hall-s",
+   "mode": "marche",
+   "longueur": 2.69
+  },
+  {
+   "de": "rdc-couloir-n-o",
+   "a": "rdc-porte-sanitaires",
+   "mode": "marche",
+   "longueur": 1.95
+  },
+  {
+   "de": "rdc-porte-sanitaires",
+   "a": "rdc-sanitaires",
+   "mode": "marche",
+   "longueur": 5.01
+  },
+  {
+   "de": "r1-palier-a",
+   "a": "r1-couloir-1",
+   "mode": "marche",
+   "longueur": 3.73
+  },
+  {
+   "de": "r1-couloir-1",
+   "a": "r1-couloir-2",
+   "mode": "marche",
+   "longueur": 2.76
+  },
+  {
+   "de": "r1-couloir-2",
+   "a": "r1-couloir-3",
+   "mode": "marche",
+   "longueur": 4.6
+  },
+  {
+   "de": "r1-couloir-3",
+   "a": "r1-asc",
+   "mode": "marche",
+   "longueur": 2.81
+  },
+  {
+   "de": "r1-couloir-1",
+   "a": "r1-porte-salle-1",
+   "mode": "marche",
+   "longueur": 2.69
+  },
+  {
+   "de": "r1-porte-salle-1",
+   "a": "r1-salle-1",
+   "mode": "marche",
+   "longueur": 4.23
+  },
+  {
+   "de": "r1-couloir-2",
+   "a": "r1-porte-salle-nord",
+   "mode": "marche",
+   "longueur": 1.04
+  },
+  {
+   "de": "r1-porte-salle-nord",
+   "a": "r1-salle-nord",
+   "mode": "marche",
+   "longueur": 3.91
+  },
+  {
+   "de": "r1-asc",
+   "a": "r1-est-n",
+   "mode": "marche",
+   "longueur": 1.8
+  },
+  {
+   "de": "r1-couloir-3",
+   "a": "r1-degagement-n",
+   "mode": "marche",
+   "longueur": 2.73
+  },
+  {
+   "de": "r1-degagement-n",
+   "a": "r1-est-n",
+   "mode": "marche",
+   "longueur": 3.46
+  },
+  {
+   "de": "r1-est-n",
+   "a": "r1-est-m",
+   "mode": "marche",
+   "longueur": 6.21
+  },
+  {
+   "de": "r1-est-m",
+   "a": "r1-est-s",
+   "mode": "marche",
+   "longueur": 5.52
+  },
+  {
+   "de": "r1-est-n",
+   "a": "r1-porte-conseil",
+   "mode": "marche",
+   "longueur": 3.02
+  },
+  {
+   "de": "r1-porte-conseil",
+   "a": "r1-salle-conseil",
+   "mode": "marche",
+   "longueur": 4.47
+  },
+  {
+   "de": "r1-degagement-n",
+   "a": "r1-degagement-s",
+   "mode": "marche",
+   "longueur": 5.29
+  },
+  {
+   "de": "r1-degagement-s",
+   "a": "r1-est-m",
+   "mode": "marche",
+   "longueur": 3.34
+  },
+  {
+   "de": "r1-degagement-s",
+   "a": "r1-palier-b",
+   "mode": "marche",
+   "longueur": 2.07
+  },
+  {
+   "de": "r1-degagement-n",
+   "a": "r1-porte-amphi",
+   "mode": "marche",
+   "longueur": 1.49
+  },
+  {
+   "de": "r1-porte-amphi",
+   "a": "r1-amphi-haut",
+   "mode": "marche",
+   "longueur": 8.51
+  },
+  {
+   "de": "r2-palier-a",
+   "a": "r2-porte-salle-1",
+   "mode": "marche",
+   "longueur": 2.15
+  },
+  {
+   "de": "r2-palier-a",
+   "a": "r2-salle-1",
+   "mode": "marche",
+   "longueur": 5.04
+  },
+  {
+   "de": "r2-salle-1",
+   "a": "r2-salle-sud",
+   "mode": "marche",
+   "longueur": 14.83
+  },
+  {
+   "de": "r2-porte-salle-1",
+   "a": "r2-couloir-1",
+   "mode": "marche",
+   "longueur": 1.05
+  },
+  {
+   "de": "r2-couloir-1",
+   "a": "r2-couloir-2",
+   "mode": "marche",
+   "longueur": 3.29
+  },
+  {
+   "de": "r2-couloir-2",
+   "a": "r2-couloir-3",
+   "mode": "marche",
+   "longueur": 3.76
+  },
+  {
+   "de": "r2-couloir-3",
+   "a": "r2-couloir-4",
+   "mode": "marche",
+   "longueur": 2.12
+  },
+  {
+   "de": "r2-couloir-4",
+   "a": "r2-asc",
+   "mode": "marche",
+   "longueur": 1.76
+  },
+  {
+   "de": "r2-couloir-1",
+   "a": "r2-bureau-1",
+   "mode": "marche",
+   "longueur": 4.11
+  },
+  {
+   "de": "r2-couloir-3",
+   "a": "r2-bureau-2",
+   "mode": "marche",
+   "longueur": 4.17
+  },
+  {
+   "de": "r2-couloir-3",
+   "a": "r2-porte-grande-salle",
+   "mode": "marche",
+   "longueur": 1.33
+  },
+  {
+   "de": "r2-porte-grande-salle",
+   "a": "r2-grande-salle",
+   "mode": "marche",
+   "longueur": 6.11
+  },
+  {
+   "de": "rdc-asc",
+   "a": "r1-asc",
+   "mode": "ascenseur",
+   "longueur": 15.0,
+   "denivele": 3.6
+  },
+  {
+   "de": "r1-asc",
+   "a": "r2-asc",
+   "mode": "ascenseur",
+   "longueur": 15.0,
+   "denivele": 3.6
+  },
+  {
+   "de": "rdc-palier-b",
+   "a": "r1-palier-b",
+   "mode": "escalier",
+   "longueur": 10.46,
+   "denivele": 3.6
+  },
+  {
+   "de": "r1-palier-a",
+   "a": "r2-palier-a",
+   "mode": "escalier",
+   "longueur": 9.2,
+   "denivele": 3.6
+  }
+ ],
+ "reperes": [
+  {
+   "id": "QR-RDC-ENTREE",
+   "type": "qr",
+   "noeud": "rdc-entree",
+   "niveau": "RDC",
+   "x": 26.25,
+   "y": 23.0,
+   "contenu": "cfnav://fac-demo/repere/QR-RDC-ENTREE",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-RDC-ESC-B",
+   "type": "qr",
+   "noeud": "rdc-palier-b",
+   "niveau": "RDC",
+   "x": 21.0,
+   "y": 17.62,
+   "contenu": "cfnav://fac-demo/repere/QR-RDC-ESC-B",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-RDC-ASC",
+   "type": "qr",
+   "noeud": "rdc-asc",
+   "niveau": "RDC",
+   "x": 24.8,
+   "y": 9.0,
+   "contenu": "cfnav://fac-demo/repere/QR-RDC-ASC",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-R1-ESC-B",
+   "type": "qr",
+   "noeud": "r1-palier-b",
+   "niveau": "R1",
+   "x": 21.19,
+   "y": 19.07,
+   "contenu": "cfnav://fac-demo/repere/QR-R1-ESC-B",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-R1-ESC-A",
+   "type": "qr",
+   "noeud": "r1-palier-a",
+   "niveau": "R1",
+   "x": 10.95,
+   "y": 8.49,
+   "contenu": "cfnav://fac-demo/repere/QR-R1-ESC-A",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-R1-ASC",
+   "type": "qr",
+   "noeud": "r1-asc",
+   "niveau": "R1",
+   "x": 24.8,
+   "y": 9.0,
+   "contenu": "cfnav://fac-demo/repere/QR-R1-ASC",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-R2-ESC-A",
+   "type": "qr",
+   "noeud": "r2-palier-a",
+   "niveau": "R2",
+   "x": 10.75,
+   "y": 8.46,
+   "contenu": "cfnav://fac-demo/repere/QR-R2-ESC-A",
+   "taille": 0.125
+  },
+  {
+   "id": "QR-R2-ASC",
+   "type": "qr",
+   "noeud": "r2-asc",
+   "niveau": "R2",
+   "x": 24.8,
+   "y": 9.0,
+   "contenu": "cfnav://fac-demo/repere/QR-R2-ASC",
+   "taille": 0.125
+  }
+ ],
+ "lieux": [
+  {
+   "id": "lieu-rdc-entree",
+   "noeud": "rdc-entree",
+   "nom": "Entrée principale",
+   "categorie": "garage",
+   "role_demo": "Garage 3A (départ du passager)"
+  },
+  {
+   "id": "lieu-rdc-sanitaires",
+   "noeud": "rdc-sanitaires",
+   "nom": "Toilettes RDC",
+   "categorie": "sanitaires",
+   "role_demo": "Toilettes"
+  },
+  {
+   "id": "lieu-rdc-amphi",
+   "noeud": "rdc-amphi",
+   "nom": "Amphithéâtre",
+   "categorie": "restaurant",
+   "role_demo": "Restaurant Dolce Vita"
+  },
+  {
+   "id": "lieu-rdc-salle-1",
+   "noeud": "rdc-salle-1",
+   "nom": "Salle de cours RDC",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r1-salle-conseil",
+   "noeud": "r1-salle-conseil",
+   "nom": "Salle du conseil",
+   "categorie": "cabine",
+   "role_demo": "Cabine 7213"
+  },
+  {
+   "id": "lieu-r1-amphi-haut",
+   "noeud": "r1-amphi-haut",
+   "nom": "Amphithéâtre (haut)",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r1-salle-1",
+   "noeud": "r1-salle-1",
+   "nom": "Salle de cours R+1",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r1-salle-nord",
+   "noeud": "r1-salle-nord",
+   "nom": "Salle nord R+1",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r2-grande-salle",
+   "noeud": "r2-grande-salle",
+   "nom": "Grande salle R+2",
+   "categorie": "pont-exterieur",
+   "role_demo": "Lido Beach Bar"
+  },
+  {
+   "id": "lieu-r2-salle-1",
+   "noeud": "r2-salle-1",
+   "nom": "Salle de cours R+2",
+   "categorie": "cabine",
+   "role_demo": "Cabine 8014"
+  },
+  {
+   "id": "lieu-r2-bureau-1",
+   "noeud": "r2-bureau-1",
+   "nom": "Bureau 1",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r2-bureau-2",
+   "noeud": "r2-bureau-2",
+   "nom": "Bureau 2",
+   "categorie": "salle",
+   "role_demo": null
+  },
+  {
+   "id": "lieu-r2-salle-sud",
+   "noeud": "r2-salle-sud",
+   "nom": "Salle sud R+2",
+   "categorie": "salle",
+   "role_demo": null
+  }
+ ]
+}

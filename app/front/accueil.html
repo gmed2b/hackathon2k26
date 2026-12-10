@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#252B6A" />
+    <title>Démonstration : accueil 3D du navire</title>
+    <!-- Page de test du composant Accueil3D seul (npm run dev, puis /accueil.html).
+         Elle n'entre pas dans le build embarqué, qui ne part que de index.html. -->
+  </head>
+  <body>
+    <main class="demo">
+      <div class="telephone" id="telephone">
+        <div class="ecran" id="ecran"></div>
+      </div>
+      <aside class="panneau">
+        <h1>Accueil 3D du Mega Serena</h1>
+        <p class="note">Page de démonstration du composant <code>Accueil3D</code>. Maquette non officielle ; les lieux sont placés approximativement.</p>
+        <div class="groupe">
+          <button id="btn-eclater" aria-pressed="true">Vue éclatée</button>
+          <button id="btn-vous">Simuler « vous êtes au pont 9 (approximatif) »</button>
+          <button id="btn-vous-pont">Simuler « pont 7, position inconnue »</button>
+          <button id="btn-effacer">Effacer la position</button>
+        </div>
+        <div class="groupe">
+          <span class="etiquette">Focaliser</span>
+          <div class="ponts" id="ponts"></div>
+        </div>
+        <div class="groupe">
+          <button id="btn-taille">Format : téléphone</button>
+          <label><input type="checkbox" id="chk-auto" checked /> Focaliser le pont touché</label>
+        </div>
+        <div class="groupe">
+          <span class="etiquette">Sélection reçue</span>
+          <output id="journal">Touchez un pont ou un lieu.</output>
+        </div>
+        <p class="note" id="perf"></p>
+      </aside>
+    </main>
+    <script type="module" src="/src/demo/accueil.ts"></script>
+  </body>
+</html>

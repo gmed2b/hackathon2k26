@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.38 -0.25 29.26 25.50" data-niveau="RDC">
+<style>.esp{stroke:#252B6A;stroke-width:.08}.lbl{font:600 .7px Montserrat,sans-serif;fill:#252B6A}.arete{stroke:#252B6A;stroke-width:.06;stroke-dasharray:.3 .2}.qr{fill:#252B6A}</style>
+<g data-id="rdc-salle-1" data-type="salle"><polygon class="esp" points="0.62,0.75 22.5,0.75 22.5,9.88 0.62,9.88" fill="#DCE0EC"/></g>
+<g data-id="rdc-hall" data-type="hall"><polygon class="esp" points="22.5,0.75 27.88,0.75 27.88,24.25 22.5,24.25" fill="#FFF4A3"/></g>
+<g data-id="rdc-amphi" data-type="amphi"><polygon class="esp" points="0.88,10.38 12.75,10.38 12.75,24.25 0.88,24.25" fill="#C9D3F0"/></g>
+<g data-id="rdc-circulation" data-type="couloir"><polygon class="esp" points="12.75,10.0 13.88,10.0 13.88,24.25 12.75,24.25" fill="#F1F3F8"/></g>
+<g data-id="rdc-couloir-nord" data-type="couloir"><polygon class="esp" points="13.88,10.0 22.5,10.0 22.5,12.12 13.88,12.12" fill="#F1F3F8"/></g>
+<g data-id="rdc-sanitaires" data-type="sanitaires"><polygon class="esp" points="13.88,12.12 19.5,12.12 19.5,22.12 13.88,22.12" fill="#BFE3F2"/></g>
+<g data-id="rdc-couloir-sud" data-type="couloir"><polygon class="esp" points="13.88,22.12 22.5,22.12 22.5,24.25 13.88,24.25" fill="#F1F3F8"/></g>
+<g data-id="rdc-escalier-b" data-type="escalier"><polygon class="esp" points="19.62,15.38 22.5,15.38 22.5,22.12 19.62,22.12" fill="#FFED00"/></g>
+<g data-id="rdc-ascenseur" data-type="ascenseur"><polygon class="esp" points="23.62,8.0 26.0,8.0 26.0,10.0 23.62,10.0" fill="#FFED00"/></g>
+<line class="arete" x1="26.25" y1="23.0" x2="25.0" y2="22.0"/>
+<line class="arete" x1="25.0" y1="22.0" x2="25.0" y2="16.5"/>
+<line class="arete" x1="25.0" y1="16.5" x2="25.0" y2="11.5"/>
+<line class="arete" x1="25.0" y1="11.5" x2="25.0" y2="5.0"/>
+<line class="arete" x1="25.0" y1="11.5" x2="24.8" y2="9.0"/>
+<line class="arete" x1="25.0" y1="5.0" x2="22.62" y2="4.0"/>
+<line class="arete" x1="22.62" y1="4.0" x2="11.5" y2="5.25"/>
+<line class="arete" x1="25.0" y1="16.5" x2="23.38" y2="16.38"/>
+<line class="arete" x1="23.38" y1="16.38" x2="21.0" y2="17.62"/>
+<line class="arete" x1="25.0" y1="11.5" x2="22.38" y2="11.12"/>
+<line class="arete" x1="22.38" y1="11.12" x2="20.75" y2="11.0"/>
+<line class="arete" x1="20.75" y1="11.0" x2="15.0" y2="11.0"/>
+<line class="arete" x1="15.0" y1="11.0" x2="13.3" y2="11.0"/>
+<line class="arete" x1="13.3" y1="11.0" x2="12.5" y2="11.5"/>
+<line class="arete" x1="12.5" y1="11.5" x2="7.5" y2="17.25"/>
+<line class="arete" x1="7.5" y1="17.25" x2="12.5" y2="23.0"/>
+<line class="arete" x1="12.5" y1="23.0" x2="13.3" y2="23.25"/>
+<line class="arete" x1="13.3" y1="11.0" x2="13.3" y2="23.25"/>
+<line class="arete" x1="13.3" y1="23.25" x2="15.0" y2="23.25"/>
+<line class="arete" x1="15.0" y1="23.25" x2="20.75" y2="23.25"/>
+<line class="arete" x1="20.75" y1="23.25" x2="22.5" y2="23.0"/>
+<line class="arete" x1="22.5" y1="23.0" x2="25.0" y2="22.0"/>
+<line class="arete" x1="15.0" y1="11.0" x2="16.5" y2="12.25"/>
+<line class="arete" x1="16.5" y1="12.25" x2="16.75" y2="17.25"/>
+<rect class="qr" data-id="QR-RDC-ENTREE" x="25.95" y="22.7" width=".6" height=".6"/>
+<rect class="qr" data-id="QR-RDC-ESC-B" x="20.7" y="17.32" width=".6" height=".6"/>
+<rect class="qr" data-id="QR-RDC-ASC" x="24.5" y="8.7" width=".6" height=".6"/>
+<text class="lbl" x="11.56" y="5.32" text-anchor="middle">Salle de cours RDC</text>
+<text class="lbl" x="25.19" y="12.50" text-anchor="middle">Hall d'accueil</text>
+<text class="lbl" x="6.82" y="17.32" text-anchor="middle">Amphithéâtre</text>
+<text class="lbl" x="16.69" y="17.12" text-anchor="middle">Toilettes</text>
+<text class="lbl" x="21.06" y="18.75" text-anchor="middle">Escalier B</text>
+<text class="lbl" x="24.81" y="9.00" text-anchor="middle">Ascenseur</text>
+</svg>
