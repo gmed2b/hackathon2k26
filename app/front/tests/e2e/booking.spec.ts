@@ -1,17 +1,18 @@
 import { expect, test } from '@playwright/test';
-import { addFromList, deckTab, goToRecap, openAdvisor, openBooking, openList, openWelcome, planCabin, planCabins } from './helpers';
+import { addFromList, advisorRegion, deckTab, goToRecap, openBooking, openList, planCabin, planCabins } from './helpers';
 
 test.describe('Choix de cabine (desktop)', () => {
-  test('questions d’abord : pas de plan avant d’avoir répondu ou choisi le mode plan', async ({ page }) => {
-    await openAdvisor(page);
+  test('dès l’arrivée : le plan et le conseiller côte à côte, sans choix de parcours', async ({ page }) => {
+    await openBooking(page);
     await expect(page.getByText('Pour commencer, quel type de cabine préférez-vous ?')).toBeVisible();
     await expect(page.getByRole('button', { name: /^Avec hublot/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Sans hublot/ })).toBeVisible();
-    await expect(page.locator('.fp-plan')).toHaveCount(0);
-    await expect(page.locator('.fp-steps-bar [aria-current="step"]')).toContainText('Vos préférences');
+    await expect(page.locator('.fp-plan')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^(Trouver ma cabine|Ouvrir le plan)/ })).toHaveCount(0);
+    // Avant la première réponse, le conseiller ne met encore aucune cabine en avant.
+    await expect(page.locator('.fp-plan g.fp-cabin[data-state="recommended"]')).toHaveCount(0);
   });
 
-  test('mode plan : seuls les ponts avec des cabines proposées, changement de pont', async ({ page }) => {
+  test('plan : seuls les ponts avec des cabines proposées, changement de pont', async ({ page }) => {
     await openBooking(page);
     await expect(page.getByRole('group', { name: 'Choisir un pont' }).getByRole('button')).toHaveCount(3);
     await expect(deckTab(page, 7)).toHaveAttribute('aria-pressed', 'true');
@@ -103,11 +104,26 @@ test.describe('Choix de cabine (desktop)', () => {
     await expect(page.getByText(/9003 \(pont 9\)/)).toBeVisible();
   });
 
-  test('conseiller : questions, conseil expliqué et situé, validation', async ({ page }) => {
-    await openAdvisor(page);
-    const advisor = page.getByRole('region', { name: 'Votre conseiller cabine' });
+  test('conseiller : le plan suit chaque réponse, conseil expliqué, validation', async ({ page }) => {
+    await openBooking(page);
+    const advisor = advisorRegion(page);
     await expect(advisor.getByText('Question 1 sur 6')).toBeVisible();
     await advisor.getByRole('button', { name: /^Avec hublot/ }).click();
+
+    // Dès la première réponse : le conseiller annonce sa proposition et le plan s'y déplace (★ + fiche).
+    await expect(advisor.getByText(/D’après votre réponse, je vous conseille les cabines/).first()).toBeVisible();
+    const pin = advisor.getByRole('region', { name: /^Cabines? / });
+    await expect(pin).toContainText('Mon conseil pour l’instant');
+    const advised = page.locator('.fp-plan g.fp-cabin[data-state="recommended"]');
+    await expect(advised.first()).toBeAttached();
+    const focused = page.locator('.fp-plan g.fp-cabin[data-focused="true"]');
+    await expect(focused).toHaveAttribute('data-state', 'recommended');
+    const numero = await focused.getAttribute('data-numero');
+    const card = page.getByRole('region', { name: `Cabine ${numero}` });
+    await expect(card.getByText('Conseillée', { exact: true })).toBeVisible();
+    await expect(card.getByText(/^Conseillée avec la cabine/)).toBeVisible();
+    await expect(card.getByText('Photo d’illustration du type de cabine')).toBeVisible();
+
     await advisor.getByRole('button', { name: /^Oui, côte à côte/ }).click();
     // Phrase libre : plusieurs réponses d'un coup, répétées par le conseiller.
     await advisor.getByLabel('Écrire au conseiller').fill('On voyage avec notre chien et j’ai le mal de mer');
@@ -116,14 +132,13 @@ test.describe('Choix de cabine (desktop)', () => {
     await advisor.getByRole('group', { name: /mobilité réduite/ }).getByRole('button', { name: /^Non/ }).click();
     await advisor.getByRole('button', { name: /^Non, c’est tout/ }).click();
 
-    // Écran « Notre conseil » : raisons en clair et emplacement sur le plan (★ + contour, jamais la couleur seule).
-    await expect(page.locator('.fp-steps-bar [aria-current="step"]')).toContainText('Vos cabines');
-    await expect(page.locator('.fp-offer__rank')).toContainText('Notre conseil');
-    await expect(page.getByText('Pourquoi ce choix')).toBeVisible();
-    await expect(page.getByText('Type de cabine')).toBeVisible();
-    await expect(page.locator('.fp-plan g.fp-cabin[data-state="recommended"]').first()).toBeAttached();
-    await expect(page.getByText(/de vos critères$/).first()).toBeVisible();
-    await page.getByRole('button', { name: 'Choisir ces cabines' }).click();
+    // Toutes les réponses données : conseil final, raisons en clair, autres possibilités à un clic.
+    await expect(pin).toContainText('Mon conseil');
+    await expect(pin).not.toContainText('pour l’instant');
+    await pin.getByText('Pourquoi ce choix').click();
+    await expect(pin.getByText('Type de cabine')).toBeVisible();
+    await expect(advised.first()).toBeAttached();
+    await pin.getByRole('button', { name: 'Choisir ces cabines' }).click();
 
     await expect(page.getByRole('heading', { name: 'Vérifiez votre choix' })).toBeVisible();
     await expect(page.locator('.fp-summary__count')).toHaveText('2 / 2 cabines');
@@ -131,30 +146,24 @@ test.describe('Choix de cabine (desktop)', () => {
     await expect(page.getByText('Choix enregistré — simulation')).toBeVisible();
   });
 
-  test('conseiller : modifier ses réponses et passer au plan', async ({ page }) => {
-    await openAdvisor(page);
-    const advisor = page.getByRole('region', { name: 'Votre conseiller cabine' });
+  test('conseiller : recommencer les questions', async ({ page }) => {
+    await openBooking(page);
+    const advisor = advisorRegion(page);
     await advisor.getByLabel('Écrire au conseiller').fill('Sans hublot, pas de fauteuil et pas de mal de mer');
     await advisor.getByRole('button', { name: 'Envoyer au conseiller' }).click();
     await expect(advisor.getByText('J’ai compris : sans hublot, pas de mal de mer, pas de cabine accessible.')).toBeVisible();
-    // Les questions restantes sont posées une à une.
+    // Les questions restantes sont posées une à une, le plan montre déjà le conseil.
     await expect(advisor.getByText('Question 4 sur 6')).toBeVisible();
-    await page.getByRole('button', { name: 'Je préfère choisir moi-même sur le plan' }).click();
-    await expect(planCabins(page).first()).toBeAttached();
-    await page.getByRole('button', { name: 'Me faire conseiller' }).click();
-    await expect(advisor).toBeVisible();
+    await expect(page.locator('.fp-plan g.fp-cabin[data-state="recommended"]').first()).toBeAttached();
+    await advisor.getByRole('button', { name: 'Recommencer les questions' }).click();
+    await expect(advisor.getByText('Question 1 sur 6')).toBeVisible();
+    await expect(page.locator('.fp-plan g.fp-cabin[data-state="recommended"]')).toHaveCount(0);
   });
 
   test('navigation au clavier : lien d’évitement et cabines du plan', async ({ page }) => {
-    await openWelcome(page);
+    await openBooking(page);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Aller au contenu' })).toBeFocused();
-    await page.getByRole('button', { name: /^Trouver ma cabine/ }).click();
-    // Au changement d'écran, le focus va sur le titre du nouvel écran.
-    await page.getByRole('button', { name: 'Je préfère choisir moi-même sur le plan' }).focus();
-    await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { level: 2, name: 'Choisissez sur le plan' })).toBeFocused();
-    await expect(planCabins(page).first()).toBeAttached();
     const first = page.locator('.fp-plan g.fp-cabin[tabindex="0"]').first();
     const numero = await first.getAttribute('data-numero');
     await first.focus();
@@ -163,6 +172,11 @@ test.describe('Choix de cabine (desktop)', () => {
     await page.getByRole('button', { name: 'Choisir cette cabine' }).focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.fp-summary__count')).toHaveText('1 / 2 cabines');
+    // Au changement d'écran, le focus va sur le titre du nouvel écran.
+    await addFromList(page, '7140');
+    await page.getByRole('button', { name: /^Continuer/ }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { level: 2, name: 'Vérifiez votre choix' })).toBeFocused();
   });
 });
 

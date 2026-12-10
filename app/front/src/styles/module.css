@@ -163,6 +163,7 @@
 }
 .fp-header__brand strong { font-size: 1.35rem; font-weight: var(--fp-fw-bold); letter-spacing: -0.01em; text-transform: lowercase; }
 .fp-header__brand span { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); text-transform: uppercase; }
+.fp-header__logo { display: block; width: auto; height: 44px; }
 .fp-header__nav { display: flex; align-items: stretch; flex: 1; padding: 0 var(--fp-space-4); gap: var(--fp-space-2); }
 .fp-header__nav a {
   display: inline-flex; align-items: center; gap: var(--fp-space-2); padding: 0 var(--fp-space-3);
@@ -172,16 +173,6 @@
 .fp-header__nav a[aria-current='page'] { border-bottom-color: var(--fp-yellow); }
 .fp-header__nav a:hover { background: var(--fp-bg-soft); }
 .fp-header__meta { display: flex; align-items: center; gap: var(--fp-space-2); padding: 0 var(--fp-space-4); }
-
-.fp-context {
-  background: var(--fp-bg-soft); border-bottom: 1px solid var(--fp-border); padding: var(--fp-space-2) var(--fp-space-5);
-  display: flex; align-items: center; gap: var(--fp-space-3); flex-wrap: wrap; font-size: var(--fp-fs-xs);
-}
-.fp-steps { display: flex; gap: var(--fp-space-1); flex-wrap: wrap; align-items: center; text-transform: uppercase; font-weight: var(--fp-fw-semibold); }
-.fp-steps li { color: var(--fp-text-muted); display: flex; align-items: center; gap: var(--fp-space-1); }
-.fp-steps li + li::before { content: '›'; color: var(--fp-border-strong); }
-.fp-steps li[aria-current='step'] { color: var(--fp-navy); font-weight: var(--fp-fw-bold); }
-.fp-steps li[aria-current='step'] span { box-shadow: inset 0 -3px 0 var(--fp-yellow); }
 
 .fp-footer {
   margin-top: var(--fp-space-6); padding: var(--fp-space-5); border-top: 1px solid var(--fp-border);
@@ -445,7 +436,6 @@
   .fp-header__nav { padding: 0 var(--fp-space-1); gap: 0; justify-content: flex-end; }
   .fp-header__nav a { padding: 0 var(--fp-space-2); min-width: var(--fp-control-h); justify-content: center; }
   .fp-header__meta { display: none; }
-  .fp-context { display: none; }
   .fp-main { padding: var(--fp-space-3) var(--fp-space-3) 96px; }
   .fp-root[data-embedded='true'] .fp-main { padding: var(--fp-space-2) var(--fp-space-2) 96px; }
   .fp-stage { height: calc(100dvh - 250px); min-height: 360px; }

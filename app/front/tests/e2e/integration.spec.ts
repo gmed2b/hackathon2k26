@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { addFromList, goToRecap, openBooking, openManual, BOOKING_TITLE } from './helpers';
+import { addFromList, advisorRegion, goToRecap, openBooking, BOOKING_TITLE } from './helpers';
 
 test.describe('Intégration et hors connexion', () => {
   test('mode intégré : ni en-tête ni pied de page du module', async ({ page }) => {
@@ -16,7 +16,7 @@ test.describe('Intégration et hors connexion', () => {
     const state = page.locator('#state');
     await expect(state).toContainText('Module prêt (booking)');
     const frame = page.frameLocator('#module');
-    await openManual(frame);
+    await expect(frame.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
     await addFromList(frame, '7141');
     await expect(state).toContainText('Sélection en cours : 7141 / 2');
     await page.locator('[data-command="host:set-reservation"]').click();
@@ -27,14 +27,13 @@ test.describe('Intégration et hors connexion', () => {
     await openBooking(page);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
-    await openManual(page);
+    await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
-    // L'accueil et le conseiller marchent sans connexion ; le plan aussi.
-    await page.getByRole('button', { name: /^Trouver ma cabine/ }).click();
-    await expect(page.getByRole('region', { name: 'Votre conseiller cabine' })).toBeVisible();
-    await openManual(page);
+    // Le conseiller et le plan marchent sans connexion.
+    await expect(advisorRegion(page)).toBeVisible();
+    await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
     await expect(page.locator('.fp-topbar').getByText('Hors connexion')).toBeVisible();
     await addFromList(page, '7140');
     await addFromList(page, '7141');

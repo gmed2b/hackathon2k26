@@ -29,6 +29,8 @@ interface Props {
   decks?: number[];
   /** Contenu placé juste sous la scène (fiche de la cabine). */
   below?: ReactNode;
+  /** Contenu posé sur la scène, en bas à gauche (fiche de la cabine affichée). */
+  overlay?: ReactNode;
   /** Infobulle des cabines au survol (plan 2D). */
   describe?: (numero: string) => { title: string; lines: string[] } | null;
   /** Molette = zoom du plan 2D (par défaut) ; à false, elle fait défiler la page. */
@@ -42,7 +44,7 @@ const LAYOUTS: { id: DeckLayout; label: string }[] = [
   { id: 'stack', label: 'Empilés' }, { id: 'explode', label: 'Éclatés' }, { id: 'isolate', label: 'Pont seul' },
 ];
 
-export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, describe, wheelZoom }: Props) {
+export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom }: Props) {
   const v = useViewer();
   // `?webgl=off` force le repli 2D (démonstration, appareils faibles, tests).
   const webglOff = useApp().runtime.webgl === 'off' || !!forceWebglOff;
@@ -125,6 +127,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
         </Suspense>
         : <DeckPlan2D ship={ship} deck={v.deck} visuals={visuals.get(v.deck)} focused={focused} markers={markers}
           interactiveAll={interactiveAll} onCabin={onCabin} describe={describe} wheelZoom={wheelZoom} />}
+      {overlay && <div className="fp-stage__overlay">{overlay}</div>}
     </div>
     {below}
 

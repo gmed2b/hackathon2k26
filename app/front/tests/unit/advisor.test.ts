@@ -162,19 +162,28 @@ describe('conseiller : application d’une proposition', () => {
     useAdvisor.getState().bind('A');
     expect(useAdvisor.getState().answers.seasick).toEqual(['oui']);
     useAdvisor.getState().bind('B');
-    expect(useAdvisor.getState()).toMatchObject({ phase: 'asking', screen: 'accueil', answers: {}, log: [] });
+    expect(useAdvisor.getState()).toMatchObject({ phase: 'asking', screen: 'choix', answers: {}, log: [] });
   });
-  it('enchaîne questions → conseils → validation, et revient au bon écran', () => {
+  it('reste sur l’écran du choix pendant les questions, puis passe à la validation', () => {
     const advisor = useAdvisor.getState();
     advisor.bind('C');
-    advisor.finish();
-    expect(useAdvisor.getState()).toMatchObject({ phase: 'done', screen: 'conseils', preview: 0 });
+    advisor.setPreview(2);
+    advisor.answer('type', ['exterieure'], [{ from: 'user', text: 'Avec hublot' }]);
+    // Une nouvelle réponse remet en avant la meilleure proposition, sans changer d'écran.
+    expect(useAdvisor.getState()).toMatchObject({ screen: 'choix', preview: 0 });
+    useAdvisor.getState().finish();
+    expect(useAdvisor.getState()).toMatchObject({ phase: 'done', screen: 'choix' });
     useAdvisor.getState().go('recap');
-    expect(useAdvisor.getState()).toMatchObject({ screen: 'recap', back: 'conseils' });
-    useAdvisor.getState().go('plan');
-    useAdvisor.getState().go('recap');
-    expect(useAdvisor.getState().back).toBe('plan');
+    expect(useAdvisor.getState().screen).toBe('recap');
+    useAdvisor.getState().go('choix');
     useAdvisor.getState().restart();
-    expect(useAdvisor.getState()).toMatchObject({ phase: 'asking', screen: 'questions', answers: {} });
+    expect(useAdvisor.getState()).toMatchObject({ phase: 'asking', screen: 'choix', answers: {}, announced: '' });
+  });
+  it('n’annonce chaque proposition qu’une fois', () => {
+    useAdvisor.getState().bind('D');
+    useAdvisor.getState().announce('7223+7226', [{ from: 'agent', text: 'Je vous conseille 7223 et 7226.' }]);
+    useAdvisor.getState().announce('7223+7226', [{ from: 'agent', text: 'Je vous conseille 7223 et 7226.' }]);
+    expect(useAdvisor.getState().log).toHaveLength(1);
+    expect(useAdvisor.getState().announced).toBe('7223+7226');
   });
 });

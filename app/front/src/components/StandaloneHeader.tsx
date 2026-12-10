@@ -2,6 +2,7 @@ import { Compass, Ship, BedDouble } from 'lucide-react';
 import type { Route } from '../app/runtime';
 import { useApp } from '../app/context';
 import { ConnectionStatus } from './ConnectionStatus';
+import logo from '../assets/brand/corsica-ferries-logo.png';
 
 /**
  * Deux produits distincts : la version web (ordinateur) ne propose que l'enregistrement
@@ -16,14 +17,14 @@ const LINKS: { route: Route; label: string; Icon: typeof Ship; mobile?: boolean 
 
 /**
  * En-tête du mode autonome uniquement (jamais en mode intégré).
- * Le logo officiel n'est pas redistribué : bloc jaune typographique à la place.
+ * Logo Corsica Ferries sur le bloc jaune, comme sur le site, avec la mention « prototype ».
  */
 export function StandaloneHeader() {
   const { runtime, navigate } = useApp();
   const go = (route: Route) => (e: React.MouseEvent) => { e.preventDefault(); navigate(route); };
   return <header className="fp-header">
     <a className="fp-header__brand" href="#/" onClick={go('home')} aria-label="Accueil du module Mega Serena">
-      <strong>corsica ferries</strong>
+      <img className="fp-header__logo" src={logo} alt="Corsica Ferries" width={126} height={44} />
       <span>Mega Serena · prototype</span>
     </a>
     <nav className="fp-header__nav" aria-label="Sections du module">

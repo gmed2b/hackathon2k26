@@ -63,7 +63,7 @@ export function ExplorePage() {
           highlightDecks={service ? [service.deck] : []} onCabin={n => setCabin(n)} />
         {cabin && <Notice tone="info" title={`Cabine ${cabin} · pont ${viewer.deck}`}
           action={<button type="button" className="fp-btn fp-btn--sm fp-btn--ghost" onClick={() => setCabin(null)}><X className="fp-icon" aria-hidden /> Fermer</button>}>
-          {cabinInfo ? `Située ${describePlace(cabinInfo)}.` : ''} Sa disponibilité se consulte à l’étape « Installations » du check-in.
+          {cabinInfo ? `Située ${describePlace(cabinInfo)}.` : ''} Sa disponibilité se consulte au moment de choisir sa cabine.
         </Notice>}
       </div>
 

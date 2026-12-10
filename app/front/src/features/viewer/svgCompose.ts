@@ -1,5 +1,5 @@
 /**
- * Recomposition fond + pont, à l'identique de l'écran GWT « Installations » :
+ * Recomposition fond + pont, à l'identique de l'écran actuel de choix de cabine :
  * le plan de pont (viewBox 0 0 330 1750) est posé dans le repère du fond
  * (viewBox -45 -200 420 2018). Les SVG originaux ne sont jamais modifiés sur disque ;
  * seuls leurs identifiants sont préfixés en mémoire pour éviter les collisions (« plan »).

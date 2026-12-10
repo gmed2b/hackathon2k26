@@ -33,7 +33,7 @@ export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, on
     return <section className="fp-panel fp-details" data-empty="true" aria-label="Détail de la cabine">
       <div className="fp-details__info fp-stack">
         <h2 className="fp-subtitle">Détail de la cabine</h2>
-        <p className="fp-muted">Touchez une cabine proposée sur le plan (numéro sur fond vert) ou dans la liste pour voir ses caractéristiques ici.</p>
+        <p className="fp-muted">Cliquez sur une cabine proposée (plan, conseil ou liste) pour voir ses photos et ses caractéristiques ici.</p>
       </div>
     </section>;
   }

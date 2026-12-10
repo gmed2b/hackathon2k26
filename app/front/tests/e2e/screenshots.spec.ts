@@ -15,10 +15,8 @@ const VIEWPORTS = [
 
 const PAGES: { name: string; url: string; ready: (page: Page) => Promise<void> }[] = [
   { name: 'accueil', url: '/module/', ready: async page => { await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); } },
-  { name: 'reservation-accueil', url: '/module/booking', ready: async page => { await expect(page.getByRole('heading', { level: 2, name: 'Ce que nous savons déjà' })).toBeVisible(); } },
   { name: 'reservation', url: '/module/booking', ready: advisorReady },
   { name: 'reservation-conseils', url: '/module/booking', ready: adviceReady },
-  { name: 'reservation-plan', url: '/module/booking', ready: manualReady },
   { name: 'reservation-integree', url: '/module/booking?embedded=true', ready: advisorReady },
   { name: 'exploration', url: '/module/explore', ready: planReady },
   { name: 'navigation', url: '/module/navigation?at=cabin:7141&to=cabin:7348', ready: planReady },
@@ -29,11 +27,11 @@ async function planReady(page: Page) {
 }
 
 async function advisorReady(page: Page) {
-  await page.getByRole('button', { name: /^Trouver ma cabine/ }).click();
+  await planReady(page);
   await expect(page.getByRole('region', { name: 'Votre conseiller cabine' }).getByRole('button', { name: /^Avec hublot/ })).toBeVisible();
 }
 
-/** Répond aux questions (réponses suggérées, sinon la première) jusqu'à l'écran des conseils. */
+/** Répond aux questions (réponses suggérées, sinon la première) : le plan suit le conseil final. */
 async function adviceReady(page: Page) {
   await advisorReady(page);
   const advisor = page.getByRole('region', { name: 'Votre conseiller cabine' });
@@ -45,14 +43,7 @@ async function adviceReady(page: Page) {
     const suggested = advisor.locator('.fp-answer[data-suggested="true"]');
     await (await suggested.count() ? suggested.first() : answers.first()).click();
   }
-  await expect(page.locator('.fp-offer')).toBeVisible();
-  await planReady(page);
-}
-
-async function manualReady(page: Page) {
-  await advisorReady(page);
-  await page.getByRole('button', { name: 'Je préfère choisir moi-même sur le plan' }).click();
-  await planReady(page);
+  await expect(page.locator('.fp-pin')).toContainText('Mon conseil');
 }
 
 async function settle(page: Page) {
@@ -82,7 +73,7 @@ for (const vp of VIEWPORTS) {
 
     test('reservation-3d', async ({ page }) => {
       await page.goto('/module/booking');
-      await manualReady(page);
+      await planReady(page);
       const button3d = page.getByRole('button', { name: /Vue 3D/ });
       if (await button3d.isDisabled()) test.skip(true, 'WebGL indisponible');
       await button3d.click();

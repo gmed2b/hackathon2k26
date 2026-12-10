@@ -7,6 +7,7 @@ import type { PlanCabin } from '../../types/ship';
 import { describePlace } from '../navigation/positioning';
 import { typeLabel } from './filters';
 import { selectionCheck } from './selection';
+import { CabinPhotos } from './CabinPhotos';
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -47,6 +48,8 @@ export function RecapView({ selectedCabins, locate, onBack }: Props) {
     </Notice>}
     {/* Déjà affichée en haut de page quand c'est aussi l'avis général (conflit 409). */}
     {submit.status === 'error' && submit.message !== notice?.text && <Notice tone="error" live>{submit.message}</Notice>}
+
+    {selectedCabins.length > 0 && <CabinPhotos cabins={selectedCabins} size="sm" />}
 
     <ul className="fp-recap__cabins">
       {selectedCabins.map(c => {

@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  Accessibility, BedDouble, Check, Compass, KeyRound, Minus, PawPrint, Send, Star, Sun, Users, UtensilsCrossed, Waves, X,
+  Accessibility, BedDouble, Check, Compass, KeyRound, Minus, PawPrint, RotateCcw, Send, Star, Sun, Users, UtensilsCrossed, Waves, X,
 } from 'lucide-react';
 import { useAdvisor, type ChatEntry } from '../../../stores/advisorStore';
 import {
   answerLabel, buildQuestions, interpret, reactionTo, type AdvisorContext, type Answers, type IconName, type Question, type QuestionId,
 } from './questions';
+import type { Combo, ComboResult } from './combos';
+import { AdvicePin } from './AdvicePin';
 
 const ICONS: Record<IconName, typeof Users> = {
   users: Users, waves: Waves, sun: Sun, bed: BedDouble, star: Star, accessibility: Accessibility, paw: PawPrint,
@@ -25,12 +27,25 @@ function Bubble({ from, children, note }: { from: ChatEntry['from']; children: R
   </li>;
 }
 
+interface Props {
+  ctx: AdvisorContext;
+  /** Propositions recalculées à chaque réponse (null avant la première). */
+  advice: ComboResult | null;
+  /** Cabine affichée sur le plan. */
+  focused: string | null;
+  onShow: (numero: string) => void;
+  onChoose: (combo: Combo) => void;
+}
+
+const numbers = (combo: Combo) => combo.cabins.map(c => c.numero).join(' et ');
+
 /**
- * Conseiller cabine : une question à la fois, une réponse d'un geste (ou une phrase libre).
- * Quand tout est répondu, il passe la main à l'écran des conseils.
+ * Conseiller cabine, à côté du plan : une question à la fois, une réponse d'un geste (ou une phrase
+ * libre). Dès la première réponse, il annonce la cabine qu'il conseille et le plan s'y déplace ;
+ * chaque réponse suivante affine le conseil.
  */
-export function CabinAdvisor({ ctx }: { ctx: AdvisorContext }) {
-  const { answers, log, answer, merge, say, finish } = useAdvisor();
+export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose }: Props) {
+  const { answers, log, answer, merge, say, finish, restart, announce, announced } = useAdvisor();
   const questions = useMemo(() => buildQuestions(ctx), [ctx]);
   const pending = questions.filter(q => !answers[q.id]);
   const current: Question | undefined = pending[0];
@@ -51,6 +66,22 @@ export function CabinAdvisor({ ctx }: { ctx: AdvisorContext }) {
     const el = chat.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduced() ? 'auto' : 'smooth' });
   }, [log.length, current?.id, typing]);
+
+  // Nouvelle meilleure proposition : le conseiller l'annonce (le plan s'y déplace en même temps).
+  const best = advice?.combos[0];
+  const bestKey = best?.cabins.map(c => c.numero).join('+') ?? '';
+  useEffect(() => {
+    if (!best || bestKey === announced) return;
+    const many = best.cabins.length > 1;
+    const met = best.criteria.filter(c => c.verdict === 'oui').map(c => c.label.toLowerCase());
+    announce(bestKey, [{
+      from: 'agent',
+      text: announced
+        ? `Avec cette réponse, je vous conseille plutôt ${many ? 'les cabines' : 'la cabine'} ${numbers(best)} (${best.where.toLowerCase()}).`
+        : `D’après votre réponse, je vous conseille ${many ? 'les cabines' : 'la cabine'} ${numbers(best)} (${best.where.toLowerCase()}). Je vous ${many ? 'les' : 'la'} montre sur le plan.`,
+      note: met.length ? `Répond à : ${met.join(', ')}.` : undefined,
+    }]);
+  }, [bestKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const done = (next: Answers) => questions.every(q => next[q.id]);
 
@@ -88,22 +119,28 @@ export function CabinAdvisor({ ctx }: { ctx: AdvisorContext }) {
       <span className="fp-advisor__avatar" aria-hidden><Compass className="fp-icon" /></span>
       <div>
         <h2 id="fp-advisor-title" tabIndex={-1}>Votre conseiller cabine</h2>
-        <p>Assistant automatique · marche sans connexion</p>
+        <p>Assistant automatique · sans connexion</p>
       </div>
       {current && <span className="fp-advisor__step">Question {step} sur {questions.length}</span>}
+      {log.length > 0 && <button type="button" className="fp-advisor__restart" onClick={restart} aria-label="Recommencer les questions" title="Recommencer">
+        <RotateCcw className="fp-icon" aria-hidden />
+      </button>}
     </header>
     <div className="fp-advisor__progress" aria-hidden><span style={{ width: `${((step - 1) / questions.length) * 100}%` }} /></div>
 
     <ol className="fp-chat" ref={chat} aria-live="polite" aria-relevant="additions">
       <Bubble from="agent">
         Bonjour ! Je vais vous aider à choisir {ctx.required > 1 ? `vos ${ctx.required} cabines` : 'votre cabine'}.
-        Répondez à quelques questions, je vous propose ensuite les plus adaptées.
+        À chaque réponse, je vous montre sur le plan {ctx.required > 1 ? 'celles' : 'celle'} que je vous conseille.
       </Bubble>
       {log.map(entry => <Bubble key={entry.id} from={entry.from} note={entry.note}>{entry.text}</Bubble>)}
       {current && (typing === current.id
         ? <li className="fp-msg" data-from="agent" aria-hidden><span className="fp-msg__avatar"><Compass className="fp-icon" /></span><div className="fp-msg__bubble fp-typing"><i /><i /><i /></div></li>
         : <Bubble from="agent" note={current.why}><strong className="fp-msg__ask">{current.ask}</strong></Bubble>)}
+      {!current && <Bubble from="agent">C’est tout pour mes questions. Choisissez ma proposition, regardez les autres, ou cliquez sur une autre cabine du plan.</Bubble>}
     </ol>
+
+    {advice && <AdvicePin advice={advice} focused={focused} onShow={onShow} onChoose={onChoose} />}
 
     {current && typing !== current.id && <div className="fp-advisor__answers" role="group" aria-label={current.ask} data-count={current.options.length}>
       {current.options.map(o => {
