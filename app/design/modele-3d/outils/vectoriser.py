@@ -358,17 +358,23 @@ def traiter(p, GA, travail):
     ferme[coque == 0] = 1
     cv2.drawContours(ferme, [cnt], -1, 1, 3)
     vide = (1 - ferme).astype(np.uint8)
-    n2, lab2, st2, _ = cv2.connectedComponentsWithStats(vide, 4)
+    n2, lab2, st2, _ = cv2.connectedComponentsWithStats(vide, 4)      # pour les petites cellules (assises, tables…)
+    # pour les salles, on referme aussi les baies de moins de 0,9 m le long des murs droits : à cette échelle
+    # beaucoup d'arcs de porte de cabine ne sont pas détectables, et la cabine fuirait dans la coursive
+    kh = cv2.getStructuringElement(cv2.MORPH_RECT, (17, 1)); kv = cv2.getStructuringElement(cv2.MORPH_RECT, (1, 17))
+    ferme_s = np.maximum(cv2.morphologyEx(ferme, cv2.MORPH_CLOSE, kh), cv2.morphologyEx(ferme, cv2.MORPH_CLOSE, kv))
+    vide_s = (1 - ferme_s).astype(np.uint8)
+    n2s, lab2s, st2s, _ = cv2.connectedComponentsWithStats(vide_s, 4)
     if travail:
-        cv2.imwrite(str(Path(travail) / f"vide-{p}.png"), vide * 255)
+        cv2.imwrite(str(Path(travail) / f"vide-{p}.png"), vide_s * 255)
     hsv = cv2.cvtColor(c, cv2.COLOR_BGR2HSV)
     regions = []
     lab_regions = np.zeros(lab2.shape, np.int32)
-    for i in range(1, n2):
-        x, y, w, h, a = st2[i]
+    for i in range(1, n2s):
+        x, y, w, h, a = st2s[i]
         if a < 1.0 * S * S or x == 0 or y == 0 or x + w >= Wc or y + h >= Hc:
             continue
-        sub = (lab2[y:y + h, x:x + w] == i).astype(np.uint8)
+        sub = (lab2s[y:y + h, x:x + w] == i).astype(np.uint8)
         cnts, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         cnt = max(cnts, key=cv2.contourArea)
         ap = cv2.approxPolyDP(cnt, 1.2, True).reshape(-1, 2)
@@ -393,7 +399,7 @@ def traiter(p, GA, travail):
         else:
             teinte = "autre"
         rid = len(regions) + 1
-        lab_regions[lab2 == i] = rid
+        lab_regions[lab2s == i] = rid
         regions.append({"id": rid, "aire_m2": round(a / S ** 2, 2), "teinte": teinte,
                         "repere": [m_x(x + rx), m_y(y + ry)],
                         "poly": [[m_x(x + px), m_y(y + py)] for px, py in ap]})
@@ -433,6 +439,11 @@ def traiter(p, GA, travail):
         while par in parent_de:
             par = parent_de[par]
         reg[lab_regions == rid] = par
+    # petites cellules (assises, tables…) : étiquette -2 ; un trait qui borde une cellule est du mobilier
+    tailles = st2[:, 4]
+    est_cellule = (tailles >= 0.05 * S * S) & (tailles < 1.0 * S * S)
+    est_cellule[0] = False
+    reg[(reg == 0) & est_cellule[lab2]] = -2
     reg[coque == 0] = -1
     def etiquette(x_, y_):
         xi, yi = int(round(x_)), int(round(y_))
@@ -441,22 +452,36 @@ def traiter(p, GA, travail):
         return -1
     for mur in murs:
         P = [((x_ - X_MIN) * S, (Y_MAX - y_) * S) for x_, y_ in mur["pts"]]
-        separe = 0
+        separe = masse = 0
         total = 0
+        L_droit = 0.0
         for (xa, ya), (xb, yb) in zip(P, P[1:]):
             L = math.hypot(xb - xa, yb - ya)
             if L < 1:
                 continue
+            ang = math.degrees(math.atan2(yb - ya, xb - xa)) % 90
+            if min(ang, 90 - ang) < 4:
+                L_droit += L
             nx_, ny_ = -(yb - ya) / L, (xb - xa) / L
             for t in np.linspace(0.2, 0.8, max(1, int(L / 6))):
                 mx, my = xa + t * (xb - xa), ya + t * (yb - ya)
                 total += 1
+                vu_masse = False
                 for dd in (4, 7):
                     g, d_ = etiquette(mx + nx_ * dd, my + ny_ * dd), etiquette(mx - nx_ * dd, my - ny_ * dd)
-                    if g != d_ and (g != 0 and d_ != 0):
+                    if -2 in (g, d_):
+                        continue
+                    if g == 0 and d_ == 0:
+                        vu_masse = True
+                        continue
+                    if g != d_:
                         separe += 1
                         break
-        mur["type"] = "cloison" if total and separe / total >= 0.34 else "interieur"
+                else:
+                    masse += vu_masse
+        # une cloison sépare deux salles (ou une salle et une masse refermée, ou l'extérieur) ; un long trait droit
+        # pris dans une masse refermée (entrée de cabine, bloc sanitaire) est aussi une cloison
+        mur["type"] = "cloison" if total and (separe / total >= 0.34 or (masse / total >= 0.6 and L_droit >= 1.0 * S)) else "interieur"
     # petites cellules fermées (assises, plateaux de table, lits, transats…) avec la salle qui les contient
     cellules = []
     for i in range(1, n2):
@@ -477,7 +502,7 @@ def traiter(p, GA, travail):
     for mur in murs:
         if mur["type"] == "cloison":
             segs += list(zip(mur["pts"], mur["pts"][1:]))
-    segs += list(zip(contour, contour[1:] + contour[:1]))
+    # (le contour de coque n'est pas un appui : les arcs qui s'y accrochent sont des symboles de fenêtre)
     def dist_seg(pt, a_, b_):
         ax, ay = a_; bx, by = b_; px, py = pt
         dx, dy = bx - ax, by - ay
