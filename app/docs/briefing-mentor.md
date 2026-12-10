@@ -1,0 +1,58 @@
+# Briefing oral du mentor Corsica Ferries (10/12/2026)
+
+> Notes transcrites depuis l'enregistrement audio du briefing d'ouverture sur place.
+
+## 1. Périmètre et objectifs
+
+Le projet porte sur deux volets complémentaires :
+
+### A. Simplification de l'enregistrement et choix de cabine
+- Améliorer le parcours d'**enregistrement** (*check-in*) pour permettre au client ayant réservé une cabine de choisir son numéro de cabine.
+- **Distinction réservation / enregistrement :**
+  - Le projet ne couvre **pas** la phase de réservation : lors de la réservation sur le site, le client choisit et paie uniquement une **catégorie de cabine** (ex. sans hublot, avec hublot, etc.).
+  - L'enregistrement a lieu plus tard (en principe **3 jours à 1 semaine avant le départ**).
+  - À l'enregistrement, le client ne peut sélectionner une cabine précise **que parmi la catégorie / le type de cabine déjà payé**.
+- **Caractéristiques des cabines :**
+  - Réparties sur **différents étages (ponts)**.
+  - Différents types / attributs possibles :
+    - Avec hublot
+    - Cabine matrimoniale / double
+    - Accès PMR
+    - Animaux acceptés
+    - Serrure connectée (ouverture via l'application mobile)
+- **Disponibilité :** Les cabines déjà réservées ne doivent pas pouvoir être sélectionnées (ne pas les afficher comme disponibles ou les griser).
+
+### B. Repérage à bord
+- Actuellement, de petits **QR codes** sont disposés un peu partout à bord pour s'orienter et redirigent vers l'application mobile, qui affiche le même **plan SVG 2D**, peu intuitif pour les passagers.
+- Besoins principaux d'orientation cités :
+  - Accès aux **garages**
+  - Accès aux **différents points de vente**
+  - Retrouver sa **cabine**
+
+---
+
+## 2. Navire ciblé et contraintes techniques
+
+- **Navire ciblé :** Les données ne concernent qu'**un seul navire**, le dernier entré en production (prononcé *« Mega Serena »* / *« Mega Séréna »* à l'oral — orthographe exacte à confirmer à réception des fichiers). La solution n'a pas besoin d'être généralisée à toute la flotte pour ce projet.
+- **Application mobile existante :** Développée en **React Native (JavaScript)**.
+- **Fonctionnement hors ligne / données locales :**
+  - La connexion internet à bord n'est pas garantie (dépend des clients, généralement pas de réseau).
+  - L'application repose principalement sur des **données locales**.
+  - Le client se connecte **avant l'embarquement**, alors que son billet est déjà émis ; l'application conserve en local :
+    - Les informations du voyage
+    - Le billet
+    - Le numéro de la cabine
+  - **Point important :** À bord, sans présentation du numéro de cabine (sur document d'embarquement, application mobile ou Wallet), le personnel ne donne pas accès à la cabine ; si c'est une cabine à serrure connectée, elle s'ouvre via l'application mobile.
+
+---
+
+## 3. Ressources annoncées par le mentor (envoi par mail aux groupes)
+
+1. **Plan SVG du navire** (en plusieurs parties) :
+   - Le fond (*background*) représentant le navire.
+   - Les différents étages et zones : avant, milieu, proue et poupe du navire, avec tous les **numéros de cabine et leur type**.
+2. **Vidéo d'enregistrement** :
+   - Capture montrant le parcours actuel d'un client qui explore les différentes zones du navire et choisit sa cabine (le processus à améliorer).
+3. **JSON backend** :
+   - Données renvoyées par le backend de Corsica Ferries lors de **l'enregistrement** pour fournir la liste des **cabines disponibles** (afin de masquer ou griser les cabines déjà prises).
+   - *Note :* Ce JSON concerne uniquement l'enregistrement côté site/backend. L'intervenant a indiqué pouvoir vérifier pour fournir également les infos/format des données stockées en local dans l'app si les équipes en ont besoin.
