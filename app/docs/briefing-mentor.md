@@ -58,7 +58,7 @@ Le projet porte sur deux volets complémentaires :
    - **Écarts avec l'annonce** :
      - **pas de type de cabine** : toutes les cabines ont la même classe `cls-1`. Les cabines le long de la coque ont une encoche sur la paroi extérieure, peut-être un hublot : à confirmer avec le mentor ;
      - **escaliers et ascenseurs en commentaire**, aux mêmes coordonnées sur les trois ponts : positions à vérifier ;
-     - **aucun lieu** (restaurants, boutiques, chenil, information) ni **garage** ;
+     - **aucun lieu** (restaurants, boutiques, zones pour les chiens, information) ni **garage**. Une partie a été retrouvée depuis sur le panneau de bord du Mega Serena : voir [app/back/data/reel/](../back/data/reel/README.md) ;
      - **seuls les ponts 7, 8 et 11** sont fournis ;
      - une cabine « 6328 » en commentaire, hors du plan, sur le pont 8 : un reste d'un autre fichier.
    - Analyse détaillée : [app/back/CHOIX-TECHNIQUES.md](../back/CHOIX-TECHNIQUES.md), section 4.

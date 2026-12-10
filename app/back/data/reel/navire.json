@@ -1,0 +1,49 @@
+{
+  "_description": "Données réelles sur le Mega Serena, chacune avec sa source (voir sources.json). Format provisoire, fixé avec l'import.",
+  "donnees": {
+    "nom": "Mega Serena",
+    "codePlans": "MSE",
+    "imo": "7907659",
+    "anciensNoms": [
+      { "nom": "Stena Scandinavica", "periode": "1981-1982" },
+      { "nom": "Scandinavica", "periode": "1982-1986" },
+      { "nom": "Stena Germanica", "periode": "1987-2010" },
+      { "nom": "Stena Vision", "periode": "2010-2025" }
+    ],
+    "chantier": "Stocznia Gdynia (Pologne)",
+    "miseEnService": 1987,
+    "longueurM": 175.37,
+    "largeurM": 30.8,
+    "tirantDEauM": 6.75,
+    "vitesseNoeuds": 21.5,
+    "jaugeBrute": "environ 39 200",
+    "passagersMax": 2000,
+    "vehiculesMax": 670,
+    "refonte": "Chantiers San Giorgio, Gênes (2026)",
+    "branchementElectriqueAQuai": "prévu, finalisation annoncée dans les mois suivant la mise en service",
+    "premiereTraversee": {
+      "date": "2026-05-28",
+      "heure": "19:00",
+      "depart": "Toulon",
+      "arrivee": "Bastia",
+      "passagers": 950,
+      "voitures": 330,
+      "camions": 28
+    },
+    "lignesObservees": ["Toulon - Bastia", "Livourne - Bastia"],
+    "ponts": "numérotés de 1 à 12 sur le profil du panneau de bord",
+    "sources": {
+      "nom, imo, anciensNoms, chantier, miseEnService, longueurM, largeurM, tirantDEauM, vitesseNoeuds": ["wikipedia-mega-serena"],
+      "jaugeBrute, passagersMax, refonte, branchementElectriqueAQuai": ["corsenetinfos-2026-05-29", "shippingitaly-2026-05-29", "worldports-2025-11-21"],
+      "vehiculesMax": ["corsenetinfos-2026-05-29"],
+      "premiereTraversee": ["corsenetinfos-2026-05-29"],
+      "lignesObservees": ["corsenetinfos-2026-05-29", "shippingitaly-2026-05-29", "commons-mega-serena"],
+      "codePlans": ["plans-svg-mentor"],
+      "ponts": ["panneau-pont-10"]
+    },
+    "remarques": [
+      "Capacité en véhicules : 670 selon Corse Net Infos, « plus de 600 » dans le communiqué de la compagnie.",
+      "Dimensions de Wikipédia : celles de la construction ; la refonte n'a pas changé la coque."
+    ]
+  }
+}

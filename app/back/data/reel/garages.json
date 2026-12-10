@@ -1,0 +1,19 @@
+{
+  "_description": "Zones de garage du Mega Serena (source panneau-pont-10). Chaque zone a la couleur et le pictogramme de l'escalier qui la dessert : c'est ce lien qui permet de guider de la voiture à la cabine, et retour. La zone (avant, milieu, arrière) est lue sur le profil du panneau.",
+  "codeCouleur": [
+    { "couleur": "bleu", "pictogramme": "hippocampe", "lettres": "A-B", "zone": "avant", "escalier": "escalier-bleu" },
+    { "couleur": "rouge", "pictogramme": "étoile de mer", "lettres": "C-D", "zone": "milieu", "escalier": "escalier-rouge" },
+    { "couleur": "vert", "pictogramme": "poisson", "lettres": "E-F", "zone": "arrière", "escalier": "escalier-vert" }
+  ],
+  "donnees": [
+    { "id": "3A-3B", "pont": 3, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "3C-3D", "pont": 3, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "3E-3F", "pont": 3, "couleur": "vert", "pictogramme": "poisson", "zone": "arrière", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "5A-5B", "pont": 5, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "5C-5D", "pont": 5, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "5E-5F", "pont": 5, "couleur": "vert", "pictogramme": "poisson", "zone": "arrière", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "6A-6B", "pont": 6, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "6C-6D", "pont": 6, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
+    { "id": "6E-6F", "pont": 6, "couleur": "vert", "pictogramme": "poisson", "zone": "arrière", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] }
+  ]
+}

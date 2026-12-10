@@ -1,0 +1,37 @@
+{
+  "_description": "Escaliers, ascenseurs et parcours verticaux du Mega Serena. Leur existence et leur couleur sont réelles ; leur position exacte et la liste des ponts desservis restent à vérifier.",
+  "donnees": [
+    {
+      "id": "escalier-bleu", "type": "escalier", "couleur": "bleu", "zone": "avant",
+      "garages": ["3A-3B", "5A-5B", "6A-6B"],
+      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
+      "aVerifier": ["position", "pontsDesservis"],
+      "remarque": "Déjà bleu et à l'avant sur le plan de l'époque Stena Line."
+    },
+    {
+      "id": "escalier-rouge", "type": "escalier", "couleur": "rouge", "zone": "milieu",
+      "garages": ["3C-3D", "5C-5D", "6C-6D"],
+      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
+      "aVerifier": ["position", "pontsDesservis"],
+      "remarque": "La réception du pont 7 apparaît à son niveau sur le profil du panneau."
+    },
+    {
+      "id": "escalier-vert", "type": "escalier", "couleur": "vert", "zone": "arrière",
+      "garages": ["3E-3F", "5E-5F", "6E-6F"],
+      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
+      "aVerifier": ["position", "pontsDesservis"]
+    },
+    {
+      "id": "parcours-jaune", "type": "parcours", "couleur": "jaune",
+      "de": { "pont": 3, "lieu": "sortie-pont-3" }, "vers": { "pont": 8, "lieu": "top-position" },
+      "source": "a_verifier", "sources": ["panneau-pont-10"],
+      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Peut-être le parcours des passagers à pied : à confirmer."
+    },
+    {
+      "id": "ascenseurs-pont-10", "type": "ascenseur", "pont": 10, "nombre": 2,
+      "source": "a_verifier", "sources": ["panneau-pont-10"],
+      "aVerifier": ["position", "pontsDesservis"],
+      "remarque": "Deux pictogrammes d'ascenseur sur le plan du pont 10 : l'un dans le bloc d'escalier avant, l'autre à côté de l'escalier rouge."
+    }
+  ]
+}
