@@ -17,6 +17,7 @@
     "screenshots": "playwright test tests/e2e/screenshots.spec.ts",
     "import:ship": "node --experimental-strip-types scripts/import-ship.ts",
     "generate:demo": "node --experimental-strip-types scripts/generate-demo-reservation.ts",
+    "email": "node --experimental-strip-types scripts/email-enregistrement.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

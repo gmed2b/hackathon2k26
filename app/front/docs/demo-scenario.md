@@ -12,6 +12,8 @@ Montrer l'accueil : la vue 3D éclatée du Mega Serena (ponts 7, 8 et 11 issus d
 
 Un seul écran : en haut la réservation déjà connue, à gauche le **plan officiel**, à droite le **conseiller**. Pas de choix de parcours à l'arrivée.
 
+**Point d'entrée : le mail.** Avant la démo, générer le mail d'une réservation du backend (backend et `npm run dev:module -- --port 5176` lancés) : `npm run email -- FAMILLE-001` (ou `CHIEN-001`, `PMR-001`…). Ouvrir `artifacts/emails/enregistrement-FAMILLE-001.eml` dans Mail : « Votre traversée approche · Choisissez votre cabine », le récapitulatif de la réservation tiré du backend, un bouton **Choisir ma cabine**. Le clic ouvre le choix de cabine de cette réservation, rien à ressaisir. Options : `--site` (adresse du module, par défaut http://localhost:5176), `--api` (backend), `--to` (destinataire affiché). Le mail se dit prototype non officiel, en haut et en bas, et n'utilise aucune adresse de Corsica Ferries.
+
 1. **Choisir ma cabine** (réservation fictive `DEMO-PLAN-001` : 4 adultes, 2 enfants, 1 animal, 2 cabines). Bandeau « API simulée · données fictives ».
 2. Le conseiller pose une question à la fois, réponse d'un geste. D'abord le **type de cabine** : « Avec hublot » (12 disponibles), « Sans hublot » (30), « Peu importe ».
 3. **Dès la première réponse, le plan bouge** : il passe sur le bon pont, se centre sur la cabine conseillée (★) et affiche sa fiche posée sur le plan (photo d'illustration, emplacement, équipements, « Choisir cette cabine »). Le conseiller l'annonce : « D'après votre réponse, je vous conseille les cabines … Je vous les montre sur le plan. » La carte « Mon conseil pour l'instant » sous la conversation donne les numéros et l'emplacement.
