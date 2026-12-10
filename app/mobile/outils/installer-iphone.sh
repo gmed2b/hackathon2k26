@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installe l'app de démonstration sur un iPhone branché en USB (ou sur le même Wi-Fi).
-# Version Release : le module web et le code JavaScript sont dans l'app, elle marche sans Mac ni réseau.
+# Version Release : le code JavaScript et le paquet de démonstration sont dans l'app, elle marche sans Mac ni réseau.
 #
 # Usage : EQUIPE_APPLE=<identifiant d'équipe Apple, 10 caractères> app/mobile/outils/installer-iphone.sh [UDID]
 # Prérequis sur l'iPhone : Réglages > Confidentialité et sécurité > Mode développeur activé.
@@ -13,10 +13,7 @@ fi
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
 POD=$([ -x /opt/homebrew/bin/pod ] && echo /opt/homebrew/bin/pod || echo pod)
 
-echo "1/4 Module web embarqué"
-(cd ../front-3d && npm run --silent embarquer)
-
-echo "2/4 Projet iOS"
+echo "1/3 Projet iOS"
 [ -d ios ] || npx expo prebuild -p ios --no-install
 (cd ios && "$POD" install > /dev/null)
 
@@ -27,12 +24,12 @@ UDID="${1:-}"
 [ -n "$UDID" ] || UDID="$(trouver_iphone)"
 [ -n "$UDID" ] || { echo "Aucun iPhone connecté. Branchez-le, déverrouillez-le et faites-lui confiance, puis relancez."; exit 1; }
 
-echo "3/4 Compilation pour $UDID (Release, équipe $EQUIPE_APPLE)"
+echo "2/3 Compilation pour $UDID (Release, équipe $EQUIPE_APPLE)"
 xcodebuild -workspace ios/CorsicaFerries.xcworkspace -scheme CorsicaFerries -configuration Release \
   -destination "id=$UDID" -derivedDataPath ios/build-iphone -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
   DEVELOPMENT_TEAM="$EQUIPE_APPLE" CODE_SIGN_STYLE=Automatic build -quiet
 
-echo "4/4 Installation et lancement"
+echo "3/3 Installation et lancement"
 xcrun devicectl device install app --device "$UDID" ios/build-iphone/Build/Products/Release-iphoneos/CorsicaFerries.app
 xcrun devicectl device process launch --device "$UDID" com.hackathon2k26.corsicaferries
 echo "C'est installé. Au premier lancement avec une équipe gratuite : Réglages > Général > VPN et gestion de l'appareil > faire confiance au développeur, puis rouvrir l'app."

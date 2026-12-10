@@ -2,32 +2,110 @@
   "expo": {
     "name": "Corsica Ferries",
     "slug": "corsica-ferries",
-    "version": "0.1.0",
+    "version": "3.5.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/marque/icone.png",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F5F6FB",
+    "backgroundColor": "#F1F1F1",
     "ios": {
       "bundleIdentifier": "com.hackathon2k26.corsicaferries",
       "supportsTablet": false,
       "infoPlist": {
-        "NSCameraUsageDescription": "La caméra lit les QR codes des panneaux et mesure vos déplacements pour vous situer sur le plan.",
+        "NSCameraUsageDescription": "La caméra lit les QR codes des panneaux, photographie l'emplacement de votre voiture et mesure vos déplacements pour vous situer sur le plan.",
         "NSMotionUsageDescription": "Les capteurs de mouvement comptent vos pas et détectent les changements d'étage pour vous guider.",
         "NSBluetoothAlwaysUsageDescription": "Le Bluetooth estime l'affluence de façon anonyme pour vous proposer un chemin moins chargé.",
         "NSLocationWhenInUseUsageDescription": "La localisation sert uniquement à lire les balises Bluetooth installées à bord.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "Vous pouvez choisir une photo de l'emplacement de votre voiture."
       }
     },
     "android": {
       "package": "com.hackathon2k26.corsicaferries",
       "adaptiveIcon": {
-        "backgroundColor": "#252B6A",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#F6E300",
+        "foregroundImage": "./assets/marque/ecran-lancement.png"
       },
       "predictiveBackGestureEnabled": false
     },
-    "plugins": ["expo-dev-client"]
+    "plugins": [
+      "expo-dev-client",
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La caméra lit les QR codes des panneaux, photographie l'emplacement de votre voiture et mesure vos déplacements pour vous situer sur le plan.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Vous pouvez choisir une photo de l'emplacement de votre voiture.",
+          "cameraPermission": "La caméra lit les QR codes des panneaux, photographie l'emplacement de votre voiture et mesure vos déplacements pour vous situer sur le plan.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "ios": {
+            "fonts": [
+              "./node_modules/@expo-google-fonts/montserrat/400Regular/Montserrat_400Regular.ttf",
+              "./node_modules/@expo-google-fonts/montserrat/500Medium/Montserrat_500Medium.ttf",
+              "./node_modules/@expo-google-fonts/montserrat/600SemiBold/Montserrat_600SemiBold.ttf",
+              "./node_modules/@expo-google-fonts/montserrat/700Bold/Montserrat_700Bold.ttf",
+              "./node_modules/@expo-google-fonts/montserrat/800ExtraBold/Montserrat_800ExtraBold.ttf"
+            ]
+          },
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Montserrat",
+                "fontDefinitions": [
+                  {
+                    "path": "./node_modules/@expo-google-fonts/montserrat/400Regular/Montserrat_400Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/montserrat/500Medium/Montserrat_500Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/montserrat/600SemiBold/Montserrat_600SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/montserrat/700Bold/Montserrat_700Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./node_modules/@expo-google-fonts/montserrat/800ExtraBold/Montserrat_800ExtraBold.ttf",
+                    "weight": 800
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/marque/ecran-lancement.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F6E300"
+        }
+      ]
+    ],
+    "scheme": "corsica-ferries"
   }
 }
