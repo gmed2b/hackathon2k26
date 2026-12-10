@@ -1,0 +1,111 @@
+# Données fictives : le plan
+
+> Plan du 10/12/2026, écrit avant tout code. But : avoir assez de données pour construire et montrer le parcours complet, sans jamais faire passer une donnée inventée pour vraie (règle « Pas de faux » de [CLAUDE.md](../CLAUDE.md)), et pouvoir éteindre ou remplacer chaque donnée inventée sans toucher au code.
+
+## 1. Pourquoi
+
+Les plans reçus ne donnent que les cabines des ponts 7, 8 et 11 : numéro, forme, position (détail dans [CHOIX-TECHNIQUES.md](CHOIX-TECHNIQUES.md), section 4). Il manque tout le reste du parcours : types de cabines, escaliers fiables, lieux à bord, garages, QR codes, traversées et réservations.
+
+Sans données, ni le front ni le back n'avancent. Avec des données inventées mal rangées, on risque de les montrer au jury comme vraies, ou de ne plus savoir les retirer. D'où trois règles : **tout ce qui est inventé est rangé à part, étiqueté à chaque niveau, et remplaçable domaine par domaine.**
+
+## 2. Quatre statuts pour chaque donnée
+
+Chaque donnée porte un champ `source` qui la suit de l'import jusqu'à l'écran.
+
+| `source` | Sens | Exemple | À l'écran |
+|---|---|---|---|
+| `reel` | Fournie par Corsica Ferries ou par une source ouverte, utilisée telle quelle | Numéro et position des cabines, météo Open-Meteo | Rien |
+| `a_verifier` | Tirée d'un fichier réel, mais douteuse ou fondée sur une hypothèse | Escaliers en commentaire dans les SVG, type de cabine d'après sa forme | « À vérifier » |
+| `deduit` | Calculée par nous à partir de données réelles | Couloirs, distances, atouts de chaque cabine | Chiffres arrondis, précédés de « environ » |
+| `fictif` | Inventée pour la démo | Restaurants, réservations | « Donnée fictive » |
+
+Une donnée `deduit` calculée à partir d'une donnée `fictif` reste fictive : la distance de votre cabine à un restaurant inventé est inventée.
+
+## 3. Ce qu'on invente, domaine par domaine
+
+| Domaine (fichier) | Ce qu'on invente | Sur quoi on s'appuie | Remplacé par |
+|---|---|---|---|
+| **Attributs des cabines** (`cabines-attributs.json`) | **Type** : côté coque → `exterieure`, au centre → `interieure` (`a_verifier`) ; quelques `suite` (`fictif`). **Capacité**, **PMR**, **animaux acceptés**, **serrure connectée** (`fictif`) : quelques cabines PMR par pont près d'un ascenseur, un bloc de cabines pour chien sur un pont, une partie des cabines à serrure connectée | Forme des cabines dans les SVG ; page officielle Cabines : interne 2 ou 4 lits, externe 2 ou 4 lits ou lit double, luxe 2 ou 3 couchages, cabines chien au sol en linoléum, cabines PMR | La liste des types fournie par le mentor |
+| **Escaliers et ascenseurs** (`liaisons.json`) | Les positions en commentaire dans les SVG, gardées si elles ne chevauchent aucune cabine (`a_verifier`), plus ce qu'il faut pour relier chaque pont aux autres (`fictif`) | Les cages d'escalier sont alignées d'un pont à l'autre | Positions réelles (mentor, ou plans de ponts) |
+| **Ponts manquants** (`ponts.json`) | Un pont public et un ou deux ponts garages, en rectangles simples dans le même cadre 330 × 1750 que les vrais ponts. Hauteur de chaque pont : environ 3 m | Hauteurs mesurées sur le plan technique du **Mega Express** (2,7 à 3,2 m par pont), pas du Mega Serena | Les SVG des ponts manquants |
+| **Lieux et fiches identité** (`lieux.json`) | Restaurant, self, bar, boutique, réception, espace enfants, chenil, pont extérieur, toilettes : position, horaires, description. Noms génériques, jamais les noms commerciaux d'autres navires de la flotte | Rien de réel : fichier écrit à la main, que M1 et M2 peuvent rédiger | La liste et le plan des lieux du mentor |
+| **Garages** (`garages.json`) | Zones de garage codées par couleur et par animal | Panneau 2023 du **Mega Victoria** ; rien ne dit que le Mega Serena suit ce système | Le plan des garages |
+| **QR codes à bord** (`qr-codes.json`) | Un QR code par palier d'escalier et par lieu, identifiant du type `MSE-07-ESC-A` | L'app officielle utilise déjà des QR codes à bord ; leur liste n'est pas publique | La vraie liste des QR codes |
+| **Traversées** (`traversees.json`) | Quelques traversées du Mega Serena, dont Toulon → Bastia. Dates et horaires inventés | Sa première traversée, Toulon → Bastia, le 28/05/2026 (voir `docs/recherche/`) | Les systèmes de Corsica Ferries (hors périmètre) |
+| **Réservations et occupation** (`reservations.json`) | Une réservation par persona (famille, passager à mobilité réduite, passager avec chien) et `EXEMPLE-001` du contrat. Cabines déjà prises tirées au hasard pour chaque traversée, avec un taux réglable | Le défi demande lui-même une API simulée | Le vrai système de réservation (le défi l'exclut) |
+| **Affluence** (`affluence.json`), seulement si l'idée est retenue | Fréquentation par zone au fil de la traversée | Rien | Comptage des scans de QR codes sur l'intranet du bord |
+
+**Ce qui n'est pas inventé** :
+- **Les calculs** (couloirs, graphe des déplacements, distances, atouts de chaque cabine pour la recommandation) ont le statut `deduit` et se recalculent seuls à chaque import. Si l'on éteint les lieux fictifs, la distance « cabine → restaurant » disparaît avec eux.
+- **Les distances en mètres** reposent sur une échelle estimée : le Mega Serena mesure 175 m, ce qui donne environ une dizaine d'unités SVG par mètre, à recalculer à l'import. Les distances s'affichent donc arrondies et précédées de « environ ».
+- **La météo** est réelle (Open-Meteo). Pour travailler hors ligne, on peut garder un instantané d'une vraie réponse : il reste `reel`, avec sa date.
+
+## 4. Comment c'est étiqueté
+
+Trois niveaux, pour qu'une donnée fictive ne perde jamais son étiquette :
+
+1. **Le dossier.** Tout ce qui est inventé vit dans `data/fictif/`, et nulle part ailleurs.
+2. **Le fichier.** Chaque fichier commence par un avertissement :
+   ```json
+   {
+     "_avertissement": "DONNÉES FICTIVES inventées pour la démo du hackathon. Elles ne décrivent pas le vrai Mega Serena.",
+     "_regles": "Comment elles ont été produites : graine, sources d'inspiration.",
+     "donnees": []
+   }
+   ```
+3. **La donnée.** Chaque élément porte son champ `source`, conservé dans la base, dans l'API et dans le paquet hors ligne.
+
+Ce qui en découle :
+- **Côté API** : `GET /sources` donne, pour chaque domaine, son statut et le fichier utilisé. Le paquet hors ligne contient la même liste.
+- **Côté écran** : le front affiche « Donnée fictive » ou « À vérifier » d'après `source` (choix de Mehdi).
+- **Pour le jury** : la section 8 de [SPEC.md](../SPEC.md), « Ce qui est simulé dans la démo », renvoie à ce document.
+
+## 5. Comment on l'éteint ou le remplace
+
+**Priorité des sources.** Pour chaque domaine, l'import prend la première source disponible :
+
+1. `data/reel/<domaine>.json` : une vraie source, au même format que le fichier fictif ;
+2. `data/fictif/<domaine>.json` : si les données fictives sont allumées pour ce domaine ;
+3. rien : le domaine reste vide.
+
+Remplacer une donnée fictive revient donc à **déposer un fichier dans `data/reel/`**. Si le mentor envoie un CSV, un petit convertisseur le met au même format. Le statut passe à `reel` et l'étiquette « Donnée fictive » disparaît d'elle-même, sans changer le code.
+
+**Un seul interrupteur**, la variable `DONNEES_FICTIVES` :
+
+| Valeur | Effet | Usage |
+|---|---|---|
+| `toutes` (par défaut) | Tous les domaines fictifs sont allumés | Développer, faire la démo |
+| `aucune` | N'importe que le réel | Montrer au jury ce qui est vrai |
+| une liste, par ex. `lieux,garages` | N'allume que ces domaines | Tester un domaine à la fois |
+
+**Un domaine éteint ne casse rien.** La fonction qui en dépend se cache au lieu de planter :
+- sans lieux, pas de calque des lieux ;
+- sans réservation, l'API renvoie `404 RESERVATION_INCONNUE`, comme prévu par le contrat ;
+- dans le paquet hors ligne, un champ inconnu vaut `null` et le front affiche « non renseigné ».
+
+Le type de cabine n'est jamais vide : à défaut de vraie liste ou de fichier fictif, il retombe sur l'hypothèse tirée de la forme (`a_verifier`).
+
+## 6. Où c'est géré dans le code
+
+Le fictif n'est traité qu'à trois endroits. L'API et les calculs ne savent pas d'où viennent les données : ils lisent la base, et chaque ligne porte sa `source`.
+
+- **`data/fictif/`** : les fichiers.
+- **`scripts/generer_fictif.py`** : génère les fichiers volumineux (attributs des 432 cabines, occupation des traversées) avec une graine fixe. Tout le monde obtient ainsi la même cabine 7023 à chaque génération. Les petits fichiers, comme les lieux et les fiches, s'écrivent à la main.
+- **`app/sources.py`** : le registre des domaines. Pour chacun, il connaît ses fichiers réel et fictif et lit `DONNEES_FICTIVES`. C'est le seul endroit qui choisit entre réel et fictif.
+
+Les fichiers générés sont versionnés. Le front peut s'en servir comme données factices (règle 2 de [CLAUDE.md](../CLAUDE.md)) sans lancer Python, et front et back travaillent sur le même jeu de données.
+
+## 7. Ordre de travail
+
+1. **Cabines réelles** : import depuis les SVG (numéro, pont, forme, position), statut `reel`.
+2. **De quoi faire tourner l'API du contrat** de bout en bout : attributs des cabines, traversées, réservations.
+3. **De quoi relier la voiture à la cabine** : escaliers et ascenseurs, ponts manquants, garages.
+4. **Lieux, fiches identité et QR codes**, avec M1 et M2 pour les textes.
+5. **Affluence**, seulement si l'idée est retenue.
+
+## 8. À valider
+
+- **Avec Mehdi** :
+  - ajouter le champ `source` aux objets de l'API. C'est un ajout, compatible avec le contrat actuel, mais [contrat-api.md](../docs/contrat-api.md) est un fichier partagé ;
+  - faire pointer la section 8 de SPEC.md vers ce document.
+- **Avec le mentor** : chaque réponse remplace un fichier fictif (types de cabines, escaliers, ponts manquants, garages, lieux, QR codes).
