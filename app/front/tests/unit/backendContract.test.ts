@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { HttpCabinApi } from '../../src/services/api/httpCabinApi';
 import { isReservationCabins, normalizeReservation } from '../../src/services/api/validate';
-import { bookedCabinsLabel, crossingInfo, knownFacts, vehicleLabel } from '../../src/features/booking/reservationInfo';
+import { bookedCabinsLabel, crossingInfo, vehicleLabel } from '../../src/features/booking/reservationInfo';
 
 /** Réponse de GET /reservation/FAMILLE-001/cabines telle que la renvoie le backend de l'équipe (version 0.4), abrégée. */
 const cabin = (numero: string, pont: number) => ({
@@ -49,12 +49,10 @@ describe('ce que la réservation dit déjà', () => {
     expect([c.route, c.date, c.departure, c.arrival, c.arrivalDay, c.overnight, c.duration])
       .toEqual(['Toulon → Bastia', 'Samedi 12 décembre 2026', '17:00', '9:00', 'le lendemain', true, '16 h']);
   });
-  it('cabines réservées et faits connus, sans rien inventer', () => {
+  it('cabines réservées, sans rien inventer', () => {
     expect(bookedCabinsLabel(r)).toBe('1 cabine avec hublot, 4 places');
-    expect(knownFacts(r).map(f => f.label)).toEqual(['2 adultes, 2 enfants', 'Nuit à bord · 16 h', '1 cabine avec hublot, 4 places']);
-    // Le contrat de base ne donne ni trajet ni catégorie : rien n'est affiché à leur place.
-    const bare = { ...r, traversee: undefined, categorie: undefined };
-    expect(knownFacts(bare).map(f => f.label)).toEqual(['2 adultes, 2 enfants']);
+    // Le contrat de base ne donne pas la catégorie : rien n'est affiché à sa place.
+    expect(bookedCabinsLabel({ ...r, categorie: undefined })).toBeNull();
   });
   it('véhicule : affiché seulement s’il est fourni', () => {
     expect([vehicleLabel(undefined), vehicleLabel(null), vehicleLabel('voiture')]).toEqual([null, 'Sans véhicule', 'Voiture']);

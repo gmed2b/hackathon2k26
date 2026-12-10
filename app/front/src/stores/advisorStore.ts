@@ -10,11 +10,10 @@ export interface ChatEntry {
 }
 
 /**
- * Écrans du choix de cabine, un à la fois :
- * accueil (ce que l'on sait déjà, deux chemins) → questions du conseiller → conseils → validation ;
- * « plan » = choix libre sur le plan.
+ * Écrans du choix de cabine : « choix » (le plan et le conseiller côte à côte, le plan suit les
+ * conseils à chaque réponse) puis « recap » (vérification et validation).
  */
-export type BookingScreen = 'accueil' | 'questions' | 'conseils' | 'plan' | 'recap';
+export type BookingScreen = 'choix' | 'recap';
 export type AdvisorPhase = 'asking' | 'done';
 
 interface AdvisorState {
@@ -22,18 +21,20 @@ interface AdvisorState {
   reservationId: string | null;
   phase: AdvisorPhase;
   screen: BookingScreen;
-  /** Écran où revenir depuis la validation (« Modifier »). */
-  back: 'conseils' | 'plan';
   answers: Answers;
   log: ChatEntry[];
-  /** Proposition affichée (index dans les combinaisons). */
+  /** Proposition affichée (index dans les combinaisons, 0 = la meilleure). */
   preview: number;
+  /** Dernière proposition annoncée dans la conversation (numéros joints par « + »). */
+  announced: string;
   bind: (reservationId: string) => void;
   answer: (id: QuestionId, values: string[], entries: Omit<ChatEntry, 'id'>[]) => void;
   /** Applique plusieurs réponses d'un coup (phrase libre comprise par l'agent). */
   merge: (answers: Answers, entries: Omit<ChatEntry, 'id'>[]) => void;
   say: (entries: Omit<ChatEntry, 'id'>[]) => void;
-  /** Toutes les questions ont une réponse : place aux conseils. */
+  /** Annonce une nouvelle proposition (une seule fois par proposition). */
+  announce: (key: string, entries: Omit<ChatEntry, 'id'>[]) => void;
+  /** Toutes les questions ont une réponse. */
   finish: () => void;
   restart: () => void;
   go: (screen: BookingScreen) => void;
@@ -42,7 +43,7 @@ interface AdvisorState {
 
 let seq = 0;
 const stamp = (entries: Omit<ChatEntry, 'id'>[]): ChatEntry[] => entries.map(e => ({ ...e, id: ++seq }));
-const fresh = { phase: 'asking' as const, screen: 'accueil' as BookingScreen, back: 'conseils' as const, answers: {}, log: [], preview: 0 };
+const fresh = { phase: 'asking' as const, screen: 'choix' as BookingScreen, answers: {}, log: [], preview: 0, announced: '' };
 
 /** Parcours du choix de cabine et conversation du conseiller (le calcul des propositions reste dans useBookingView). */
 export const useAdvisor = create<AdvisorState>((set, get) => ({
@@ -51,11 +52,13 @@ export const useAdvisor = create<AdvisorState>((set, get) => ({
   bind: reservationId => {
     if (get().reservationId !== reservationId) set({ reservationId, ...fresh });
   },
-  answer: (id, values, entries) => set(s => ({ answers: { ...s.answers, [id]: values }, log: [...s.log, ...stamp(entries)] })),
-  merge: (answers, entries) => set(s => ({ answers: { ...s.answers, ...answers }, log: [...s.log, ...stamp(entries)] })),
+  // Chaque nouvelle réponse remet en avant la meilleure proposition.
+  answer: (id, values, entries) => set(s => ({ answers: { ...s.answers, [id]: values }, log: [...s.log, ...stamp(entries)], preview: 0 })),
+  merge: (answers, entries) => set(s => ({ answers: { ...s.answers, ...answers }, log: [...s.log, ...stamp(entries)], preview: 0 })),
   say: entries => set(s => ({ log: [...s.log, ...stamp(entries)] })),
-  finish: () => set({ phase: 'done', preview: 0, screen: 'conseils' }),
-  restart: () => set({ ...fresh, screen: 'questions' }),
-  go: screen => set(s => ({ screen, back: screen === 'recap' ? (s.screen === 'plan' ? 'plan' : 'conseils') : s.back })),
+  announce: (key, entries) => set(s => s.announced === key ? s : { announced: key, log: [...s.log, ...stamp(entries)] }),
+  finish: () => set({ phase: 'done', preview: 0 }),
+  restart: () => set({ ...fresh, screen: get().screen }),
+  go: screen => set({ screen }),
   setPreview: preview => set({ preview }),
 }));

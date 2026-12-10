@@ -8,31 +8,14 @@ export const planCabin = (page: Page, numero: string) => page.locator(`.fp-plan 
 
 export const BOOKING_TITLE = /^(Choisissons vo(tre cabine|s cabines)|Choisir mon emplacement cabine)$/;
 
-/** Ouvre le choix de cabine : l'accueil rappelle ce que la réservation dit déjà. */
-export async function openWelcome(page: Page, query = '') {
+export const advisorRegion = (page: Page | FrameLocator) => page.getByRole('region', { name: 'Votre conseiller cabine' });
+
+/** Ouvre le choix de cabine : le plan et le conseiller sont côte à côte dès l'arrivée. */
+export async function openBooking(page: Page, query = '') {
   await page.goto(`/module/booking${query}`);
   await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
-  // Page autonome : bandeau « Votre réservation » en haut ; mode intégré : carte « Ce que nous savons déjà ».
-  await expect(page.getByRole('heading', { level: 2, name: /^(Ce que nous savons déjà|Votre réservation)/ })).toBeVisible();
-}
-
-/** Ouvre le choix de cabine avec le conseiller (« Trouver ma cabine ») : il pose d'abord ses questions. */
-export async function openAdvisor(page: Page, query = '') {
-  await openWelcome(page, query);
-  await page.getByRole('button', { name: /^Trouver ma cabine/ }).click();
-  await expect(page.getByRole('region', { name: 'Votre conseiller cabine' })).toBeVisible();
-}
-
-/** Passe au choix libre sur le plan (« Ouvrir le plan » à l'accueil, « Je préfère choisir moi-même » chez le conseiller). */
-export async function openManual(page: Page | FrameLocator) {
-  await page.getByRole('button', { name: /^(Ouvrir le plan|Je préfère choisir moi-même sur le plan)/ }).click();
+  await expect(advisorRegion(page)).toBeVisible();
   await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
-}
-
-/** Ouvre le choix de cabine directement en mode plan. */
-export async function openBooking(page: Page, query = '') {
-  await openAdvisor(page, query);
-  await openManual(page);
 }
 
 /** Déplie « Rechercher un numéro, filtrer ou voir la liste des cabines » (si besoin). */
@@ -47,7 +30,7 @@ export async function addFromList(page: Page | FrameLocator, numero: string) {
   await page.getByRole('button', { name: `Ajouter la cabine ${numero} à la sélection` }).click();
 }
 
-/** Mode plan → écran de validation. */
+/** Choix → écran de validation (bouton « Continuer » de la barre de sélection). */
 export async function goToRecap(page: Page) {
   await page.getByRole('button', { name: /^Continuer/ }).click();
   await expect(page.getByRole('heading', { level: 2, name: /^(Vérifiez votre choix|C’est noté)/ })).toBeVisible();

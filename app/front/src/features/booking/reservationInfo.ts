@@ -72,24 +72,3 @@ export function vehicleLabel(vehicle: string | null | undefined): string | null 
   return vehicle === null ? 'Sans véhicule' : VEHICLES[vehicle] ?? capitalize(vehicle);
 }
 
-export type FactIcon = 'users' | 'paw' | 'accessibility' | 'car' | 'moon' | 'clock' | 'bed';
-export interface KnownFact { icon: FactIcon; label: string }
-
-/** « Ce que nous savons déjà » : les informations de la réservation, sans aucune ressaisie. */
-export function knownFacts(data: ReservationCabins): KnownFact[] {
-  const p = data.passagers;
-  const facts: KnownFact[] = [];
-  const people = passengerParts(p);
-  if (people.length) facts.push({ icon: 'users', label: people.join(', ') });
-  if (p.animaux > 0) facts.push({ icon: 'paw', label: plural(p.animaux, 'animal', 'animaux') });
-  if (p.mobiliteReduite) facts.push({ icon: 'accessibility', label: 'Mobilité réduite' });
-  const vehicle = vehicleLabel(data.vehicule);
-  if (vehicle) facts.push({ icon: 'car', label: vehicle });
-  if (data.traversee) {
-    const c = crossingInfo(data.traversee);
-    if (c.duration) facts.push(c.overnight ? { icon: 'moon', label: `Nuit à bord · ${c.duration}` } : { icon: 'clock', label: `Traversée · ${c.duration}` });
-  }
-  const booked = bookedCabinsLabel(data);
-  if (booked) facts.push({ icon: 'bed', label: capitalize(booked) });
-  return facts;
-}
