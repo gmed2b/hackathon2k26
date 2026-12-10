@@ -37,7 +37,7 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `BASE_DE_DONNEES` | `navire.db` | Fichier SQLite construit par l'import |
 | `ORIGINES_AUTORISEES` | `localhost`, tous ports | Expression régulière des origines autorisées à appeler l'API depuis un navigateur |
 
-## Routes (version 0.2)
+## Routes (version 0.3)
 
 | Route | Contenu |
 |---|---|
@@ -50,6 +50,8 @@ Tests : `uv run pytest`. Un test vérifie que les fichiers versionnés sont exac
 | `GET /navires/{code}/lieux?pont=9&type=bar` | Lieux à bord et fiches identité |
 | `GET /navires/{code}/garages` | Zones de garage et escalier de même couleur |
 | `GET /navires/{code}/traversees` | Traversées du navire : vrais départs, navire affecté fictif |
+| `GET /navires/{code}/liaisons` | Escaliers et ascenseurs, avec leur couleur et les ponts desservis |
+| `GET /navires/{code}/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false` | Itinéraire pas à pas, avec le tracé à dessiner sur chaque pont |
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées à une réservation et cabines déjà choisies |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /plans/{fichier}.svg` | Les plans SVG tels que fournis |
@@ -79,6 +81,30 @@ Règles :
 
 Les codes d'erreur sont exactement ceux du contrat.
 
+### Les itinéraires
+
+Exemple, de la voiture à la cabine :
+1. « Depuis le garage 5C-5D, rejoignez l'escalier rouge (étoile de mer) : même couleur que votre zone. »
+2. « Prenez l'escalier rouge (étoile de mer) et montez au pont 7. »
+3. « Au pont 7, rejoignez la cabine 7233 (environ 10 m). »
+
+Le navire est un graphe (`app/itineraires.py`) :
+- **Ponts dessinés (7, 8, 11)** : on marche dans l'espace libre entre les cabines, découpé en cases d'environ 0,5 m. Le tracé suit donc les couloirs.
+- **Ponts publics sans plan (9, 10)** : on va en ligne droite d'un escalier à l'autre, avec un détour forfaitaire de 20 %.
+- **Garages (3, 5, 6)** : on ne traverse pas le pont entre les véhicules. On quitte sa zone par l'escalier ou l'ascenseur de sa couleur, et on y revient de même, comme l'indique la signalétique du bord.
+- **Entre deux ponts** : escalier (8 m de marche équivalents par pont) ou ascenseur (20 m d'attente, plus 2 m par pont). Au-delà de trois ponts, l'ascenseur gagne.
+- **Mode PMR** (`pmr=true`) : jamais d'escalier.
+
+Ce qui reste approximatif, et que la réponse dit (`aVerifier`, `avertissement`) :
+- **Position des escaliers, ascenseurs et zones de garage** : lue sur le plan de l'application officielle.
+- **Distances** : arrondies à 5 m.
+- **Durée** : estimée à 1 m/s, escaliers et attente compris.
+- **Garage** : on ne donne pas de distance pour rejoindre l'escalier depuis sa zone, car on ne sait pas où est garée la voiture.
+
+Le graphe est construit au premier appel (environ 3 s), puis gardé en mémoire. Pour le mode hors ligne, l'idée est de calculer au check-in les itinéraires du passager (sa cabine ↔ les 9 zones de garage, avec et sans escalier) et de les mettre dans son paquet : pas de calcul d'itinéraire à faire sur le téléphone.
+
+**Pont 11** : son plan SVG place le bloc de cabines environ 61 m trop à l'arrière par rapport au plan de l'application et au panneau de bord. L'import le recale (`decalageY` = -610 dans `GET /ponts`) : les coordonnées servies incluent ce décalage. Pour superposer le SVG brut, le décaler d'autant.
+
 ## Organisation du code
 
 ```
@@ -87,6 +113,7 @@ app/
   config.py            réglages
   sources.py           registre des domaines, interrupteur DONNEES_FICTIVES, fusion réel / fictif
   reservations.py      règles du choix de cabine
+  itineraires.py       graphe du navire et itinéraires pas à pas
   modeles.py           tables SQLite
   schemas.py           formes des réponses (camelCase, comme le contrat)
   erreurs.py           erreurs au format du contrat
@@ -96,7 +123,7 @@ app/
     importer.py        reconstruit la base depuis data/
 scripts/
   generer_fictif.py    génère data/fictif/ avec une graine fixe
-tests/                 plans, fusion réel / fictif, générateur, API, choix de cabine
+tests/                 plans, fusion réel / fictif, générateur, API, choix de cabine, itinéraires
 ```
 
 Les coordonnées sont en unités des plans SVG : environ 10 unités par mètre, la proue en haut (y croît de la proue vers la poupe).

@@ -33,6 +33,7 @@ class Pont(SQLModel, table=True):
     plan_svg: str | None = None  # fichier servi sous /plans/
     largeur_plan: float | None = None
     hauteur_plan: float | None = None
+    decalage_y: float = 0  # recalage du plan SVG le long du navire, déjà appliqué aux coordonnées servies
     source: str = "reel"
     sources: list = _liste()
     a_verifier: list = _liste()
@@ -130,7 +131,28 @@ class Garage(SQLModel, table=True):
     escalier: str
     x: float | None = None
     y: float | None = None
+    y_min: float | None = None  # étendue de la zone le long du navire
+    y_max: float | None = None
     source: str = "reel"
     sources: list = _liste()
     a_verifier: list = _liste()
     champs_fictifs: list = _liste()
+
+
+class Liaison(SQLModel, table=True):
+    """Un escalier ou un ascenseur, avec les ponts qu'il dessert."""
+
+    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
+    id: str = Field(primary_key=True)  # par exemple « escalier-rouge »
+    type: str  # escalier, ascenseur ou parcours
+    nom: str
+    couleur: str | None = None
+    zone: str | None = None
+    x: float | None = None
+    y: float | None = None
+    ponts: list = _liste()
+    source: str = "reel"
+    sources: list = _liste()
+    a_verifier: list = _liste()
+    champs_fictifs: list = _liste()
+    details: dict = _objet()

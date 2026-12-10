@@ -1,19 +1,19 @@
 {
-  "_description": "Zones de garage du Mega Serena (source panneau-pont-10). Chaque zone a la couleur et le pictogramme de l'escalier qui la dessert : c'est ce lien qui permet de guider de la voiture à la cabine, et retour. La zone (avant, milieu, arrière) est lue sur le profil du panneau.",
+  "_description": "Zones de garage du Mega Serena. Noms, couleurs et pictogrammes : légende du panneau de bord (panneau-pont-10). Étendue de chaque zone : mesurée sur le plan de l'application officielle (app-plan-navire), convertie en unités des plans SVG (y croît de la proue vers la poupe). Chaque zone contient l'ascenseur et l'escalier de sa couleur : c'est ce lien qui guide de la voiture à la cabine, et retour. Les lettres A, C, E sont du côté gauche du plan (bâbord), B, D, F du côté droit.",
   "codeCouleur": [
-    { "couleur": "bleu", "pictogramme": "hippocampe", "lettres": "A-B", "zone": "avant", "escalier": "escalier-bleu" },
-    { "couleur": "rouge", "pictogramme": "étoile de mer", "lettres": "C-D", "zone": "milieu", "escalier": "escalier-rouge" },
-    { "couleur": "vert", "pictogramme": "poisson", "lettres": "E-F", "zone": "arriere", "escalier": "escalier-vert" }
+    { "couleur": "bleu", "pictogramme": "hippocampe", "lettres": "A-B", "zone": "avant", "escalier": "escalier-bleu", "ascenseur": "ascenseur-avant" },
+    { "couleur": "rouge", "couleurDansLApplication": "orange", "pictogramme": "étoile de mer", "lettres": "C-D", "zone": "milieu", "escalier": "escalier-rouge", "ascenseur": "ascenseur-milieu" },
+    { "couleur": "vert", "pictogramme": "poisson", "lettres": "E-F", "zone": "arriere", "escalier": "escalier-vert", "ascenseur": "ascenseur-arriere" }
   ],
   "donnees": [
-    { "id": "3A-3B", "pont": 3, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "3C-3D", "pont": 3, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "3E-3F", "pont": 3, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "5A-5B", "pont": 5, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "5C-5D", "pont": 5, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "5E-5F", "pont": 5, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "6A-6B", "pont": 6, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "6C-6D", "pont": 6, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] },
-    { "id": "6E-6F", "pont": 6, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["position"] }
+    { "id": "3A-3B", "pont": 3, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "position": { "x": 165, "y": 378 }, "etendue": { "yMin": 137, "yMax": 618 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "3C-3D", "pont": 3, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "position": { "x": 165, "y": 936 }, "etendue": { "yMin": 627, "yMax": 1244 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "3E-3F", "pont": 3, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "position": { "x": 165, "y": 1474 }, "etendue": { "yMin": 1250, "yMax": 1698 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "5A-5B", "pont": 5, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "position": { "x": 165, "y": 363 }, "etendue": { "yMin": 105, "yMax": 621 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "5C-5D", "pont": 5, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "position": { "x": 165, "y": 846 }, "etendue": { "yMin": 627, "yMax": 1066 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "5E-5F", "pont": 5, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "position": { "x": 165, "y": 1367 }, "etendue": { "yMin": 1072, "yMax": 1662 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "6A-6B", "pont": 6, "couleur": "bleu", "pictogramme": "hippocampe", "zone": "avant", "escalier": "escalier-bleu", "position": { "x": 165, "y": 434 }, "etendue": { "yMin": 295, "yMax": 573 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "6C-6D", "pont": 6, "couleur": "rouge", "pictogramme": "étoile de mer", "zone": "milieu", "escalier": "escalier-rouge", "position": { "x": 165, "y": 790 }, "etendue": { "yMin": 579, "yMax": 1001 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] },
+    { "id": "6E-6F", "pont": 6, "couleur": "vert", "pictogramme": "poisson", "zone": "arriere", "escalier": "escalier-vert", "position": { "x": 165, "y": 1243 }, "etendue": { "yMin": 1007, "yMax": 1478 }, "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"], "aVerifier": ["position", "etendue"] }
   ]
 }

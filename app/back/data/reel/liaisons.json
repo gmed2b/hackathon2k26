@@ -1,37 +1,56 @@
 {
-  "_description": "Escaliers, ascenseurs et parcours verticaux du Mega Serena. Leur existence et leur couleur sont réelles ; leur position exacte et la liste des ponts desservis restent à vérifier.",
+  "_description": "Escaliers et ascenseurs du Mega Serena, regroupés en trois noyaux : avant (bleu), milieu (rouge) et arrière (vert). Leur existence et leur couleur sont réelles (panneau de bord, plan de l'application, plan de l'époque Stena Line). Leur position vient des pictogrammes d'ascenseur du plan de l'application, convertis en unités des plans SVG ; les ponts desservis, du profil de l'application. Positions et ponts desservis restent à vérifier. Le pont 4 n'apparaît dans aucune légende : il n'est pas desservi ici.",
   "donnees": [
     {
-      "id": "escalier-bleu", "type": "escalier", "couleur": "bleu", "zone": "avant",
+      "id": "escalier-bleu", "type": "escalier", "nom": "l'escalier bleu (hippocampe)", "couleur": "bleu", "zone": "avant",
+      "position": { "x": 162, "y": 421 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
       "garages": ["3A-3B", "5A-5B", "6A-6B"],
-      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
-      "aVerifier": ["position", "pontsDesservis"],
-      "remarque": "Déjà bleu et à l'avant sur le plan de l'époque Stena Line."
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Position du palier prise égale à celle de l'ascenseur du même noyau. Déjà bleu et à l'avant à l'époque Stena Line."
     },
     {
-      "id": "escalier-rouge", "type": "escalier", "couleur": "rouge", "zone": "milieu",
+      "id": "escalier-rouge", "type": "escalier", "nom": "l'escalier rouge (étoile de mer)", "couleur": "rouge", "zone": "milieu",
+      "position": { "x": 162, "y": 851 }, "ponts": [3, 5, 6, 7, 8, 9, 10, 11],
       "garages": ["3C-3D", "5C-5D", "6C-6D"],
-      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
-      "aVerifier": ["position", "pontsDesservis"],
-      "remarque": "La réception du pont 7 apparaît à son niveau sur le profil du panneau."
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Position du palier prise égale à celle de l'ascenseur du même noyau. La réception du pont 7 est à son niveau."
     },
     {
-      "id": "escalier-vert", "type": "escalier", "couleur": "vert", "zone": "arriere",
+      "id": "escalier-vert", "type": "escalier", "nom": "l'escalier vert (poisson)", "couleur": "vert", "zone": "arriere",
+      "position": { "x": 167, "y": 1316 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
       "garages": ["3E-3F", "5E-5F", "6E-6F"],
-      "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
-      "aVerifier": ["position", "pontsDesservis"]
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Position du palier prise égale à celle de l'ascenseur du même noyau."
     },
     {
-      "id": "parcours-jaune", "type": "parcours", "couleur": "jaune",
+      "id": "ascenseur-avant", "type": "ascenseur", "nom": "l'ascenseur avant", "couleur": "bleu", "zone": "avant",
+      "position": { "x": 162, "y": 421 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
+      "source": "reel", "sources": ["app-plan-navire"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Pictogramme d'ascenseur sur les ponts 7 à 10 du plan de l'application ; sa gaine descend jusqu'aux garages sur le profil."
+    },
+    {
+      "id": "ascenseur-milieu", "type": "ascenseur", "nom": "l'ascenseur du milieu", "couleur": "rouge", "zone": "milieu",
+      "position": { "x": 162, "y": 851 }, "ponts": [3, 5, 6, 7, 8, 9, 10, 11],
+      "source": "reel", "sources": ["app-plan-navire"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Seul ascenseur visible sur le pont 11, au milieu du bloc de cabines."
+    },
+    {
+      "id": "ascenseur-arriere", "type": "ascenseur", "nom": "l'ascenseur arrière", "couleur": "vert", "zone": "arriere",
+      "position": { "x": 167, "y": 1316 }, "ponts": [3, 5, 6, 7, 8],
+      "source": "reel", "sources": ["app-plan-navire"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Pictogramme sur le pont 8 ; sur le profil, sa gaine ne monte pas au-dessus du pont 8."
+    },
+    {
+      "id": "parcours-jaune", "type": "parcours", "nom": "le parcours jaune", "couleur": "jaune",
       "de": { "pont": 3, "lieu": "sortie-pont-3" }, "vers": { "pont": 8, "lieu": "top-position" },
       "source": "a_verifier", "sources": ["panneau-pont-10"],
-      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Peut-être le parcours des passagers à pied : à confirmer."
-    },
-    {
-      "id": "ascenseurs-pont-10", "type": "ascenseur", "pont": 10, "nombre": 2,
-      "source": "a_verifier", "sources": ["panneau-pont-10"],
-      "aVerifier": ["position", "pontsDesservis"],
-      "remarque": "Deux pictogrammes d'ascenseur sur le plan du pont 10 : l'un dans le bloc d'escalier avant, l'autre à côté de l'escalier rouge."
+      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Peut-être le parcours des passagers à pied : à confirmer. Pas utilisé pour les itinéraires."
     }
   ]
 }

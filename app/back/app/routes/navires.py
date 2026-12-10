@@ -2,15 +2,18 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlmodel import Session, select
 
+from app import itineraires
 from app.db import session
 from app.erreurs import ErreurApi
-from app.modeles import Cabine, Garage, Lieu, Navire, Pont, Traversee
+from app.modeles import Cabine, Garage, Liaison, Lieu, Navire, Pont, Traversee
 from app.schemas import (
     CabineLecture,
     GarageLecture,
+    Itineraire,
+    LiaisonLecture,
     LieuLecture,
     NavireDetail,
     NavireResume,
@@ -92,3 +95,34 @@ def lister_garages(code: str, s: SessionDep):
     navire = _navire(s, code)
     requete = select(Garage).where(Garage.navire_code == navire.code).order_by(Garage.pont, Garage.id)
     return [GarageLecture.model_validate(g) for g in s.exec(requete)]
+
+
+@routeur.get("/{code}/liaisons", response_model=list[LiaisonLecture], summary="Escaliers et ascenseurs, avec les ponts desservis")
+def lister_liaisons(code: str, s: SessionDep):
+    navire = _navire(s, code)
+    requete = select(Liaison).where(Liaison.navire_code == navire.code).order_by(Liaison.type, Liaison.id)
+    return [LiaisonLecture.model_validate(l) for l in s.exec(requete)]
+
+
+@routeur.get(
+    "/{code}/itineraire",
+    response_model=Itineraire,
+    responses={400: {"description": "POINT_INVALIDE"}, 404: {"description": "POINT_INCONNU ou ITINERAIRE_IMPOSSIBLE"}},
+    summary="Itinéraire pas à pas entre deux points du navire (voiture, cabine)",
+)
+def calculer_itineraire(
+    code: str,
+    requete: Request,
+    s: SessionDep,
+    depart: Annotated[str, Query(description="cabine:NUMERO ou garage:ZONE", examples=["garage:5C-5D"])],
+    arrivee: Annotated[str, Query(description="cabine:NUMERO ou garage:ZONE", examples=["cabine:7233"])],
+    pmr: Annotated[bool, Query(description="sans aucun escalier")] = False,
+):
+    navire = _navire(s, code)
+    reseaux = requete.app.state.reseaux
+    if navire.code not in reseaux:  # construit au premier appel (quelques secondes), puis gardé en mémoire
+        reseaux[navire.code] = itineraires.construire_reseau(s, navire.code)
+    resultat = itineraires.calculer(
+        reseaux[navire.code], itineraires.lire_point(depart), itineraires.lire_point(arrivee), pmr
+    )
+    return Itineraire.model_validate(resultat)

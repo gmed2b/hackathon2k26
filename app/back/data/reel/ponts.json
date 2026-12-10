@@ -6,7 +6,10 @@
       "numero": 11, "usage": "cabines et bar extérieur", "planSvg": "MSE-DECK-11.svg",
       "cabines": { "de": 1151, "a": 1192, "nombre": 42 },
       "lieux": ["lido-beach-bar"],
-      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+      "decalageY": -610,
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "app-plan-navire"],
+      "aVerifier": ["decalageY"],
+      "remarque": "Le SVG du pont 11 place le bloc de cabines environ 61 m trop à l'arrière par rapport au plan de l'application officielle et au panneau de bord. Décalé de 610 unités vers la proue, il se superpose au plan de l'application. Les coordonnées servies par l'API incluent ce décalage : pour superposer le SVG brut, le décaler d'autant."
     },
     {
       "numero": 10, "usage": "espaces publics",

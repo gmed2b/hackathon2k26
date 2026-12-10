@@ -39,6 +39,7 @@ class PontLecture(Etiquettes):
     plan_svg: str | None = Field(description="fichier servi sous /plans/, s'il existe")
     largeur_plan: float | None
     hauteur_plan: float | None
+    decalage_y: float = Field(description="recalage du plan le long du navire, déjà inclus dans les coordonnées : pour superposer le SVG brut, le décaler d'autant")
     sources: list[str]
     details: dict
 
@@ -84,7 +85,44 @@ class GarageLecture(Etiquettes):
     escalier: str = Field(description="identifiant de l'escalier de même couleur, qui dessert cette zone")
     x: float | None
     y: float | None
+    y_min: float | None = Field(description="étendue de la zone le long du navire")
+    y_max: float | None
     sources: list[str]
+
+
+class LiaisonLecture(Etiquettes):
+    id: str
+    type: str = Field(description="escalier, ascenseur ou parcours")
+    nom: str
+    couleur: str | None
+    zone: str | None
+    x: float | None
+    y: float | None
+    ponts: list[int] = Field(description="ponts desservis")
+    sources: list[str]
+    details: dict
+
+
+class EtapeItineraire(Schema):
+    type: str = Field(description="marche, escalier ou ascenseur")
+    pont: int
+    vers_pont: int | None = None
+    texte: str
+    distance_m: int | None = Field(None, description="arrondie à 5 m ; absente quand on ne sait pas où est garée la voiture")
+    trace: list[list[float]] = Field(default_factory=list, description="points (x, y) du chemin sur le pont, à dessiner")
+    liaison: str | None = None
+
+
+class Itineraire(Schema):
+    depart: str
+    arrivee: str
+    pmr: bool
+    distance_m: int = Field(description="distance de marche, arrondie à 5 m")
+    duree_min: int = Field(description="estimation, escaliers et attente d'ascenseur compris")
+    etapes: list[EtapeItineraire]
+    source: str = Field(description="deduit : calculé d'après les plans")
+    a_verifier: list[str] = Field(description="escaliers, ascenseurs et garages dont la position est estimée")
+    avertissement: str
 
 
 class TraverseeLecture(Etiquettes):
