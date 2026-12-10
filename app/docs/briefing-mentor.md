@@ -33,7 +33,7 @@ Le projet porte sur deux volets complémentaires :
 
 ## 2. Navire ciblé et contraintes techniques
 
-- **Navire ciblé :** Les données ne concernent qu'**un seul navire**, le dernier entré en production (prononcé *« Mega Serena »* / *« Mega Séréna »* à l'oral — orthographe exacte à confirmer à réception des fichiers). La solution n'a pas besoin d'être généralisée à toute la flotte pour ce projet.
+- **Navire ciblé :** Les données ne concernent qu'**un seul navire**, le dernier entré en production : le **Mega Serena** (mentionné à l'oral et recoupé avec [references/README.md](../../references/README.md)). La solution n'a pas besoin d'être généralisée à toute la flotte pour ce projet.
 - **Application mobile existante :** Développée en **React Native (JavaScript)**.
 - **Fonctionnement hors ligne / données locales :**
   - La connexion internet à bord n'est pas garantie (dépend des clients, généralement pas de réseau).
@@ -46,13 +46,17 @@ Le projet porte sur deux volets complémentaires :
 
 ---
 
-## 3. Ressources annoncées par le mentor (envoi par mail aux groupes)
+## 3. Ressources du mentor et fichiers intégrés
 
-1. **Plan SVG du navire** (en plusieurs parties) :
+1. **Plan SVG du navire** *(annoncé par mail, en attente)* :
    - Le fond (*background*) représentant le navire.
    - Les différents étages et zones : avant, milieu, proue et poupe du navire, avec tous les **numéros de cabine et leur type**.
-2. **Vidéo d'enregistrement** :
-   - Capture montrant le parcours actuel d'un client qui explore les différentes zones du navire et choisit sa cabine (le processus à améliorer).
-3. **JSON backend** :
-   - Données renvoyées par le backend de Corsica Ferries lors de **l'enregistrement** pour fournir la liste des **cabines disponibles** (afin de masquer ou griser les cabines déjà prises).
-   - *Note :* Ce JSON concerne uniquement l'enregistrement côté site/backend. L'intervenant a indiqué pouvoir vérifier pour fournir également les infos/format des données stockées en local dans l'app si les équipes en ont besoin.
+2. **Vidéo d'enregistrement** — intégrée dans [checkin_cabine.mp4](../../sources/checkin-cabine/checkin_cabine.mp4) :
+   - Capture web (`Booking Web`, *INSTALLATIONS — Choix cabine en cours de modification*) illustrant le parcours actuel sur **Pont 11** :
+     - **Panneau de droite (*Votre réservation*)** : trajet, passagers, véhicule, type d'installation payé (`1 Cabine sans hublot pour 3 passagers`).
+     - **Légende (5 états/types)** : *Cabine en cours de sélection* (jaune), *Cabine indisponible ou attribuée* (gris), *Cabine standard (sans hublot)* (beige), *Cabine avec hublot* (vert), *Cabine avec hublot de luxe* (violet).
+     - **Navigation cloisonnée** : mini-plan vertical en bas à gauche découpé en **Avant**, **Centre**, **Arrière** et sélecteur de pont (**Pont 11**), avec flèches `^` / `v` ne montrant qu'une portion étroite du pont à la fois et de grandes zones vides à l'avant.
+     - **Sélection** : une cabine est attribuée par défaut (infobulle *"Cabine actuellement attribuée par défaut selon la visualisation de votre réservation"*). Cliquer une cabine disponible affiche sa photo, son type, son numéro et le bouton **VALIDER VOTRE CABINE** (tout en désactivant *ÉTAPE SUIVANTE* jusqu'à validation).
+3. **Exemple JSON de l'API simulée** — intégré dans [exemple-api-cabines.json](exemple-api-cabines.json) et synthétisé dans [contrat-api.md](contrat-api.md) :
+   - Définit les routes `GET /reservation/{reservationId}/cabines` et `POST /reservation/{reservationId}/cabines`, les champs de chaque cabine (`numero`, `pont`, `type`, `capacite`, `accessiblePMR`, `animauxAcceptes`, `serrureConnectee`) ainsi que les codes d'erreur HTTP (`400`, `404`, `409`).
+   - *Note :* Ce format concerne la sélection de cabine côté API d'enregistrement. L'intervenant a indiqué pouvoir vérifier pour fournir également le format des données stockées en local dans l'app si les équipes en ont besoin.
