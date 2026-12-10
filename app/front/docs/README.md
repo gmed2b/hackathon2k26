@@ -8,10 +8,10 @@ Module web conçu pour s'insérer dans le parcours d'enregistrement Corsica Ferr
 
 ```bash
 npm install
-npm run dev:module          # Vite affiche l'URL ; ouvrir <url>/module/
+npm run dev          # Vite affiche l'URL ; ouvrir <url>/module/
 ```
 
-Production locale : `npm run build && npm run preview:module` → http://localhost:4173/module/
+Production locale : `npm run build && npm run preview` → http://localhost:4173/module/
 
 | Page | Route (chemin ou hash) | Paramètres utiles |
 |---|---|---|
@@ -37,7 +37,7 @@ Réservations de démonstration : `DEMO-PLAN-001` (42 cabines réelles des plans
 ## Tests
 
 ```bash
-npm run test         # node:test (prototype) + Vitest (module)
+npm run test         # Vitest (tests unitaires)
 npm run test:e2e     # Playwright Chromium, build de production
 npm run screenshots  # artifacts/screenshots/<page>-<largeur>x<hauteur>.png
 ```

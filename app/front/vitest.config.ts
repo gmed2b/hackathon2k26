@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-/** Tests unitaires du module (les tests node:test du prototype restent dans tests/*.test.ts). */
+/** Tests unitaires de la web app (Vitest, jsdom). */
 export default defineConfig({
   plugins: [react()],
   test: {

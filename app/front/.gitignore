@@ -12,3 +12,6 @@ artifacts/emails/
 .env
 .env.*
 !.env.example
+
+# Tout ce qui sort des scripts (captures, rapports, mails) se régénère
+artifacts/

@@ -1,6 +1,6 @@
 # Scénario de démonstration (jury, 6 à 7 minutes)
 
-Préparation : `npm run build && npm run preview:module`, ouvrir http://localhost:4173/module/ (ou le serveur de développement). Prévoir un téléphone ou l'émulation mobile 390 × 844. Tout est simulé et affiché comme tel : aucune réservation réelle.
+Préparation : `npm run build && npm run preview`, ouvrir http://localhost:4173/module/ (ou le serveur de développement). Prévoir un téléphone ou l'émulation mobile 390 × 844. Tout est simulé et affiché comme tel : aucune réservation réelle.
 
 ## 1. Le problème (30 s)
 
@@ -12,7 +12,7 @@ Montrer l'accueil : la vue 3D éclatée du Mega Serena (ponts 7, 8 et 11 issus d
 
 Un seul écran : en haut la réservation déjà connue, à gauche le **plan officiel**, à droite le **conseiller**. Pas de choix de parcours à l'arrivée.
 
-**Point d'entrée : le mail.** Avant la démo, générer le mail d'une réservation du backend (backend et `npm run dev:module -- --port 5176` lancés) : `npm run email -- FAMILLE-001` (ou `CHIEN-001`, `PMR-001`…). Ouvrir `artifacts/emails/enregistrement-FAMILLE-001.eml` dans Mail : « Votre traversée approche · Choisissez votre cabine », le récapitulatif de la réservation tiré du backend, un bouton **Choisir ma cabine**. Le clic ouvre le choix de cabine de cette réservation, rien à ressaisir. Options : `--site` (adresse du module, par défaut http://localhost:5176), `--api` (backend), `--to` (destinataires, séparés par des virgules), `--from` (expéditeur : votre propre adresse si vous envoyez vraiment le mail). Le mail se dit prototype non officiel, en haut et en bas, et n'utilise aucune adresse de Corsica Ferries.
+**Point d'entrée : le mail.** Avant la démo, générer le mail d'une réservation du backend (backend et `npm run dev -- --port 5176` lancés) : `npm run email -- FAMILLE-001` (ou `CHIEN-001`, `PMR-001`…). Ouvrir `artifacts/emails/enregistrement-FAMILLE-001.eml` dans Mail : « Votre traversée approche · Choisissez votre cabine », le récapitulatif de la réservation tiré du backend, un bouton **Choisir ma cabine**. Le clic ouvre le choix de cabine de cette réservation, rien à ressaisir. Options : `--site` (adresse du module, par défaut http://localhost:5176), `--api` (backend), `--to` (destinataires, séparés par des virgules), `--from` (expéditeur : votre propre adresse si vous envoyez vraiment le mail). Le mail se dit prototype non officiel, en haut et en bas, et n'utilise aucune adresse de Corsica Ferries.
 
 1. **Choisir ma cabine** (réservation fictive `DEMO-PLAN-001` : 4 adultes, 2 enfants, 1 animal, 2 cabines). Bandeau « API simulée · données fictives ».
 2. Le conseiller pose une question à la fois, réponse d'un geste. D'abord le **type de cabine** : « Avec hublot » (12 disponibles), « Sans hublot » (30), « Peu importe ».

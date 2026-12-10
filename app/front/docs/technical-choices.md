@@ -25,4 +25,4 @@
 
 - **Taille** : le bloc three.js (~1 Mo non compressé) n'est chargé qu'à l'ouverture de la vue 3D ; la page de choix de cabine s'affiche sans lui.
 - **SwiftShader** : les tests 3D tournent avec le rendu WebGL logiciel de Chromium ; la fluidité réelle doit être vérifiée sur des téléphones d'entrée de gamme.
-- **Deux applications dans un dépôt** : le prototype historique et le module partagent `package.json` et la configuration Vite de base ; le module a sa propre configuration (`vite.module.config.ts`) et son propre service worker pour ne pas interférer.
+- **Une seule application** : le prototype historique (racine de `src/`, `legacy/`) a été retiré le 10/12 au soir ; il reste dans l'historique git. Une seule configuration Vite (`vite.config.ts`), l'application vit sous `/module/` et `/` y redirige.

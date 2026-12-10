@@ -1,2 +1,0 @@
-export function toggle(ids:string[],id:string,max:number):string[]{return ids.includes(id)?ids.filter(x=>x!==id):ids.length<max?[...ids,id]:ids}
-export function validate(ids:string[],available:string[],max:number):string|null {if(ids.length!==max)return 'NOMBRE_CABINES_INCORRECT';if(new Set(ids).size!==ids.length)return 'CABINE_EN_DOUBLE';if(ids.some(id=>!available.includes(id)))return 'CABINE_INDISPONIBLE';return null}

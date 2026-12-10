@@ -1,24 +1,25 @@
-# CorsicaFerries — consignes pour les agents et les développeurs
+# Web app d'enregistrement : consignes pour les agents et les développeurs
 
-Hackathon Corsica Ferries Corsica Ferries (Mega Serena). Deux applications cohabitent dans ce dossier :
+Hackathon Corsica Ferries Corsica Ferries (Mega Serena). **Une seule application** : le choix de cabine à l'enregistrement en ligne (J-7), sur le modèle du site corsica-ferries.fr. Parcours : le mail « Choisissez votre cabine » → le détail de la réservation (bandeau) → le plan 2D / la maquette 3D et le conseiller → la validation.
 
-| Application | Entrée | Fichiers | Propriétaire |
-|---|---|---|---|
-| **Module « Mega Serena interactif »** (choix de cabine, exploration, repérage) | `/module/` → `module/index.html` → `src/app/main.tsx` | `src/app`, `src/features`, `src/components`, `src/three`, `src/services`, `src/stores`, `src/styles`, `src/data`, `src/types`, `src/utils`, `src/hooks`, `src/pages`, `public/module/`, `vite.module.config.ts`, `tests/unit`, `tests/e2e`, `docs/` | équipe front (Claude Code) |
-| **Prototype historique** (check-in `?embed=checkin`, `integration.html`) | `/` → `index.html` → `src/main.tsx` | `src/*.ts(x)` à la racine de `src`, `src/style.css`, `public/sw.js`, `public/ships/`, `public/integration.html`, `vite.config.ts`, `tests/*.test.ts`, `README.md` | autre agent (Codex) |
+| Entrée | Fichiers |
+|---|---|
+| `/` redirige vers `/module/booking` ; l'app vit sous `/module/` → `module/index.html` → `src/app/main.tsx` | `src/app`, `src/features` (booking, viewer, exploration, navigation), `src/components`, `src/three` (dont `three/maquette/`, la maquette 3D reprise de l'ancien `front-3d/`), `src/services`, `src/stores`, `src/styles`, `src/data`, `src/types`, `src/utils`, `src/hooks`, `src/pages`, `public/module/`, `vite.config.ts`, `tests/unit`, `tests/e2e`, `scripts/`, `docs/` |
 
-**Ne modifiez pas les fichiers de l'autre application sans coordination.** `legacy/prototype-v1/` est un instantané en lecture seule.
+L'ancien prototype (racine de `src/`, `index.html` historique, `legacy/prototype-v1/`) a été retiré le 10/12 au soir : il reste dans l'historique git.
 
 ## Commandes
 
 ```bash
 npm install
-npm run dev:module        # module : http://localhost:5173/module/  (npm run dev = prototype)
-npm run build             # tsc --noEmit + build des deux entrées (dist/)
-npm run test              # tests du prototype (node:test) + tests unitaires du module (Vitest)
+npm run dev               # http://localhost:5173/ → /module/booking (backend local attendu sur :8000, sinon ?mock)
+npm run build             # tsc --noEmit + build (dist/)
+npm run preview           # sert dist/ sur :4173
+npm run test              # tests unitaires (Vitest)
 npm run test:e2e          # Playwright Chromium sur le build de production (port 4180)
-npm run screenshots       # captures 375×812 → 1920×1080 dans artifacts/screenshots/
-npm run import:ship -- MSE   # régénère plan.generated.json, public/module/ships/mse, rapport de correspondances
+npm run screenshots       # captures 375×812 → 1920×1080 dans artifacts/screenshots/ (non versionné)
+npm run email -- FAMILLE-001   # mail « Choisissez votre cabine » dans artifacts/emails/
+npm run import:ship -- MSE     # régénère plan.generated.json, public/module/ships/mse, rapport de correspondances
 ```
 
 `E2E_SKIP_BUILD=1 npm run test:e2e` réutilise le dernier build.

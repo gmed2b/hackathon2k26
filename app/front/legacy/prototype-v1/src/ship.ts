@@ -1,1 +1,0 @@
-import index from './plan-index.json'; export const ship={id:'MSE',decks:[7,8,11],background:'ships/background.svg',plan:(d:number)=>`ships/${d}.svg`}; export const mapped=(deck:number,id:string)=>(index as Record<string,string[]>)[String(deck)]?.includes(id)??false;

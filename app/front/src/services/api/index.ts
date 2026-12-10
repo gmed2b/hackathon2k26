@@ -14,7 +14,7 @@ export const DEV_API_URL = 'http://127.0.0.1:8000';
  * URL du backend, ou '' pour l'API simulée en mémoire :
  * - `?mock` (ou `?mock=conflit|erreur-reseau|lent`) force toujours l'API simulée ;
  * - VITE_API_URL défini → ce backend ;
- * - en développement (`npm run dev:module`) → le backend local de l'équipe ;
+ * - en développement (`npm run dev`) → le backend local de l'équipe ;
  * - sinon (build sans VITE_API_URL, tests) → API simulée.
  */
 export function backendUrl(params: URLSearchParams = new URLSearchParams(location.search)): string {
