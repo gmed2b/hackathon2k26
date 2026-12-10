@@ -1,0 +1,104 @@
+{
+  "_description": "Sources des données réelles sur le Mega Serena. Chaque donnée de data/reel/ cite une ou plusieurs de ces sources par leur identifiant. Consultées le 10/12/2026.",
+  "donnees": [
+    {
+      "id": "plans-svg-mentor",
+      "titre": "Plans SVG du Mega Serena (fond, ponts 7, 8 et 11)",
+      "auteur": "Corsica Ferries, via le mentor du hackathon",
+      "url": null,
+      "fichiers": ["data/plans/"],
+      "fiabilite": "officielle"
+    },
+    {
+      "id": "panneau-pont-10",
+      "titre": "Photo du panneau de bord « Mega Serena – Deck 10 » (profil du navire, plan du pont 10, légende de tous les ponts)",
+      "auteur": "Signalétique Corsica Ferries ; photo trouvée en ligne par l'équipe (auteur et lien à préciser)",
+      "url": null,
+      "fiabilite": "officielle (panneau de bord), lecture d'une photo : les petits textes du profil sont flous"
+    },
+    {
+      "id": "app-plan-navire",
+      "titre": "Application Corsica Ferries, onglet « À bord », écran « Plan du navire » du Mega Serena (profil et vue de dessus des ponts 3 à 11)",
+      "auteur": "Corsica Ferries ; capture d'écran fournie par l'équipe le 10/12/2026",
+      "url": null,
+      "fiabilite": "officielle ; schéma lu sur une capture d'écran. Les cabines des ponts 7 et 8 s'y superposent exactement aux plans SVG, ce qui valide l'échelle commune utilisée pour lire les autres ponts"
+    },
+    {
+      "id": "plan-ga-chantier",
+      "titre": "M/N Mega Serena, General Arrangement / Piano generale, dessin 26-000-001 rév. 1 « aggiornamento as built », feuilles 1/3 (ponts 11, 12, profil) et 2/3 (ponts 6 à 10), échelle 1:200",
+      "auteur": "Tekno Consulting pour Forship S.p.A., 11/12/2025 ; scan annoté à la main reçu par l'équipe le 10/12/2026",
+      "url": null,
+      "fiabilite": "officielle, technique ; scan à environ 0,4 m près. Les cabines du mentor s'y superposent mur pour mur sur la plus grande partie des ponts 7 et 8. Document propriétaire (« ne peut être reproduit ni communiqué à des tiers sans autorisation ») : il n'est pas versionné, seules des mesures en sont tirées"
+    },
+    {
+      "id": "cf-restauration",
+      "titre": "Restaurant à bord du ferry",
+      "auteur": "Corsica Ferries",
+      "url": "https://www.corsica-ferries.fr/ferries/restaurant.html",
+      "fiabilite": "officielle, commune à toute la flotte (pas propre au Mega Serena)"
+    },
+    {
+      "id": "cf-animaux",
+      "titre": "Voyager avec son chien",
+      "auteur": "Corsica Ferries",
+      "url": "https://www.corsica-ferries.fr/ferries/animaux.html",
+      "fiabilite": "officielle, commune à toute la flotte"
+    },
+    {
+      "id": "cf-boutique",
+      "titre": "Boutique à bord des ferries",
+      "auteur": "Corsica Ferries",
+      "url": "https://www.corsica-ferries.fr/ferries/boutique.html",
+      "fiabilite": "officielle, commune à toute la flotte"
+    },
+    {
+      "id": "cf-horaires",
+      "titre": "Horaires des traversées : départs et arrivées",
+      "auteur": "Corsica Ferries",
+      "url": "https://www.corsica-ferries.fr/horaires-departs.html",
+      "fiabilite": "officielle ; le navire de chaque départ n'est pas indiqué"
+    },
+    {
+      "id": "corsenetinfos-2026-05-29",
+      "titre": "Le Mega Serena a fait sa première traversée entre Toulon et Bastia",
+      "auteur": "Corse Net Infos",
+      "url": "https://www.corsenetinfos.corsica/Le-Mega-Serena-a-fait-sa-premiere-traversee-entre-Toulon-et-Bastia_a90926.html",
+      "fiabilite": "presse, reprend les chiffres de la compagnie"
+    },
+    {
+      "id": "shippingitaly-2026-05-29",
+      "titre": "Entrata in servizio l'ultima new entry di Corsica Ferries",
+      "auteur": "Shipping Italy",
+      "url": "https://www.shippingitaly.it/2026/05/29/entrata-in-servizio-lultima-new-entry-di-corsica-ferries/",
+      "fiabilite": "presse, cite le communiqué de la compagnie"
+    },
+    {
+      "id": "worldports-2025-11-21",
+      "titre": "Corsica Sardinia Ferries strengthens the fleet and purchases the ferry Stena Vision",
+      "auteur": "World Ports Organization (communiqué de la compagnie)",
+      "url": "https://www.worldports.org/corsica-sardinia-ferries-strengthens-the-fleet-and-purchases-the-ferry-stena-vision/",
+      "fiabilite": "presse, communiqué d'achat"
+    },
+    {
+      "id": "wikipedia-mega-serena",
+      "titre": "Mega Serena",
+      "auteur": "Wikipédia (en)",
+      "url": "https://en.wikipedia.org/wiki/MS_Mega_Serena",
+      "fiabilite": "encyclopédie ; dimensions « à la construction »"
+    },
+    {
+      "id": "commons-mega-serena",
+      "titre": "Catégorie Mega Serena (ship, 1987)",
+      "auteur": "Wikimedia Commons : Marcxosm (4 photos, CC BY 4.0), Quentin2a2b (1 photo, CC0)",
+      "url": "https://commons.wikimedia.org/wiki/Category:Mega_Serena_(ship,_1987)",
+      "fiabilite": "photos libres de 2026, réutilisables avec crédit"
+    },
+    {
+      "id": "aferry-stena-vision",
+      "titre": "Stena Vision : fiche et plan de profil (époque Stena Line, avant la refonte)",
+      "auteur": "AFerry, plan publié par niferry.site",
+      "url": "https://www.aferry.com/en-gb/ships/o39qda/stena-vision/",
+      "fiabilite": "ancienne configuration : sert seulement à recouper"
+    }
+  ]
+}

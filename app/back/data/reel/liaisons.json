@@ -1,0 +1,56 @@
+{
+  "_description": "Escaliers et ascenseurs du Mega Serena, regroupés en trois noyaux : avant (bleu), milieu (rouge) et arrière (vert). Leur existence et leur couleur sont réelles (panneau de bord, plan de l'application, plan de l'époque Stena Line). Leur position vient du plan d'aménagement du chantier (halls d'escalier et gaines d'ascenseur, ponts 7 à 11), recalé sur les plans SVG ; elle concorde à 2 m près avec les pictogrammes de l'application. Les ponts desservis viennent du profil de l'application. Positions et ponts desservis restent à vérifier. Le pont 4 n'apparaît dans aucune légende : il n'est pas desservi ici.",
+  "donnees": [
+    {
+      "id": "escalier-bleu", "type": "escalier", "nom": "l'escalier bleu (hippocampe)", "couleur": "bleu", "zone": "avant",
+      "position": { "x": 166, "y": 462 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
+      "garages": ["3A-3B", "5A-5B", "6A-6B"],
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Hall de l'escalier avant : une volée qui monte, une qui descend, de part et d'autre du hall (plan du chantier, ponts 7 à 10). Position : centre du hall au pont 7. Déjà bleu et à l'avant à l'époque Stena Line."
+    },
+    {
+      "id": "escalier-rouge", "type": "escalier", "nom": "l'escalier rouge (étoile de mer)", "couleur": "rouge", "zone": "milieu",
+      "position": { "x": 166, "y": 874 }, "ponts": [3, 5, 6, 7, 8, 9, 10, 11],
+      "garages": ["3C-3D", "5C-5D", "6C-6D"],
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Grand hall du milieu, avec la réception au pont 7 : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+    },
+    {
+      "id": "escalier-vert", "type": "escalier", "nom": "l'escalier vert (poisson)", "couleur": "vert", "zone": "arriere",
+      "position": { "x": 124, "y": 1340 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
+      "garages": ["3E-3F", "5E-5F", "6E-6F"],
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "aferry-stena-vision", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Hall arrière : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+    },
+    {
+      "id": "ascenseur-avant", "type": "ascenseur", "nom": "l'ascenseur avant", "couleur": "bleu", "zone": "avant",
+      "position": { "x": 178, "y": 406 }, "ponts": [3, 5, 6, 7, 8, 9, 10],
+      "source": "reel", "sources": ["app-plan-navire", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Deux cabines d'ascenseur côte à côte dans le hall avant (plan du chantier) ; pictogramme sur les ponts 7 à 10 de l'application."
+    },
+    {
+      "id": "ascenseur-milieu", "type": "ascenseur", "nom": "l'ascenseur du milieu", "couleur": "rouge", "zone": "milieu",
+      "position": { "x": 166, "y": 856 }, "ponts": [3, 5, 6, 7, 8, 9, 10, 11],
+      "source": "reel", "sources": ["app-plan-navire", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Même position aux ponts 7 et 11 sur le plan du chantier : la gaine est bien verticale. Seul ascenseur du pont 11."
+    },
+    {
+      "id": "ascenseur-arriere", "type": "ascenseur", "nom": "l'ascenseur arrière", "couleur": "vert", "zone": "arriere",
+      "position": { "x": 167, "y": 1334 }, "ponts": [3, 5, 6, 7, 8],
+      "source": "reel", "sources": ["app-plan-navire", "plan-ga-chantier"],
+      "aVerifier": ["position", "ponts"],
+      "remarque": "Gaine d'ascenseur au même endroit sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
+    },
+    {
+      "id": "parcours-jaune", "type": "parcours", "nom": "le parcours jaune", "couleur": "jaune",
+      "de": { "pont": 3, "lieu": "sortie-pont-3" }, "vers": { "pont": 8, "lieu": "top-position" },
+      "source": "a_verifier", "sources": ["panneau-pont-10"],
+      "remarque": "Bande jaune verticale et pictogramme de piéton sur le profil, de la sortie du pont 3 (arrière) à « TOP POSITION » sur le pont 8. Sens inconnu. Pas utilisé pour les itinéraires."
+    }
+  ]
+}
