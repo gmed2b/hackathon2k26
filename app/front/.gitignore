@@ -5,6 +5,8 @@ dist/
 # Fichiers générés et locaux (ajout équipe module)
 artifacts/playwright-report/
 artifacts/test-results/
+# Mails générés par npm run email (adresse locale du site)
+artifacts/emails/
 .claude/
 *.log
 .env
