@@ -1,0 +1,419 @@
+/*
+ * Parcours du choix de cabine en page autonome (le site du prototype), au plus près de corsica-ferries.fr.
+ *
+ * [décision] Ne s'applique QU'À la page autonome (data-embedded='false') : intégré dans le moteur de
+ * réservation, le module garde son écran unique et les valeurs de tokens.css pour se fondre dans la page
+ * hôte. Langage du site (docs/recherche/entreprise-et-charte.md, capture de l'accueil de décembre 2026) :
+ * - en-tête blanc, logo sur bloc jaune, liens en capitales marine, bloc marine à droite (« MENU » sur le
+ *   site, « BESOIN D'AIDE ? » ici) ; bandeau gris clair au-dessus ;
+ * - photo de mer sous voile bleu nuit (rgb(0 32 110 / 0.75)), bloc marine aux angles droits, titre en
+ *   capitales (« RÉSERVER MON FERRY ») ;
+ * - boutons jaunes à texte marine, en capitales, angles droits ; cartes blanches sans arrondi.
+ * Mouvement : entrées en fondu montant, photo qui avance lentement, vagues, panneau d'aide qui monte,
+ * coche dessinée à la confirmation. Tout s'arrête avec prefers-reduced-motion (règle de module.css).
+ */
+.fp-root[data-route='booking'][data-embedded='false'] {
+  --fp-nav-strip: 32px;
+  --fp-nav-bar: 72px;
+  --fp-nav-h: calc(var(--fp-nav-strip) + var(--fp-nav-bar));
+  --fp-help-w: clamp(360px, 30vw, 440px);
+  --fp-p-bg: #f1f3f8;
+  --fp-p-line: #dce0ec;
+  --fp-p-veil: rgb(0 32 110 / 0.75);
+  --fp-p-shadow: 0 2px 4px rgb(37 43 106 / 0.06), 0 14px 34px -18px rgb(37 43 106 / 0.45);
+  --fp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fp-ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  /* Les jetons de checkin.css suivent : angles droits, fonds gris bleutés du site. */
+  --fp-ck-bg: var(--fp-p-bg);
+  --fp-ck-line: var(--fp-p-line);
+  --fp-ck-subtle: var(--fp-p-bg);
+  --fp-ck-radius: 0;
+  --fp-ck-shadow: var(--fp-p-shadow);
+  --fp-radius-md: 0;
+  --fp-radius-lg: 0;
+
+  background: var(--fp-p-bg);
+
+  & .fp-main { max-width: none; padding: 0; transition: padding-right 0.55s var(--fp-ease-out); }
+  & .fp-footer { margin-top: 0; }
+
+  /* ---------- Boutons, comme sur le site : jaunes, capitales, angles droits ---------- */
+  & .fp-btn {
+    border-radius: 0; font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.03em;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--fp-ease-out), box-shadow 0.25s;
+  }
+  & .fp-btn--icon { border-radius: 50%; }
+  & .fp-btn--primary:not(:disabled):hover {
+    background: var(--fp-navy); border-color: var(--fp-navy); color: var(--fp-yellow);
+    transform: translateY(-2px); box-shadow: 0 12px 22px -12px rgb(37 43 106 / 0.7);
+  }
+  & .fp-btn--primary:not(:disabled):active { transform: translateY(0); }
+  & .fp-tag { border-radius: 0; }
+  & .fp-notice { border-radius: 0; box-shadow: var(--fp-p-shadow); }
+
+  /* ---------- En-tête : bandeau gris, puis barre blanche (logo jaune, étapes, aide marine) ---------- */
+  & .fp-topbar.fp-nav {
+    position: sticky; top: 0; z-index: 45; display: block; min-height: 0; padding: 0;
+    background: var(--fp-white); color: var(--fp-navy); box-shadow: 0 4px 18px -8px rgb(37 43 106 / 0.35);
+  }
+  & .fp-nav a { color: var(--fp-navy); }
+  & .fp-nav :focus-visible { outline-color: var(--fp-navy-deep); }
+  & .fp-nav__strip {
+    display: flex; align-items: center; gap: 8px 20px; height: var(--fp-nav-strip); padding: 0 var(--fp-ck-pad);
+    background: #ebebeb; font-size: 0.75rem; font-weight: var(--fp-fw-semibold); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  & .fp-nav__strip strong { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+  & .fp-nav__strip strong::before { content: ''; width: 8px; height: 8px; background: var(--fp-yellow); box-shadow: 0 0 0 2px var(--fp-navy); }
+  & .fp-nav__disclaimer { overflow: hidden; text-overflow: ellipsis; color: var(--fp-text-muted); }
+  & .fp-nav__strip .fp-status { margin-left: auto; text-transform: none; letter-spacing: 0; }
+  & .fp-nav__bar { display: flex; align-items: stretch; height: var(--fp-nav-bar); }
+  & .fp-nav .fp-topbar__brand { flex: none; align-items: center; gap: 18px; flex-wrap: nowrap; }
+  & .fp-nav .fp-logo { align-self: stretch; margin: 0; padding: 0 clamp(16px, 2.4vw, 36px); background: var(--fp-yellow); }
+  & .fp-nav .fp-logo img { height: 46px; transition: transform 0.4s var(--fp-ease-spring); }
+  & .fp-nav .fp-topbar__brand:hover .fp-logo img { transform: rotate(-3deg) scale(1.04); }
+  & .fp-nav__name { display: grid; line-height: 1.15; }
+  & .fp-nav__name strong { font-size: 0.9375rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  & .fp-nav__name small { font-size: 0.6875rem; font-weight: var(--fp-fw-semibold); color: var(--fp-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Étapes : 1 votre cabine ─ 2 récapitulatif ─ 3 confirmation (le trait se remplit en marine). */
+  & .fp-nav__steps { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 0; padding-inline: 16px; }
+  & .fp-stepper { display: flex; align-items: center; }
+  & .fp-stepper li { display: flex; align-items: center; }
+  & .fp-stepper li + li::before {
+    content: ''; width: clamp(20px, 4vw, 64px); height: 3px; margin-inline: 12px;
+    background: linear-gradient(90deg, var(--fp-navy) 50%, var(--fp-p-line) 50%) right / 200% 100% no-repeat;
+    transition: background-position 0.7s var(--fp-ease-out);
+  }
+  & .fp-stepper li[data-state='done'] + li::before { background-position: left; }
+  & .fp-stepper button, & .fp-stepper__static {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px; border: 0; background: none;
+    color: inherit; font: inherit; font-size: 0.8125rem; font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  & .fp-stepper button { cursor: pointer; }
+  & .fp-stepper button:hover .fp-stepper__label { text-decoration: underline; text-decoration-color: var(--fp-yellow); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  & .fp-stepper__dot {
+    width: 32px; height: 32px; flex: none; display: grid; place-content: center; border: 2px solid var(--fp-p-line); border-radius: 50%;
+    background: var(--fp-white); color: var(--fp-text-muted); font-size: 0.8125rem; font-weight: 800;
+    transition: background-color 0.35s, border-color 0.35s, color 0.35s, transform 0.35s var(--fp-ease-spring);
+  }
+  & .fp-stepper__dot svg { width: 16px; height: 16px; stroke-width: 3; }
+  & .fp-stepper li[data-state='todo'] { color: #8a8d94; }
+  & .fp-stepper li[data-state='current'] .fp-stepper__dot {
+    border-color: var(--fp-yellow); background: var(--fp-yellow); color: var(--fp-navy); transform: scale(1.08);
+    animation: fp-p-ring 2.2s 0.4s ease-out 2;
+  }
+  & .fp-stepper li[data-state='done'] .fp-stepper__dot { border-color: var(--fp-navy); background: var(--fp-navy); color: var(--fp-yellow); }
+
+  /* « Besoin d'aide ? » : le bloc marine à droite, comme « MENU » sur le site. */
+  & .fp-nav__help {
+    position: relative; flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 0 clamp(16px, 2.2vw, 32px);
+    border: 0; background: var(--fp-navy); color: var(--fp-white); cursor: pointer;
+    font: inherit; font-size: 0.875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  & .fp-nav__help .fp-icon { width: 22px; height: 22px; border-radius: 50%; transition: transform 0.5s var(--fp-ease-spring); animation: fp-p-ring 2s 1.2s ease-out 3; }
+  & .fp-nav__help:hover { background: #1a1f55; }
+  & .fp-nav__help:hover .fp-icon { transform: rotate(90deg); }
+  & .fp-nav__help[data-open='true'] { background: var(--fp-yellow); color: var(--fp-navy); }
+  & .fp-nav__help[data-open='true'] .fp-icon { animation: none; }
+  & .fp-nav__help:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: -6px; }
+
+  /* ---------- En-tête d'étape : photo de mer, voile bleu nuit, bloc marine ---------- */
+  & .fp-stephero {
+    position: relative; isolation: isolate; overflow: hidden; color: var(--fp-white); background: var(--fp-navy);
+    padding: clamp(28px, 4vw, 52px) var(--fp-ck-pad) clamp(84px, 8vw, 104px);
+  }
+  & .fp-stephero__photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  & .fp-stephero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; animation: fp-p-kenburns 20s var(--fp-ease-out) both; }
+  & .fp-stephero__photo::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgb(0 32 110 / 0.86) 0%, rgb(0 32 110 / 0.6) 42%, rgb(0 32 110 / 0.18) 100%),
+      linear-gradient(0deg, rgb(37 43 106 / 0.5) 0%, transparent 55%);
+  }
+  & .fp-stephero__inner {
+    display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px 40px;
+    max-width: calc(1440px - 2 * var(--fp-ck-pad)); margin: 0 auto;
+  }
+  & .fp-stephero__panel {
+    flex: 1 1 520px; max-width: 760px; padding: clamp(20px, 2.6vw, 32px) clamp(20px, 2.8vw, 36px);
+    background: rgb(37 43 106 / 0.92); box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+    animation: fp-p-rise 0.8s var(--fp-ease-out) both;
+  }
+  & .fp-stephero__eyebrow { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.14em; color: rgb(255 255 255 / 0.8); }
+  & .fp-stephero__eyebrow span { padding: 3px 8px; background: var(--fp-yellow); color: var(--fp-navy); letter-spacing: 0.08em; }
+  & .fp-stephero__title {
+    margin-top: 12px; font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 800; line-height: 1.06; letter-spacing: 0.005em;
+    text-transform: uppercase; color: var(--fp-white);
+  }
+  & .fp-stephero__title:focus { outline: none; }
+  & .fp-stephero__title em {
+    font-style: italic; color: var(--fp-yellow); padding-bottom: 4px;
+    background: linear-gradient(var(--fp-yellow), var(--fp-yellow)) left bottom / 0 4px no-repeat;
+    animation: fp-p-underline 0.9s 0.55s var(--fp-ease-out) forwards;
+  }
+  & .fp-stephero__lead { margin-top: 12px; max-width: 62ch; font-size: 0.9375rem; line-height: 1.55; color: rgb(255 255 255 / 0.9); }
+  & .fp-stephero__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  & .fp-stephero__chips li {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid rgb(255 255 255 / 0.24);
+    background: rgb(255 255 255 / 0.1); font-size: 0.8125rem; font-weight: var(--fp-fw-semibold);
+    animation: fp-p-rise 0.6s var(--fp-ease-out) both;
+  }
+  & .fp-stephero__chips li:nth-child(1) { animation-delay: 0.25s; }
+  & .fp-stephero__chips li:nth-child(2) { animation-delay: 0.32s; }
+  & .fp-stephero__chips li:nth-child(3) { animation-delay: 0.39s; }
+  & .fp-stephero__chips li:nth-child(4) { animation-delay: 0.46s; }
+  & .fp-stephero__chips li:nth-child(n + 5) { animation-delay: 0.53s; }
+  & .fp-stephero__chips .fp-icon { width: 15px; height: 15px; color: var(--fp-yellow); }
+  & .fp-stephero__chips strong { color: var(--fp-yellow); font-weight: 800; }
+  & .fp-stephero__chips .fp-stephero__sim { border-color: var(--fp-yellow); background: var(--fp-yellow); color: var(--fp-navy); font-weight: var(--fp-fw-bold); }
+  & .fp-stephero__aside { flex: 0 1 340px; animation: fp-p-rise 0.8s 0.2s var(--fp-ease-out) both; }
+  & .fp-stephero__help {
+    display: grid; gap: 10px; padding: 22px 24px; background: var(--fp-white); color: var(--fp-navy);
+    border-top: 4px solid var(--fp-yellow); box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.55);
+  }
+  & .fp-stephero__help-icon { width: 46px; height: 46px; display: grid; place-content: center; border-radius: 50%; background: var(--fp-yellow); }
+  & .fp-stephero__help-icon .fp-icon { width: 24px; height: 24px; animation: fp-p-compass 5s ease-in-out infinite; }
+  & .fp-stephero__help strong { font-size: 1.0625rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+  & .fp-stephero__help p { font-size: 0.875rem; line-height: 1.5; color: var(--fp-text-muted); }
+  & .fp-stephero__help .fp-btn { justify-content: center; width: 100%; margin-top: 4px; }
+  & .fp-stephero__waves { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: 56px; }
+  & .fp-stephero__wave--back { fill: rgb(241 243 248 / 0.45); animation: fp-p-swell 4.5s ease-in-out infinite alternate; }
+  & .fp-stephero__wave--front { fill: var(--fp-p-bg); animation: fp-p-swell 3.2s ease-in-out infinite alternate-reverse; }
+  & .fp-stephero__credit {
+    position: absolute; right: var(--fp-ck-pad); bottom: 60px; max-width: min(420px, 40%);
+    font-size: 0.625rem; line-height: 1.3; text-align: right; color: rgb(255 255 255 / 0.72);
+  }
+  & .fp-stephero[data-step='2'], & .fp-stephero[data-step='3'] { padding-bottom: clamp(76px, 7vw, 92px); }
+
+  /* ---------- Corps de l'étape : remonte sur la photo, entre en fondu ---------- */
+  & .fp-guided { gap: 0; }
+  & .fp-guided__body {
+    position: relative; z-index: 1; display: grid; gap: 16px; width: 100%; max-width: 1440px; margin: -44px auto 0;
+    padding: 0 var(--fp-ck-pad) 48px; animation: fp-p-rise 0.7s 0.15s var(--fp-ease-out) both;
+  }
+  & .fp-choice__plan { scroll-margin-top: calc(var(--fp-nav-h) + 12px); }
+  /* Titres qui reçoivent le focus au changement d'étape (lecteurs d'écran) : pas de cadre visible. */
+  & .fp-guided h2[tabindex='-1']:focus, & .fp-help h2[tabindex='-1']:focus { outline: none; }
+  & .fp-flow { scroll-margin-top: var(--fp-nav-h); }
+
+  /* ---------- Plan ---------- */
+  & .fp-guided .fp-stage { height: clamp(460px, calc(100dvh - var(--fp-nav-h) - 170px), 760px); }
+  & .fp-stage { border: 0; background: var(--fp-white); box-shadow: var(--fp-p-shadow); }
+  & .fp-deck-tab { border-radius: 0; text-transform: uppercase; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  & .fp-deck-tab[aria-pressed='true'] small { color: var(--fp-yellow); }
+  & .fp-segmented, & .fp-segmented button { border-radius: 0; }
+  & .fp-segmented button[aria-pressed='true'] { background: var(--fp-navy); color: var(--fp-white); }
+  & .fp-minimap, & .fp-hovercard { border-radius: 0; }
+
+  /* Fiche de la cabine posée sur le plan : liseré jaune, entrée avec un léger rebond. */
+  & .fp-pcard {
+    border: 0; border-top: 4px solid var(--fp-yellow); border-radius: 0;
+    box-shadow: 0 24px 48px -18px rgb(37 43 106 / 0.55), 0 0 0 1px rgb(37 43 106 / 0.06);
+    animation: fp-p-pop 0.45s var(--fp-ease-spring) both;
+  }
+  & .fp-pcard[data-advised='true'] { border: 0; border-top: 4px solid var(--fp-cabin-recommended); box-shadow: 0 24px 48px -18px rgb(31 95 191 / 0.6), 0 0 0 2px var(--fp-cabin-recommended); }
+  & .fp-pcard__head h3 { font-size: 1.125rem; font-weight: 800; text-transform: uppercase; }
+  & .fp-pcard__photo, & .fp-cphotos button { border-radius: 0; }
+  & .fp-pcard__photo span, & .fp-cphotos__more { border-radius: 0; }
+
+  /* Barre de sélection : marine, comme le bloc « RÉSERVER MON FERRY » ; « Continuer » brille quand c'est prêt. */
+  & .fp-selbar { border: 0; border-radius: 0; background: var(--fp-navy); color: var(--fp-white); box-shadow: 0 -14px 34px -16px rgb(0 0 0 / 0.55); }
+  & .fp-selbar .fp-summary__count { color: var(--fp-yellow); font-weight: 800; }
+  & .fp-slot { border-radius: 0; }
+  & .fp-slot[data-filled='false'] { border-color: rgb(255 255 255 / 0.45); color: rgb(255 255 255 / 0.8); }
+  & .fp-slot[data-filled='true'] { border-color: var(--fp-yellow); animation: fp-p-pop 0.45s var(--fp-ease-spring) both; }
+  & .fp-selbar .fp-btn--primary:not(:disabled):hover { background: var(--fp-white); border-color: var(--fp-white); color: var(--fp-navy); }
+  & .fp-selbar .fp-btn--primary:disabled { background: rgb(255 255 255 / 0.14); border-color: transparent; color: rgb(255 255 255 / 0.6); }
+  & .fp-selbar[data-ready='true'] .fp-selbar__go { position: relative; overflow: hidden; box-shadow: 0 0 0 0 rgb(255 237 0 / 0.6); animation: fp-p-ring 2s ease-out infinite; }
+  & .fp-selbar[data-ready='true'] .fp-selbar__go::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.8), transparent); animation: fp-p-shimmer 2.6s 0.4s ease-in-out infinite;
+  }
+
+  & .fp-more { border: 0; box-shadow: var(--fp-p-shadow); }
+  & .fp-more > summary { text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.03em; }
+  & .fp-cabin-card { border-radius: 0; }
+
+  /* ---------- Panneau « Besoin d'aide ? » : il monte du bas, à droite du plan ---------- */
+  & .fp-help {
+    position: fixed; z-index: 35; top: var(--fp-nav-h); right: 0; bottom: 0; width: var(--fp-help-w);
+    display: flex; flex-direction: column; background: var(--fp-white); box-shadow: -18px 0 40px -22px rgb(0 0 0 / 0.5);
+    transform: translateY(105%); visibility: hidden;
+    transition: transform 0.5s var(--fp-ease-out), visibility 0s linear 0.5s;
+  }
+  & .fp-help[data-open='true'] { transform: none; visibility: visible; transition: transform 0.65s var(--fp-ease-spring), visibility 0s; }
+  & .fp-help .fp-advisor { flex: 1; height: auto; min-height: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  & .fp-help[data-open='true'] .fp-advisor__head > * { animation: fp-p-rise 0.5s 0.15s var(--fp-ease-out) both; }
+  /* En-tête du panneau : avatar, titre sur une ligne, « Question n sur N » dessous, boutons à droite. */
+  & .fp-help .fp-advisor__head {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'av title restart close' 'av step restart close';
+    align-items: center; row-gap: 6px;
+  }
+  & .fp-help .fp-advisor__avatar { grid-area: av; }
+  & .fp-help .fp-advisor__head > div { grid-area: title; }
+  & .fp-help .fp-advisor__head p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  & .fp-help .fp-advisor__step { grid-area: step; justify-self: start; }
+  & .fp-help .fp-advisor__restart { grid-area: restart; }
+  & .fp-help .fp-advisor__close { grid-area: close; }
+  & .fp-advisor__head { padding: 14px 16px; gap: 10px; }
+  & .fp-advisor__head h2 { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
+  & .fp-advisor__avatar { width: 40px; height: 40px; box-shadow: 0 0 0 4px rgb(255 237 0 / 0.25); }
+  & .fp-advisor__step { border-radius: 0; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.6875rem; }
+  & .fp-advisor__progress span { transition: width 0.6s var(--fp-ease-out); }
+  & .fp-chat { background: var(--fp-p-bg); }
+  & .fp-msg { animation: fp-p-msg 0.4s var(--fp-ease-out) both; }
+  & .fp-msg__bubble { border: 0; border-radius: 0 14px 14px 14px; box-shadow: 0 1px 3px rgb(37 43 106 / 0.1); }
+  & .fp-msg[data-from='user'] .fp-msg__bubble { border-radius: 14px 0 14px 14px; }
+  & .fp-advisor__answers { gap: 8px; }
+  & .fp-answer {
+    border: 2px solid var(--fp-p-line); border-radius: 0; animation: fp-p-rise 0.4s var(--fp-ease-out) both;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--fp-ease-out);
+  }
+  & .fp-answer:nth-child(2) { animation-delay: 0.05s; }
+  & .fp-answer:nth-child(3) { animation-delay: 0.1s; }
+  & .fp-answer:nth-child(n + 4) { animation-delay: 0.15s; }
+  & .fp-answer .fp-icon { width: 36px; height: 36px; padding: 8px; flex: none; border-radius: 50%; background: #fff8b8; }
+  & .fp-answer:hover { border-color: var(--fp-navy); background: var(--fp-p-bg); color: var(--fp-navy); transform: translateY(-2px); }
+  & .fp-answer:hover small { color: var(--fp-text-muted); }
+  & .fp-answer:hover .fp-icon { background: var(--fp-yellow); }
+  & .fp-advisor__input .fp-input { border-radius: 0; }
+  & .fp-advisor__input .fp-btn--icon { border-radius: 0; }
+  & .fp-pin { border: 0; border-left: 4px solid var(--fp-cabin-recommended); border-radius: 0; background: #eef4ff; box-shadow: 0 10px 24px -18px rgb(31 95 191 / 0.9); }
+  & .fp-pin__num { border-radius: 0; }
+
+  /* ---------- Étape 2 : récapitulatif (le choix à gauche, la réservation en carte d'embarquement à droite) ---------- */
+  & .fp-recap-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 24px; align-items: start; }
+  & .fp-recap-layout__aside { position: sticky; top: calc(var(--fp-nav-h) + 16px); animation: fp-p-rise 0.7s 0.3s var(--fp-ease-out) both; }
+  & .fp-card { border: 0; border-radius: 0; box-shadow: var(--fp-p-shadow); }
+  & .fp-recap { border-top: 4px solid var(--fp-yellow); }
+  & .fp-recap__title { font-size: 1.375rem; font-weight: 800; text-transform: uppercase; }
+  & .fp-recap__cabin { border: 0; background: var(--fp-p-bg); animation: fp-p-rise 0.5s var(--fp-ease-out) both; }
+  & .fp-recap__cabin:nth-child(2) { animation-delay: 0.1s; }
+  & .fp-recap .fp-offer__num { border: 0; background: var(--fp-navy); color: var(--fp-yellow); font-size: 1.125rem; }
+  & .fp-recap__cabin[data-empty='true'] { background: none; outline: 2px dashed var(--fp-border-strong); outline-offset: -2px; }
+  & .fp-recap__actions .fp-btn--lg { min-height: 56px; font-size: 1rem; }
+  & .fp-recap__app li > .fp-icon { border-radius: 50%; background: #fff8b8; }
+
+  /* La réservation en carte d'embarquement : haut marine, perforation, détails. */
+  & .fp-recap-layout .fp-band { gap: 0; padding: 0; border-radius: 0; overflow: hidden; box-shadow: var(--fp-p-shadow); }
+  & .fp-recap-layout .fp-band__head { padding: 18px 22px 4px; background: var(--fp-navy); color: var(--fp-white); }
+  & .fp-recap-layout .fp-band__head h2 { color: var(--fp-white); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  & .fp-recap-layout .fp-band__head h2 span { color: var(--fp-yellow); }
+  & .fp-recap-layout .fp-band__head .fp-tag { border-radius: 0; }
+  & .fp-recap-layout .fp-band__facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  & .fp-recap-layout .fp-band__facts > div { margin: 0; padding: 14px 22px; border: 0; border-top: 1px solid var(--fp-p-line); border-radius: 0; }
+  & .fp-recap-layout .fp-band__facts > .fp-band__trip { padding-bottom: 24px; border-top: 0; background: var(--fp-navy); color: var(--fp-white); }
+  & .fp-recap-layout .fp-band__trip dt { color: rgb(255 255 255 / 0.72); }
+  & .fp-recap-layout .fp-ticket { padding: 8px 0 0; background: none; }
+  & .fp-recap-layout .fp-ticket__end strong { font-size: 2rem; color: var(--fp-yellow); }
+  & .fp-recap-layout .fp-ticket__end span { font-size: 1rem; text-transform: uppercase; }
+  & .fp-recap-layout .fp-ticket__end small, & .fp-recap-layout .fp-ticket__mid { color: rgb(255 255 255 / 0.75); }
+  & .fp-recap-layout .fp-ticket__mid i { border-top-color: rgb(255 255 255 / 0.45); }
+  & .fp-recap-layout .fp-band__facts .fp-band__date { color: var(--fp-white); }
+  & .fp-recap-layout .fp-band__facts > div:nth-child(2) { position: relative; border-top: 2px dashed var(--fp-p-line); }
+  & .fp-recap-layout .fp-band__facts > div:nth-child(2)::before,
+  & .fp-recap-layout .fp-band__facts > div:nth-child(2)::after {
+    content: ''; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--fp-p-bg);
+  }
+  & .fp-recap-layout .fp-band__facts > div:nth-child(2)::before { left: -11px; }
+  & .fp-recap-layout .fp-band__facts > div:nth-child(2)::after { right: -11px; }
+  & .fp-recap-layout .fp-band__facts > .fp-band__cabin { background: #fff8b8; }
+  & .fp-recap-layout .fp-band__cabin[data-status='choisie'] { background: var(--fp-ck-success-bg); }
+  & .fp-recap-layout .fp-band__cabin dd strong { font-size: 1.25rem; font-weight: 800; }
+
+  /* Étape 3 : la coche se dessine, deux ondes jaune et verte s'en échappent. */
+  & .fp-recap__done { position: relative; width: 56px; height: 56px; animation: fp-p-pop 0.6s var(--fp-ease-spring) both; }
+  & .fp-recap__done svg { width: 28px; height: 28px; }
+  & .fp-recap__done svg path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: fp-p-draw 0.5s 0.35s var(--fp-ease-out) forwards; }
+  & .fp-recap__done::before, & .fp-recap__done::after {
+    content: ''; position: absolute; inset: 0; border: 3px solid var(--fp-yellow); border-radius: 50%; opacity: 0;
+    animation: fp-p-burst 1.3s 0.3s ease-out;
+  }
+  & .fp-recap__done::after { border-color: var(--fp-ck-success); animation-delay: 0.55s; }
+
+  & .fp-sheet { border-radius: 0; border-top: 4px solid var(--fp-yellow); }
+}
+
+/* ---------- Panneau d'aide ouvert sur grand écran : la page se resserre, le plan reste visible ---------- */
+@media (min-width: 1024px) {
+  .fp-root[data-route='booking'][data-embedded='false'][data-help='open'] .fp-main { padding-right: var(--fp-help-w); }
+}
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 1199px) {
+  /* La barre du haut garde le logo, les étapes et l'aide : le nom du prototype est dans le bandeau. */
+  .fp-root[data-route='booking'][data-embedded='false'] .fp-nav__name { display: none; }
+}
+@media (max-width: 1023px) {
+  .fp-root[data-route='booking'][data-embedded='false'] {
+    /* Étapes : seul le libellé de l'étape en cours reste écrit (les autres restent lus). */
+    & .fp-stepper li:not([data-state='current']) .fp-stepper__label {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    & .fp-stepper button, & .fp-stepper__static { gap: 8px; }
+    /* Le conseiller monte en panneau du bas ; le haut du plan reste visible derrière. */
+    & .fp-help {
+      top: auto; left: 0; width: auto; height: min(76dvh, 680px);
+      box-shadow: 0 -18px 44px -14px rgb(0 0 0 / 0.5); border-top: 4px solid var(--fp-yellow);
+    }
+    & .fp-recap-layout { grid-template-columns: minmax(0, 1fr); }
+    & .fp-recap-layout__aside { position: static; order: -1; }
+    & .fp-stephero__credit { position: static; max-width: none; margin-top: 14px; text-align: left; }
+  }
+}
+@media (max-width: 767px) {
+  .fp-root[data-route='booking'][data-embedded='false'] {
+    --fp-nav-strip: 28px;
+    --fp-nav-bar: 58px;
+
+    & .fp-nav__strip { gap: 10px; font-size: 0.625rem; }
+    & .fp-nav__disclaimer { display: none; }
+    & .fp-nav .fp-topbar__brand { gap: 10px; }
+    & .fp-nav .fp-logo { padding-inline: 12px; }
+    & .fp-nav .fp-logo img { height: 30px; }
+    & .fp-nav__name { display: none; }
+    & .fp-nav__steps { padding-inline: 8px; }
+    & .fp-stepper li + li::before { width: 14px; margin-inline: 4px; }
+    & .fp-stepper button, & .fp-stepper__static { gap: 0; padding: 0; }
+    & .fp-stepper__label {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    & .fp-stepper__dot { width: 28px; height: 28px; font-size: 0.75rem; }
+    & .fp-nav__help { gap: 6px; padding: 0 12px; font-size: 0.625rem; letter-spacing: 0.02em; }
+    & .fp-nav__help span { max-width: 58px; line-height: 1.15; text-align: left; }
+    & .fp-nav__help .fp-icon { width: 20px; height: 20px; }
+
+    /* En-tête compact : le plan doit apparaître vite. Le numéro de réservation et la catégorie
+       sont au récapitulatif ; « Besoin d'aide ? » reste dans la barre du haut. */
+    & .fp-stephero { padding: 16px 12px 64px; }
+    & .fp-stephero__inner { gap: 12px; }
+    & .fp-stephero__panel { padding: 16px; flex-basis: 100%; }
+    & .fp-stephero__title { margin-top: 8px; font-size: 1.5rem; }
+    & .fp-stephero__lead { margin-top: 8px; font-size: 0.8125rem; }
+    & .fp-stephero__chips { gap: 6px; margin-top: 12px; }
+    & .fp-stephero__chips li { padding: 4px 8px; font-size: 0.6875rem; }
+    & .fp-stephero__chips [data-chip='booked'], & .fp-stephero__chips [data-chip='ref'] { display: none; }
+    & .fp-stephero__aside { flex-basis: 100%; }
+    & .fp-stephero__help { padding: 0; border: 0; background: none; box-shadow: none; }
+    & .fp-stephero__help-icon, & .fp-stephero__help strong, & .fp-stephero__help p { display: none; }
+    & .fp-stephero__help .fp-btn { margin: 0; }
+    & .fp-stephero__credit { margin-top: 10px; font-size: 0.5625rem; }
+    & .fp-stephero__waves { height: 40px; }
+    & .fp-guided__body { margin-top: -36px; padding: 0 12px 24px; gap: 12px; }
+    & .fp-guided .fp-stage { height: clamp(380px, 56dvh, 560px); }
+    & .fp-selbar { bottom: 0; }
+  }
+}
+
+@keyframes fp-p-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fp-p-pop { from { opacity: 0; transform: scale(0.85); } }
+@keyframes fp-p-msg { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes fp-p-kenburns { from { transform: scale(1.14) translate3d(-1.5%, 1.5%, 0); } to { transform: scale(1.02); } }
+@keyframes fp-p-underline { to { background-size: 100% 4px; } }
+@keyframes fp-p-swell { from { transform: translateY(0); } to { transform: translateY(6px); } }
+@keyframes fp-p-compass { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+@keyframes fp-p-ring { 0% { box-shadow: 0 0 0 0 rgb(255 237 0 / 0.75); } 80%, 100% { box-shadow: 0 0 0 12px rgb(255 237 0 / 0); } }
+@keyframes fp-p-shimmer { from { transform: translateX(-150%) skewX(-20deg); } 60%, to { transform: translateX(350%) skewX(-20deg); } }
+@keyframes fp-p-draw { to { stroke-dashoffset: 0; } }
+@keyframes fp-p-burst { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }

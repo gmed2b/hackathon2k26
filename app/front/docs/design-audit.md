@@ -43,7 +43,7 @@ Résultat : `src/styles/tokens.css`. Les valeurs non mesurées sont marquées `[
 | Marqueurs A (bleu profond) / B (rouge `#b3261e`) | Couple départ/arrivée lisible, doublé des lettres |
 | Mini-carte, cadrage de lecture | Résout la perte de contexte de l'écran actuel (un tiers de pont) |
 | Panneau du bas + barre de validation fixe sur mobile | Le récapitulatif latéral du desktop n'a pas sa place en 375 px |
-| Habillage « moderne » de la page autonome (`src/styles/modern.css`) : barre du haut jaune avec le logo, cartes arrondies à 20 px sans bordure et ombres douces, boutons et étiquettes en pastille, titres plus grands sans capitales, traversée présentée en carte d'embarquement | Demande de l'équipe (10/12/2026), même langage visuel que le mail d'enregistrement. **Seulement en page autonome** (`data-embedded='false'`) : intégré dans le moteur de réservation, le module garde les valeurs mesurées ci-dessus pour se fondre dans corsica-ferries.fr. Couleurs, police et contrastes inchangés |
+| Parcours en étapes de la page autonome (`src/styles/parcours.css`) : en-tête comme corsica-ferries.fr (bandeau gris, logo sur bloc jaune, étapes en capitales marine, bloc marine « Besoin d'aide ? » à droite) ; en-tête d'étape photo sous voile bleu nuit `rgb(0 32 110 / 0.75)` avec bloc marine et titre en capitales ; angles droits partout ; barre de sélection marine ; récapitulatif en carte d'embarquement ; conseiller dans un panneau qui monte du bas | Demande de l'équipe (10/12/2026) : étapes séparées (cabine → récapitulatif → confirmation), aide accessible à tout moment depuis la barre du haut, esthétique propre au site. **Seulement en page autonome** (`data-embedded='false'`) : intégré dans le moteur de réservation, le module garde son écran unique (plan et conseiller côte à côte) et les valeurs mesurées ci-dessus. Mouvements (fondus, photo qui avance, vagues, panneau qui monte, coche dessinée) coupés par `prefers-reduced-motion`. Photo d'en-tête : *Mv Mega Express Bastia* par Lundeux, CC BY-SA 2.5, Wikimedia Commons (`references/03-photos-commons/`), présentée comme photo d'illustration d'un autre navire de la compagnie et créditée sous la photo |
 
 ## Contrastes (WCAG 2.2 AA, calculés avec la formule de luminance relative WCAG)
 
@@ -72,7 +72,7 @@ Résultat : `src/styles/tokens.css`. Les valeurs non mesurées sont marquées `[
 ## Pour Mélissa (design)
 
 - Modifier une couleur, une taille ou un rayon : `src/styles/tokens.css` uniquement.
-- Modifier l'allure de la page autonome (le site du prototype) sans toucher au mode intégré : `src/styles/modern.css`.
+- Modifier l'allure de la page autonome (le site du prototype : barre du haut, en-têtes d'étape, panneau d'aide, récapitulatif) sans toucher au mode intégré : `src/styles/parcours.css`.
 - Modifier un composant : `src/styles/module.css` (sections commentées : base, titres, boutons, champs, panneaux, en-tête, accueil, réservation, visualiseur, liste des cabines, mobile, exploration, navigation, responsive).
 - Les composants visuels réutilisables sont dans `src/components/` ; la logique est ailleurs.
 - Après modification : `npm run screenshots` régénère les captures aux 5 tailles de référence.
