@@ -15,6 +15,7 @@ export function ReservationBand() {
   if (!data) return null;
   const p = data.passagers;
   const trip = data.traversee ? crossingInfo(data.traversee) : null;
+  const ports = data.traversee ? { from: data.traversee.depart, to: data.traversee.arrivee } : null;
   const people = [...passengerParts(p), p.animaux > 0 ? (p.animaux > 1 ? `${p.animaux} animaux` : '1 animal') : null].filter(Boolean).join(', ');
   const vehicle = vehicleLabel(data.vehicule);
   const required = data.nbCabinesAChoisir;
@@ -29,16 +30,21 @@ export function ReservationBand() {
       {data.source === 'fictif' && <span className="fp-badge fp-badge--sim">Réservation de démonstration · données fictives</span>}
     </div>
     <dl className="fp-band__facts">
-      <div>
+      <div className="fp-band__trip">
         <dt><Ship className="fp-icon" aria-hidden /> Traversée</dt>
-        <dd><strong>{trip ? trip.route : data.navire}</strong>{trip && <small>{data.navire}</small>}</dd>
-      </div>
-      <div>
-        <dt><CalendarDays className="fp-icon" aria-hidden /> Date</dt>
-        {trip
-          ? <dd><strong>{trip.date ?? 'Date non fournie'}</strong>
-            <small>{[trip.departure && `Départ ${trip.departure}`, trip.arrival && `arrivée ${trip.arrival}${trip.arrivalDay && ` ${trip.arrivalDay}`}`].filter(Boolean).join(' · ')}</small></dd>
-          : <dd><small>Non fournie par le service de réservation</small></dd>}
+        <dd>
+          {trip && ports && trip.departure && trip.arrival
+            ? <>
+              <p className="fp-sr-only">{`Départ de ${ports.from} à ${trip.departure}, arrivée à ${ports.to} à ${trip.arrival}${trip.arrivalDay && ` ${trip.arrivalDay}`}, à bord du ${data.navire}${trip.duration ? `, ${trip.duration} de traversée` : ''}.`}</p>
+              <div className="fp-ticket" aria-hidden="true">
+                <span className="fp-ticket__end"><strong>{trip.departure}</strong><span>{ports.from}</span></span>
+                <span className="fp-ticket__mid">{trip.duration}<i />{data.navire}</span>
+                <span className="fp-ticket__end fp-ticket__end--to"><strong>{trip.arrival}</strong><span>{ports.to}</span>{trip.arrivalDay && <small>{trip.arrivalDay}</small>}</span>
+              </div>
+            </>
+            : <strong>{trip ? trip.route : data.navire}</strong>}
+          <small className="fp-band__date"><CalendarDays className="fp-icon" aria-hidden /> {trip?.date ?? 'Date non fournie par le service de réservation'}</small>
+        </dd>
       </div>
       <div>
         <dt><Users className="fp-icon" aria-hidden /> Passagers</dt>

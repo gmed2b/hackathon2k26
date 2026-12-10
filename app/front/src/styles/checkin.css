@@ -75,7 +75,7 @@
 .fp-band__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .fp-band__head h2 { font-size: var(--fp-fs-md); font-weight: var(--fp-fw-bold); }
 .fp-band__head h2 span { margin-left: 4px; font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); color: var(--fp-ck-muted); }
-.fp-band__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(150px, 1fr); gap: 12px 0; }
+.fp-band__facts { display: grid; grid-template-columns: minmax(270px, 1.6fr) repeat(2, minmax(0, 1fr)) minmax(150px, 1fr); gap: 12px 0; }
 .fp-band__facts > div { display: grid; gap: 4px; align-content: start; min-width: 0; padding-inline: 20px; border-left: 1px solid var(--fp-ck-line); }
 .fp-band__facts > div:first-child { padding-left: 0; border-left: 0; }
 .fp-band__facts dt { display: flex; align-items: center; gap: 6px; font-size: 0.6875rem; font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fp-ck-muted); }
@@ -89,6 +89,17 @@
 .fp-band__cabin[data-status='encours'] { background: var(--fp-ck-yellow-soft); }
 .fp-band__cabin[data-status='choisie'] { background: var(--fp-ck-success-bg); }
 .fp-band__cabin[data-status='choisie'] dt, .fp-band__cabin[data-status='choisie'] small { color: var(--fp-ck-success); }
+/* Traversée en carte d'embarquement : 17:00 Toulon ┄ 16 h ┄ 9:00 Bastia. */
+.fp-band__trip dd { gap: 8px; }
+.fp-ticket { display: grid; grid-template-columns: auto minmax(56px, 1fr) auto; align-items: end; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--fp-ck-subtle); }
+.fp-ticket__end { display: grid; gap: 4px; }
+.fp-ticket__end strong { font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.fp-ticket__end span { font-size: var(--fp-fs-sm); font-weight: var(--fp-fw-bold); }
+.fp-ticket__end small { font-size: 0.6875rem; font-weight: var(--fp-fw-medium); color: var(--fp-ck-muted); }
+.fp-ticket__end--to { text-align: right; }
+.fp-ticket__mid { display: grid; gap: 4px; justify-items: center; padding-bottom: 8px; font-size: 0.6875rem; font-weight: var(--fp-fw-semibold); color: var(--fp-ck-muted); text-align: center; }
+.fp-ticket__mid i { width: 100%; height: 0; border-top: 2px dashed var(--fp-border-strong); }
+.fp-band__facts .fp-band__date { color: var(--fp-navy); font-size: var(--fp-fs-sm); font-weight: var(--fp-fw-bold); }
 
 /* ---------- Conseiller : bouton « Recommencer » et proposition épinglée ---------- */
 .fp-advisor__restart {
@@ -170,7 +181,8 @@
 /* ---------- Écrans plus étroits : le bandeau passe sur deux lignes ---------- */
 @media (max-width: 1100px) {
   .fp-band__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
-  .fp-band__facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .fp-band__facts > .fp-band__trip { grid-column: 1 / -1; }
+  .fp-band__facts > div:nth-child(2) { padding-left: 0; border-left: 0; }
   .fp-band__facts > .fp-band__cabin { grid-column: 1 / -1; margin-left: 0; padding: 10px 14px; }
 }
 @media (max-width: 1023px) {
