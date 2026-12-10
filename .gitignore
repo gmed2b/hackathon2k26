@@ -16,6 +16,9 @@ app/front-3d/dist-embarque/
 app/mobile/src/web/module-web.ts
 app/data/fac/qr/
 *.blend1
+# GLB de travail du modèle 3D (≈ 50 Mo) : se régénère depuis mega-serena.blend avec exporter_glb.py ;
+# l'application charge app/data/navire/mega-serena-accueil.glb, qui reste suivi
+app/design/modele-3d/mega-serena.glb
 
 # Maquettes FigCraft : elles embarquent des images de app/docs/fournis/ et des photos Corsica Ferries.
 # Se régénèrent avec : python3 app/design/maquettes/generer_maquettes.py
