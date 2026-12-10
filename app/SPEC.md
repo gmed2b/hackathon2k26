@@ -1,11 +1,29 @@
 # SPEC.md : le produit
 
 > Source de vérité du projet. À remplir après le reveal des consignes, puis à tenir à jour. Les agents de code le lisent avant chaque tâche.
-> État : **brouillon avant reveal**. Ce qui est marqué *(à confirmer)* peut changer.
+> État : **défi reçu le 10/12/2026**, le reste est à figer. Ce qui est marqué *(à confirmer)* peut changer.
 
 ## 1. Le défi
 
-*(à recopier mot pour mot après le reveal)*
+> **Le navire interactif, aider les passagers à choisir leur cabine et à se repérer à bord**
+>
+> Concevoir et développer une application web qui permet au passager de :
+> - visualiser le navire pour choisir sa cabine lors de la réservation ;
+> - se repérer et se déplacer facilement à bord.
+>
+> Les plans du navire vous seront donnés. L'application web devra pouvoir s'intégrer aux outils existants de l'entreprise.
+> Le choix de la représentation vous appartient (plan 2D interactif ou modèle 3D).
+
+Ce que ça impose :
+- **Une application web**, pas une app native. Elle doit pouvoir s'intégrer à leur site de réservation et à leur app mobile (affichage dans une vue web), donc un module autonome qu'on peut brancher sur leurs données.
+- **Deux volets notés** : le choix de la cabine pendant la réservation, et l'orientation à bord.
+- **Les plans sont fournis** : on part de ces plans, pas des photos trouvées en ligne. À savoir au plus vite : quel navire, quel format (image, PDF, DWG).
+- **2D ou 3D au choix** : c'est à nous de justifier ce choix (lisibilité, performance sur téléphone, coût pour toute la flotte).
+
+Infos reçues le 10/12/2026 :
+- **Règlement** : aucune contrainte (IA et code préparé à l'avance autorisés).
+- **Jury** : pas encore connu.
+- **Le mentor fournit les plans du navire et la stack technique.** On attend ces deux éléments avant de choisir la stack et d'écrire le contrat d'API.
 
 ## 2. Le problème
 

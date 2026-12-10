@@ -39,7 +39,7 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 
 ## Stack
 
-À décider après le reveal des consignes, puis à noter ici. Proposition de départ : front web installable (PWA), vue isométrique en Three.js ou SVG, back en Python (FastAPI) côté L3. On repart de zéro, sans reprendre d’ancien prototype.
+**Fournie par le mentor de Corsica Ferries** (en attente) : à noter ici dès réception, elle prime sur la proposition ci-dessous. Proposition de départ : front web installable (PWA), vue isométrique en Three.js ou SVG, back en Python (FastAPI) côté L3. On repart de zéro, sans reprendre d’ancien prototype.
 
 ## Ressources
 
