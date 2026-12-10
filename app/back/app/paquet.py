@@ -3,7 +3,7 @@ réseau à bord (règle 4 de CLAUDE.md).
 
 - Le paquet du navire : identité, ponts, cabines, lieux, garages, escaliers et ascenseurs, origine des
   données, et le graphe de circulation au format du front.
-- Le paquet du passager, préparé une fois ses cabines choisies : sa traversée, ses cabines, et ses
+- Le paquet du passager, dès qu'une cabine lui est attribuée (par défaut ou choisie) : sa traversée, ses cabines, et ses
   itinéraires calculés d'avance, avec et sans escalier. De chaque cabine vers chaque zone de garage
   (s'il voyage avec un véhicule : on ne sait où il se garera qu'à l'embarquement), vers chaque lieu,
   vers ses autres cabines, et retour. Il contient aussi le paquet du navire : un seul téléchargement.
@@ -115,7 +115,7 @@ def paquet_passager(etat, s: Session, reservation_id: str) -> dict:
         raise ErreurApi(
             409,
             "CABINES_NON_CHOISIES",
-            "Le paquet hors ligne se prépare à partir des cabines choisies : choisissez-les d'abord.",
+            "Le paquet hors ligne se prépare à partir des cabines de la réservation : aucune ne lui est attribuée.",
             {"reservationId": reservation.id},
         )
     navire = s.get(Navire, traversee.navire_code)
@@ -160,6 +160,7 @@ def paquet_passager(etat, s: Session, reservation_id: str) -> dict:
             ReservationDuPaquet(
                 reservation_id=reservation.id,
                 source=reservation.source,
+                statut=reservations.statut(s, reservation),
                 categorie=reservation.categorie,
                 places_par_cabine=reservation.places_par_cabine,
                 passagers=Passagers(
