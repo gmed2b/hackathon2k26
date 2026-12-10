@@ -58,7 +58,7 @@ const CATEGORY: Record<string, string> = { interieure: 'sans hublot', exterieure
 export const categoryPhrase = (category: string) => CATEGORY[category] ?? category;
 
 /** « 1 cabine avec hublot, 4 places » — uniquement si la catégorie payée est fournie. */
-export function installationLabel(data: ReservationCabins): string | null {
+export function bookedCabinsLabel(data: ReservationCabins): string | null {
   if (!data.categorie) return null;
   const n = data.nbCabinesAChoisir;
   const places = data.placesParCabine ? `, ${plural(data.placesParCabine, 'place')}${n > 1 ? ' chacune' : ''}` : '';
@@ -72,24 +72,3 @@ export function vehicleLabel(vehicle: string | null | undefined): string | null 
   return vehicle === null ? 'Sans véhicule' : VEHICLES[vehicle] ?? capitalize(vehicle);
 }
 
-export type FactIcon = 'users' | 'paw' | 'accessibility' | 'car' | 'moon' | 'clock' | 'bed';
-export interface KnownFact { icon: FactIcon; label: string }
-
-/** « Ce que nous savons déjà » : les informations de la réservation, sans aucune ressaisie. */
-export function knownFacts(data: ReservationCabins): KnownFact[] {
-  const p = data.passagers;
-  const facts: KnownFact[] = [];
-  const people = passengerParts(p);
-  if (people.length) facts.push({ icon: 'users', label: people.join(', ') });
-  if (p.animaux > 0) facts.push({ icon: 'paw', label: plural(p.animaux, 'animal', 'animaux') });
-  if (p.mobiliteReduite) facts.push({ icon: 'accessibility', label: 'Mobilité réduite' });
-  const vehicle = vehicleLabel(data.vehicule);
-  if (vehicle) facts.push({ icon: 'car', label: vehicle });
-  if (data.traversee) {
-    const c = crossingInfo(data.traversee);
-    if (c.duration) facts.push(c.overnight ? { icon: 'moon', label: `Nuit à bord · ${c.duration}` } : { icon: 'clock', label: `Traversée · ${c.duration}` });
-  }
-  const installation = installationLabel(data);
-  if (installation) facts.push({ icon: 'bed', label: capitalize(installation) });
-  return facts;
-}

@@ -18,11 +18,11 @@ Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chr
 | Erreurs 400 (nombre, doublon), 404, 409 avec actualisation, réseau, format | ✅ | unit `api`, e2e « conflit HTTP 409 » |
 | Cabines de l'API absentes des plans signalées (EXEMPLE-001) | ✅ | e2e « réservation dont les cabines ne figurent pas… », unit `planData` |
 | Assistant explicable, critères non évaluables sans points | ✅ | unit `recommendation` |
-| Parcours en trois étapes (préférences → cabines → validation), aucun plan avant les questions | ✅ | unit `advisor` (parcours) · e2e « questions d’abord… » (écrit, à exécuter) |
+| Un seul écran : plan et conseiller côte à côte dès l'arrivée, puis validation | ✅ | unit `advisor` (parcours) · e2e « dès l’arrivée… » |
 | Conseiller conversationnel local : type de cabine en premier (avec / sans hublot, suite), questions utiles seulement, réponses suggérées, phrases libres par mots-clés (négations comprises) | ✅ | unit `advisor` · e2e « conseiller… » (écrits, à exécuter) |
-| Écran « Notre conseil » : une proposition à la fois, raisons en clair, emplacement sur le plan officiel, autres possibilités | ✅ | unit `advisor` · vérifié dans le navigateur (1440 × 900, 390 × 844) |
+| Conseil en direct : proposition recalculée à chaque réponse, annoncée par le conseiller ; le plan change de pont, se centre sur la cabine conseillée (★) et affiche sa fiche ; raisons en clair, autres possibilités | ✅ | unit `advisor` · e2e « conseiller : le plan suit chaque réponse… » · vérifié dans le navigateur (1440 × 900, 375 × 812) |
 | Propositions de combinaisons de cabines (capacité, type, animal, PMR sur l'ensemble ; exigence impossible signalée) | ✅ | unit `advisor` |
-| Mode plan (choix libre) : ponts proposés seulement, fiche sous le plan, recherche / filtres / liste repliés | ✅ | e2e « mode plan… », « recherche… », « filtres… » (écrits, à exécuter) |
+| Choix libre sur le plan : ponts proposés seulement, fiche posée sur le plan (panneau du bas sur mobile), recherche / filtres / liste repliés | ✅ | e2e « plan… », « recherche… », « filtres… » |
 | Écran de validation (relecture en clair, capacité, alertes, hors connexion) | ✅ | e2e « confirmation », « conflit », hors connexion (écrits, à exécuter) |
 | Mobile : panneau du bas, barre « Continuer » | ✅ | e2e « fiche en panneau… » (390 × 844, écrit, à exécuter) · vérifié dans le navigateur |
 | Clavier : lien d'évitement, cabines du plan, boutons | ✅ | e2e « navigation au clavier… » |

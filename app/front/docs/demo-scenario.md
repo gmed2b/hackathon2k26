@@ -10,17 +10,20 @@ Montrer l'accueil : la vue 3D éclatée du Mega Serena (ponts 7, 8 et 11 issus d
 
 ## 2. Choisir ses cabines en connaissance de cause (2 min 30)
 
-Le choix se fait en **trois étapes**, un écran à la fois (indicateur en haut : Vos préférences → Vos cabines → Validation). Pas de plan tant qu'on n'a pas répondu.
+Un seul écran : en haut la réservation déjà connue, à gauche le **plan officiel**, à droite le **conseiller**. Pas de choix de parcours à l'arrivée.
+
+**Point d'entrée : le mail.** Avant la démo, générer le mail d'une réservation du backend (backend et `npm run dev:module -- --port 5176` lancés) : `npm run email -- FAMILLE-001` (ou `CHIEN-001`, `PMR-001`…). Ouvrir `artifacts/emails/enregistrement-FAMILLE-001.eml` dans Mail : « Votre traversée approche · Choisissez votre cabine », le récapitulatif de la réservation tiré du backend, un bouton **Choisir ma cabine**. Le clic ouvre le choix de cabine de cette réservation, rien à ressaisir. Options : `--site` (adresse du module, par défaut http://localhost:5176), `--api` (backend), `--to` (destinataires, séparés par des virgules), `--from` (expéditeur : votre propre adresse si vous envoyez vraiment le mail). Le mail se dit prototype non officiel, en haut et en bas, et n'utilise aucune adresse de Corsica Ferries.
 
 1. **Choisir ma cabine** (réservation fictive `DEMO-PLAN-001` : 4 adultes, 2 enfants, 1 animal, 2 cabines). Bandeau « API simulée · données fictives ».
-2. **Vos préférences** : le conseiller pose une question à la fois, réponse d'un geste. D'abord le **type de cabine** : « Avec hublot » (12 disponibles), « Sans hublot » (30), « Peu importe ». Puis seulement les questions utiles : cabines côte à côte, animal, accessibilité, mal de mer, une dernière priorité. Les réponses connues par la réservation sont repérées « d'après votre réservation ». On peut aussi écrire : « on voyage avec notre chien et j'ai le mal de mer » → il répète ce qu'il a compris.
-3. **Vos cabines** : un seul conseil à la fois, « Notre conseil » — les numéros, le type, les places, « Pourquoi ce choix » en clair, et ce qui n'est pas idéal sous « À savoir ». À droite, le **plan officiel** du pont avec seulement les cabines conseillées en évidence (★, le reste estompé). Deux autres possibilités en dessous, à un clic.
-4. **Choisir ces cabines** → **Validation** : les cabines relues en clair (« au milieu du navire, côté droit en regardant vers la proue »), « 6 places pour 6 passagers ». **Valider mes cabines** → « Choix enregistré — simulation … Aucune réservation Corsica Ferries n'a été modifiée. »
-5. Variante sans le conseiller : « Je préfère choisir moi-même sur le plan ». Seuls les ponts qui ont des cabines proposées sont affichés ; toucher une cabine verte ouvre sa fiche (« Choisir cette cabine »). Recherche, filtres et liste sont rangés sous « Rechercher un numéro, filtrer ou voir la liste des cabines ». Basculer en **Vue 3D** : la sélection apparaît en jaune ; « Continuer » mène à la même validation.
+2. Le conseiller pose une question à la fois, réponse d'un geste. D'abord le **type de cabine** : « Avec hublot » (12 disponibles), « Sans hublot » (30), « Peu importe ».
+3. **Dès la première réponse, le plan bouge** : il passe sur le bon pont, se centre sur la cabine conseillée (★) et affiche sa fiche posée sur le plan (photo d'illustration, emplacement, équipements, « Choisir cette cabine »). Le conseiller l'annonce : « D'après votre réponse, je vous conseille les cabines … Je vous les montre sur le plan. » La carte « Mon conseil pour l'instant » sous la conversation donne les numéros et l'emplacement.
+4. Chaque réponse suivante affine le conseil (cabines côte à côte, animal, accessibilité, mal de mer, une dernière priorité) : « Avec cette réponse, je vous conseille plutôt … », et le plan suit. On peut aussi écrire : « on voyage avec notre chien et j'ai le mal de mer » → il répète ce qu'il a compris.
+5. À la fin : « Mon conseil », « Pourquoi ce choix » en clair, les autres possibilités avec les flèches (le plan suit aussi). **Choisir ces cabines** → **Validation** : les cabines relues en clair, « 6 places pour 6 passagers ». **Valider mes cabines** → « Choix enregistré — simulation … Aucune réservation Corsica Ferries n'a été modifiée. »
+6. À tout moment, on peut cliquer une autre cabine du plan : sa fiche s'affiche à la place. Recherche, filtres et liste sont rangés sous « Rechercher un numéro, filtrer ou voir la liste des cabines ». « Continuer » dans la barre de sélection mène à la même validation.
 
 ## 3. Robustesse (1 min)
 
-- Accueil → « Scénario conflit 409 » : en mode plan, choisir `7140` + une autre, continuer, valider → message clair, cabine retirée, disponibilités actualisées ; « Compléter ma sélection » ramène au plan.
+- Accueil → « Scénario conflit 409 » : sur le plan, choisir `7140` + une autre, continuer, valider → message clair, cabine retirée, disponibilités actualisées ; « Compléter ma sélection » ramène au plan.
 - « Exemple d'API officiel (EXEMPLE-001) » : le module explique que ces 5 cabines ne figurent pas sur les plans fournis, au lieu d'inventer leur position.
 - (Option) Couper le réseau : bandeau « Hors connexion », validation désactivée.
 

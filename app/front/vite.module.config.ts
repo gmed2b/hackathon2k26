@@ -42,6 +42,11 @@ function modulePrecache(): Plugin {
 
 export default mergeConfig(base, defineConfig({
   plugins: [moduleRoutes(), modulePrecache()],
+  // La vue 3D du choix de cabine reprend la maquette de l'appli 3D (app/front-3d) et ses données (app/data,
+  // app/design) : le serveur de développement doit pouvoir lire ces dossiers voisins, et une seule copie
+  // de three doit être chargée (celle du front).
+  resolve: { dedupe: ['three'] },
+  server: { fs: { allow: [resolve(import.meta.dirname, '..')] } },
   build: {
     chunkSizeWarningLimit: 1200,
     rollupOptions: {

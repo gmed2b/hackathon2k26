@@ -35,7 +35,7 @@ export function routeFromLocation(loc: Pick<Location, 'pathname' | 'hash'> = loc
 
 export function readRuntime(loc: Pick<Location, 'pathname' | 'hash' | 'search'> = location): Runtime {
   const params = new URLSearchParams(loc.search);
-  // En production, l'identifiant vient de la session du tunnel (paramètre ou commande de l'hôte) :
+  // En production, l'identifiant vient de la session du site (paramètre ou commande de l'hôte) :
   // le passager ne le saisit jamais. Sans lui, on ouvre la réservation de démonstration.
   const fallback = backendUrl(params) ? BACKEND_DEFAULT_RESERVATION : DEFAULT_RESERVATION;
   const id = params.get('reservationId') ?? fallback;

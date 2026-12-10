@@ -7,7 +7,7 @@ import { useBooking } from '../../stores/bookingStore';
 import { useAdvisor } from '../../stores/advisorStore';
 import { applyFilters } from './filters';
 import { recommend, type Recommendation } from './recommendation';
-import { recommendCombos, type ComboResult } from './advisor/combos';
+import { recommendCombos, type Combo, type ComboResult } from './advisor/combos';
 import { cabinTypeFrom, preferencesFrom } from './advisor/questions';
 import type { CabinVisual, VisualsByDeck } from '../viewer/types';
 
@@ -19,8 +19,10 @@ export interface BookingView {
   recommendations: Recommendation[];
   recommendationFor: Map<string, Recommendation>;
   recommended: Set<string>;
-  /** Propositions du conseiller (combinaisons de cabines), une fois la conversation terminée. */
+  /** Propositions du conseiller (combinaisons de cabines), recalculées à chaque réponse. */
   advice: ComboResult | null;
+  /** Proposition affichée (la meilleure, sauf si l'on en regarde une autre). */
+  shownCombo: Combo | undefined;
   visuals: VisualsByDeck;
   countByDeck: Map<number, number>;
   unlocated: Cabin[];
@@ -49,21 +51,22 @@ export function useBookingView(bundle: ShipBundle): BookingView {
     const selectedCabins = selected.map(n => byNumero.get(n)).filter((c): c is Cabin => !!c);
     const planLength = ship.deckViewBox[3];
 
-    const advisorDone = phase === 'done' && cabins.length > 0;
-    const prefs = advisorDone ? preferencesFrom(answers) : preferences;
+    // Le conseiller propose dès la première réponse, puis affine à chaque réponse suivante.
+    const advising = cabins.length > 0 && (phase === 'done' || Object.keys(answers).length > 0);
+    const prefs = advising ? preferencesFrom(answers) : preferences;
     const recommendations = recommend(cabins, prefs, {
       passengers, required, locate, selected: selectedCabins, services: bundle.services, planLength,
     });
     const recommendationFor = new Map(recommendations.map(r => [r.cabin.numero, r]));
 
-    const advice = advisorDone ? recommendCombos(cabins, prefs, {
+    const advice = advising ? recommendCombos(cabins, prefs, {
       passengers, required, locate, services: bundle.services, planLength,
       motionWeight: answers.seasick?.includes('oui') ? 2 : 1, cabinType: cabinTypeFrom(answers),
     }) : null;
 
     // Sur le plan : uniquement la proposition affichée par le conseiller (pas d'étoile sans explication).
-    const shown = advice?.combos[Math.min(preview, Math.max(0, advice.combos.length - 1))];
-    const recommended = new Set((shown?.cabins.map(c => c.numero) ?? []).filter(n => !selected.includes(n)));
+    const shownCombo = advice?.combos[Math.min(preview, Math.max(0, advice.combos.length - 1))];
+    const recommended = new Set((shownCombo?.cabins.map(c => c.numero) ?? []).filter(n => !selected.includes(n)));
 
     const visuals: VisualsByDeck = new Map();
     const countByDeck = new Map<number, number>();
@@ -86,6 +89,6 @@ export function useBookingView(bundle: ShipBundle): BookingView {
       visuals.set(deck.number, { states, dimmed });
     }
     const unlocated = cabins.filter(c => !locate(c));
-    return { cabins, byNumero, filtered, locate, recommendations, recommendationFor, recommended, advice, visuals, countByDeck, unlocated, selectedCabins };
+    return { cabins, byNumero, filtered, locate, recommendations, recommendationFor, recommended, advice, shownCombo, visuals, countByDeck, unlocated, selectedCabins };
   }, [data, filters, preferences, selected, ship, bundle.services, phase, answers, preview]);
 }

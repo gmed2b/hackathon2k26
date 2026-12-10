@@ -1,0 +1,168 @@
+/*
+ * Habillage « moderne » du choix de cabine en page autonome (le site du prototype).
+ *
+ * [décision] Ne s'applique QU'À la page autonome (data-embedded='false') : intégré dans le moteur de
+ * réservation, le module garde les valeurs mesurées sur corsica-ferries.fr (tokens.css) pour se fondre
+ * dans la page hôte. Même langage que le mail d'enregistrement (scripts/email-enregistrement.ts) :
+ * cartes très arrondies sans bordure, ombres douces, boutons et étiquettes en pastille, titres plus
+ * grands sans capitales, libellés en minuscules. Couleurs et police restent celles de la charte
+ * (navy #252b6a, jaune #ffed00, Montserrat). Détail dans docs/design-audit.md.
+ */
+.fp-root[data-route='booking'][data-embedded='false'] {
+  --fp-m-bg: #eceff6;
+  --fp-m-soft: #f3f5fa;
+  --fp-m-line: #e3e6ef;
+  --fp-m-radius: 20px;
+  --fp-m-shadow: 0 1px 2px rgb(37 43 106 / 0.05), 0 10px 30px -12px rgb(37 43 106 / 0.2);
+  --fp-m-shadow-lg: 0 20px 48px -16px rgb(37 43 106 / 0.38);
+  /* Les jetons de checkin.css suivent. */
+  --fp-ck-bg: var(--fp-m-bg);
+  --fp-ck-line: var(--fp-m-line);
+  --fp-ck-subtle: var(--fp-m-soft);
+  --fp-ck-radius: var(--fp-m-radius);
+  --fp-ck-shadow: var(--fp-m-shadow);
+
+  background: var(--fp-m-bg);
+
+  /* ---------- Titres et boutons ---------- */
+  & .fp-title { font-size: clamp(1.625rem, 2.4vw, 2.125rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; text-transform: none; }
+  & .fp-flow-head__lead { margin-top: 8px; font-size: 0.9375rem; }
+
+  & .fp-btn {
+    border-width: 1.5px; border-radius: var(--fp-radius-pill); padding-inline: 18px;
+    font-weight: var(--fp-fw-bold); text-transform: none; letter-spacing: -0.005em;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  & .fp-btn--icon { padding: 0; }
+  & .fp-btn--sm { padding-inline: 14px; }
+  & .fp-btn--primary { box-shadow: 0 6px 16px -8px rgb(37 43 106 / 0.45); }
+  & .fp-btn--primary:not(:disabled):hover { background: var(--fp-yellow-hover); border-color: var(--fp-yellow-hover); color: var(--fp-navy); transform: translateY(-1px); }
+  & .fp-btn--ghost { padding-inline: 12px; }
+
+  & .fp-tag { padding: 5px 12px; border-radius: var(--fp-radius-pill); font-size: 0.75rem; }
+  & .fp-badge { padding: 3px 10px; }
+  & .fp-notice { border-left: 0; border-radius: 14px; padding: 12px 16px; }
+  & .fp-input, & .fp-select { border-width: 1.5px; border-radius: 12px; }
+  & .fp-chip { border-width: 1.5px; }
+  & .fp-footer { border-top: 0; }
+
+  /* ---------- Barre du haut : jaune, comme l'en-tête du site et du mail ---------- */
+  & .fp-topbar {
+    min-height: 68px; padding-inline: var(--fp-ck-pad); background: var(--fp-yellow); color: var(--fp-navy);
+    box-shadow: 0 1px 0 rgb(37 43 106 / 0.08);
+  }
+  & .fp-topbar a { color: var(--fp-navy); }
+  & .fp-logo { padding: 0; margin: 0; background: none; }
+  & .fp-logo img { height: 38px; }
+  & .fp-topbar__brand strong { font-weight: 800; letter-spacing: -0.01em; }
+  & .fp-topbar .fp-tag--yellow { background: var(--fp-navy); color: var(--fp-white); }
+  & .fp-topbar__trip { padding: 6px 14px; border-radius: var(--fp-radius-pill); background: rgb(255 255 255 / 0.6); font-weight: var(--fp-fw-semibold); }
+  & .fp-topbar :focus-visible { outline-color: var(--fp-navy); }
+
+  /* ---------- Bandeau « Votre réservation » ---------- */
+  & .fp-band { gap: 16px; padding: 20px 24px; }
+  & .fp-band__head h2 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; }
+  & .fp-band__head h2 span { margin-left: 8px; padding: 3px 10px; border-radius: var(--fp-radius-pill); background: var(--fp-m-soft); font-weight: var(--fp-fw-bold); }
+  & .fp-band__facts dt { font-size: 0.75rem; font-weight: var(--fp-fw-semibold); text-transform: none; letter-spacing: 0; }
+  & .fp-band__facts dd strong { font-size: 0.9375rem; }
+  & .fp-band__facts > .fp-band__cabin { border-radius: 16px; padding: 12px 16px; }
+
+  /* ---------- Plan ---------- */
+  & .fp-stage { border: 0; border-radius: var(--fp-m-radius); background: linear-gradient(180deg, #f8f9fd 0%, #edf0f7 100%); box-shadow: var(--fp-m-shadow); }
+  & .fp-deck-tabs { flex: 0 1 auto; gap: 4px; padding: 4px; border-radius: var(--fp-radius-pill); background: var(--fp-white); box-shadow: var(--fp-m-shadow); }
+  & .fp-deck-tab { min-height: 44px; padding: 4px 16px; border: 0; border-radius: var(--fp-radius-pill); background: transparent; transition: background-color 0.2s, color 0.2s; }
+  & .fp-deck-tab:hover { background: var(--fp-m-soft); }
+  & .fp-deck-tab[aria-pressed='true'] { background: var(--fp-navy); color: var(--fp-white); box-shadow: 0 4px 12px -4px rgb(37 43 106 / 0.55); }
+  & .fp-deck-tab[data-status='sans-plan'] { border: 1.5px dashed var(--fp-border-strong); }
+  & .fp-segmented { padding: 4px; border-radius: var(--fp-radius-pill); background: var(--fp-white); box-shadow: var(--fp-m-shadow); }
+  & .fp-segmented button { border-radius: var(--fp-radius-pill); padding-inline: 14px; font-size: 0.8125rem; text-transform: none; }
+  & .fp-segmented button[aria-pressed='true'] { background: var(--fp-navy); color: var(--fp-white); box-shadow: none; }
+  & .fp-stage__tools .fp-btn { border-color: transparent; box-shadow: 0 2px 10px rgb(37 43 106 / 0.16); }
+  & .fp-minimap { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgb(37 43 106 / 0.16); }
+  & .fp-stage__caption { padding: 4px 12px; border-radius: var(--fp-radius-pill); }
+  & .fp-stage__dir span { border: 0; box-shadow: 0 1px 4px rgb(37 43 106 / 0.12); }
+  & .fp-hovercard { border-radius: 14px; }
+
+  /* Fiche de la cabine posée sur le plan */
+  & .fp-pcard { gap: 12px; padding: 16px; border: 0; border-radius: var(--fp-m-radius); box-shadow: var(--fp-m-shadow-lg), 0 0 0 1px rgb(37 43 106 / 0.06); }
+  & .fp-pcard[data-advised='true'] { border: 0; box-shadow: var(--fp-m-shadow-lg), 0 0 0 2px var(--fp-cabin-recommended); }
+  & .fp-pcard__head h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+  & .fp-pcard__photo { flex-basis: 132px; border-radius: 14px; }
+  & .fp-pcard__close { width: 32px; height: 32px; }
+
+  /* Barre de sélection : flottante, comme une carte */
+  & .fp-selbar { bottom: 12px; margin: 0 8px 12px; padding: 10px 12px 10px 20px; border: 0; border-radius: var(--fp-m-radius); box-shadow: var(--fp-m-shadow-lg); }
+  & .fp-selbar .fp-summary__count { font-weight: 800; }
+  & .fp-slot { border-radius: var(--fp-radius-pill); }
+  & .fp-slot[data-filled='true'], & .fp-slot[data-filled='false'] { border-width: 1.5px; }
+  & .fp-slot__main { padding-left: 16px; }
+
+  /* Filtres et liste */
+  & .fp-more { border: 0; border-radius: var(--fp-m-radius); box-shadow: var(--fp-m-shadow); }
+  & .fp-more > summary { padding-inline: 20px; }
+  & .fp-cabin-card { border-width: 1.5px; border-color: var(--fp-m-line); border-radius: 14px; }
+
+  /* ---------- Conseiller ---------- */
+  & .fp-advisor { border: 0; border-radius: var(--fp-m-radius); box-shadow: var(--fp-m-shadow); }
+  & .fp-advisor__head { padding: 14px 16px; background: var(--fp-white); color: var(--fp-navy); border-bottom: 1px solid var(--fp-m-line); }
+  & .fp-advisor__head h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; text-transform: none; }
+  & .fp-advisor__head p { color: var(--fp-text-muted); opacity: 1; }
+  & .fp-advisor__avatar { box-shadow: 0 0 0 4px rgb(255 237 0 / 0.3); }
+  & .fp-advisor__step { background: var(--fp-m-soft); color: var(--fp-navy); }
+  & .fp-advisor__restart { background: var(--fp-m-soft); color: var(--fp-navy); }
+  & .fp-advisor__restart:hover { background: var(--fp-bg-lavender); }
+  & .fp-advisor__progress { height: 3px; background: var(--fp-m-line); }
+  & .fp-advisor__progress span { background: var(--fp-navy); }
+  & .fp-chat { gap: 12px; padding: 16px; background: var(--fp-m-soft); }
+  & .fp-msg__avatar { background: var(--fp-yellow); color: var(--fp-navy); }
+  & .fp-msg__bubble { padding: 10px 14px; border: 0; border-radius: 18px 18px 18px 6px; box-shadow: 0 1px 2px rgb(37 43 106 / 0.08); }
+  & .fp-msg[data-from='user'] .fp-msg__bubble { border-radius: 18px 18px 6px 18px; }
+  & .fp-advisor__answers { gap: 8px; padding: 12px 14px; border-top-color: var(--fp-m-line); }
+  & .fp-answer { border: 1.5px solid var(--fp-m-line); border-radius: 16px; transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+  & .fp-answer .fp-icon { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--fp-m-soft); }
+  & .fp-answer:hover { background: var(--fp-m-soft); color: var(--fp-navy); border-color: var(--fp-navy); }
+  & .fp-answer:hover .fp-icon { background: var(--fp-white); }
+  & .fp-answer:hover small { color: var(--fp-text-muted); }
+  & .fp-answer[data-suggested='true'] { border-color: var(--fp-cabin-recommended); box-shadow: 0 0 0 3px rgb(31 95 191 / 0.14); }
+  & .fp-advisor__input .fp-input { border-color: transparent; background: var(--fp-m-soft); }
+  & .fp-advisor__input .fp-input:focus { border-color: var(--fp-navy); background: var(--fp-white); }
+  & .fp-advisor > .fp-chat + .fp-advisor__input { border-top-color: var(--fp-m-line); }
+
+  /* Proposition épinglée du conseiller */
+  & .fp-pin {
+    margin: 10px 12px; padding: 14px 16px; border: 1.5px solid rgb(31 95 191 / 0.45); border-radius: 18px;
+    background: linear-gradient(180deg, #f6f9ff 0%, #edf3ff 100%); box-shadow: 0 8px 20px -14px rgb(31 95 191 / 0.8);
+  }
+  & .fp-pin__rank { font-size: 0.75rem; text-transform: none; letter-spacing: 0; }
+  & .fp-pin__title { font-weight: 800; letter-spacing: -0.01em; }
+  & .fp-pin__num { padding: 1px 10px; border-radius: var(--fp-radius-pill); }
+
+  /* ---------- Vérification et confirmation ---------- */
+  & .fp-card { border: 0; border-radius: var(--fp-m-radius); box-shadow: var(--fp-m-shadow); }
+  & .fp-recap__title { font-weight: 800; letter-spacing: -0.02em; }
+  & .fp-recap__cabin { border-color: var(--fp-m-line); border-radius: 16px; }
+  & .fp-offer__num { border-radius: 12px; }
+
+  /* ---------- Téléphone ---------- */
+  & .fp-sheet { border-radius: 24px 24px 0 0; }
+}
+
+@media (max-width: 1100px) {
+  /* Le bandeau passe sur deux colonnes : la traversée sur toute la largeur, puis le reste. */
+  .fp-root[data-route='booking'][data-embedded='false'] .fp-band__facts > div:nth-child(2) { padding-left: 0; border-left: 0; }
+  .fp-root[data-route='booking'][data-embedded='false'] .fp-band__facts > div:nth-child(3) { padding-left: 20px; border-left: 1px solid var(--fp-m-line); }
+}
+@media (max-width: 767px) {
+  .fp-root[data-route='booking'][data-embedded='false'] {
+    /* Logo et mention « non officiel » l'un sous l'autre, état de connexion à droite : une seule bande. */
+    & .fp-topbar { min-height: 56px; flex-wrap: nowrap; padding-block: 10px; }
+    & .fp-topbar__brand { flex-direction: column; align-items: flex-start; gap: 6px; }
+    & .fp-logo { align-self: flex-start; }
+    & .fp-logo img { height: 30px; }
+    & .fp-topbar .fp-tag { padding: 3px 10px; font-size: 0.6875rem; }
+    & .fp-topbar__meta { flex: none; }
+    & .fp-band .fp-badge { white-space: normal; }
+    & .fp-band { padding: 16px; }
+    & .fp-selbar { bottom: calc(8px + env(safe-area-inset-bottom)); margin: 0 0 8px; padding: 8px 10px 8px 14px; border-radius: 18px; }
+  }
+}
