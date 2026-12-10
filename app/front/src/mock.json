@@ -1,0 +1,142 @@
+{
+  "_description": "Exemple de données 100 % fictives illustrant le format de l'API simulée de choix de cabine (hackathon Corsica Ferries). Aucune donnée réelle.",
+  "1_consulter_les_cabines": {
+    "requete": "GET /reservation/EXEMPLE-001/cabines",
+    "reponse": {
+      "reservationId": "EXEMPLE-001",
+      "navire": "Navire de démonstration",
+      "passagers": {
+        "adultes": 4,
+        "enfants": 2,
+        "animaux": 0,
+        "mobiliteReduite": false
+      },
+      "nbCabinesAChoisir": 2,
+      "cabinesDisponibles": [
+        {
+          "numero": "7012",
+          "pont": 7,
+          "type": "exterieure",
+          "capacite": 4,
+          "accessiblePMR": false,
+          "animauxAcceptes": false,
+          "serrureConnectee": false
+        },
+        {
+          "numero": "7023",
+          "pont": 7,
+          "type": "interieure",
+          "capacite": 4,
+          "accessiblePMR": false,
+          "animauxAcceptes": false,
+          "serrureConnectee": true
+        },
+        {
+          "numero": "8014",
+          "pont": 8,
+          "type": "exterieure",
+          "capacite": 4,
+          "accessiblePMR": false,
+          "animauxAcceptes": false,
+          "serrureConnectee": true
+        },
+        {
+          "numero": "9003",
+          "pont": 9,
+          "type": "suite",
+          "capacite": 2,
+          "accessiblePMR": false,
+          "animauxAcceptes": false,
+          "serrureConnectee": true
+        },
+        {
+          "numero": "9007",
+          "pont": 9,
+          "type": "suite",
+          "capacite": 4,
+          "accessiblePMR": false,
+          "animauxAcceptes": false,
+          "serrureConnectee": true
+        }
+      ],
+      "cabinesChoisies": []
+    }
+  },
+  "2_envoyer_le_choix": {
+    "requete": "POST /reservation/EXEMPLE-001/cabines",
+    "corps": {
+      "cabinesChoisies": [
+        "7023",
+        "9007"
+      ]
+    },
+    "reponse": {
+      "statutHttp": 200,
+      "corps": {
+        "reservationId": "EXEMPLE-001",
+        "statut": "CONFIRMEE",
+        "cabinesChoisies": [
+          {
+            "numero": "7023",
+            "pont": 7,
+            "type": "interieure",
+            "capacite": 4,
+            "accessiblePMR": false,
+            "animauxAcceptes": false,
+            "serrureConnectee": true
+          },
+          {
+            "numero": "9007",
+            "pont": 9,
+            "type": "suite",
+            "capacite": 4,
+            "accessiblePMR": false,
+            "animauxAcceptes": false,
+            "serrureConnectee": true
+          }
+        ]
+      }
+    }
+  },
+  "3_exemple_erreur": {
+    "requete": "POST /reservation/EXEMPLE-001/cabines",
+    "corps": {
+      "cabinesChoisies": [
+        "7023",
+        "7015"
+      ]
+    },
+    "reponse": {
+      "statutHttp": 409,
+      "corps": {
+        "erreur": {
+          "code": "CABINE_INDISPONIBLE",
+          "message": "La cabine 7015 n'est pas disponible pour cette réservation.",
+          "details": {
+            "cabines": [
+              "7015"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "valeurs_possibles": {
+    "type": [
+      "interieure",
+      "exterieure",
+      "suite"
+    ],
+    "pont": [
+      7,
+      8,
+      9
+    ],
+    "codes_erreur": [
+      "NOMBRE_CABINES_INCORRECT (400)",
+      "CABINE_EN_DOUBLE (400)",
+      "RESERVATION_INCONNUE (404)",
+      "CABINE_INDISPONIBLE (409)"
+    ]
+  }
+}

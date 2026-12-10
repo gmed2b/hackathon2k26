@@ -1,0 +1,17 @@
+{
+  "$comment": "Manifeste d'import du Mega Serena. Les fichiers listés sont des copies à l'identique de l'archive du hackathon (ne pas les modifier). Ajouter un navire = créer data-sources/ships/<CODE>/manifest.json puis lancer npm run import:ship -- <CODE>.",
+  "code": "MSE",
+  "name": "Mega Serena",
+  "background": "plans/MSE-Background.svg",
+  "decks": [
+    { "number": 7, "file": "plans/MSE-DECK-7.svg" },
+    { "number": 8, "file": "plans/MSE-DECK-8 (2).svg" },
+    { "number": 11, "file": "plans/MSE-DECK-11 (2).svg" }
+  ],
+  "signage": {
+    "source": "signaletique/panneau-pont-9.webp, signaletique/panneau-pont-10.webp (photos des panneaux « Vous êtes ici »)",
+    "knownDecks": [3, 5, 6, 7, 8, 9, 10, 11],
+    "cabinRanges": { "7": [7101, 7466], "8": [8101, 8466], "11": [1151, 1192] }
+  },
+  "apiExample": "../../api/exemple-api-cabines (1).json"
+}
