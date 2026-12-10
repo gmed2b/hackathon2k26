@@ -1,5 +1,8 @@
 """Routes de lecture de l'API."""
 
+from app.config import DOSSIER_DATA
+from app.sources import lire_donnees
+
 
 def test_sante(client):
     assert client.get("/sante").json() == {"statut": "ok"}
@@ -41,7 +44,10 @@ def test_cabine_inconnue(client):
 
 
 def test_lieux_et_garages(client):
-    assert len(client.get("/navires/MSE/lieux").json()) == 20
+    lieux = client.get("/navires/MSE/lieux").json()
+    assert len(lieux) == len(lire_donnees(DOSSIER_DATA / "reel" / "lieux.json"))
+    assert all(l["x"] is not None and "position" in l["aVerifier"] for l in lieux)  # placés d'après l'application
+    assert {l["details"]["libelle"] for l in lieux if l["id"] == "dolce-vita"} == {"le Dolce Vita"}
     pont_9 = client.get("/navires/MSE/lieux", params={"pont": 9}).json()
     assert "dolce-vita" in {l["id"] for l in pont_9}
     garages = {g["id"]: g for g in client.get("/navires/MSE/garages").json()}

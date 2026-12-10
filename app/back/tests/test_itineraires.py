@@ -90,3 +90,66 @@ def test_liaisons(client):
     assert {"escalier-bleu", "escalier-rouge", "escalier-vert", "ascenseur-avant", "ascenseur-milieu", "ascenseur-arriere"} <= set(liaisons)
     assert 11 in liaisons["ascenseur-milieu"]["ponts"]
     assert 4 not in liaisons["escalier-rouge"]["ponts"]
+
+
+# --- Vers un lieu ---
+
+LIEUX = lire_donnees(DOSSIER_DATA / "reel" / "lieux.json")
+
+
+@pytest.mark.parametrize("pmr", [False, True])
+@pytest.mark.parametrize("lieu", LIEUX, ids=[l["id"] for l in LIEUX])
+def test_chaque_lieu_est_joignable(client, lieu, pmr):
+    reponse = itineraire(client, "cabine:7233", f"lieu:{lieu['id']}", pmr)
+    assert reponse.status_code == 200, reponse.json()
+    resultat = reponse.json()
+    assert resultat["arrivee"] == f"lieu:{lieu['id']}"
+    assert resultat["etapes"][-1]["pont"] == lieu["pont"] or resultat["etapes"][-1].get("versPont") == lieu["pont"]
+    assert f"lieu:{lieu['id']}" in resultat["aVerifier"]  # position lue sur le plan de l'application
+    if pmr:
+        assert all(e["type"] != "escalier" for e in resultat["etapes"])
+
+
+def test_vers_un_restaurant(client):
+    etapes = itineraire(client, "cabine:7233", "lieu:dolce-vita").json()["etapes"]
+    assert etapes[-1]["texte"].startswith("Au pont 9, rejoignez le Dolce Vita (environ")
+    assert any(e["type"] != "marche" and e.get("versPont") == 9 for e in etapes)
+
+
+def test_le_plus_proche_d_un_type(client):
+    choisi = itineraire(client, "cabine:7233", "type:toilettes").json()
+    assert choisi["arrivee"].startswith("lieu:toilettes")
+    toilettes = [l["id"] for l in LIEUX if l["type"] == "toilettes"]
+    durees = {t: itineraire(client, "cabine:7233", f"lieu:{t}").json()["distanceM"] for t in toilettes}
+    assert choisi["distanceM"] == min(durees.values())
+
+
+def test_toilettes_accessibles_en_pmr(client):
+    accessibles = {f"lieu:{l['id']}" for l in LIEUX if l["type"] == "toilettes" and l.get("accessibles")}
+    for cabine in ("1163", "7101", "8466"):
+        resultat = itineraire(client, f"cabine:{cabine}", "type:toilettes", pmr=True).json()
+        assert resultat["arrivee"] in accessibles
+        assert all(e["type"] != "escalier" for e in resultat["etapes"])
+
+
+def test_la_sortie_du_garage_par_sa_zone(client):
+    """La sortie est à l'arrière du pont 3 : on y descend par le noyau vert, sans traverser le garage."""
+    zones = {l["id"]: l["zone"] for l in client.get("/navires/MSE/liaisons").json()}
+    for cabine in ("7101", "8466", "1163"):
+        etapes = itineraire(client, f"cabine:{cabine}", "lieu:sortie-pont-3").json()["etapes"]
+        derniere_descente = next(e for e in reversed(etapes) if e["type"] != "marche")
+        assert zones[derniere_descente["liaison"]] == "arriere"
+
+
+@pytest.mark.parametrize(
+    ("depart", "arrivee", "code", "statut"),
+    [
+        ("type:toilettes", "cabine:7233", "POINT_INVALIDE", 400),  # « le plus proche » n'a de sens qu'à l'arrivée
+        ("cabine:7233", "type:piscine", "POINT_INCONNU", 404),
+        ("cabine:7233", "lieu:casino", "POINT_INCONNU", 404),
+    ],
+)
+def test_lieux_refuses(client, depart, arrivee, code, statut):
+    reponse = itineraire(client, depart, arrivee)
+    assert reponse.status_code == statut
+    assert reponse.json()["erreur"]["code"] == code
