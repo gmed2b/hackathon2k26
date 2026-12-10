@@ -24,3 +24,6 @@ app/design/maquettes/rendus/
 
 # Cache de Vite
 .vite/
+
+# Construction SwiftPM des tests du localisateur
+app/mobile/modules/capteurs-bord/tests-localisation/.build/
