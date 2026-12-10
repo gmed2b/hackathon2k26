@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page hôte de démonstration — intégration du module FerryPilot</title>
+  <style>
+    body { margin: 0; font: 14px/1.45 system-ui, sans-serif; color: #1d2150; background: #f1f3f8; }
+    header { background: #fff; border-bottom: 1px solid #dbdcdd; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    header strong { text-transform: uppercase; }
+    .warn { background: #fff4ce; border: 1px dashed #8a6d00; padding: 6px 10px; border-radius: 4px; }
+    ol { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; text-transform: uppercase; font-size: 12px; }
+    ol li { color: #6b6f8e; } ol li[aria-current] { color: #1d2150; font-weight: 700; text-decoration: underline 3px #ffed00; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 16px 20px; }
+    iframe { width: 100%; border: 1px solid #bec1d4; background: #fff; height: 900px; display: block; }
+    aside { display: grid; gap: 12px; align-content: start; }
+    section { background: #fff; border: 1px solid #dbdcdd; padding: 12px; border-radius: 4px; }
+    button { font: inherit; min-height: 40px; padding: 0 12px; border: 2px solid #252b6a; background: #fff; color: #252b6a; border-radius: 3px; font-weight: 700; cursor: pointer; margin: 2px 0; }
+    pre { margin: 0; max-height: 380px; overflow: auto; font-size: 12px; white-space: pre-wrap; background: #f6f7fb; padding: 8px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Page hôte simulée</strong>
+    <ol aria-label="Étapes du check-in (maquette)">
+      <li>Votre réservation</li><li>Vérification</li><li aria-current="step">Installations</li><li>Prestations</li><li>Paiement</li><li>Confirmation</li>
+    </ol>
+    <span class="warn">Démonstration locale : cette page imite une page GWT hôte ; ce n’est pas le site Corsica Ferries.</span>
+  </header>
+  <main>
+    <iframe id="module" title="Choix de cabine — module FerryPilot"
+      src="./?embedded=true&amp;reservationId=DEMO-PLAN-001#/booking"></iframe>
+    <aside>
+      <section>
+        <h2>Commandes de l’hôte</h2>
+        <button type="button" data-command="host:set-reservation">Charger EXEMPLE-001</button>
+        <button type="button" data-command="host:request-height">Demander la hauteur</button>
+        <button type="button" data-command="host:cancel">Annuler la sélection</button>
+      </section>
+      <section>
+        <h2>État vu par l’hôte</h2>
+        <p id="state">En attente de module:ready…</p>
+      </section>
+      <section>
+        <h2>Événements reçus (origine vérifiée)</h2>
+        <pre id="log"></pre>
+      </section>
+    </aside>
+  </main>
+  <script>
+    // Exemple de code hôte : vérification STRICTE de l'origine et du format, comme le ferait la page GWT.
+    const frame = document.getElementById('module');
+    const moduleOrigin = location.origin; // en production : origine exacte du module, en dur.
+    const log = document.getElementById('log');
+    const state = document.getElementById('state');
+    window.addEventListener('message', event => {
+      if (event.origin !== moduleOrigin || event.source !== frame.contentWindow) return;
+      const m = event.data;
+      if (!m || m.protocol !== 'ferrypilot' || m.version !== 1 || typeof m.type !== 'string') return;
+      log.textContent = `${new Date().toLocaleTimeString('fr-FR')}  ${m.type}  ${JSON.stringify(m.payload)}\n` + log.textContent;
+      if (m.type === 'module:resize' && Number.isFinite(m.payload.height)) frame.style.height = Math.max(600, m.payload.height + 4) + 'px';
+      if (m.type === 'module:ready') state.textContent = 'Module prêt (' + m.payload.route + ').';
+      if (m.type === 'selection:changed') state.textContent = 'Sélection en cours : ' + (m.payload.cabins.join(', ') || 'aucune') + ' / ' + m.payload.required;
+      if (m.type === 'selection:confirmed') state.textContent = (m.payload.simulation ? 'SIMULATION — ' : '') + 'Cabines ' + m.payload.cabins.join(', ') + ' (' + m.payload.statut + '). L’hôte doit revérifier côté serveur avant de passer à l’étape suivante.';
+      if (m.type === 'selection:cancelled') state.textContent = 'Sélection annulée par l’utilisateur.';
+      if (m.type === 'module:error') state.textContent = 'Erreur signalée : ' + m.payload.message;
+    });
+    document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
+      const type = button.dataset.command;
+      const payload = type === 'host:set-reservation' ? { reservationId: 'EXEMPLE-001' } : {};
+      frame.contentWindow.postMessage({ protocol: 'ferrypilot', version: 1, type, payload }, moduleOrigin);
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="plan"
+   hauteur="1884"
+   navire="MSE"
+   viewBox="0 0 330 1750"
+   preserveAspectRatio="xMidYMin slice"
+   version="1.1"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   width="330"
+   height="1750"
+   sodipodi:docname="MSE-DECK-11.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <metadata
+     id="metadata907">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title>MSE-DECK-11</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="2560"
+     inkscape:window-height="1377"
+     id="namedview905"
+     showgrid="false"
+     inkscape:zoom="2.86"
+     inkscape:cx="117.13287"
+     inkscape:cy="1177.2727"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="CE1"
+     inkscape:measure-start="113.061,135.749"
+     inkscape:measure-end="170.538,131.59"
+     inkscape:snap-grids="false"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <defs
+     id="defs3">
+    <pattern
+       x="0"
+       y="1511"
+       width="28.801"
+       height="28.8"
+       patternUnits="userSpaceOnUse"
+       id="_x31_0_dpi_60_x25_"
+       viewBox="33.12 -36 28.801 28.8">
+      <g
+         id="g6269">
+        <polygon
+           style="fill:none;"
+           points="33.12,-7.2 61.921,-7.2 61.921,-36 33.12,-36   "
+           id="polygon6271" />
+        <g
+           id="g6273">
+          <polygon
+             style="fill:none;"
+             points="33.12,-36 33.12,-7.2 61.92,-7.2 61.92,-36    "
+             id="polygon6275" />
+          <path
+             style="fill:#231F20;"
+             d="M61.92-40.32c2.385,0,4.319,1.936,4.319,4.32s-1.935,4.318-4.319,4.318     c-2.387,0-4.32-1.934-4.32-4.318S59.534-40.32,61.92-40.32z"
+             id="path6277" />
+          <path
+             style="fill:#231F20;"
+             d="M47.52-40.32c2.385,0,4.32,1.936,4.32,4.32s-1.936,4.318-4.32,4.318     c-2.386,0-4.32-1.934-4.32-4.318S45.134-40.32,47.52-40.32z"
+             id="path6279" />
+          <path
+             style="fill:#231F20;"
+             d="M33.12-40.32c2.386,0,4.32,1.936,4.32,4.32s-1.935,4.318-4.32,4.318     c-2.385,0-4.32-1.933-4.32-4.318C28.8-38.387,30.734-40.32,33.12-40.32z"
+             id="path6281" />
+          <path
+             style="fill:#231F20;"
+             d="M61.92-25.92c2.385,0,4.319,1.935,4.319,4.32c0,2.385-1.935,4.318-4.319,4.318     c-2.387,0-4.32-1.936-4.32-4.318C57.6-23.985,59.534-25.92,61.92-25.92z"
+             id="path6283" />
+          <path
+             style="fill:#231F20;"
+             d="M47.52-25.92c2.385,0,4.32,1.935,4.32,4.32c0,2.385-1.936,4.318-4.32,4.318     c-2.386,0-4.32-1.936-4.32-4.318C43.2-23.985,45.134-25.92,47.52-25.92z"
+             id="path6285" />
+          <path
+             style="fill:#231F20;"
+             d="M33.12-25.92c2.386,0,4.32,1.935,4.32,4.32c0,2.385-1.935,4.318-4.32,4.318     c-2.385,0-4.32-1.934-4.32-4.318C28.8-23.985,30.734-25.92,33.12-25.92z"
+             id="path6287" />
+          <path
+             style="fill:#231F20;"
+             d="M61.92-11.52c2.385,0,4.319,1.936,4.319,4.319c0,2.386-1.935,4.319-4.319,4.319     c-2.387,0-4.32-1.934-4.32-4.319S59.534-11.52,61.92-11.52z"
+             id="path6289" />
+          <path
+             style="fill:#231F20;"
+             d="M47.52-11.52c2.385,0,4.32,1.936,4.32,4.319c0,2.386-1.936,4.319-4.32,4.319     c-2.386,0-4.32-1.934-4.32-4.319S45.134-11.52,47.52-11.52z"
+             id="path6291" />
+          <path
+             style="fill:#231F20;"
+             d="M33.12-11.52c2.386,0,4.32,1.936,4.32,4.319c0,2.386-1.935,4.319-4.32,4.319     c-2.385,0-4.32-1.934-4.32-4.319S30.734-11.52,33.12-11.52z"
+             id="path6293" />
+          <path
+             style="fill:#231F20;"
+             d="M4.32-11.52c2.385,0,4.32,1.936,4.32,4.319c0,2.386-1.935,4.319-4.32,4.319     C1.934-2.881,0-4.814,0-7.2S1.934-11.52,4.32-11.52z"
+             id="path6295" />
+          <path
+             style="fill:#231F20;"
+             d="M4.32-7.2"
+             id="path6297" />
+          <path
+             style="fill:#231F20;"
+             d="M40.32-33.12c2.385,0,4.32,1.935,4.32,4.319c0,2.387-1.936,4.32-4.32,4.32     c-2.386,0-4.32-1.935-4.32-4.32C36-31.186,37.934-33.12,40.32-33.12z"
+             id="path6299" />
+          <path
+             style="fill:#231F20;"
+             d="M54.72-33.12c2.385,0,4.319,1.935,4.319,4.319c0,2.387-1.935,4.32-4.319,4.32     c-2.386,0-4.32-1.935-4.32-4.32C50.4-31.186,52.334-33.12,54.72-33.12z"
+             id="path8152" />
+          <path
+             style="fill:#231F20;"
+             d="M69.12-24.48c-2.386,0-4.319-1.934-4.319-4.32c0-2.385,1.934-4.318,4.319-4.318V-24.48z"
+             id="path6303" />
+          <path
+             style="fill:#231F20;"
+             d="M40.32-18.721c2.385,0,4.32,1.936,4.32,4.319c0,2.386-1.936,4.32-4.32,4.32     c-2.386,0-4.32-1.935-4.32-4.32C36-16.785,37.934-18.721,40.32-18.721z"
+             id="path6305" />
+          <path
+             style="fill:#231F20;"
+             d="M54.72-18.721c2.385,0,4.319,1.936,4.319,4.319c0,2.386-1.935,4.32-4.319,4.32     c-2.386,0-4.32-1.935-4.32-4.32C50.4-16.785,52.334-18.721,54.72-18.721z"
+             id="path6307" />
+          <path
+             style="fill:#231F20;"
+             d="M69.12-10.08c-2.386,0-4.319-1.936-4.319-4.32s1.934-4.318,4.319-4.318V-10.08z"
+             id="path6309" />
+          <path
+             style="fill:#231F20;"
+             d="M36,0c0-2.387,1.935-4.32,4.32-4.32c2.385,0,4.32,1.936,4.32,4.32H36z"
+             id="path6311" />
+          <path
+             style="fill:#231F20;"
+             d="M50.4,0c0-2.387,1.935-4.32,4.32-4.32c2.385,0,4.319,1.936,4.319,4.32H50.4z"
+             id="path6313" />
+          <path
+             style="fill:#231F20;"
+             d="M44.64-43.2c0,2.386-1.936,4.319-4.32,4.319c-2.386,0-4.32-1.934-4.32-4.319H44.64z"
+             id="path6315" />
+          <path
+             style="fill:#231F20;"
+             d="M59.04-43.2c0,2.386-1.935,4.319-4.319,4.319c-2.386,0-4.32-1.934-4.32-4.319H59.04z"
+             id="path6317" />
+          <path
+             style="fill:#231F20;"
+             d="M25.92-33.12c2.385,0,4.319,1.935,4.319,4.319c0,2.387-1.935,4.32-4.319,4.32V-33.12z"
+             id="path6319" />
+          <path
+             style="fill:#231F20;"
+             d="M25.92-18.721c2.385,0,4.319,1.936,4.319,4.319c0,2.386-1.935,4.32-4.319,4.32V-18.721z"
+             id="path6321" />
+          <path
+             style="fill:#231F20;"
+             d="M11.52-18.721c2.385,0,4.32,1.936,4.32,4.319c0,2.386-1.936,4.32-4.32,4.32     c-2.386,0-4.32-1.935-4.32-4.32C7.2-16.785,9.134-18.721,11.52-18.721z"
+             id="path6323" />
+          <path
+             style="fill:#231F20;"
+             d="M11.52-14.4"
+             id="path6325" />
+        </g>
+      </g>
+    </pattern>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#demarcation4_x5F_verre_7_-7"
+       id="linearGradient6910-1"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)"
+       x1="49.301498"
+       y1="1077.7439"
+       x2="552.8288"
+       y2="1033.6909" />
+    <linearGradient
+       id="demarcation4_x5F_verre_7_-7"
+       gradientUnits="userSpaceOnUse"
+       x1="49.301498"
+       y1="1077.7439"
+       x2="552.8288"
+       y2="1033.6909"
+       gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+      <stop
+         offset="0"
+         style="stop-color:#F8F8F8"
+         id="stop6733-4" />
+      <stop
+         offset="0.1663"
+         style="stop-color:#F5F8F8"
+         id="stop6621-0" />
+      <stop
+         offset="0.2865"
+         style="stop-color:#ECF9F9"
+         id="stop6737-9" />
+      <stop
+         offset="0.3922"
+         style="stop-color:#DCFAFB"
+         id="stop6739-4" />
+      <stop
+         offset="0.4891"
+         style="stop-color:#C6FBFE"
+         id="stop6741-8" />
+      <stop
+         offset="0.5331"
+         style="stop-color:#B9FCFF"
+         id="stop6743-8" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#demarcation_x5F_2_3_-4"
+       id="linearGradient5626-2"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)"
+       x1="47.799999"
+       y1="1070.9915"
+       x2="551.36481"
+       y2="1026.9353" />
+    <linearGradient
+       id="demarcation_x5F_2_3_-4"
+       gradientUnits="userSpaceOnUse"
+       x1="47.799999"
+       y1="1070.9915"
+       x2="551.36481"
+       y2="1026.9353"
+       gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+      <stop
+         offset="0"
+         style="stop-color:#F8F8F8"
+         id="stop6748-5" />
+      <stop
+         offset="0.1663"
+         style="stop-color:#F5F8F8"
+         id="stop6750-5" />
+      <stop
+         offset="0.2865"
+         style="stop-color:#ECF9F9"
+         id="stop6752-1" />
+      <stop
+         offset="0.3922"
+         style="stop-color:#DCFAFB"
+         id="stop6754-7" />
+      <stop
+         offset="0.4891"
+         style="stop-color:#C6FBFE"
+         id="stop6756-1" />
+      <stop
+         offset="0.5331"
+         style="stop-color:#B9FCFF"
+         id="stop6758-1" />
+    </linearGradient>
+  </defs>
+  <title
+     id="title7">MSE-DECK-11</title>
+  <g
+     id="MSE-DECK-11">
+    <g
+       style="display:inline"
+       transform="matrix(0.99553259,0,0,0.90345748,-140.24574,-22.338007)"
+       id="Layer_9">
+      <g
+         id="demarcations_3_"
+         transform="matrix(1,0,0,0.87031757,-0.3513125,18.995737)">
+        <linearGradient
+           id="linearGradient10553"
+           gradientUnits="userSpaceOnUse"
+           x1="49.301498"
+           y1="1077.7439"
+           x2="552.8288"
+           y2="1033.6909"
+           gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+          <stop
+             offset="0"
+             style="stop-color:#F8F8F8"
+             id="stop10555" />
+          <stop
+             offset="0.1663"
+             style="stop-color:#F5F8F8"
+             id="stop10557" />
+          <stop
+             offset="0.2865"
+             style="stop-color:#ECF9F9"
+             id="stop10559" />
+          <stop
+             offset="0.3922"
+             style="stop-color:#DCFAFB"
+             id="stop10561" />
+          <stop
+             offset="0.4891"
+             style="stop-color:#C6FBFE"
+             id="stop10563" />
+          <stop
+             offset="0.5331"
+             style="stop-color:#B9FCFF"
+             id="stop10565" />
+        </linearGradient>
+        <linearGradient
+           id="linearGradient10569"
+           gradientUnits="userSpaceOnUse"
+           x1="47.799999"
+           y1="1070.9915"
+           x2="551.36481"
+           y2="1026.9353"
+           gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+          <stop
+             offset="0"
+             style="stop-color:#F8F8F8"
+             id="stop10571" />
+          <stop
+             offset="0.1663"
+             style="stop-color:#F5F8F8"
+             id="stop10573" />
+          <stop
+             offset="0.2865"
+             style="stop-color:#ECF9F9"
+             id="stop10575" />
+          <stop
+             offset="0.3922"
+             style="stop-color:#DCFAFB"
+             id="stop10577" />
+          <stop
+             offset="0.4891"
+             style="stop-color:#C6FBFE"
+             id="stop10579" />
+          <stop
+             offset="0.5331"
+             style="stop-color:#B9FCFF"
+             id="stop10581" />
+        </linearGradient>
+        <g
+           style="display:inline"
+           id="demarcations_3_-5">
+          <path
+             id="demarcation5_x5F_jaune_3_"
+             d="M 468.508,103.431 C 441.758,38.147 393.279,53.645 307.948,53.645 230.08,53.645 174.624,37.082 145.316,103.431"
+             inkscape:connector-curvature="0"
+             style="fill:#fcd333;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+          <linearGradient
+             id="linearGradient10553-2"
+             gradientUnits="userSpaceOnUse"
+             x1="49.301498"
+             y1="1077.7439"
+             x2="552.8288"
+             y2="1033.6909"
+             gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+            <stop
+               offset="0"
+               style="stop-color:#F8F8F8"
+               id="stop10555-7" />
+            <stop
+               offset="0.1663"
+               style="stop-color:#F5F8F8"
+               id="stop10557-6" />
+            <stop
+               offset="0.2865"
+               style="stop-color:#ECF9F9"
+               id="stop10559-1" />
+            <stop
+               offset="0.3922"
+               style="stop-color:#DCFAFB"
+               id="stop10561-4" />
+            <stop
+               offset="0.4891"
+               style="stop-color:#C6FBFE"
+               id="stop10563-2" />
+            <stop
+               offset="0.5331"
+               style="stop-color:#B9FCFF"
+               id="stop10565-3" />
+          </linearGradient>
+          <path
+             id="demarcation4_x5F_verre_3_"
+             d="m 468.508,126.404 c 0,-76.09 -72.825,-66.602 -158.155,-66.13 -76.951,0.426 -159.916,-17.857 -165.036,66.13 -6.947,699.377 0,2104.807 0,2104.807 h 323.191 c 0,0 0,-1404.694 0,-2104.807 z"
+             inkscape:connector-curvature="0"
+             style="fill:url(#linearGradient6910-1);stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+          <path
+             id="demarcation3_x5F_bleue_1_"
+             d="M 468.508,126.404 C 466.78,94.652 457.397,84.845 435.131,79.896 c -29.209,-6.494 -77.239,-2.061 -125.66,-2.061 -50.823,0 -107.216,-7.901 -138.714,5.044 -16.762,6.89 -22.233,15.807 -25.439,43.524 -6.947,699.377 0,2104.807 0,2104.807 h 323.191 c -0.001,10e-4 -0.001,-1404.693 -0.001,-2104.806 z"
+             inkscape:connector-curvature="0"
+             style="fill:#fcd333;stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+          <linearGradient
+             id="linearGradient10569-2"
+             gradientUnits="userSpaceOnUse"
+             x1="47.799999"
+             y1="1070.9915"
+             x2="551.36481"
+             y2="1026.9353"
+             gradientTransform="matrix(1,0,0,-1,8.3999,2205.0991)">
+            <stop
+               offset="0"
+               style="stop-color:#F8F8F8"
+               id="stop10571-2" />
+            <stop
+               offset="0.1663"
+               style="stop-color:#F5F8F8"
+               id="stop10573-1" />
+            <stop
+               offset="0.2865"
+               style="stop-color:#ECF9F9"
+               id="stop10575-6" />
+            <stop
+               offset="0.3922"
+               style="stop-color:#DCFAFB"
+               id="stop10577-8" />
+            <stop
+               offset="0.4891"
+               style="stop-color:#C6FBFE"
+               id="stop10579-5" />
+            <stop
+               offset="0.5331"
+               style="stop-color:#B9FCFF"
+               id="stop10581-7" />
+          </linearGradient>
+          <path
+             id="demarcation_x5F_2_1_"
+             d="m 468.508,116.432 c 0,-15.243 -6.154,-25.489 -35.312,-28.638 -29.967,-3.236 -80.475,-1.131 -123.727,-1.131 -36.367,0 -96.132,-3.018 -128.843,0.655 -27.92,3.135 -34.823,13.444 -35.312,29.113 -6.947,699.376 0,2104.807 0,2104.807 h 323.191 c 0.003,0 0.003,-1404.691 0.003,-2104.806 z"
+             inkscape:connector-curvature="0"
+             style="fill:url(#linearGradient5626-2);stroke:#000000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+          <g
+             id="demarcation_x5F_haute_3_">
+            <path
+               id="path6762"
+               d="m 146.312,2230.211 c -0.215,-44.4 -6.786,-1420.188 0.005,-2103.796 0.049,-1.535 0.063,-3.029 0.076,-4.464 0.125,-12.941 0.194,-20.07 24.476,-22.797 13.018,-1.462 32.641,-2.143 61.757,-2.143 15.204,0 31.05,0.188 45.03,0.354 11.763,0.14 22.871,0.271 31.815,0.271 9.188,0 19.015,-0.057 29.419,-0.116 10.94,-0.063 22.255,-0.127 33.371,-0.127 23.392,0 52.566,0.251 70.7,2.209 25.149,2.716 24.965,9.611 24.629,22.132 -0.04,1.491 -0.082,3.048 -0.082,4.67 v 2103.807 z"
+               inkscape:connector-curvature="0"
+               style="fill:#fffff0;fill-opacity:1;enable-background:new" />
+            <pattern
+               id="pattern10586"
+               xlink:href="#_x31_0_dpi_60_x25_"
+               patternTransform="matrix(1 0 0 -1 -33.1206 -16542.0039)" />
+            <path
+               id="path6767"
+               d="m 232.625,98.011 c 15.197,0 31.041,0.188 45.019,0.354 11.766,0.139 22.877,0.271 31.827,0.271 9.189,0 19.019,-0.057 29.425,-0.116 10.939,-0.063 22.252,-0.127 33.365,-0.127 23.366,0 52.507,0.25 70.593,2.203 11.548,1.247 18.325,3.54 21.328,7.214 2.693,3.295 2.566,7.974 2.408,13.896 -0.04,1.503 -0.082,3.058 -0.082,4.697 V 2229.211 H 147.307 c -0.293,-60.701 -6.739,-1423.49 0.009,-2102.744 0.05,-1.57 0.063,-3.063 0.078,-4.508 0.123,-12.772 0.186,-19.185 23.586,-21.812 12.979,-1.457 32.567,-2.136 61.645,-2.136 m 0,-2 c -23.888,0 -46.794,0.455 -61.869,2.148 -27.92,3.135 -24.952,12.575 -25.439,28.244 -6.947,699.377 0,2104.807 0,2104.807 h 323.191 c 0,0 0,-1404.692 0,-2104.807 0,-15.243 3.714,-24.648 -25.439,-27.796 -16.822,-1.816 -43.229,-2.215 -70.808,-2.215 -21.552,0 -43.817,0.243 -62.79,0.243 -19.608,10e-4 -48.897,-0.624 -76.846,-0.624 z"
+               inkscape:connector-curvature="0"
+               style="fill:#fffff0;fill-opacity:1;stroke:#3c3c3c;stroke-opacity:1" />
+          </g>
+        </g>
+      </g>
+    </g>
+    <g
+       id="AV"
+       transform="translate(2)" />
+    <g
+       id="AR"
+       transform="translate(2)" />
+    <g
+       id="CE1"
+       transform="translate(4)">
+      <g
+         id="gauche-3"
+         data-name="gauche"
+         transform="translate(4,-20)">
+        <g
+           data-name="1151"
+           id="_1151">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 5,1536 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             class="cls-1"
+             data-name="1151"
+             id="_1151-2" />
+          <text
+             id="text1151"
+             transform="translate(8,1541)"
+             class="cls-txt">1151</text>
+        </g>
+        <g
+           data-name="1152"
+           id="_1152">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 5,1505 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             class="cls-1"
+             data-name="1152"
+             id="_1152-2" />
+          <text
+             id="text1152"
+             transform="translate(8,1510)"
+             class="cls-txt">1152</text>
+        </g>
+        <g
+           data-name="1153"
+           id="_1153">
+          <path
+             inkscape:connector-curvature="0"
+             d="m 5,1474 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             class="cls-1"
+             data-name="1153"
+             id="_1153-2" />
+          <text
+             id="text1153"
+             transform="translate(8,1479)"
+             class="cls-txt">1153</text>
+        </g>
+        <g
+           id="_1154"
+           data-name="1154">
+          <path
+             id="_1154-2"
+             data-name="1154"
+             class="cls-1"
+             d="m 5,1443 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1448)"
+             id="text1154">1154</text>
+        </g>
+        <g
+           id="_1155"
+           data-name="1155">
+          <path
+             id="_1155-2"
+             data-name="1155"
+             class="cls-1"
+             d="m 5,1412 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1417)"
+             id="text1155">1155</text>
+        </g>
+        <g
+           id="_1156"
+           data-name="1156">
+          <path
+             id="_1156-2"
+             data-name="1156"
+             class="cls-1"
+             d="m 5,1381 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1386)"
+             id="text1156">1156</text>
+        </g>
+        <g
+           id="_1157"
+           data-name="1157">
+          <path
+             id="_1157-2"
+             data-name="1157"
+             class="cls-1"
+             d="m 5,1350 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1355)"
+             id="text1157">1157</text>
+        </g>
+        <g
+           id="_1158"
+           data-name="1158">
+          <path
+             id="_1158-2"
+             data-name="1158"
+             class="cls-1"
+             d="m 5,1319 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1324)"
+             id="text1158">1158</text>
+        </g>
+        <g
+           id="_1159"
+           data-name="1159">
+          <path
+             id="_1159-2"
+             data-name="1159"
+             class="cls-1"
+             d="m 5,1288 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1293)"
+             id="text1159">1159</text>
+        </g>
+        <g
+           id="_1160"
+           data-name="1160">
+          <path
+             id="_1160-2"
+             data-name="1160"
+             class="cls-1"
+             d="m 5,1257 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1262)"
+             id="text1160">1160</text>
+        </g>
+        <g
+           id="_1161"
+           data-name="1161">
+          <path
+             id="_1161-2"
+             data-name="1161"
+             class="cls-1"
+             d="m 5,1226 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1231)"
+             id="text1161">1161</text>
+        </g>
+        <g
+           id="_1162"
+           data-name="1162">
+          <path
+             id="_1162-2"
+             data-name="1162"
+             class="cls-1"
+             d="m 5,1195 c 0,-7.38 -4.88,-7.5 -5,-7.5 v -8 h 40 v 30 H 0 v -7 c 0.12,0 5,-0.12 5,-7.5 z m -5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(8,1200)"
+             id="text1162">1162</text>
+        </g>
+      </g>
+      <g
+         id="centre"
+         transform="translate(-2)">
+        <g
+           id="droite"
+           transform="translate(6,-20)">
+          <g
+             data-name="1175"
+             id="_1175">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1334"
+               x="212"
+               class="cls-1"
+               data-name="1175"
+               id="_1175-2" />
+            <text
+               id="text1175"
+               transform="translate(217,1354)"
+               class="cls-txt">1175</text>
+          </g>
+          <g
+             data-name="1176"
+             id="_1176">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1365"
+               x="212"
+               class="cls-1"
+               data-name="1176"
+               id="_1176-2" />
+            <text
+               id="text1176"
+               transform="translate(217,1385)"
+               class="cls-txt">1176</text>
+          </g>
+          <g
+             data-name="1177"
+             id="_1177">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1396"
+               x="212"
+               class="cls-1"
+               data-name="1177"
+               id="_1177-2" />
+            <text
+               id="text1177"
+               transform="translate(217,1416)"
+               class="cls-txt">1177</text>
+          </g>
+          <g
+             data-name="1178"
+             id="_1178">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1427"
+               x="212"
+               class="cls-1"
+               data-name="1178"
+               id="_1178-2" />
+            <text
+               id="text1178"
+               transform="translate(217,1447)"
+               class="cls-txt">1178</text>
+          </g>
+          <g
+             data-name="1179"
+             id="_1179">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1458"
+               x="212"
+               class="cls-1"
+               data-name="1179"
+               id="_1179-2" />
+            <text
+               id="text1179"
+               transform="translate(217,1478)"
+               class="cls-txt">1179</text>
+          </g>
+          <g
+             data-name="1180"
+             id="_1180">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1489"
+               x="212"
+               class="cls-1"
+               data-name="1180"
+               id="_1180-2" />
+            <text
+               id="text1180"
+               transform="translate(217,1509)"
+               class="cls-txt">1180</text>
+          </g>
+        </g>
+        <g
+           id="gauche-4"
+           data-name="gauche"
+           transform="translate(1.9996817e-8,-20)">
+          <g
+             data-name="1174"
+             id="_1174">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1323"
+               x="110"
+               class="cls-1"
+               data-name="1174"
+               id="_1174-2" />
+            <text
+               id="text1174"
+               transform="translate(115,1338)"
+               class="cls-txt">1174</text>
+          </g>
+          <g
+             data-name="1173"
+             id="_1173">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1354"
+               x="110"
+               class="cls-1"
+               data-name="1173"
+               id="_1173-2" />
+            <text
+               id="text1173"
+               transform="translate(115,1369)"
+               class="cls-txt">1173</text>
+          </g>
+          <g
+             data-name="1172"
+             id="_1172">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1385"
+               x="110"
+               class="cls-1"
+               data-name="1172"
+               id="_1172-2" />
+            <text
+               id="text1172"
+               transform="translate(115,1400)"
+               class="cls-txt">1172</text>
+          </g>
+          <g
+             data-name="1171"
+             id="_1171">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1416"
+               x="110"
+               class="cls-1"
+               data-name="1171"
+               id="_1171-2" />
+            <text
+               id="text1171"
+               transform="translate(115,1431)"
+               class="cls-txt">1171</text>
+          </g>
+          <g
+             data-name="1170"
+             id="_1170">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1447"
+               x="110"
+               class="cls-1"
+               data-name="1170"
+               id="_1170-2" />
+            <text
+               id="text1170"
+               transform="translate(115,1462)"
+               class="cls-txt">1170</text>
+          </g>
+          <g
+             data-name="1169"
+             id="_1169">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1447"
+               x="68"
+               class="cls-1"
+               data-name="1169"
+               id="_1169-2" />
+            <text
+               id="text1169"
+               transform="translate(73,1462)"
+               class="cls-txt">1169</text>
+          </g>
+          <g
+             data-name="1168"
+             id="_1168">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1416"
+               x="68"
+               class="cls-1"
+               data-name="1168"
+               id="_1168-2" />
+            <text
+               id="text1168"
+               transform="translate(73,1431)"
+               class="cls-txt">1168</text>
+          </g>
+          <g
+             data-name="1167"
+             id="_1167">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1385"
+               x="68"
+               class="cls-1"
+               data-name="1167"
+               id="_1167-2" />
+            <text
+               id="text1167"
+               transform="translate(73,1400)"
+               class="cls-txt">1167</text>
+          </g>
+          <g
+             data-name="1166"
+             id="_1166">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1354"
+               x="68"
+               class="cls-1"
+               data-name="1166"
+               id="_1166-2" />
+            <text
+               id="text1166"
+               transform="translate(73,1369)"
+               class="cls-txt">1166</text>
+          </g>
+          <g
+             data-name="1165"
+             id="_1165">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1323"
+               x="68"
+               class="cls-1"
+               data-name="1165"
+               id="_1165-2" />
+            <text
+               id="text1165"
+               transform="translate(73,1338)"
+               class="cls-txt">1165</text>
+          </g>
+          <g
+             data-name="1164"
+             id="_1164">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1292"
+               x="68"
+               class="cls-1"
+               data-name="1164"
+               id="_1164-2" />
+            <text
+               id="text1164"
+               transform="translate(73,1307)"
+               class="cls-txt">1164</text>
+          </g>
+          <g
+             data-name="1163"
+             id="_1163">
+            <rect
+               height="29.99"
+               width="39.98"
+               y="1261"
+               x="68"
+               class="cls-1"
+               data-name="1163"
+               id="_1163-2" />
+            <text
+               id="text1163"
+               transform="translate(73,1276)"
+               class="cls-txt">1163</text>
+          </g>
+        </g>
+        <!-- <path
+         id="escaliers"
+         class="cls-esc"
+         d="m 15,271 v 61 h 40 v -61 z m 35,56 H 20 v -14 l 30,13 z m 0,-5 H 45.53 L 37.9,318 H 50 Z m 0,-5 H 35.74 l -9.63,-4 H 50 Z m 0,-5 H 20 v -4 h 30 z m 0,-5 H 20 v -4 h 30 z m 0,-5 H 20 v -4 h 30 z m 0,-5 H 20 v -4 h 30 z m 0,-5 H 20 v -4 h 30 z"
+         transform="translate(-10,-10)"
+         inkscape:connector-curvature="0"/>
+      <path
+         id="escaliers-2"
+         data-name="escaliers"
+         class="cls-esc"
+         d="m 285,271 v 61 h 40 v -61 z m 35,56 h -30 v -14 l 30,13 z m 0,-5 h -4.47 l -7.63,-4 H 320 Z m 0,-5 h -14.26 l -9.63,-4 H 320 Z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z"
+         transform="translate(-10,-10)"
+         inkscape:connector-curvature="0"/> -->
+      </g>
+      <g
+         id="droite-4"
+         data-name="droite"
+         transform="translate(1.9996817e-8,-20)">
+        <g
+           id="_1192"
+           data-name="1192">
+          <path
+             id="_1192-2"
+             data-name="1192"
+             class="cls-1"
+             d="m 310,1195 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1200)"
+             id="text1192">1192</text>
+        </g>
+        <g
+           id="_1191"
+           data-name="1191">
+          <path
+             id="_1191-2"
+             data-name="1191"
+             class="cls-1"
+             d="m 310,1226 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1231)"
+             id="text1191">1191</text>
+        </g>
+        <g
+           id="_1190"
+           data-name="1190">
+          <path
+             id="_1190-2"
+             data-name="1190"
+             class="cls-1"
+             d="m 310,1257 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1262)"
+             id="text1190">1190</text>
+        </g>
+        <g
+           id="_1189"
+           data-name="1189">
+          <path
+             id="_1189-2"
+             data-name="1189"
+             class="cls-1"
+             d="m 310,1288 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1293)"
+             id="text1189">1189</text>
+        </g>
+        <g
+           id="_1188"
+           data-name="1188">
+          <path
+             id="_1188-2"
+             data-name="1188"
+             class="cls-1"
+             d="m 310,1319 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1324)"
+             id="text1188">1188</text>
+        </g>
+        <g
+           id="_1187"
+           data-name="1187">
+          <path
+             id="_1187-2"
+             data-name="1187"
+             class="cls-1"
+             d="m 310,1350 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1355)"
+             id="text1187">1187</text>
+        </g>
+        <g
+           id="_1186"
+           data-name="1186">
+          <path
+             id="_1186-2"
+             data-name="1186"
+             class="cls-1"
+             d="m 310,1381 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1386)"
+             id="text1186">1186</text>
+        </g>
+        <g
+           id="_1185"
+           data-name="1185">
+          <path
+             id="_1185-2"
+             data-name="1185"
+             class="cls-1"
+             d="m 310,1412 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1417)"
+             id="text1185">1185</text>
+        </g>
+        <g
+           id="_1184"
+           data-name="1184">
+          <path
+             id="_1184-2"
+             data-name="1184"
+             class="cls-1"
+             d="m 310,1443 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1448)"
+             id="text1184">1184</text>
+        </g>
+        <g
+           id="_1183"
+           data-name="1183">
+          <path
+             id="_1183-2"
+             data-name="1183"
+             class="cls-1"
+             d="m 310,1474 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1479)"
+             id="text1183">1183</text>
+        </g>
+        <g
+           id="_1182"
+           data-name="1182">
+          <path
+             id="_1182-2"
+             data-name="1182"
+             class="cls-1"
+             d="m 310,1505 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1510)"
+             id="text1182">1182</text>
+        </g>
+        <g
+           id="_1181"
+           data-name="1181">
+          <path
+             id="_1181-2"
+             data-name="1181"
+             class="cls-1"
+             d="m 310,1536 c 0,-7.38 4.88,-7.5 5,-7.5 v -8 h -40 v 30 h 40 v -7 c -0.12,0 -5,-0.12 -5,-7.5 z m 5,-7.5 v 15 0 z"
+             inkscape:connector-curvature="0" />
+          <text
+             class="cls-txt"
+             transform="translate(278,1541)"
+             id="text1181">1181</text>
+        </g>
+      </g>
+    </g>
+    <!--<path
+         id="lift"
+         class="cls-esc"
+         d="m 157.22,570.75 -14.22,72.31 14.22,72.31 z m -1.17,145.88 -13.83,-71.08 -13.83,71.08 h 27.67 z m -28.83,-1.25 14.22,-72.31 -14.22,-72.31 z m 1.17,-145.88 13.83,71.08 13.83,-71.08 z m 13.83,71.08 -0.78,2.48 0.78,2.48 0.78,-2.48 z"
+         transform="translate(-10,-10)"
+         inkscape:connector-curvature="0"/>
+      <path
+         id="escaliers-3"
+         data-name="escaliers"
+         class="cls-esc"
+         d="M 179.92,569.5 V 716 h 82 V 569.5 Z m 35,141.5 h -30 v -14 l 30,13 z m 0,-5 h -4.47 l -7.63,-4 h 12.11 v 4 z m 0,-5 H 200.66 L 191,697 h 23.89 v 4 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 42,35 h -30 v -14 l 30,13 z m 0,-5 h -4.47 l -7.63,-4 h 12.11 v 4 z m 0,-5 H 242.66 L 233,697 h 23.89 v 4 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m -30,-101.5 h 30 v 14 l -30,-13 z m 0,5 h 4.47 l 7.63,4 h -12.1 z m 0,5 h 14.26 l 9.63,4 h -23.89 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m -42,-35 h 30 v 14 l -30,-13 z m 0,5 h 4.47 l 7.63,4 h -12.1 z m 0,5 h 14.26 l 9.63,4 h -23.89 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z m 0,5 h 30 v 4 h -30 z"
+         transform="translate(-10,-10)"
+         inkscape:connector-curvature="0"/>-->
+    <!--<path
+       id="escaliers-5"
+       data-name="escaliers"
+       class="cls-esc"
+       d="m 184.78305,1526.2025 v 61 h 35 v -61 z m 30.625,56 h -26.25 v -14 l 26.25,13 z m 0,-5 h -3.91125 l -6.67625,-4 h 10.5875 z m 0,-5 H 202.9393 l -8.42625,-4 h 20.895 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z"
+       inkscape:connector-curvature="0"
+       style="stroke-width:0.93541437" />
+    <path
+       id="escaliers-5-00"
+       data-name="escaliers"
+       class="cls-esc"
+       d="m 220.78305,1526.2025 v 61 h 35 v -61 z m 30.625,56 h -26.25 v -14 l 26.25,13 z m 0,-5 h -3.91125 l -6.67625,-4 h 10.5875 z m 0,-5 H 238.9393 l -8.42625,-4 h 20.895 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z m 0,-5 h -26.25 v -4 h 26.25 z"
+       inkscape:connector-curvature="0"
+       style="stroke-width:0.93541437" />
+  </g>-->
+    <!--<path
+     id="escaliers-5-0"
+     data-name="escaliers"
+     class="cls-esc"
+     d="m 222.01,730.59091 v 61 h 40 v -61 z m 35,56 h -30 v -14 l 30,13 z m 0,-5 h -4.47 l -7.63,-4 h 12.1 z m 0,-5 h -14.25 l -9.63,-4 h 23.88 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z"
+     inkscape:connector-curvature="0" />
+  <path
+     id="escaliers-5-0-0"
+     data-name="escaliers"
+     class="cls-esc"
+     d="m 180.01,730.56952 v 61 h 40 v -61 z m 35,56 h -30 v -14 l 30,13 z m 0,-5 h -4.47 l -7.63,-4 h 12.1 z m 0,-5 h -14.25 l -9.63,-4 h 23.88 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z m 0,-5 h -30 v -4 h 30 z"
+     inkscape:connector-curvature="0" />-->
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+{
+  "name": "ferrypilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build --config vite.module.config.ts",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "npm run test:prototype && npm run test:unit",
+    "dev:module": "vite --config vite.module.config.ts --host 0.0.0.0",
+    "build:prototype": "tsc --noEmit && vite build",
+    "preview:module": "vite preview --config vite.module.config.ts --host 0.0.0.0 --port 4173",
+    "test:prototype": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test booking viewer3d navigation integration",
+    "screenshots": "playwright test tests/e2e/screenshots.spec.ts",
+    "import:ship": "node --experimental-strip-types scripts/import-ship.ts",
+    "generate:demo": "node --experimental-strip-types scripts/generate-demo-reservation.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/vite": "^4.0.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-zoom-pan-pinch": "^3.7.0",
+    "tailwindcss": "^4.0.0",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.2.7"
+  }
+}
