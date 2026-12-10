@@ -145,6 +145,7 @@ class Maille:
 # ------------------------------------------------------------------ objets de la bibliothèque, instanciés
 _CACHE = {}
 _MANQUANTS = {}
+_PROPS = {}          # propriétés posées par le constructeur de l'objet (porte_x de cabine_type…), par maillage
 
 
 def _cle(nom, params):
@@ -165,6 +166,7 @@ def maillage_objet(nom, params):
                 o = CATALOGUE[nom](**p)
                 me = o.data
                 me.name = f"{nom} {hashlib.md5(cle.encode()).hexdigest()[:6]}"
+                _PROPS[me.name] = {k: o[k] for k in o.keys() if isinstance(o[k], (int, float, str))}
                 bpy.data.objects.remove(o)
                 break
             except Exception as ex:
@@ -193,7 +195,7 @@ def poser(nom, params, x, y, z, rz_deg, coll, parent, props=None, nom_objet=None
     o.rotation_euler = (0, 0, math.radians(rz_deg))
     o.parent = parent
     o["objet"] = nom
-    for k, v in (props or {}).items():
+    for k, v in {**_PROPS.get(me.name, {}), **(props or {})}.items():
         o[k] = v
     return o
 
@@ -569,13 +571,29 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
         e["code"] = r["code"]; e["pont"] = p
         e["source"] = "annotation manuscrite du plan fourni (point de repère, probablement un QR code)"
 
-    # 8. cabines numérotées : sol de la cabine (région du plan) nommé et renseigné, couchettes
+    # 8. cabines numérotées : sol de la cabine (région du plan) nommé et renseigné, aménagement complet
+    #    (objet cabine_type : lits, salle d'eau, armoire, fenêtre si extérieure) et porte côté coursive.
+    #    Le plan ne montre pas l'aménagement réel ni la porte de chaque cabine (trop petits à cette échelle) :
+    #    disposition type et position de porte supposées, marquées comme telles.
+    murs_region = {}
+    for mur in plan["murs"]:
+        if mur["type"] != "cloison":
+            continue
+        g, d = mur.get("cotes", [0, 0])
+        murs_region.setdefault(g, []).append((mur, d))
+        murs_region.setdefault(d, []).append((mur, g))
+    amenag = bpy.data.objects.new(f"Amenagement_cabines_pont_{p}", None)
+    colls["Cabines"].objects.link(amenag)
+    amenag.parent = pivot
+    amenag["fiabilite"] = "aménagement type et porte supposés : le plan ne les montre pas cabine par cabine"
+    portes_cab = Maille()
     for c in cabines.get(p, []):
         if not dans_poly(c["x"], c["y"], contour):
             print(f"  cabine {c['numero']} hors du pont {p} (position erronée dans la source) : ignorée")
             continue
         t, r = type_au_point(c["x"], c["y"] - 0.6 if c["y"] > 0 else c["y"] + 0.6)
         if r is None or r["aire_m2"] > 25:
+            r = None
             poly = [(c["x"] - c["l"] / 2, c["y_bas"]), (c["x"] + c["l"] / 2, c["y_bas"]), (c["x"] + c["l"] / 2, c["y_haut"]), (c["x"] - c["l"] / 2, c["y_haut"])]
         else:
             poly = [tuple(q) for q in r["poly"]]
@@ -586,18 +604,57 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
                     {"numero": c["numero"], "pont": p, "exterieure": ext, "proposee_checkin": c.get("checkin", True),
                      "source_position": c["source"], "x_m": c["x"], "y_m": c["y"],
                      "surface_m2": round(abs(aire(poly)), 1)})
-        # deux couchettes le long des cloisons transversales, depuis le fond de la cabine (côté bordé)
-        fond = c["y_haut"] if c["y"] > 0 else c["y_bas"]
-        sens_y = -1 if c["y"] > 0 else 1
-        long_lit = 1.95
-        prof = c["y_haut"] - c["y_bas"]
-        if prof < 2.4:
+        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        # côté de la porte : la cloison longitudinale qui sépare la cabine d'un grand espace (coursive, hall)
+        long_cote = {"-Y": 0.0, "+Y": 0.0}
+        ep_cote = {"-Y": 0.1, "+Y": 0.1}
+        if r is not None:
+            for mur, autre in murs_region.get(r["id"], []):
+                ra = regions.get(autre)
+                if ra is None or ra["aire_m2"] <= 25:
+                    continue
+                for a_, b_ in zip(mur["pts"], mur["pts"][1:]):
+                    L_ = math.hypot(b_[0] - a_[0], b_[1] - a_[1])
+                    if L_ < 0.4 or abs(b_[1] - a_[1]) > 0.25 * L_:
+                        continue
+                    if min(a_[0], b_[0]) > x1 + 0.2 or max(a_[0], b_[0]) < x0 - 0.2:
+                        continue
+                    k = "+Y" if (a_[1] + b_[1]) / 2 > cy else "-Y"
+                    long_cote[k] += L_
+                    ep_cote[k] = min(max(mur.get("trait_m", 0.1), 0.07), 0.2)
+        if max(long_cote.values()) > 0.5:
+            cote_porte = max(long_cote, key=long_cote.get)
+            source_porte = "cloison commune avec la coursive (plan)"
+        else:  # repli : porte vers l'axe du navire, côté opposé au bordé
+            cote_porte = "-Y" if cy > 0 else "+Y"
+            source_porte = "supposée vers l'axe du navire"
+        larg, prof = x1 - x0, y1 - y0
+        if larg < 1.5 or prof < 1.8 or larg > 5 or prof > 6:
             continue
-        yl = fond + sens_y * (0.12 + long_lit / 2)
-        for dx in (-1, 1):
-            xl = c["x"] + dx * (c["l"] / 2 - 0.08 - 0.4)
-            poser("lit_simple", {"largeur": 0.8, "profondeur": 1.95}, xl, yl, z0 + 0.012, 0.0 if sens_y > 0 else 180.0,
-                  colls["Mobilier"], meubles_parent, {"pont": p, "cabine": c["numero"]})
-            stats["meubles"] += 1
+        cab = poser("cabine_type",
+                    {"largeur": larg, "profondeur": prof, "hauteur": min(2.1, hauteur - 0.15), "couchettes": 2,
+                     "exterieure": ext, "cote_porte": cote_porte,
+                     "cote_salle_eau": "+X" if int(c["numero"]) % 2 else "-X"},
+                    cx, cy, z0 + 0.012, 0.0, colls["Cabines"], amenag,
+                    {"pont": p, "cabine": c["numero"], "fiabilite": "aménagement type supposé"},
+                    nom_objet=f"Amenagement_{c['numero']}")
+        stats["meubles"] += 1
+        # porte : vantail fermé dans la cloison côté coursive, un peu plus épais qu'elle pour rester visible
+        px = cx + float(cab.get("porte_x", 0.0))
+        lp = float(cab.get("porte_largeur", 0.8))
+        e = ep_cote[cote_porte] / 2 + 0.012
+        yp = y0 - ep_cote[cote_porte] / 2 if cote_porte == "-Y" else y1 + ep_cote[cote_porte] / 2
+        hp = min(2.0, hauteur - 0.1)
+        portes_cab.boite(px - lp / 2, yp - e, z0 + 0.01, px + lp / 2, yp + e, z0 + hp, "bois_moyen")
+        s_ = -1 if cote_porte == "-Y" else 1        # poignée côté coursive
+        portes_cab.boite(px + lp / 2 - 0.12, yp + s_ * e - 0.02, z0 + 1.0, px + lp / 2 - 0.08, yp + s_ * (e + 0.03), z0 + 1.06,
+                         "inox_brosse")
+        o["cote_porte"] = cote_porte
+        o["porte_source"] = source_porte
+        stats["portes"] += 1
+    portes_cab.objet(f"Portes_cabines_pont_{p}", colls["Cloisons"], pivot,
+                     {"pont": p, "fiabilite": "porte de cabine supposée : côté coursive, à l'angle de la salle d'eau"})
     print(f"pont {p} : {stats}")
     return stats

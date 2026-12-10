@@ -36,7 +36,8 @@ const app = resolve(ici, '../..')
 const requiert = createRequire(resolve(app, 'front-3d/package.json'))
 const { NodeIO } = requiert('@gltf-transform/core')
 const { ALL_EXTENSIONS } = requiert('@gltf-transform/extensions')
-const { join, weld, prune, dedup, instance, simplifyPrimitive, meshopt, getBounds } = requiert('@gltf-transform/functions')
+const { join, weld, prune, dedup, instance, simplifyPrimitive, compactPrimitive, createInstanceNodes, meshopt, getBounds } =
+  requiert('@gltf-transform/functions')
 const { MeshoptEncoder, MeshoptSimplifier } = requiert('meshoptimizer')
 
 const ENTREE = resolve(app, 'design/modele-3d/mega-serena.glb')
@@ -73,7 +74,7 @@ function role(noeud) {
   const ex = noeud.getExtras() ?? {}
   if (/^(Dalle|Sols|Zones_garage|Marquage)_/.test(nom)) return 'sol'
   if (/^(Cloisons|Portes|Encaissements)_/.test(nom)) return 'cloisons'
-  if (nom.startsWith('Cabine_')) return 'cabines'
+  if (nom.startsWith('Cabine_') || nom.startsWith('Amenagement_')) return 'cabines'
   if (/^(Mobilier|Ilots_dessines|Vehicules)_/.test(nom)) return 'mobilier'
   if (/^(Facade|Vitrages|Garde_corps|Coque_pont|Hublots|Rampe_arriere)/.test(nom)) return 'facade'
   if (/^(Salle|Repere|Zone_garage|Acces)_/.test(nom) || !noeud.getMesh() && !noeud.listChildren().length) return 'reperes'
@@ -96,6 +97,32 @@ for (const n of scene.listChildren()) {
 // soudent et la simplification peut vraiment réduire les objets.
 for (const prim of racine.listMeshes().flatMap((m) => m.listPrimitives())) prim.setAttribute('NORMAL', null)
 await doc.transform(weld())
+// Aménagement des cabines (objet cabine_type, une variante par taille de cabine) : petits détails retirés
+// (robinetterie, poignées, vitrages…) et simplification « sloppy », qui fusionne aussi les petites pièces.
+const DETAILS = /^(inox|chrome|aluminium|laiton|acier|metal|plastique|ceramique|verre|miroir|emissif|ecran|caoutchouc|granit|jante|pneu)/
+const groupesCabines = ponts.map((p) => p.listChildren().find((c) => c.getName() === `${p.getName()}_cabines`)).filter(Boolean)
+const maillagesCabines = new Set()
+for (const g of groupesCabines) g.traverse((n) => { if (n.getMesh()?.getName().startsWith('cabine_type')) maillagesCabines.add(n.getMesh()) })
+let triCabAvant = 0, triCabApres = 0
+for (const m of maillagesCabines) {
+  for (const prim of m.listPrimitives()) {
+    triCabAvant += prim.getIndices().getCount() / 3
+    if (DETAILS.test(prim.getMaterial()?.getName() ?? '')) { m.removePrimitive(prim); prim.dispose(); continue }
+    if (PLEIN) continue
+    const idx = prim.getIndices()
+    const src = new Uint32Array(idx.getArray())
+    const cible = Math.max(12, Math.floor((src.length * 0.12) / 3) * 3)
+    if (cible < src.length) {
+      const [dst] = MeshoptSimplifier.simplifySloppy(src, prim.getAttribute('POSITION').getArray(), 3, null, cible, 0.04)
+      if (dst.length >= 3) {
+        idx.setArray(idx.getArray() instanceof Uint16Array ? new Uint16Array(dst) : dst)
+        compactPrimitive(prim)
+      }
+    }
+    triCabApres += prim.getIndices().getCount() / 3
+  }
+}
+
 const usages = new Map()
 for (const n of racine.listNodes()) {
   const m = n.getMesh()
@@ -121,6 +148,28 @@ for (const prim of racine.listMeshes().flatMap((m) => m.listPrimitives())) {
 
 // ---------------------------------------------------------------- 3. instances, fusion
 await doc.transform(prune({ keepLeaves: true, keepExtras: true }), dedup(), weld(), instance({ min: 2 }))
+// Cabines : variantes presque toutes uniques, les instancier coûterait des centaines d'appels de dessin.
+// On les met à plat sous leur parent pour que join() les fusionne par matériau.
+const produit = (a, b) => {
+  const r = new Array(16).fill(0)
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]
+  return r
+}
+for (const g of groupesCabines) {
+  const lots = []
+  g.traverse((n) => { if (n.getExtension('EXT_mesh_gpu_instancing')) lots.push(n) })
+  for (const lot of lots) {
+    const parent = lot.listParents().find((p) => p.propertyType === 'Node') ?? g
+    const base = lot.getMatrix()
+    for (const n of createInstanceNodes(lot)) {
+      n.setMatrix(produit(base, n.getMatrix()))
+      parent.addChild(n)
+    }
+    lot.setMesh(null).setExtension('EXT_mesh_gpu_instancing', null)
+    parent.removeChild(lot)
+    lot.dispose()
+  }
+}
 await doc.transform(join({ keepNamed: false, keepMeshes: false }), weld(), prune({ keepLeaves: true, keepExtras: true }))
 
 const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -163,6 +212,7 @@ for (const n of racine.listNodes()) {
   }
 }
 console.log(`Écrit : ${SORTIE}`)
+console.log(`  aménagement des cabines : ${maillagesCabines.size} variantes, ${Math.round(triCabAvant)} → ${Math.round(triCabApres)} triangles uniques`)
 console.log(`  ${(statSync(SORTIE).size / 1024 / 1024).toFixed(2)} Mo, ${racine.listNodes().length} nœuds, ${primitives} primitives (≈ appels de dessin), ` +
   `${Math.round(triangles)} triangles affichés dont ${Math.round(triInstances)} en instances, ${simplifies} maillages répétés simplifiés`)
 for (const p of scene.listChildren()) {
