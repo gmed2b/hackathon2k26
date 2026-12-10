@@ -66,7 +66,7 @@ export function composePlan(background: string, deck: string, opts: {
 
   const defs = document.createElementNS(SVG_NS, 'defs');
   defs.innerHTML = `<pattern id="fp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <rect width="6" height="6" style="fill:var(--fp-cabin-unavailable)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b5b9c8" stroke-width="2"/></pattern>`;
+    <rect width="6" height="6" style="fill:#eef0f4"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d7e1" stroke-width="2"/></pattern>`;
   svg.appendChild(defs);
 
   const rotate = document.createElementNS(SVG_NS, 'g');

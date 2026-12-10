@@ -115,11 +115,13 @@ class Affectation(SQLModel, table=True):
     La clé (traversée, cabine) interdit à la base elle-même de donner deux fois la même cabine
     sur la même traversée : si deux passagers la valident en même temps, le second est refusé.
     `reservation_id` vide : cabine prise par un autre passager (occupation simulée).
+    `par_defaut` : attribuée d'office à la réservation, pas encore validée par le passager.
     """
 
     traversee_id: str = Field(primary_key=True, foreign_key="traversee.id")
     numero: str = Field(primary_key=True)
     reservation_id: str | None = Field(default=None, index=True, foreign_key="reservation.id")
+    par_defaut: bool = False
 
 
 class Garage(SQLModel, table=True):

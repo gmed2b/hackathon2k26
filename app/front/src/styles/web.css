@@ -1,0 +1,274 @@
+/*
+ * Version web (ordinateur d'abord) : accueil de l'enregistrement + visite immersive des cabines.
+ * Direction : fond « mer de nuit » dérivé du bleu marine de marque, accents jaunes,
+ * Montserrat en capitales (charte Corsica Ferries, voir docs/design-audit.md).
+ * [décision] Les bleus nuit ci-dessous sont des assombrissements de --fp-navy, non mesurés sur le site.
+ */
+.fp-root {
+  --fp-night: #070b26;
+  --fp-night-2: #0d1238;
+  --fp-night-3: #161c4d;
+  --fp-on-night: #ffffff;
+  --fp-on-night-muted: #b9bfdf;   /* 9,9:1 sur --fp-night */
+  --fp-night-line: rgb(255 255 255 / 0.14);
+  --fp-web-max: 1180px;
+}
+
+/* ---------- Coquille de l'accueil ---------- */
+.fp-root[data-route='home'] { background: var(--fp-night); }
+.fp-root[data-route='home'] .fp-main { padding: 0; max-width: none; }
+.fp-root[data-route='home'] .fp-header {
+  position: absolute; inset: 0 0 auto 0; background: transparent; box-shadow: none;
+  min-height: 76px; border-bottom: 1px solid var(--fp-night-line);
+}
+.fp-root[data-route='home'] .fp-header__nav { justify-content: flex-end; }
+.fp-root[data-route='home'] .fp-header__nav a,
+.fp-root[data-route='home'] .fp-header__meta { color: var(--fp-on-night); }
+.fp-root[data-route='home'] .fp-header__nav a:hover { background: rgb(255 255 255 / 0.08); }
+.fp-root[data-route='home'] .fp-footer {
+  margin-top: 0; background: var(--fp-night); border-top-color: var(--fp-night-line); color: var(--fp-on-night-muted);
+}
+
+.fp-web { color: var(--fp-on-night); background: var(--fp-night); overflow: hidden; }
+.fp-web h1, .fp-web h2, .fp-web h3, .fp-web p, .fp-web ul, .fp-web ol, .fp-web dl, .fp-web dd { margin: 0; padding: 0; }
+.fp-web ul, .fp-web ol { list-style: none; }
+.fp-web h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: var(--fp-fw-bold); text-transform: uppercase;
+  line-height: 1.15; max-width: 22ch;
+}
+.fp-web-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold);
+  text-transform: uppercase; letter-spacing: 0.14em; color: var(--fp-yellow);
+}
+.fp-web-eyebrow::before { content: ''; width: 28px; height: 3px; background: var(--fp-yellow); }
+
+/* ---------- Bandeau d'ouverture ---------- */
+.fp-web-hero {
+  position: relative; min-height: min(860px, 100vh); display: flex; align-items: center;
+  padding: 140px max(32px, calc((100vw - var(--fp-web-max)) / 2)) 110px;
+  background:
+    radial-gradient(900px 520px at 78% 30%, rgb(60 92 200 / 0.38), transparent 70%),
+    radial-gradient(700px 600px at 12% 90%, rgb(37 43 106 / 0.75), transparent 70%),
+    repeating-radial-gradient(circle at 70% 120%, transparent 0 22px, rgb(255 255 255 / 0.018) 22px 24px),
+    linear-gradient(180deg, #0b1140 0%, var(--fp-night) 100%);
+}
+.fp-web-hero::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 180px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--fp-night));
+}
+.fp-web-hero__ship {
+  position: absolute; top: 50%; right: max(4vw, calc((100vw - var(--fp-web-max)) / 2 - 40px));
+  height: 118%; width: auto; transform: translateY(-50%) rotate(24deg); transform-origin: center;
+  filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.55)); pointer-events: none; user-select: none;
+}
+.fp-web-hero__content { position: relative; z-index: 1; max-width: 640px; display: grid; gap: 22px; }
+.fp-web-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.1rem); font-weight: var(--fp-fw-bold); text-transform: uppercase;
+  line-height: 1.04; letter-spacing: -0.01em;
+}
+.fp-web-hero h1 em { font-style: normal; color: var(--fp-yellow); display: block; }
+.fp-web-hero__lead { font-size: 1.05rem; line-height: var(--fp-lh-body); color: var(--fp-on-night-muted); max-width: 52ch; }
+
+.fp-web-checkin {
+  margin-top: 10px; padding: 20px; display: grid; gap: 10px;
+  background: rgb(0 32 110 / 0.75); /* voile bleu du formulaire de recherche du site */
+  border: 1px solid var(--fp-night-line); border-left: 4px solid var(--fp-yellow);
+  backdrop-filter: blur(8px);
+}
+.fp-web-checkin label { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.08em; }
+.fp-web-checkin__row { display: flex; gap: 12px; }
+.fp-web-checkin input {
+  flex: 1; min-width: 0; height: var(--fp-control-h-lg); padding: 0 16px; font: inherit; font-size: var(--fp-fs-md);
+  font-weight: var(--fp-fw-semibold); color: var(--fp-navy); background: var(--fp-white);
+  border: 2px solid var(--fp-white); border-radius: var(--fp-radius-sm);
+}
+.fp-web-checkin input[aria-invalid='true'] { border-color: #ff8a80; }
+.fp-web-checkin input:focus-visible, .fp-web button:focus-visible, .fp-web a:focus-visible, .fp-web summary:focus-visible {
+  outline: 3px solid var(--fp-yellow); outline-offset: 2px;
+}
+.fp-web-checkin .fp-btn { white-space: nowrap; gap: 8px; }
+.fp-web .fp-btn--primary:not(:disabled):hover { background: var(--fp-white); border-color: var(--fp-white); color: var(--fp-navy); }
+.fp-web-checkin__help { font-size: var(--fp-fs-xs); color: var(--fp-on-night-muted); }
+.fp-web-checkin__help[role='alert'] { color: #ffb4ab; font-weight: var(--fp-fw-semibold); }
+
+/* ---------- Étapes ---------- */
+.fp-web-steps {
+  position: relative; z-index: 2; max-width: var(--fp-web-max); margin: -56px auto 0; padding: 0 32px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.fp-web-steps li {
+  padding: 26px 22px 28px; display: grid; gap: 10px; align-content: start;
+  border-bottom: 2px solid var(--fp-night-line); transition: background var(--fp-transition), border-color var(--fp-transition);
+}
+.fp-web-steps li:hover { background: rgb(255 255 255 / 0.07); border-bottom-color: var(--fp-yellow); }
+.fp-web-steps svg { width: 38px; height: 38px; stroke-width: 1.25; color: var(--fp-on-night); }
+.fp-web-steps strong { font-size: var(--fp-fs-md); text-transform: uppercase; color: var(--fp-yellow); }
+.fp-web-steps strong span { color: var(--fp-on-night); }
+.fp-web-steps p { font-size: var(--fp-fs-sm); line-height: 1.55; color: var(--fp-on-night-muted); }
+
+/* ---------- Le navire ---------- */
+.fp-web-about {
+  max-width: var(--fp-web-max); margin: 0 auto; padding: 120px 32px 110px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); gap: 56px; align-items: center;
+  background: radial-gradient(620px 520px at 50% 50%, rgb(37 43 106 / 0.55), transparent 72%);
+}
+.fp-web-about__text { display: grid; gap: 20px; }
+.fp-web-about__text > p:not(.fp-web-eyebrow) { color: var(--fp-on-night-muted); line-height: var(--fp-lh-body); }
+.fp-web-points { display: grid; gap: 2px; margin-top: 6px !important; }
+.fp-web-points li {
+  display: flex; align-items: center; gap: 12px; padding: 13px 16px; font-weight: var(--fp-fw-bold);
+  background: rgb(255 255 255 / 0.07); border-left: 3px solid transparent; color: var(--fp-on-night);
+}
+.fp-web-points li:first-child { border-left-color: var(--fp-yellow); background: rgb(255 255 255 / 0.12); }
+.fp-web-points svg { width: 16px; height: 16px; color: var(--fp-yellow); flex: none; }
+.fp-web-about__ship { width: 150px; height: auto; filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.6)); }
+.fp-web-about__side { display: grid; gap: 14px; }
+.fp-web-preview.fp-stage {
+  height: 250px; min-height: 0; border: 1px solid var(--fp-night-line); border-radius: var(--fp-radius-sm);
+  background: #eef1f8; overflow: hidden; position: relative;
+}
+.fp-web-preview__caption { font-size: var(--fp-fs-xs); color: var(--fp-on-night-muted); }
+.fp-web-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 20px; margin-top: 14px !important; }
+.fp-web-stats div { display: flex; flex-direction: column-reverse; gap: 4px; text-align: center; }
+.fp-web-stats dd {
+  font-size: 3.2rem; font-weight: var(--fp-fw-bold); line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.5px var(--fp-on-night);
+}
+.fp-web-stats dt { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold); text-transform: uppercase; color: var(--fp-yellow); }
+
+/* ---------- Les cabines ---------- */
+.fp-web-cabins {
+  max-width: var(--fp-web-max); margin: 0 auto; padding: 30px 32px 110px;
+  display: grid; justify-items: center; text-align: center; gap: 14px;
+}
+.fp-web-cabins__lead { color: var(--fp-on-night-muted); }
+.fp-web-cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 26px; text-align: left; }
+.fp-web-card {
+  display: grid; gap: 10px; align-content: start; padding: 0 0 22px; background: var(--fp-night-2);
+  border: 1px solid var(--fp-night-line); transition: transform var(--fp-transition), border-color var(--fp-transition), background var(--fp-transition);
+}
+.fp-web-card:hover { transform: translateY(-6px); border-color: var(--fp-yellow); background: var(--fp-night-3); }
+.fp-web-card > :not(.fp-web-card__photo) { margin-inline: 22px !important; }
+.fp-web-card h3 { font-size: var(--fp-fs-lg); font-weight: var(--fp-fw-bold); text-transform: uppercase; margin-top: 10px !important; }
+.fp-web-card__tag { color: var(--fp-yellow); font-weight: var(--fp-fw-bold); font-size: var(--fp-fs-xs); text-transform: uppercase; letter-spacing: 0.08em; }
+.fp-web-card p:not(.fp-web-card__tag) { color: var(--fp-on-night-muted); line-height: 1.55; min-height: 4.6em; }
+.fp-web-card__photo {
+  position: relative; display: block; padding: 0; border: 0; cursor: pointer; background: var(--fp-night-3);
+  aspect-ratio: 16 / 10; overflow: hidden;
+}
+.fp-web-card__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s; }
+.fp-web-card:hover .fp-web-card__photo img { transform: scale(1.06); }
+.fp-web-card__photo span {
+  position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; background: var(--fp-yellow); color: var(--fp-navy); font: inherit; font-size: var(--fp-fs-xs);
+  font-weight: var(--fp-fw-bold); text-transform: uppercase; border-radius: var(--fp-radius-sm);
+}
+.fp-web-card__photo span svg { width: 16px; height: 16px; }
+.fp-web-btn-ghost {
+  justify-self: start; background: transparent; color: var(--fp-on-night); border-color: var(--fp-on-night);
+}
+.fp-web-btn-ghost:hover { background: var(--fp-yellow); border-color: var(--fp-yellow); color: var(--fp-navy); }
+.fp-web-note { font-size: var(--fp-fs-xs); color: var(--fp-on-night-muted); margin-top: 10px !important; }
+
+/* ---------- Appel final ---------- */
+.fp-web-cta {
+  padding: 80px 32px 90px; display: grid; justify-items: center; gap: 22px; text-align: center;
+  background: linear-gradient(180deg, var(--fp-night), var(--fp-night-2)); border-top: 1px solid var(--fp-night-line);
+}
+.fp-web-demos { font-size: var(--fp-fs-xs); color: var(--fp-on-night-muted); margin-top: 16px; }
+.fp-web-demos summary { cursor: pointer; font-weight: var(--fp-fw-bold); text-transform: uppercase; }
+.fp-web-demos ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px !important; max-width: 760px; }
+.fp-web-demos a { color: var(--fp-on-night); }
+
+/* ============ Visite immersive (accueil et choix de cabine) ============ */
+.fp-tour { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; outline: none; }
+.fp-tour__backdrop { position: absolute; inset: 0; background: rgb(0 32 110 / 0.92); /* fond de pop-in du site */ }
+.fp-tour__panel {
+  position: relative; width: min(1120px, 100%); max-height: 100%; overflow: auto; display: grid;
+  background: var(--fp-night-2); color: var(--fp-on-night); border: 1px solid var(--fp-night-line);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+}
+.fp-tour h2, .fp-tour p, .fp-tour ul { margin: 0; padding: 0; }
+.fp-tour ul { list-style: none; }
+.fp-tour__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--fp-night-line); }
+.fp-tour__eyebrow { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold); text-transform: uppercase; letter-spacing: 0.1em; color: var(--fp-yellow); }
+.fp-tour__head h2 { font-size: var(--fp-fs-lg); font-weight: var(--fp-fw-bold); text-transform: uppercase; }
+.fp-tour__head h2 span { font-weight: var(--fp-fw-medium); color: var(--fp-on-night-muted); text-transform: none; font-size: var(--fp-fs-sm); }
+.fp-tour__close {
+  width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; flex: none;
+  background: transparent; color: var(--fp-on-night); border: 2px solid var(--fp-night-line); border-radius: 50%;
+}
+.fp-tour__close:hover { background: var(--fp-yellow); color: var(--fp-navy); border-color: var(--fp-yellow); }
+.fp-tour button:focus-visible, .fp-pano:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: 2px; }
+.fp-tour__body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+.fp-tour__view { display: grid; gap: 10px; padding: 16px; min-width: 0; }
+.fp-tour__thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px !important; }
+.fp-tour__thumbs button {
+  display: block; padding: 0; width: 104px; height: 60px; cursor: pointer; overflow: hidden; background: none;
+  border: 2px solid transparent; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s;
+}
+.fp-tour__thumbs button:hover { opacity: 1; }
+.fp-tour__thumbs button[aria-pressed='true'] { border-color: var(--fp-yellow); opacity: 1; }
+.fp-tour__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fp-tour__info { padding: 20px; display: grid; gap: 16px; align-content: start; border-left: 1px solid var(--fp-night-line); line-height: 1.55; }
+.fp-tour__info ul { display: grid; gap: 10px; }
+.fp-tour__info li { display: flex; gap: 10px; align-items: flex-start; font-weight: var(--fp-fw-semibold); }
+.fp-tour__info li svg { width: 18px; height: 18px; color: var(--fp-yellow); flex: none; margin-top: 2px; }
+.fp-tour__note { font-size: var(--fp-fs-xs); color: var(--fp-on-night-muted); }
+
+.fp-pano { position: relative; aspect-ratio: 16 / 9; background: var(--fp-night); overflow: hidden; touch-action: none; }
+.fp-pano__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.fp-pano__canvas:active { cursor: grabbing; }
+.fp-pano__flat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fp-pano__hint {
+  position: absolute; left: 12px; top: 12px; padding: 6px 12px; font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold);
+  background: rgb(7 11 38 / 0.72); color: var(--fp-on-night); border-radius: var(--fp-radius-pill); pointer-events: none;
+}
+.fp-pano__tools { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+.fp-pano__tools button {
+  width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+  background: rgb(7 11 38 / 0.72); color: var(--fp-on-night); border: 1px solid var(--fp-night-line); border-radius: 50%;
+}
+.fp-pano__tools button:hover { background: var(--fp-yellow); color: var(--fp-navy); }
+.fp-pano__tools svg { width: 20px; height: 20px; }
+
+/* Bouton « Visiter » de la fiche cabine (choix de cabine) */
+.fp-visit {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; overflow: hidden;
+  aspect-ratio: 16 / 9; max-width: 300px; border-radius: var(--fp-radius-sm); background: var(--fp-bg-soft);
+}
+.fp-visit img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fp-visit span {
+  position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  background: var(--fp-navy); color: var(--fp-white); font: inherit; font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold);
+  text-transform: uppercase; border-radius: var(--fp-radius-sm);
+}
+.fp-visit:hover span { background: var(--fp-yellow); color: var(--fp-navy); }
+.fp-visit span svg { width: 16px; height: 16px; }
+
+/* ---------- Écrans étroits (la version mobile est un produit distinct ; ceci évite seulement la casse) ---------- */
+@media (max-width: 960px) {
+  .fp-web-hero { padding: 120px 20px 90px; min-height: 0; }
+  .fp-web-hero__ship { opacity: 0.28; right: -10%; }
+  .fp-web-checkin__row { flex-direction: column; }
+  .fp-web-steps { grid-template-columns: 1fr 1fr; padding: 0 20px; }
+  .fp-web-about { grid-template-columns: 1fr; padding: 70px 20px; gap: 36px; }
+  .fp-web-about__ship { display: none; }
+  .fp-web-cards { grid-template-columns: 1fr; }
+  .fp-tour { padding: 0; }
+  .fp-tour__body { grid-template-columns: 1fr; }
+  .fp-tour__info { border-left: 0; border-top: 1px solid var(--fp-night-line); }
+}
+@media (max-width: 600px) {
+  .fp-web-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-web-card, .fp-web-card__photo img, .fp-web-steps li { transition: none; }
+}
+
+/* Version web : pas de liens vers l'exploration ni le repérage (version mobile uniquement). */
+@media (min-width: 769px) {
+  .fp-header__nav a[data-mobile-only] { display: none; }
+}
+.fp-root[data-route='home'] .fp-header__meta .fp-status { padding: 6px 12px; background: rgb(7 11 38 / 0.72); border-radius: var(--fp-radius-pill); }
+.fp-tour .fp-pano__hint { padding: 6px 12px; }

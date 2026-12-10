@@ -25,6 +25,14 @@ interface Props {
   description?: ReactNode;
   forceWebglOff?: boolean;
   headingId?: string;
+  /** Ponts proposés dans les onglets (par défaut : tous). */
+  decks?: number[];
+  /** Contenu placé juste sous la scène (fiche de la cabine). */
+  below?: ReactNode;
+  /** Infobulle des cabines au survol (plan 2D). */
+  describe?: (numero: string) => { title: string; lines: string[] } | null;
+  /** Molette = zoom du plan 2D (par défaut) ; à false, elle fait défiler la page. */
+  wheelZoom?: boolean;
 }
 
 const CAMERAS: { id: CameraView; label: string }[] = [
@@ -34,12 +42,13 @@ const LAYOUTS: { id: DeckLayout; label: string }[] = [
   { id: 'stack', label: 'Empilés' }, { id: 'explode', label: 'Éclatés' }, { id: 'isolate', label: 'Pont seul' },
 ];
 
-export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId }: Props) {
+export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, describe, wheelZoom }: Props) {
   const v = useViewer();
   // `?webgl=off` force le repli 2D (démonstration, appareils faibles, tests).
   const webglOff = useApp().runtime.webgl === 'off' || !!forceWebglOff;
   const [failure, setFailure] = useState<string | null>(null);
-  const decks = [...ship.decks].sort((a, b) => b.number - a.number);
+  const allDecks = [...ship.decks].sort((a, b) => b.number - a.number);
+  const decks = onlyDecks?.length ? allDecks.filter(d => onlyDecks.includes(d.number)) : allDecks;
   const info = ship.decks.find(d => d.number === v.deck);
 
   useEffect(() => {
@@ -115,8 +124,9 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
           </p>
         </Suspense>
         : <DeckPlan2D ship={ship} deck={v.deck} visuals={visuals.get(v.deck)} focused={focused} markers={markers}
-          interactiveAll={interactiveAll} onCabin={onCabin} />}
+          interactiveAll={interactiveAll} onCabin={onCabin} describe={describe} wheelZoom={wheelZoom} />}
     </div>
+    {below}
 
     {failure && <p className="fp-notice fp-notice--warning" role="status">
       La vue 3D a été désactivée ({failure}). Le plan 2D reste entièrement utilisable.
@@ -128,7 +138,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
     <details className="fp-textalt">
       <summary>Description textuelle du navire</summary>
       <ul>
-        {decks.map(d => <li key={d.number}>
+        {allDecks.map(d => <li key={d.number}>
           <strong>Pont {d.number}</strong> — {d.summary}{d.status === 'plan' ? '' : ' (plan non fourni)'}
           {deckBadge?.(d.number) ? ` · ${deckBadge(d.number)}` : ''}
         </li>)}

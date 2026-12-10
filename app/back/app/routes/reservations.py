@@ -52,6 +52,8 @@ def lire_cabines(reservation_id: str, s: SessionDep):
         nb_cabines_a_choisir=reservation.nb_cabines,
         cabines_disponibles=[CabineLecture.model_validate(c) for c in reservations.cabines_disponibles(s, reservation, traversee)],
         cabines_choisies=[CabineLecture.model_validate(c) for c in reservations.cabines_choisies(s, reservation, traversee)],
+        statut=reservations.statut(s, reservation),
+        vehicule=reservation.details.get("vehicule"),
         categorie=reservation.categorie,
         places_par_cabine=reservation.places_par_cabine,
         traversee=TraverseeLecture.model_validate(traversee),
@@ -81,7 +83,7 @@ def choisir_cabines(reservation_id: str, choix: ChoixDeCabines, s: SessionDep):
     responses={
         304: {"description": "Le paquet n'a pas changé depuis l'empreinte envoyée dans If-None-Match"},
         404: ERREURS[404],
-        409: {"description": "CABINES_NON_CHOISIES : le paquet se prépare une fois les cabines choisies"},
+        409: {"description": "CABINES_NON_CHOISIES : aucune cabine attribuée à la réservation, ni par défaut ni choisie"},
     },
     summary="Paquet hors ligne du passager : ses cabines et ses itinéraires calculés d'avance, plus le paquet du navire",
 )

@@ -5,9 +5,11 @@ import random
 
 import networkx as nx
 import pytest
+from sqlmodel import Session
 
 from app.config import DOSSIER_DATA
 from app.itineraires import UNITES_PAR_METRE
+from app.modeles import Reservation
 from app.sources import lire_donnees
 
 TYPES_DE_NOEUDS = {"couloir", "porte-cabine", "escalier", "ascenseur", "service", "garage"}
@@ -235,8 +237,19 @@ def test_entre_les_cabines_d_un_groupe(client):
     assert {(f"cabine:{a}", f"cabine:{b}", False), (f"cabine:{b}", f"cabine:{a}", True)} <= trajets.keys()
 
 
-def test_paquet_avant_le_choix_des_cabines(client):
-    erreur = client.get("/reservation/CHIEN-001/paquet")
+def test_paquet_des_l_attribution_par_defaut(client):
+    """Pas besoin d'avoir changé de cabine : la cabine attribuée d'office suffit."""
+    paquet = client.get("/reservation/PMR-001/paquet").json()
+    assert paquet["reservation"]["statut"] == "ATTRIBUEE_PAR_DEFAUT"
+    assert len(paquet["reservation"]["cabines"]) == 1
+
+
+def test_paquet_sans_aucune_cabine(client):
+    with Session(client.app.state.moteur) as s:
+        chien = s.get(Reservation, "CHIEN-001")
+        s.add(Reservation(**{**chien.model_dump(), "id": "SANS-CABINE-001"}))
+        s.commit()
+    erreur = client.get("/reservation/SANS-CABINE-001/paquet")
     assert erreur.status_code == 409
     assert erreur.json()["erreur"]["code"] == "CABINES_NON_CHOISIES"
 

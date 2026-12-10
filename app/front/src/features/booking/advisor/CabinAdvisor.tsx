@@ -1,0 +1,129 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  Accessibility, BedDouble, Check, Compass, KeyRound, Minus, PawPrint, Send, Star, Sun, Users, UtensilsCrossed, Waves, X,
+} from 'lucide-react';
+import { useAdvisor, type ChatEntry } from '../../../stores/advisorStore';
+import {
+  answerLabel, buildQuestions, interpret, reactionTo, type AdvisorContext, type Answers, type IconName, type Question, type QuestionId,
+} from './questions';
+
+const ICONS: Record<IconName, typeof Users> = {
+  users: Users, waves: Waves, sun: Sun, bed: BedDouble, star: Star, accessibility: Accessibility, paw: PawPrint,
+  utensils: UtensilsCrossed, key: KeyRound, check: Check, x: X, minus: Minus,
+};
+
+const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function Bubble({ from, children, note }: { from: ChatEntry['from']; children: ReactNode; note?: ReactNode }) {
+  return <li className="fp-msg" data-from={from}>
+    {from === 'agent' && <span className="fp-msg__avatar" aria-hidden><Compass className="fp-icon" /></span>}
+    <div className="fp-msg__bubble">
+      <span className="fp-sr-only">{from === 'agent' ? 'Conseiller : ' : 'Vous : '}</span>
+      {children}
+      {note && <small className="fp-msg__note">{note}</small>}
+    </div>
+  </li>;
+}
+
+/**
+ * Conseiller cabine : une question à la fois, une réponse d'un geste (ou une phrase libre).
+ * Quand tout est répondu, il passe la main à l'écran des conseils.
+ */
+export function CabinAdvisor({ ctx }: { ctx: AdvisorContext }) {
+  const { answers, log, answer, merge, say, finish } = useAdvisor();
+  const questions = useMemo(() => buildQuestions(ctx), [ctx]);
+  const pending = questions.filter(q => !answers[q.id]);
+  const current: Question | undefined = pending[0];
+  const step = questions.length - pending.length + 1;
+  const [typing, setTyping] = useState<QuestionId | null>(null);
+  const [draft, setDraft] = useState('');
+  const chat = useRef<HTMLOListElement>(null);
+
+  // Petite pause « en train d'écrire » avant chaque question : la conversation se lit mieux.
+  useEffect(() => {
+    if (!current || reduced() || !log.length) return;
+    setTyping(current.id);
+    const t = setTimeout(() => setTyping(null), 400);
+    return () => clearTimeout(t);
+  }, [current?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const el = chat.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduced() ? 'auto' : 'smooth' });
+  }, [log.length, current?.id, typing]);
+
+  const done = (next: Answers) => questions.every(q => next[q.id]);
+
+  const commit = (q: Question, value: string) => {
+    answer(q.id, [value], [
+      { from: 'agent', text: q.ask },
+      { from: 'user', text: answerLabel(q, [value]) },
+      { from: 'agent', text: reactionTo(q.id, [value], ctx) },
+    ]);
+    if (done({ ...answers, [q.id]: [value] })) finish();
+  };
+
+  const onText = (e: FormEvent) => {
+    e.preventDefault();
+    const text = draft.trim();
+    if (!text) return;
+    setDraft('');
+    const { answers: found, understood } = interpret(text, questions);
+    if (!understood.length) {
+      say([{ from: 'user', text }, {
+        from: 'agent',
+        text: 'Je n’ai pas bien compris. Je reconnais par exemple : hublot, mal de mer, chien, fauteuil, cabines proches, restaurants. Vous pouvez aussi toucher une réponse.',
+      }]);
+      return;
+    }
+    if (found.priorities && answers.priorities) found.priorities = [...new Set([...answers.priorities.filter(v => v !== 'none'), ...found.priorities])];
+    const next: Answers = { ...answers, ...found };
+    const notes = (Object.entries(found) as [QuestionId, string[]][]).map(([id, v]) => reactionTo(id, v, ctx));
+    merge(found, [{ from: 'user', text }, { from: 'agent', text: `J’ai compris : ${understood.join(', ')}.`, note: notes.join(' ') }]);
+    if (done(next)) finish();
+  };
+
+  return <section className="fp-advisor" aria-labelledby="fp-advisor-title">
+    <header className="fp-advisor__head">
+      <span className="fp-advisor__avatar" aria-hidden><Compass className="fp-icon" /></span>
+      <div>
+        <h2 id="fp-advisor-title" tabIndex={-1}>Votre conseiller cabine</h2>
+        <p>Assistant automatique · marche sans connexion</p>
+      </div>
+      {current && <span className="fp-advisor__step">Question {step} sur {questions.length}</span>}
+    </header>
+    <div className="fp-advisor__progress" aria-hidden><span style={{ width: `${((step - 1) / questions.length) * 100}%` }} /></div>
+
+    <ol className="fp-chat" ref={chat} aria-live="polite" aria-relevant="additions">
+      <Bubble from="agent">
+        Bonjour ! Je vais vous aider à choisir {ctx.required > 1 ? `vos ${ctx.required} cabines` : 'votre cabine'}.
+        Répondez à quelques questions, je vous propose ensuite les plus adaptées.
+      </Bubble>
+      {log.map(entry => <Bubble key={entry.id} from={entry.from} note={entry.note}>{entry.text}</Bubble>)}
+      {current && (typing === current.id
+        ? <li className="fp-msg" data-from="agent" aria-hidden><span className="fp-msg__avatar"><Compass className="fp-icon" /></span><div className="fp-msg__bubble fp-typing"><i /><i /><i /></div></li>
+        : <Bubble from="agent" note={current.why}><strong className="fp-msg__ask">{current.ask}</strong></Bubble>)}
+    </ol>
+
+    {current && typing !== current.id && <div className="fp-advisor__answers" role="group" aria-label={current.ask} data-count={current.options.length}>
+      {current.options.map(o => {
+        const Icon = o.icon ? ICONS[o.icon] : null;
+        const suggested = current.suggested === o.value;
+        return <button key={o.value} type="button" className="fp-answer" data-suggested={suggested} onClick={() => commit(current, o.value)}>
+          {Icon && <Icon className="fp-icon" aria-hidden />}
+          <span className="fp-answer__text">
+            <span>{o.label}</span>
+            {(o.hint || suggested) && <small>{o.hint ?? 'd’après votre réservation'}</small>}
+          </span>
+        </button>;
+      })}
+    </div>}
+
+    <form className="fp-advisor__input" onSubmit={onText}>
+      <label htmlFor="fp-advisor-text" className="fp-sr-only">Écrire au conseiller</label>
+      <input id="fp-advisor-text" className="fp-input" autoComplete="off" value={draft} onChange={e => setDraft(e.target.value)}
+        placeholder="Ou écrivez, ex. « avec hublot, j’ai le mal de mer »" />
+      <button type="submit" className="fp-btn fp-btn--icon fp-btn--primary" aria-label="Envoyer au conseiller" disabled={!draft.trim()}><Send className="fp-icon" aria-hidden /></button>
+    </form>
+  </section>;
+}

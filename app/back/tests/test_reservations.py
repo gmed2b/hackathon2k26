@@ -34,6 +34,11 @@ def prises_par_d_autres() -> set[str]:
     return set(next(o["cabinesPrises"] for o in occupation if o["traversee"] == TRAVERSEE))
 
 
+def par_defaut(reservation_id) -> list[str]:
+    resas = json.loads((DOSSIER_DATA / "fictif" / "reservations.json").read_text(encoding="utf-8"))["donnees"]
+    return next(r["cabines"]["parDefaut"] for r in resas if r["id"] == reservation_id)
+
+
 def disponibles(client, reservation_id) -> list[dict]:
     return client.get(f"/reservation/{reservation_id}/cabines").json()["cabinesDisponibles"]
 
@@ -48,9 +53,29 @@ def test_lecture_au_format_du_contrat(client):
     assert reponse["navire"] == "Mega Serena"
     assert reponse["passagers"] == {"adultes": 2, "enfants": 2, "animaux": 0, "mobiliteReduite": False}
     assert reponse["nbCabinesAChoisir"] == 1
-    assert reponse["cabinesChoisies"] == []
     assert reponse["traversee"]["id"] == TRAVERSEE
     assert reponse["source"] == "fictif"
+    assert reponse["vehicule"] == "voiture"
+    assert client.get("/reservation/SUITE-001/cabines").json()["vehicule"] is None
+
+
+def test_une_cabine_attribuee_par_defaut(client):
+    """Comme sur le site réel : une cabine est attribuée d'office, le passager la garde ou la change."""
+    (defaut,) = par_defaut("FAMILLE-001")
+    lecture = client.get("/reservation/FAMILLE-001/cabines").json()
+    assert lecture["statut"] == "ATTRIBUEE_PAR_DEFAUT"
+    assert [c["numero"] for c in lecture["cabinesChoisies"]] == [defaut]
+    assert defaut in {c["numero"] for c in lecture["cabinesDisponibles"]}  # il peut la garder
+
+    assert choisir(client, "FAMILLE-001", [defaut]).status_code == 200
+    lecture = client.get("/reservation/FAMILLE-001/cabines").json()
+    assert lecture["statut"] == "CONFIRMEE"
+    assert [c["numero"] for c in lecture["cabinesChoisies"]] == [defaut]
+
+
+def test_la_cabine_par_defaut_d_un_autre_n_est_pas_proposee(client):
+    for reservation_id in ("EXEMPLE-001", "PMR-001", "CHIEN-001", "SUITE-001"):
+        assert not set(par_defaut("FAMILLE-001")) & {c["numero"] for c in disponibles(client, reservation_id)}
 
 
 def test_seulement_la_categorie_payee_libre_et_assez_grande(client):
@@ -138,6 +163,10 @@ def test_deux_familles_ne_peuvent_pas_avoir_la_meme_cabine(client, base):
         famille = s.get(Reservation, "FAMILLE-001")
         s.add(Reservation(**{**famille.model_dump(), "id": "FAMILLE-002"}))
         s.commit()
+
+    seconde = client.get("/reservation/FAMILLE-002/cabines").json()
+    assert (seconde["statut"], seconde["cabinesChoisies"]) == ("A_CHOISIR", [])
+    assert par_defaut("FAMILLE-001")[0] not in {c["numero"] for c in seconde["cabinesDisponibles"]}
 
     cabine = disponibles(client, "FAMILLE-001")[0]["numero"]
     assert choisir(client, "FAMILLE-001", [cabine]).status_code == 200
