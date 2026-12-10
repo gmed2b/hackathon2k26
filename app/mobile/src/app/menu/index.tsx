@@ -1,9 +1,10 @@
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { Ecran } from '../../composants/Ecran';
 import { LigneListe } from '../../composants/elements';
+import { ecrireDemoFac, useDemoFac } from '../../explorer/reglages';
 import { couleurs, espace, texte } from '../../theme';
 
 const ENTREES: { titre: string; icone: string; href: Href }[] = [
@@ -19,6 +20,7 @@ const ENTREES: { titre: string; icone: string; href: Href }[] = [
 /** Menu (bouton rond en haut à droite de chaque écran). */
 export default function Menu() {
   const version = Constants.expoConfig?.version ?? '0.0.0';
+  const demoFac = useDemoFac();
   return (
     <Ecran titre="Menu" retour menu={false} sousOnglets={false} fondBlanc sansMarge>
       <View style={styles.liste}>
@@ -33,6 +35,19 @@ export default function Menu() {
           />
         ))}
       </View>
+      {/* Réglage de démonstration : l'explorateur montre le bâtiment de la fac, qui joue le navire. */}
+      <View style={styles.reglage}>
+        <View style={styles.reglageTextes}>
+          <Text style={styles.reglageTitre}>Démo dans le bâtiment de la fac</Text>
+          <Text style={styles.reglageAide}>Le plan montre la fac, qui joue le navire pour la démonstration.</Text>
+        </View>
+        <Switch
+          value={demoFac}
+          onValueChange={ecrireDemoFac}
+          trackColor={{ true: couleurs.marine }}
+          accessibilityLabel="Démo dans le bâtiment de la fac"
+        />
+      </View>
       <View style={styles.pied}>
         <Text style={styles.version}>Version {version}</Text>
       </View>
@@ -42,6 +57,20 @@ export default function Menu() {
 
 const styles = StyleSheet.create({
   liste: { marginTop: espace.xl },
+  reglage: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espace.l,
+    marginTop: espace.xl,
+    paddingHorizontal: espace.xl,
+    paddingVertical: espace.m,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: couleurs.separateur,
+  },
+  reglageTextes: { flex: 1, gap: 2 },
+  reglageTitre: { ...texte.corpsFort, color: couleurs.marine },
+  reglageAide: { ...texte.petit },
   pied: { padding: espace.xl, gap: espace.l, marginTop: espace.xxl },
   version: { ...texte.corpsFort, color: couleurs.marine, textAlign: 'center' },
 });

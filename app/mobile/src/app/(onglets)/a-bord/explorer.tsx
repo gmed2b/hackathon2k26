@@ -1,42 +1,40 @@
 import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { Ecran } from '../../../composants/Ecran';
-import { Bandeau, Bloc } from '../../../composants/elements';
-import { Icone } from '../../../composants/Icone';
+import { EnTete } from '../../../composants/EnTete';
 import { useDonnees } from '../../../donnees';
-import { espace, texte } from '../../../theme';
+import { Explorateur } from '../../../explorer/Explorateur';
+import { useDemoFac } from '../../../explorer/reglages';
+import { sourceFac, sourceNavire } from '../../../explorer/sources';
+import { couleurs } from '../../../theme';
 
 /**
- * Explorer le navire : ÉCRAN PROVISOIRE. Le plan pont par pont sera construit en phase 2.
- * Paramètre facultatif : `repere` (identifiant du QR code scanné, pour centrer le plan sur « Vous êtes ici »).
+ * Explorer le navire : vue 3D native (three.js sur WebGPU), vue éclatée, vue pont, fiche lieu.
+ * Paramètres facultatifs : `pont` (ouvre directement ce pont, « 7 » ou « R1 »), `lieu` (ouvre la fiche
+ * d'un lieu, « dolce-vita » ou « cabine:7243 »), `repere`
+ * (QR code scanné ; le « Vous êtes ici » viendra avec le guidage).
+ * Source : le Mega Serena, ou le bâtiment de la fac si le réglage « Démo dans le bâtiment de la fac » est actif.
  */
 export default function Explorer() {
-  const { repere } = useLocalSearchParams<{ repere?: string }>();
-  const { navire, ponts } = useDonnees();
+  const { pont, lieu } = useLocalSearchParams<{ repere?: string; pont?: string; lieu?: string }>();
+  const { lieux, garages, cabine, parking, etat } = useDonnees();
+  const demoFac = useDemoFac();
+
+  const source = useMemo(
+    () => (demoFac ? sourceFac() : sourceNavire({ lieux, garages, cabine, parking })),
+    [demoFac, lieux, garages, cabine, parking],
+  );
 
   return (
-    <Ecran titre="Explorer le navire" retour={{ libelle: 'À bord' }}>
-      <Bloc style={styles.bloc}>
-        <Icone nom="map-outline" taille={48} />
-        <Text style={styles.titre} accessibilityRole="header">
-          Bientôt
-        </Text>
-        <Text style={styles.texte}>
-          Le plan du {navire?.nom ?? 'navire'}, pont par pont, avec tous les lieux à bord, arrive dans une prochaine version.
-        </Text>
-        {repere ? <Bandeau icone="qr-code-outline">{`Repère scanné : ${repere}`}</Bandeau> : null}
-      </Bloc>
-      <View accessible accessibilityLabel={`${ponts.length} ponts enregistrés sur ce téléphone`}>
-        <Text style={styles.petit}>{ponts.length} ponts déjà enregistrés sur ce téléphone, disponibles sans réseau.</Text>
-      </View>
-    </Ecran>
+    <GestureHandlerRootView style={styles.racine}>
+      <EnTete titre={demoFac ? 'Explorer (démo)' : 'Explorer le navire'} retour={{ libelle: 'À bord' }} />
+      <View style={styles.racine}>{etat === 'pret' || demoFac ? <Explorateur key={source.id} source={source} niveauInitial={pont ?? null} lieuInitial={lieu ?? null} /> : null}</View>
+    </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
-  bloc: { alignItems: 'center', gap: espace.m, paddingVertical: espace.xxl },
-  titre: { ...texte.titre },
-  texte: { ...texte.corps, textAlign: 'center' },
-  petit: { ...texte.petit, textAlign: 'center' },
+  racine: { flex: 1, backgroundColor: couleurs.fond },
 });

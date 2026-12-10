@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Ecran } from '../../../composants/Ecran';
+import { validerParRepere } from '../../../navigation/bus';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { couleurs, espace, police, rayons, texte } from '../../../theme';
 
@@ -33,6 +34,12 @@ export default function Scanner() {
     if (verrou.current) return;
     verrou.current = true;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    // Un guidage en cours valide l'étape (ou prend le panneau comme départ) : on y revient tout de suite.
+    const repere = lireRepere(r.data);
+    if (repere && validerParRepere(repere.id) && router.canGoBack()) {
+      router.back();
+      return;
+    }
     setLu(r.data);
   }, []);
 

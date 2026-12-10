@@ -104,7 +104,9 @@
           "resizeMode": "contain",
           "backgroundColor": "#F6E300"
         }
-      ]
+      ],
+      "react-native-webgpu",
+      "expo-asset"
     ],
     "scheme": "corsica-ferries"
   }
