@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ICI = Path(__file__).resolve().parent
 FAC = ICI.parent / "fac"
-PLAN = json.loads((FAC / "batiment.json").read_text(encoding="utf-8"))
+PLAN = json.loads((FAC / "batiment-v2.json").read_text(encoding="utf-8"))
 MARINE, JAUNE = (37, 43, 106), (255, 237, 0)
 DPI = 150
 L, H = int(8.27 * DPI), int(11.69 * DPI)  # A4
@@ -60,7 +60,7 @@ def affiche(repere: dict) -> Image.Image:
 
     centrer(d, y + cote + 70, "Scannez pour vous situer sur le plan", police(42), MARINE)
     centrer(d, y + cote + 130, repere["id"], police(30, gras=False), (110, 115, 150))
-    centrer(d, H - 90, "Prototype étudiant, hackathon de l'Université de Corse. Pas une signalétique officielle.", police(24, gras=False), (110, 115, 150))
+    centrer(d, H - 90, "Démonstration du guidage à bord, hackathon de l’Université de Corse.", police(24, gras=False), (110, 115, 150))
     return page
 
 
