@@ -6,11 +6,11 @@
 
 | Fichier | Contenu |
 |---|---|
-| `sources.json` | Les 12 sources consultées, avec lien et fiabilité |
+| `sources.json` | Les 13 sources consultées, avec lien et fiabilité |
 | `navire.json` | Identité et chiffres du navire : IMO, dimensions, capacités, première traversée, lignes |
-| `ponts.json` | Les 12 ponts et leur usage : garages, cabines, espaces publics |
-| `garages.json` | Les 9 zones de garage, avec couleur, pictogramme et escalier |
-| `liaisons.json` | Les 3 escaliers de couleur, les ascenseurs du pont 10, le parcours jaune |
+| `ponts.json` | Les 12 ponts et leur usage : garages, cabines, espaces publics. Recalage du plan du pont 11 |
+| `garages.json` | Les 9 zones de garage, avec couleur, pictogramme, escalier et étendue le long du navire |
+| `liaisons.json` | Les 3 escaliers de couleur et les 3 ascenseurs, avec position et ponts desservis ; le parcours jaune |
 | `lieux.json` | 20 lieux à bord, avec pont, zone et description officielle |
 | `traversees.json` | 4 vrais départs Toulon ↔ Bastia du site officiel ; le navire de chaque départ reste inconnu |
 
@@ -36,9 +36,24 @@ Format provisoire, fixé avec l'import. Chaque élément porte :
 - **L'échelle des plans.** La coque fait environ 321 unités de large dans les SVG, pour 30,80 m : environ 10 unités par mètre. Une cabine de 40 × 30 unités mesure donc environ 4 × 3 m.
 - **L'orientation diffère.** Sur le panneau, la proue est à gauche ; dans les SVG, elle est en haut (y croît de la proue vers la poupe).
 
+## Ce qu'apporte le plan de l'application officielle
+
+Capture de l'écran « Plan du navire » de l'application Corsica Ferries (onglet « À bord »), fournie le 10/12 : un profil et les vues de dessus des ponts 3 à 11, proue à droite.
+
+- **Une échelle commune.** Les cabines des ponts 7 et 8 des SVG s'y superposent exactement, cabine par cabine. On a donc pu lire les autres ponts dans les mêmes unités.
+- **Le plan du pont 11 est mal placé.** Son bloc de cabines est environ 61 m trop à l'arrière ; décalé de 610 unités vers la proue, il se superpose au plan de l'application. Cela explique les « grandes zones vides à l'avant » du pont 11 dans la vidéo d'enregistrement.
+- **Les garages.** Chaque zone occupe un tiers de pont : A-B à l'avant, C-D au milieu, E-F à l'arrière. A, C, E sont à bâbord, B, D, F à tribord. L'application colore C-D en orange, le panneau en rouge.
+- **Trois noyaux d'escalier et d'ascenseur**, un par couleur. L'ascenseur de chaque noyau tombe dans la zone de garage de sa couleur :
+  - avant, bleu : ponts 3 à 10 ;
+  - milieu, rouge : ponts 3 à 11, seul ascenseur du pont 11 ;
+  - arrière, vert : ponts 3 à 8.
+- **Les ponts 9 et 10 dessinés en entier**, avec leurs lieux. Ils serviront à placer les restaurants et bars.
+
+La capture n'est pas versionnée (droits de Corsica Ferries) : seules ses mesures sont ici.
+
 ## Ce qui reste inconnu
 
-- **La position exacte des lieux** dans chaque pont : on ne connaît que leur zone, parfois à vérifier. Le plan du pont 10 du panneau peut être redessiné.
+- **La position exacte des lieux** dans chaque pont : on ne connaît que leur zone, parfois à vérifier. Le plan de l'application permet maintenant de les placer.
 - **Le type de chaque cabine** (hublot, PMR, chien, serrure connectée).
 - **Les horaires des restaurants et bars.**
 - **Le sens de « TOP POSITION »** (pont 8) et du parcours jaune vers la sortie du pont 3.

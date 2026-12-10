@@ -33,6 +33,7 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         if not chemin.exists():
             raise RuntimeError(f"Base introuvable : {chemin}. Lancez d'abord : uv run python -m app.importation")
         app.state.moteur = create_engine(f"sqlite:///{chemin}", connect_args={"check_same_thread": False})
+        app.state.reseaux = {}  # graphes d'itinéraire, un par navire, construits au premier appel
         yield
         app.state.moteur.dispose()
 

@@ -17,6 +17,13 @@
       "fiabilite": "officielle (panneau de bord), lecture d'une photo : les petits textes du profil sont flous"
     },
     {
+      "id": "app-plan-navire",
+      "titre": "Application Corsica Ferries, onglet « À bord », écran « Plan du navire » du Mega Serena (profil et vue de dessus des ponts 3 à 11)",
+      "auteur": "Corsica Ferries ; capture d'écran fournie par l'équipe le 10/12/2026",
+      "url": null,
+      "fiabilite": "officielle ; schéma lu sur une capture d'écran. Les cabines des ponts 7 et 8 s'y superposent exactement aux plans SVG, ce qui valide l'échelle commune utilisée pour lire les autres ponts"
+    },
+    {
       "id": "cf-restauration",
       "titre": "Restaurant à bord du ferry",
       "auteur": "Corsica Ferries",

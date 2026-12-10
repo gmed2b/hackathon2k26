@@ -14,7 +14,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 from app.config import DOSSIER_DATA
 from app.importation.svg import PlanPont, lire_plan, verifier_plan
-from app.modeles import Affectation, Cabine, Garage, Lieu, Navire, Pont, Reservation, Traversee
+from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, Reservation, Traversee
 from app.sources import (
     DOMAINES,
     charger_domaine,
@@ -56,19 +56,21 @@ def hypothese_type(forme: str, largeur: float, hauteur: float) -> str:
     return "exterieure" if forme == "encoche" else "interieure"
 
 
-def _cabines_reelles(plan: PlanPont) -> list[dict]:
+def _cabines_reelles(plan: PlanPont, decalage_y: float = 0) -> list[dict]:
+    """Cabines du plan, recalées le long du navire si le plan du pont l'exige (pont 11)."""
     return [
         {
             "numero": c.numero,
             "pont": c.pont,
             "x": c.x,
-            "y": c.y,
+            "y": round(c.y + decalage_y, 2),
             "largeur": c.largeur,
             "hauteur": c.hauteur,
             "forme": c.forme,
             "sectionPlan": c.section_plan,
             "source": "reel",
             "sources": ["plans-svg-mentor"],
+            "aVerifier": ["position"] if decalage_y else [],
             "inconnu": ["type", "capacite", "accessiblePMR", "animauxAcceptes", "serrureConnectee"],
             "hypotheses": {"type": hypothese_type(c.forme, c.largeur, c.hauteur)},
         }
@@ -105,23 +107,26 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
         rapport.anomalies += verifier_plan(plan)
     plans_par_pont = {plan.pont: plan for plan in plans}
 
+    ponts = charger_domaine("ponts", actifs, dossier)
+    decalages = {p["numero"]: p.get("decalageY", 0) for p in ponts}
+
     # Cabines : la position vient des plans, les attributs du fictif, le type par défaut de la forme.
-    cabines_reelles = [c for plan in plans for c in _cabines_reelles(plan)]
+    cabines_reelles = [c for plan in plans for c in _cabines_reelles(plan, decalages.get(plan.pont, 0))]
     attributs_fictifs: list[dict] = []
     chemin_fictif = fichier_fictif(DOMAINES["cabines"], dossier)
     if "cabines" in actifs and chemin_fictif:
         attributs_fictifs = lire_donnees(chemin_fictif)
     cabines = fusionner_listes(cabines_reelles, attributs_fictifs, "numero", garder_fictifs_seuls=False)
 
-    ponts = charger_domaine("ponts", actifs, dossier)
     lieux = charger_domaine("lieux", actifs, dossier)
     garages = charger_domaine("garages", actifs, dossier)
+    liaisons = charger_domaine("liaisons", actifs, dossier)
     traversees = charger_domaine("traversees", actifs, dossier)
     reservations = charger_domaine("reservations", actifs, dossier)
     occupation = charger_domaine("occupation", actifs, dossier)
 
     domaines = {
-        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages,
+        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages, "liaisons": liaisons,
         "traversees": traversees, "reservations": reservations, "occupation": occupation,
     }
     for nom, elements in domaines.items():
@@ -159,6 +164,7 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                     plan_svg=plan.fichier if plan else None,
                     largeur_plan=plan.largeur if plan else None,
                     hauteur_plan=plan.hauteur if plan else None,
+                    decalage_y=p.get("decalageY", 0),
                     details={k: v for k, v in p.items() if k in ("cabines", "lieux", "garages", "remarque", "vueDeDessus")},
                     **_etiquettes(p),
                 )
@@ -209,6 +215,7 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
 
         for g in garages:
             x, y = _position(g)
+            etendue = g.get("etendue") or {}
             session.add(
                 Garage(
                     navire_code=code,
@@ -220,7 +227,28 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                     escalier=g["escalier"],
                     x=x,
                     y=y,
+                    y_min=etendue.get("yMin"),
+                    y_max=etendue.get("yMax"),
                     **_etiquettes(g),
+                )
+            )
+
+        colonnes_liaison = {"id", "type", "nom", "couleur", "zone", "position", "ponts"}
+        for l in liaisons:
+            x, y = _position(l)
+            session.add(
+                Liaison(
+                    navire_code=code,
+                    id=l["id"],
+                    type=l["type"],
+                    nom=l["nom"],
+                    couleur=l.get("couleur"),
+                    zone=l.get("zone"),
+                    x=x,
+                    y=y,
+                    ponts=l.get("ponts") or [],
+                    details={k: v for k, v in l.items() if k not in colonnes_liaison and k not in ("source", "sources", "aVerifier", "champsFictifs", "inconnu")},
+                    **_etiquettes(l),
                 )
             )
 
