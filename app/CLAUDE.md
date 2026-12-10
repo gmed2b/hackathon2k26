@@ -8,16 +8,28 @@ Projet du hackathon de l'Université de Corse, défi Corsica Ferries : *facilite
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine, front-end, mobile, intégration, pitch | `front-3d/` (module web three.js ; `front/` = front React de l’équipe), `mobile/` (app hôte iOS), `data/` (plans), intégration sur `main` |
-| L3 | Back-end et données | `back/` |
+| Mehdi | Capitaine, mobile, modèle 3D, intégration, pitch | `mobile/` (app native), `data/`, `design/modele-3d/`, intégration sur `main` |
+| Mélissa, Momo | Web app d'enregistrement (choix de cabine), design | `front/` |
+| L3 (AngelFireLA) | Back-end et données | `back/` |
 | M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `design/`, `docs/` |
 | M2 | Idéation, UX/UI, maquettes, direction visuelle | `design/` |
 
-Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent les idées, les maquettes et les contenus qui alimentent le code et le pitch.
+## Le dépôt
+
+```
+back/     API FastAPI + SQLite (contrat du choix de cabine, paquet hors ligne, itinéraires)
+front/    LA web app : enregistrement en ligne, choix de cabine (mail → réservation → plan 2D/3D + conseiller → validation)
+mobile/   L'app : Corsica Ferries native (Expo), carte d'embarquement, À bord, explorer en 3D, guidage, AR
+data/     Plans de la fac (le « navire » de la démo), modèle 3D allégé du navire, outils de conversion
+design/   Modèle Blender, plan vectoriel, maquettes, tableau blanc
+docs/     Défi, contrats, recherches, bilan
+```
+
+Un seul front, un seul mobile. Les anciennes versions (`front-3d/`, `vitrine-3d/`, prototype historique du front) sont retirées : elles restent dans l'historique git.
 
 ## Règles pour les agents
 
-1. **Reste dans ton dossier.** L'agent de Mehdi touche `front-3d/`, l'agent du L3 touche `back/`. Personne ne modifie le dossier de l'autre. Les fichiers partagés (`SPEC.md`, `docs/contrat-api.md`) se changent seulement après accord des deux.
+1. **Reste dans ton dossier.** Chaque agent touche le dossier de sa personne (tableau ci-dessus). Personne ne modifie le dossier de l'autre. Les fichiers partagés (`SPEC.md`, `docs/contrat-api.md`) se changent seulement après accord des deux.
 2. **Le contrat d'API d'abord.** Le front et le back communiquent uniquement par ce qui est écrit dans [docs/contrat-api.md](docs/contrat-api.md). On l'écrit ensemble avant de coder. Tant que le back n'est pas prêt, le front lit des données factices au même format.
 3. **Tranche verticale avant tout.** Un parcours complet qui marche, même moche, avant d'embellir quoi que ce soit.
 4. **Fonctionne hors-ligne.** On ne compte pas sur le réseau à bord : les données du navire et de l'itinéraire sont téléchargées avant l'embarquement.
@@ -29,7 +41,7 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 ## Git
 
 - `main` : ce qui marche. Seul Mehdi y intègre.
-- `front` : branche de Mehdi. `back` : branche du L3.
+- Une branche par sujet (`front-…`, `back-…`, `mobile-…`), fusionnée dans `main` puis supprimée.
 - Avant d'intégrer : le parcours de démo complet est testé à la main.
 
 ## Langue et style
@@ -39,13 +51,17 @@ Seuls Mehdi et le L3 codent, chacun avec son agent Claude. M1 et M2 produisent l
 
 ## Stack
 
-**Fournie par le mentor de Corsica Ferries** (en attente) : à noter ici dès réception, elle prime sur la proposition ci-dessous. Proposition de départ : front web installable (PWA), vue isométrique en Three.js ou SVG, back en Python (FastAPI) côté L3. On repart de zéro, sans reprendre d’ancien prototype.
+- **back** : Python 3, FastAPI, SQLite, uv.
+- **front** : React 19, TypeScript strict, Vite, Three.js, Zustand, Tailwind (préfixé), Vitest, Playwright.
+- **mobile** : Expo SDK 58 (React Native 0.88), Expo Router, expo-sqlite, Three.js (WebGPU), module natif Swift (ARKit, CoreMotion, Vision).
 
 ## Ressources
 
 - Produit : [SPEC.md](SPEC.md)
-- Prototype de repérage (architecture, lancement, test à la fac) : [docs/prototype-reperage.md](docs/prototype-reperage.md)
-- Contrat app mobile ↔ module web : [docs/contrat-pont-natif.md](docs/contrat-pont-natif.md)
+- Lancer et héberger : [../README.md](../README.md)
+- Bilan de fin de journée (fait, à faire) : [docs/bilan-10-decembre.md](docs/bilan-10-decembre.md)
+- Repérage AR et test à la fac : [docs/reperage-ar.md](docs/reperage-ar.md)
+- Format des QR codes et des messages capteurs : [docs/contrat-pont-natif.md](docs/contrat-pont-natif.md)
 - Recherches : [docs/recherche/](docs/recherche/)
-- Guide de l'équipe (méthode, pitch, jury) : `../comment-gagner-un-hackathon.md`
+- Guide de l'équipe (méthode, pitch, jury) : [docs/guide-hackathon.md](docs/guide-hackathon.md)
 - Plans de ponts, photos, modèles 3D : `../references/README.md`

@@ -198,7 +198,7 @@ Les panneaux d'un navire portent du texte : numéro de pont, « Restaurant », f
 | iOS (natif) | Un schéma personnalisé servi par `WKURLSchemeHandler` | [Déduit] Pas de service worker dans ce cas (ticket 206741) |
 | Android | `WebViewAssetLoader` sert les fichiers sous `https://appassets.androidplatform.net`. Google déconseille `file://`, une « opaque origin » qui bloque `fetch()` | [Android](https://developer.android.com/develop/ui/views/layout/webapps/load-local-content) [Vérifié] |
 
-Notre prototype embarque déjà le module web dans l'app, en un seul fichier HTML ([prototype-reperage.md](../prototype-reperage.md)). [Vérifié dans le dépôt]
+Notre prototype embarque déjà le module web dans l'app, en un seul fichier HTML (v1, `prototype-reperage.md`, retiré du dépôt : voir l'historique git). [Vérifié dans le dépôt]
 
 ### 3.4 Recommandation réseau
 

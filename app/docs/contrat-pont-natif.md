@@ -1,5 +1,7 @@
 # Contrat du pont entre l'app mobile et le module web
 
+> **État au 10/12 au soir.** La WebView et le module web `front-3d/` sont retirés : l'app mobile est entièrement native (voir [plan-app-mobile.md](plan-app-mobile.md) et [reperage-ar.md](reperage-ar.md)). Ce document reste la référence pour **le format des QR codes de bord** (`cfnav://…`) et **les messages du module natif `capteurs-bord`**, que le code mobile cite encore. Les mentions de la WebView sont historiques.
+
 Le module web (`front-3d/`) s'affiche dans la WebView de l'app mobile. L'app mobile lit les capteurs du téléphone et les lui transmet. C'est le contrat qu'une app React Native existante devrait respecter pour accueillir le module : une WebView, un module natif de capteurs et une trentaine de lignes de relais (voir `mobile/App.tsx`).
 
 Source de vérité côté code : [`front-3d/src/pont/messages.ts`](../front-3d/src/pont/messages.ts). Toute modification se fait des deux côtés.

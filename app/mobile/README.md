@@ -51,8 +51,9 @@ src/
       que-faire.tsx         lieux par catégorie, le plus proche de la cabine d'abord
       scanner.tsx           QR codes des panneaux (expo-camera)
       ouvrir-cabine.tsx     démonstration
-      explorer.tsx          provisoire, phase 2 : /a-bord/explorer?repere=…
-      naviguer.tsx          provisoire, phase 2 : /a-bord/naviguer?vers=cabine:7243
+      explorer.tsx          explorer le navire en 3D native (src/explorer/) : /a-bord/explorer?repere=…
+      naviguer.tsx          guidage pas à pas sur le plan (src/navigation/) : /a-bord/naviguer?vers=cabine:7243
+      guidage-ar.tsx        réalité augmentée (vue native Swift) : /a-bord/guidage-ar?vers=…&depuis=…
     menu/index.tsx, menu/[page].tsx
   composants/               en-tête, barre d'onglets, boutons, QR code, pictogrammes…
   donnees/                  couche hors ligne (voir ci-dessous)
@@ -60,7 +61,7 @@ src/
   garages.ts, lieux.ts      règles de présentation des zones de garage et des catégories de lieux
   notifications.ts          notification locale de démonstration
   outils/format.ts          dates et libellés en français
-modules/capteurs-bord/      module natif Swift (capteurs, QR, guidage AR) : gardé pour la phase AR, pas encore branché
+modules/capteurs-bord/      module natif Swift (ARKit, QR, pas, baromètre, localisateur v2) : branché sur l'écran AR
 ```
 
 ### Données hors ligne (`src/donnees/`)
@@ -96,6 +97,7 @@ Libellés et rôles sur tous les éléments touchables, cibles d'au moins 44 poi
 
 ## Reste à faire
 
-- Phase 2 : plan du navire (`explorer`) et guidage pas à pas (`naviguer`), puis brancher `modules/capteurs-bord` (AR, recalage QR).
+- Mesures réelles à la fac : orientation des affiches QR, marches enregistrées, précision du localisateur (voir `../docs/reperage-ar.md`).
+- Réalité augmentée sur le navire : l'AR ne tourne que sur le plan de la fac ; sur le Mega Serena, le bouton propose la démo fac.
 - Traductions (le menu « Changer la langue » le dit).
 - Rappel de débarquement programmé sur l'heure d'arrivée réelle de la traversée.

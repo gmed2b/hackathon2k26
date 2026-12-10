@@ -610,7 +610,7 @@ Un jour et demi, deux développeurs avec leurs agents. Dans l'ordre, chaque éta
    - ajouter une vue de débogage qui dessine le nuage et le groupe dominant sur le plan.
    - Sans ça, on règle à l'aveugle. Les enregistrements se rejouent dans les tests.
 4. **Consignes et arrivée** (§5) : portes comptées, « à gauche ou à droite », arrivée et dépassement, avec annonces VoiceOver et retour haptique (§9).
-5. **Protocole de mesure** ([prototype-reperage.md](../prototype-reperage.md)) :
+5. **Protocole de mesure** (v1, `prototype-reperage.md`, retiré du dépôt ; le protocole à jour est dans [reperage-ar.md](../reperage-ar.md)) :
    - parcours de démo avec et sans AR ;
    - **test de l'ascenseur fermé** ;
    - Δp et Δy par étage ;

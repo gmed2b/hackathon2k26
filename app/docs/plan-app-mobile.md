@@ -1,6 +1,6 @@
 # Plan : l'app mobile « À bord » (v2)
 
-> Décision du capitaine, 10/12/2026. Ce document remplace l'approche « WebView mince » de [prototype-reperage.md](prototype-reperage.md) pour la partie mobile. Les points marqués *(à confirmer)* attendent la veille [recherche/localisation-etat-de-l-art.md](recherche/localisation-etat-de-l-art.md) ou une mesure à la fac.
+> Décision du capitaine, 10/12/2026. Ce document remplace l'approche « WebView mince » de la v1 (WebView + module web `front-3d/`, retirés du dépôt le 10/12 au soir ; voir l'historique git) pour la partie mobile. Les points marqués *(à confirmer)* attendent la veille [recherche/localisation-etat-de-l-art.md](recherche/localisation-etat-de-l-art.md) ou une mesure à la fac.
 
 ## 1. Deux produits, deux moments
 

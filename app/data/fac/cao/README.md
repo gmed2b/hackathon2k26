@@ -134,7 +134,7 @@ Les données de la démo viennent des réponses du capitaine.
   - **« Évite les escaliers » vers `r2-salle-1`** : échoue, et c'est voulu. Le demi-niveau du R+2 impose une volée.
   - **Repérage simulé par les escaliers** : il dépasse le seuil de 3 m du test. Erreur médiane : 1,2 m vers la salle du conseil (erreur finale 3,1 m), 3,1 m vers le R+2, 3,7 m vers la salle nord-ouest. En cause, le simulateur du front, qui modélise tout escalier comme deux volées droites avec un demi-tour : l'escalier B est hélicoïdal.
 
-## Pour passer le front sur la v2 (dossier `front-3d/`, hors de ce dossier)
+## Pour passer le front sur la v2 (historique : `front-3d/` est retiré, l'app mobile lit déjà la v2)
 
 - Importer `data/fac/batiment-v2.json` au lieu de `batiment.json`. Les champs cf-plan/1 sont tous là ; le type `Plan` attend `format: 'cf-plan/1'`.
 - Dans `src/plan/demo-navire.ts`, faire pointer `'cabine-7213'` vers `'lieu-r1-salle-1'` au lieu de `'lieu-r1-salle-conseil'`.
