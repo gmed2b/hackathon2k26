@@ -273,9 +273,10 @@ export default function Ship3D(props: Ship3DProps) {
     <SceneBoundary onError={onFailure}>
       <Canvas frameloop="demand" dpr={[1, 1.75]} aria-hidden="true"
         camera={{ position: [18, 12, 8], fov: 38, near: 0.05, far: 200 }}
-        gl={{ antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false }}
         onCreated={({ gl }) => {
-          gl.setClearColor('#f1f3f8');
+          // Fond transparent : la scène prend le fond de la zone d'affichage (mer sur la page autonome).
+          gl.setClearColor('#f1f3f8', 0);
           gl.domElement.addEventListener('webglcontextlost', event => {
             event.preventDefault();
             onFailure('Contexte WebGL perdu');

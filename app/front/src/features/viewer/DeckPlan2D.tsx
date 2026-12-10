@@ -3,7 +3,7 @@ import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from 
 import { Maximize, Minus, Plus, ScanLine } from 'lucide-react';
 import type { ShipConfig } from '../../types/ship';
 import { composePlan, fetchSvg, relabelCabin, svgEl } from './svgCompose';
-import { beamFitScale, centerOn, outerViewBox, toOuter, visibleBox, type Box, type Orientation, type Vec, type ZoomState } from './planGeometry';
+import { beamFitScale, centerOn, labelScale, outerViewBox, toOuter, visibleBox, type Box, type Orientation, type Vec, type ZoomState } from './planGeometry';
 import { PlanMinimap } from './PlanMinimap';
 import { VISUAL_LABEL, type DeckVisuals, type PlanMarker } from './types';
 
@@ -23,9 +23,16 @@ interface Props {
   describe?: (numero: string) => { title: string; lines: string[] } | null;
   /** Molette = zoom (par défaut). À false, la molette fait défiler la page ; zoom au pincement ou Ctrl + molette. */
   wheelZoom?: boolean;
+  /**
+   * Cadrage à l'ouverture d'un pont : `reading` (par défaut) remplit la zone avec la largeur du navire ;
+   * `overview` montre tout le navire quand le plan est horizontal (grand écran), puis zoome sur la cabine touchée.
+   */
+  initialView?: 'reading' | 'overview';
 }
 
 const MAX_SCALE = 12;
+/** Taille des numéros de cabine dans les SVG fournis (unités du plan). */
+const LABEL_UNITS = 9.5;
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -34,7 +41,7 @@ const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-r
  * - Cadrage de lecture : la largeur du navire occupe la zone ; mini-carte pour la vue d'ensemble.
  * - Souris, molette, pincement, clavier (Tab entre cabines, Entrée/Espace, flèches pour se déplacer).
  */
-export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true, describe, wheelZoom = true }: Props) {
+export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true, describe, wheelZoom = true, initialView = 'reading' }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const zoom = useRef<ReactZoomPanPinchRef | null>(null);
@@ -43,6 +50,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; message?: string }>({ status: 'loading' });
   const [ready, setReady] = useState(0);
   const [visible, setVisible] = useState<Box | null>(null);
+  const [zoomed, setZoomed] = useState(false);
   const [hover, setHover] = useState<{ numero: string; x: number; y: number } | null>(null);
   const deckInfo = ship.decks.find(d => d.number === deck);
   const plan = ship.plan.decks[String(deck)];
@@ -95,16 +103,25 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     return () => { cancelled = true; };
   }, [orientation, deck, deckInfo?.planUrl, ship, label, plan]);
 
-  const apply = useCallback((z: ZoomState, animate = true) => {
+  const apply = useCallback((z: ZoomState, animate = true, duration = 320) => {
     const api = zoom.current;
     if (!api || !size) return;
     const scale = Math.min(MAX_SCALE, Math.max(1, z.scale));
     const x = Math.min(0, Math.max(size.W - size.W * scale, z.positionX));
     const y = Math.min(0, Math.max(size.H - size.H * scale, z.positionY));
-    api.setTransform(x, y, scale, animate && !reduced() ? 320 : 0, 'easeOut');
+    api.setTransform(x, y, scale, animate && !reduced() ? duration : 0, duration > 320 ? 'easeInOutCubic' : 'easeOut');
   }, [size]);
 
   const readingScale = useCallback(() => (vb && size && orientation ? beamFitScale(vb, size.W, size.H, orientation, beam) : 1), [vb, size, orientation, beam]);
+
+  /** Zoom sur une cabine : ses voisines restent visibles et les numéros se lisent (≈ 12 px sur grand écran). */
+  const focusScale = useCallback(() => {
+    if (!vb || !size || !orientation) return 1;
+    const fit = readingScale();
+    return orientation === 'horizontal'
+      ? Math.max(fit * 1.15, labelScale(vb, size.W, size.H, LABEL_UNITS, 12, 1, MAX_SCALE))
+      : Math.max(fit * 1.25, labelScale(vb, size.W, size.H, LABEL_UNITS, 10, 1, MAX_SCALE));
+  }, [vb, size, orientation, readingScale]);
 
   /** Cadrage de lecture centré sur les cabines proposées (ou le milieu du pont). */
   const frameReading = useCallback((animate: boolean) => {
@@ -119,6 +136,12 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     apply(centerOn(vb, size.W, size.H, toOuter([dx + dw / 2, cy], orientation), readingScale()), animate);
   }, [vb, size, orientation, plan, visuals, ship.deckViewBox, apply, readingScale]);
 
+  /** Vue d'ensemble : tout le navire si le plan est horizontal, sinon le cadrage de lecture. */
+  const frameStart = useCallback((animate: boolean) => {
+    if (initialView === 'overview' && orientation === 'horizontal') apply({ scale: 1, positionX: 0, positionY: 0 }, animate, 520);
+    else frameReading(animate);
+  }, [initialView, orientation, apply, frameReading]);
+
   // Cadrage initial à chaque nouveau pont / orientation.
   const framedFor = useRef<{ key: string; W: number } | null>(null);
   useEffect(() => {
@@ -129,8 +152,8 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     const last = framedFor.current;
     if (last && last.key === key && Math.abs(last.W - size.W) < 80) return;
     framedFor.current = { key, W: size.W };
-    requestAnimationFrame(() => frameReading(false));
-  }, [state.status, deck, orientation, ready, size, frameReading]);
+    requestAnimationFrame(() => frameStart(false));
+  }, [state.status, deck, orientation, ready, size, frameStart]);
 
   // États, accessibilité, badges non colorimétriques, marqueurs.
   useEffect(() => {
@@ -154,6 +177,11 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     });
     overlay.appendChild(zones);
     const byId = new Map(plan?.cabins.map(c => [c.id, c]));
+    // Ordre d'apparition des cabines proposées, de la poupe à la proue (animation d'entrée du plan).
+    const offeredOrder = new Map((plan?.cabins ?? [])
+      .filter(c => { const s = visuals?.states.get(c.id); return s === 'available' || s === 'recommended' || s === 'selected'; })
+      .sort((a, b) => b.center[1] - a.center[1])
+      .map((c, i) => [c.id, i]));
     root.querySelectorAll<SVGGElement>('g.fp-cabin').forEach(g => {
       const numero = g.dataset.numero!;
       const visual = visuals?.states.get(numero) ?? 'neutral';
@@ -161,12 +189,19 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       g.dataset.state = visual;
       g.dataset.dim = String(!!visuals?.dimmed.has(numero) && numero !== focused);
       g.dataset.focused = String(numero === focused);
+      const order = offeredOrder.get(numero);
+      if (order !== undefined) g.style.setProperty('--fp-i', String(order));
+      else g.style.removeProperty('--fp-i');
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', interactive ? '0' : '-1');
       g.setAttribute('aria-label', `Cabine ${numero}, ${VISUAL_LABEL[visual]}`);
       if (visual === 'selected' || visual === 'available' || visual === 'recommended') g.setAttribute('aria-pressed', String(visual === 'selected'));
       else g.removeAttribute('aria-pressed');
       const cabin = byId.get(numero);
+      if (cabin && visual === 'selected') {
+        const [hx, hy, hw, hh] = cabin.bbox;
+        overlay.appendChild(svgEl('rect', { class: 'fp-sel-halo', x: hx - 3, y: hy - 3, width: hw + 6, height: hh + 6, rx: 3 }));
+      }
       if (cabin && (visual === 'selected' || visual === 'recommended')) {
         const [x, y, w] = cabin.bbox;
         const badge = svgEl('g', { class: 'fp-mark', transform: `translate(${x + w - 3} ${y + 3})` });
@@ -196,13 +231,15 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     const cabin = plan?.cabins.find(c => c.id === numero);
     const current = zoom.current?.instance.transformState;
     if (!cabin || !vb || !size || !orientation || !current) return;
-    apply(centerOn(vb, size.W, size.H, toOuter(cabin.center, orientation), Math.max(current.scale, minScale)));
+    const scale = Math.max(current.scale, minScale);
+    // Plongée depuis la vue d'ensemble : un peu plus lente, pour suivre où l'on va.
+    apply(centerOn(vb, size.W, size.H, toOuter(cabin.center, orientation), scale), true, scale > current.scale * 1.3 ? 620 : 320);
   }, [plan, vb, size, orientation, apply]);
 
-  // Recentrage sur la cabine choisie depuis la liste, la recherche ou l'assistant.
+  // Recentrage (et zoom en douceur depuis la vue d'ensemble) sur la cabine touchée, cherchée ou conseillée.
   useEffect(() => {
-    if (focused && state.status === 'ready') requestAnimationFrame(() => centerCabin(focused, readingScale() * 1.25));
-  }, [focused, ready, state.status, centerCabin, readingScale]);
+    if (focused && state.status === 'ready') requestAnimationFrame(() => centerCabin(focused, focusScale()));
+  }, [focused, ready, state.status, centerCabin, focusScale]);
 
   const down = useRef<{ x: number; y: number } | null>(null);
   const pick = (target: EventTarget | null) => {
@@ -228,8 +265,14 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
   };
 
   const hasPlan = deckInfo?.status === 'plan';
+  // Côté de l'écran où se trouve la cabine affichée : la fiche se pose de l'autre côté pour ne pas la cacher.
+  const focusSide = (() => {
+    const cabin = focused && visible && orientation === 'horizontal' ? plan?.cabins.find(c => c.id === focused) : undefined;
+    if (!cabin || !visible) return undefined;
+    return toOuter(cabin.center, 'horizontal')[0] < visible.x + visible.w / 2 ? 'left' : 'right';
+  })();
 
-  return <div className="fp-plan" ref={stage}
+  return <div className="fp-plan" ref={stage} data-zoomed={zoomed} data-orientation={orientation ?? undefined} data-focus-side={focusSide}
     onPointerDown={e => { down.current = { x: e.clientX, y: e.clientY }; }}
     onClick={e => {
       const d = down.current;
@@ -264,13 +307,14 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
         {state.status === 'error' && <div className="fp-stage__empty" role="alert"><h3>Plan indisponible</h3><p>{state.message}</p></div>}
         {orientation && <TransformWrapper key={`${deck}-${orientation}`} ref={zoom} minScale={1} maxScale={MAX_SCALE}
           doubleClick={{ mode: 'zoomIn', step: 0.7 }} wheel={wheelZoom ? { step: 0.12 } : { step: 0.12, activationKeys: ['Control', 'Meta'] }} panning={{ velocityDisabled: true }}
-          onTransformed={(_, z) => { if (vb && size) setVisible(visibleBox(vb, size.W, size.H, z)); }}>
+          onTransformed={(_, z) => { setZoomed(z.scale > 1.04); if (vb && size) setVisible(visibleBox(vb, size.W, size.H, z)); }}>
           {({ zoomIn, zoomOut, resetTransform }) => <>
             <div className="fp-stage__tools" aria-label="Commandes du plan">
-              <button type="button" className="fp-btn fp-btn--icon" aria-label="Zoom avant" onClick={() => zoomIn(0.5)}><Plus className="fp-icon" aria-hidden /></button>
-              <button type="button" className="fp-btn fp-btn--icon" aria-label="Zoom arrière" onClick={() => zoomOut(0.5)}><Minus className="fp-icon" aria-hidden /></button>
-              <button type="button" className="fp-btn fp-btn--icon" aria-label="Cadrage de lecture" title="Cadrage de lecture" onClick={() => frameReading(true)}><ScanLine className="fp-icon" aria-hidden /></button>
-              <button type="button" className="fp-btn fp-btn--icon" aria-label="Voir tout le pont" title="Voir tout le pont" onClick={() => resetTransform(reduced() ? 0 : 300)}><Maximize className="fp-icon" aria-hidden /></button>
+              <button type="button" className="fp-btn fp-btn--icon" aria-label="Zoom avant" title="Zoom avant" onClick={() => zoomIn(0.5)}><Plus className="fp-icon" aria-hidden /></button>
+              <button type="button" className="fp-btn fp-btn--icon" aria-label="Zoom arrière" title="Zoom arrière" onClick={() => zoomOut(0.5)}><Minus className="fp-icon" aria-hidden /></button>
+              {initialView === 'reading' && <button type="button" className="fp-btn fp-btn--icon" aria-label="Cadrage de lecture" title="Cadrage de lecture" onClick={() => frameReading(true)}><ScanLine className="fp-icon" aria-hidden /></button>}
+              <button type="button" className="fp-btn fp-btn--icon fp-stage__all" aria-label="Voir tout le pont" title="Voir tout le pont" data-active={!zoomed}
+                onClick={() => resetTransform(reduced() ? 0 : 520, 'easeInOutCubic')}><Maximize className="fp-icon" aria-hidden /><span className="fp-stage__tool-label" aria-hidden>Tout le pont</span></button>
             </div>
             <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }} contentStyle={{ width: '100%', height: '100%' }}>
               <div ref={host} className="fp-plan__host" />

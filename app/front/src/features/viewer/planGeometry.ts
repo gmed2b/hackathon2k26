@@ -53,3 +53,12 @@ export function beamFitScale(vb: Box, W: number, H: number, orientation: Orienta
   const available = orientation === 'horizontal' ? H : W;
   return Math.min(max, Math.max(min, (available * 0.94) / (beamUnits * s)));
 }
+
+/**
+ * Échelle à laquelle un texte de `fontUnits` (unités du plan) mesure `px` pixels à l'écran :
+ * sert au zoom sur une cabine, pour que son numéro et ceux de ses voisines se lisent.
+ */
+export function labelScale(vb: Box, W: number, H: number, fontUnits: number, px: number, min = 1, max = 8): number {
+  const { s } = meet(vb, W, H);
+  return Math.min(max, Math.max(min, px / (fontUnits * s)));
+}

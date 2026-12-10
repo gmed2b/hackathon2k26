@@ -197,14 +197,68 @@
   & .fp-guided h2[tabindex='-1']:focus, & .fp-help h2[tabindex='-1']:focus { outline: none; }
   & .fp-flow { scroll-margin-top: var(--fp-nav-h); }
 
-  /* ---------- Plan ---------- */
-  & .fp-guided .fp-stage { height: clamp(460px, calc(100dvh - var(--fp-nav-h) - 170px), 760px); }
+  /* ---------- Plan : le navire entier posé sur la mer, puis zoom en douceur sur la cabine touchée ---------- */
+  & .fp-guided .fp-viewer { container-type: inline-size; }
   & .fp-stage { border: 0; background: var(--fp-white); box-shadow: var(--fp-p-shadow); }
-  & .fp-deck-tab { border-radius: 0; text-transform: uppercase; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  & .fp-guided .fp-stage {
+    /* Hauteur à la mesure du navire (longueur ≈ 4,8 fois la largeur) : en vue d'ensemble, il occupe toute la largeur,
+       avec juste la place des commandes au-dessus et au-dessous. */
+    height: 420px; height: clamp(340px, calc(20.8cqi + 150px), 620px);
+    isolation: isolate;
+    background: radial-gradient(ellipse 80% 75% at 50% 50%, #f4f8fd 0%, #dce8f5 60%, #c6d7eb 100%);
+  }
+  & .fp-guided .fp-stage[data-mode='3d'] { height: clamp(440px, calc(100dvh - var(--fp-nav-h) - 200px), 660px); }
+  /* Houle légère derrière le navire (seul un calque qui glisse : aucun recalcul du plan). */
+  & .fp-guided .fp-stage::before {
+    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; right: -160px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='34' viewBox='0 0 160 34'%3E%3Cpath d='M0 17 Q20 8 40 17 T80 17 T120 17 T160 17' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 160px 34px repeat;
+    animation: fp-p-sea 16s linear infinite;
+  }
+  & .fp-deck-tab { border-radius: 0; text-transform: uppercase; transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--fp-ease-out); }
+  & .fp-deck-tab:not([aria-pressed='true']):hover { border-color: var(--fp-navy); transform: translateY(-2px); }
+  & .fp-deck-tab[aria-pressed='true'] { box-shadow: inset 0 -4px 0 var(--fp-yellow); }
   & .fp-deck-tab[aria-pressed='true'] small { color: var(--fp-yellow); }
   & .fp-segmented, & .fp-segmented button { border-radius: 0; }
   & .fp-segmented button[aria-pressed='true'] { background: var(--fp-navy); color: var(--fp-white); }
   & .fp-minimap, & .fp-hovercard { border-radius: 0; }
+  & .fp-hovercard { border-top: 3px solid var(--fp-yellow); }
+  & .fp-hovercard strong { color: var(--fp-yellow); text-transform: uppercase; letter-spacing: 0.03em; }
+
+  /* Commandes du plan : un seul bloc en bas à droite ; « Tout le pont » devient marine dès qu'on a zoomé. */
+  & .fp-guided .fp-stage__tools { top: auto; right: 12px; bottom: 12px; display: flex; gap: 0; box-shadow: 0 12px 26px -14px rgb(37 43 106 / 0.7); }
+  & .fp-guided .fp-stage__tools .fp-btn {
+    width: 40px; min-height: 40px; border: 0; border-radius: 0; background: var(--fp-white); color: var(--fp-navy); box-shadow: none;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  & .fp-guided .fp-stage__tools .fp-btn + .fp-btn { border-left: 1px solid var(--fp-p-line); }
+  & .fp-guided .fp-stage__tools .fp-btn:hover { background: var(--fp-yellow); color: var(--fp-navy); }
+  & .fp-guided .fp-stage__tools .fp-stage__all { width: auto; gap: 8px; padding: 0 14px; white-space: nowrap; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+  & .fp-guided .fp-stage__all .fp-stage__tool-label { display: inline; }
+  & .fp-guided .fp-stage__tools .fp-stage__all[data-active='false'] { background: var(--fp-navy); color: var(--fp-white); }
+  & .fp-guided .fp-stage__tools .fp-stage__all[data-active='false'] .fp-icon { color: var(--fp-yellow); }
+  & .fp-guided .fp-stage__tools .fp-stage__all[data-active='false']:hover { background: var(--fp-yellow); color: var(--fp-navy); }
+  & .fp-guided .fp-stage__tools .fp-stage__all[data-active='false']:hover .fp-icon { color: var(--fp-navy); }
+
+  /* Repères : sens du navire en haut à droite, légende du plan en bas à gauche, mini-carte seulement une fois zoomé. */
+  & .fp-guided .fp-stage__dir { gap: 6px; font-size: 0.625rem; letter-spacing: 0.08em; }
+  & .fp-guided .fp-stage__dir span { border: 0; border-radius: 0; background: rgb(37 43 106 / 0.9); color: var(--fp-white); padding: 5px 10px; }
+  & .fp-guided .fp-stage__dir[data-orientation='horizontal'] { top: 12px; right: 12px; bottom: auto; left: auto; }
+  & .fp-guided .fp-stage__caption {
+    left: 12px; bottom: 12px; max-width: calc(100% - 330px); padding: 6px 10px; border-radius: 0;
+    background: rgb(255 255 255 / 0.85); color: var(--fp-navy); font-size: 0.6875rem; line-height: 1.35;
+  }
+  & .fp-guided .fp-minimap { border: 0; box-shadow: 0 12px 26px -14px rgb(37 43 106 / 0.7); transition: opacity 0.3s, transform 0.35s var(--fp-ease-out); }
+  & .fp-guided .fp-minimap--horizontal { top: 12px; left: 12px; }
+  & .fp-guided .fp-plan[data-zoomed='false'] .fp-minimap { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  & .fp-guided .fp-stage__overlay { top: 12px; max-height: calc(100% - 24px); transition: top 0.35s var(--fp-ease-out); }
+  & .fp-guided .fp-stage:has(.fp-plan[data-zoomed='true'][data-orientation='horizontal']) .fp-stage__overlay { top: 80px; max-height: calc(100% - 92px); }
+  /* Cabine affichée à gauche : la fiche passe à droite (sous le sens du navire, au-dessus des commandes). */
+  & .fp-guided .fp-stage:has(.fp-plan[data-focus-side='left'][data-orientation='horizontal']) .fp-stage__overlay { left: auto; right: 12px; top: 52px; max-height: calc(100% - 112px); }
+
+  /* Cabines : survol franc sur les cabines proposées, repères Avant / Milieu / Arrière lisibles sur les canots. */
+  & .fp-plan g.fp-cabin[data-state='available']:hover .cls-1 { fill: #3a9440; stroke: var(--fp-navy); stroke-width: 2; }
+  & .fp-plan g.fp-cabin[data-state='recommended']:hover .cls-1 { fill: #2a6fd6; }
+  & .fp-plan .fp-zones text { paint-order: stroke; stroke: rgb(255 255 255 / 0.9); stroke-width: 4px; stroke-linejoin: round; opacity: 0.75; }
 
   /* Fiche de la cabine posée sur le plan : liseré jaune, entrée avec un léger rebond. */
   & .fp-pcard {
@@ -401,12 +455,33 @@
     & .fp-stephero__credit { margin-top: 10px; font-size: 0.5625rem; }
     & .fp-stephero__waves { height: 40px; }
     & .fp-guided__body { margin-top: -36px; padding: 0 12px 24px; gap: 12px; }
-    & .fp-guided .fp-stage { height: clamp(380px, 56dvh, 560px); }
-    & .fp-selbar { bottom: 0; }
+    & .fp-guided .fp-stage { height: clamp(420px, 64dvh, 620px); }
+    & .fp-guided .fp-stage__caption { display: none; }
+    & .fp-guided .fp-stage__tools { right: 8px; bottom: 8px; }
+    /* Barre de sélection sur une seule ligne : le plan reste visible. */
+    & .fp-selbar { bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+    & .fp-selbar__row { display: flex; align-items: center; gap: 8px; }
+    & .fp-selbar .fp-summary__count { font-size: 1rem; }
+    & .fp-selbar__unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    & .fp-selbar__slots { flex: 1; min-width: 0; }
+    & .fp-selbar__go { min-height: 44px; padding-inline: 14px; }
+  }
+}
+
+/* Entrée du plan : le navire glisse sur la mer, puis les cabines proposées s'allument de la poupe à la proue. */
+@media (prefers-reduced-motion: no-preference) {
+  .fp-root[data-route='booking'][data-embedded='false'] .fp-guided {
+    & .fp-plan__svg { animation: fp-p-sail 0.9s var(--fp-ease-out) both; }
+    & .fp-plan g.fp-cabin:is([data-state='available'], [data-state='recommended'], [data-state='selected']) .cls-1 {
+      animation: fp-p-cabin 0.8s calc(0.45s + var(--fp-i, 0) * 26ms) ease-out backwards;
+    }
   }
 }
 
 @keyframes fp-p-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fp-p-sea { to { transform: translateX(-160px); } }
+@keyframes fp-p-sail { from { opacity: 0; transform: translateX(-4%); } }
+@keyframes fp-p-cabin { from { opacity: 0; } 35% { opacity: 1; stroke: #ffed00; stroke-width: 6px; } }
 @keyframes fp-p-pop { from { opacity: 0; transform: scale(0.85); } }
 @keyframes fp-p-msg { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
 @keyframes fp-p-kenburns { from { transform: scale(1.14) translate3d(-1.5%, 1.5%, 0); } to { transform: scale(1.02); } }

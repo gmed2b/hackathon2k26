@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { apply, bboxOf, parseTransform, pathPoints } from '../../src/utils/svgGeometry';
-import { beamFitScale, centerOn, outerViewBox, toOuter, toPixels, visibleBox } from '../../src/features/viewer/planGeometry';
+import { beamFitScale, centerOn, labelScale, meet, outerViewBox, toOuter, toPixels, visibleBox } from '../../src/features/viewer/planGeometry';
 
 describe('géométrie SVG', () => {
   it('compose translate et matrix comme le navigateur', () => {
@@ -36,5 +36,13 @@ describe('géométrie du plan affiché', () => {
     const k = beamFitScale(vb, 800, 500, 'horizontal', 420);
     expect(k).toBeGreaterThan(2);
     expect(beamFitScale(vb, 800, 500, 'horizontal', 420, 1, 2)).toBe(2);
+  });
+  it('zoom sur une cabine : les numéros atteignent la taille voulue à l’écran', () => {
+    const vb = outerViewBox(bg, 'horizontal');
+    const k = labelScale(vb, 1313, 423, 9.5, 12);
+    expect(9.5 * meet(vb, 1313, 423).s * k).toBeCloseTo(12, 4);
+    // Jamais en dessous de la vue d'ensemble (échelle 1), ni au-delà du maximum.
+    expect(labelScale(vb, 1313, 423, 9.5, 1)).toBe(1);
+    expect(labelScale(vb, 300, 200, 9.5, 40, 1, 3)).toBe(3);
   });
 });

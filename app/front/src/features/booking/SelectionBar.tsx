@@ -20,7 +20,7 @@ export function SelectionBar({ selectedCabins, onFocus, onContinue }: Props) {
 
   return <div className="fp-selbar" role="region" aria-label="Votre sélection" data-ready={ready}>
     <div className="fp-selbar__row">
-      <span className="fp-summary__count" aria-live="polite">{selected.length} / {required} cabine{required > 1 ? 's' : ''}</span>
+      <span className="fp-summary__count" aria-live="polite">{selected.length} / {required}<span className="fp-selbar__unit"> cabine{required > 1 ? 's' : ''}</span></span>
       <ul className="fp-selbar__slots" aria-label="Cabines sélectionnées">
         {Array.from({ length: required }, (_, i) => {
           const c = selectedCabins[i];

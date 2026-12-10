@@ -66,13 +66,15 @@ export function BookingPage() {
   // Le parcours et la conversation suivent la réservation chargée.
   useEffect(() => { if (data) bind(data.reservationId); }, [data, bind]);
 
-  // À l'arrivée des données : afficher le pont qui contient le plus de cabines proposées.
+  // À l'arrivée des données : le pont de la cabine déjà choisie, sinon celui qui contient le plus de cabines proposées.
   useEffect(() => {
     if (!data || initialDeckFor.current === data.reservationId) return;
     initialDeckFor.current = data.reservationId;
+    const chosen = view.selectedCabins.find(c => view.locate(c));
+    if (chosen) { setDeck(chosen.pont); return; }
     const best = [...view.countByDeck].sort((a, b) => b[1] - a[1])[0];
     if (best && !view.countByDeck.get(deck)) setDeck(best[0]);
-  }, [data, view.countByDeck, deck, setDeck]);
+  }, [data, view, deck, setDeck]);
 
   // Nouvel écran : on repart du haut de la page et le focus va sur son titre
   // (le bouton qui vient d'être activé a disparu avec l'écran précédent).
@@ -197,7 +199,7 @@ export function BookingPage() {
 
   const plan = <div className="fp-choice__plan" ref={planRef}>
     <ShipViewer ship={config} visuals={view.visuals} focused={focused} onCabin={n => focusCabin(n)} deckBadge={badge} describe={describe}
-      decks={offeredDecks} wheelZoom={false} overlay={card}
+      decks={offeredDecks} wheelZoom={false} overlay={card} initialView={guided ? 'overview' : 'reading'}
       description={<p>Les cabines proposées sont aussi listées sous le plan, avec leurs caractéristiques et un bouton de sélection.</p>} />
     <SelectionBar selectedCabins={view.selectedCabins} onFocus={n => { focusCabin(n, { openSheet: false }); planRef.current?.scrollIntoView({ block: 'start' }); }}
       onContinue={() => go('recap')} />

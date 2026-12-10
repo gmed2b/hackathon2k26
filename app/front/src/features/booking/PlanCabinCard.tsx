@@ -3,6 +3,7 @@ import { Accessibility, Images, KeyRound, MapPin, PawPrint, Star, X } from 'luci
 import { useBooking } from '../../stores/bookingStore';
 import { showcaseFor } from '../../data/cabinPhotos';
 import { CabinTour } from '../../components/CabinTour';
+import { ChooseCabinButton } from './ChooseCabinButton';
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import { describePlace } from '../navigation/positioning';
@@ -26,7 +27,7 @@ interface Props {
  * La photo est celle du TYPE de cabine (photo d'illustration), jamais présentée comme la cabine exacte.
  */
 export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onShow, onClose }: Props) {
-  const { selected, toggle, data, submit } = useBooking();
+  const { selected } = useBooking();
   const [touring, setTouring] = useState(false);
   const close = <button type="button" className="fp-pcard__close" onClick={onClose} aria-label="Fermer la fiche"><X className="fp-icon" aria-hidden /></button>;
 
@@ -40,8 +41,6 @@ export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onSh
   }
 
   const isSelected = selected.includes(cabin.numero);
-  const max = data?.nbCabinesAChoisir ?? 0;
-  const full = !isSelected && selected.length >= max;
   const showcase = showcaseFor(cabin.type);
   const advised = !!advisedWith;
 
@@ -73,10 +72,7 @@ export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onSh
       Conseillée avec {advisedWith.length > 1 ? 'les cabines' : 'la cabine'}{' '}
       {advisedWith.map((n, i) => <span key={n}>{i > 0 && ', '}<button type="button" className="fp-pcard__link" onClick={() => onShow(n)}>{n}</button></span>)}
     </p>}
-    <button type="button" className={`fp-btn fp-btn--block ${isSelected ? 'fp-btn--outline' : 'fp-btn--primary'}`}
-      onClick={() => toggle(cabin.numero)} disabled={submit.status === 'sending'} aria-pressed={isSelected}>
-      {isSelected ? 'Retirer de ma sélection' : full ? `Limite atteinte (${max})` : 'Choisir cette cabine'}
-    </button>
+    <ChooseCabinButton numero={cabin.numero} />
     {touring && showcase && <CabinTour showcase={showcase} cabinLabel={`Cabine ${cabin.numero} · photos d’illustration`} onClose={() => setTouring(false)} />}
   </section>;
 }
