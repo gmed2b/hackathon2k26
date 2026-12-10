@@ -225,8 +225,9 @@ Elle prépare aussi la démo : « cette photo du panneau, l'app la remplace. Ell
 
 ### 7.1 Ce soir, au reveal
 
-- [ ] Lire le défi exact et le règlement (IA, code préparé à l'avance)
-- [ ] Savoir qui est dans le jury
+- [x] Lire le défi exact (recopié dans `app/SPEC.md`) et le règlement : aucune contrainte, on fait ce qu'on veut
+- [ ] Savoir qui est dans le jury (pas encore connu)
+- [ ] Récupérer auprès du mentor les plans du navire et la stack technique imposée
 - [ ] Poser les questions de la section 3.5
 - [x] Installer l'app Corsica Ferries (onglet « À bord » trouvé)
 - [x] Comprendre « Me repérer à bord » et « Ouvrir ma cabine » (recherche faite, à confirmer avec les mentors)
