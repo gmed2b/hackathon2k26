@@ -1,8 +1,8 @@
 # Contrat du pont entre l'app mobile et le module web
 
-Le module web (`front/`) s'affiche dans la WebView de l'app mobile. L'app mobile lit les capteurs du téléphone et les lui transmet. C'est le contrat qu'une app React Native existante devrait respecter pour accueillir le module : une WebView, un module natif de capteurs et une trentaine de lignes de relais (voir `mobile/App.tsx`).
+Le module web (`front-3d/`) s'affiche dans la WebView de l'app mobile. L'app mobile lit les capteurs du téléphone et les lui transmet. C'est le contrat qu'une app React Native existante devrait respecter pour accueillir le module : une WebView, un module natif de capteurs et une trentaine de lignes de relais (voir `mobile/App.tsx`).
 
-Source de vérité côté code : [`front/src/pont/messages.ts`](../front/src/pont/messages.ts). Toute modification se fait des deux côtés.
+Source de vérité côté code : [`front-3d/src/pont/messages.ts`](../front-3d/src/pont/messages.ts). Toute modification se fait des deux côtés.
 
 ## Transport
 
@@ -47,7 +47,7 @@ Valeurs de `capacites` : `pas`, `cap`, `altimetre`, `ar`, `qr`, `ar-guidage`, `f
 | `zone` | `zone` (identifiant d'espace) | zone annoncée par Bluetooth pour l'affluence |
 | `haptique` | `style` (`virage`, `arrivee`, `etage`, `qr`) | vibration |
 | `parler` | `texte` | consigne vocale (fr-FR) |
-| `ouvrir-ar` | `donnees` : `destination`, `trace[{niveau, points}]`, `reperes[]`, `niveaux[]`, `espaces[]`, `manhattan` | ouvre l'écran de guidage en réalité augmentée (capacité `ar-guidage`) |
+| `ouvrir-ar` | `donnees` : `destination`, `trace[{niveau, points}]`, `reperes[]`, `niveaux[]`, `espaces[]`, `manhattan` | ouvre l'écran de guidage en réalité augmentée (capacité `ar-guidage`) ; s'il est déjà ouvert, remplace seulement le tracé (itinéraire recalculé) |
 | `estimation` | `x`, `y`, `niveau`, `rayon` (m), `phi`, `dispersionPhi` (rad ou null), `certitudeNiveau` | estimation du filtre, 4 Hz pendant l'AR : sert de départ et de correction douce |
 | `consigne` | `type`, `distance`, `texte`, `meta` | consigne affichée en haut de l'écran AR |
 | `fermer-ar` | | ferme l'écran AR |
@@ -58,7 +58,7 @@ Le fonctionnement de l'écran AR (calage, recalage par QR, murs et estimation) e
 
 Le contenu d'un QR code est une URL `cfnav://<plan>/repere/<id>` (exemple : `cfnav://fac-demo/repere/QR-R1-ESC-A`). Le module retrouve le repère dans le plan par son contenu ou par son identifiant. À bord, les QR codes « SCAN & GO » existants pourraient porter cette information.
 
-**Pose.** Quand la caméra voit le QR assez net, l'hôte calcule où elle se trouve par rapport au panneau et l'envoie dans `pose`, pour un QR de 1 m de côté : `devant` (distance le long de la normale du panneau), `lateral` (vers la droite d'une personne qui regarde le panneau), `hauteur` (du centre du QR au-dessus de la caméra), `angle` (cap de la caméra moins le cap « face au panneau », rad, positif vers la droite). Le module multiplie les longueurs par la taille imprimée du repère (`taille`, m) ; avec l'orientation du panneau (`orientation`), il en déduit la position et le cap de la caméra sur le plan (`front/src/moteur/guidage-ar.ts`).
+**Pose.** Quand la caméra voit le QR assez net, l'hôte calcule où elle se trouve par rapport au panneau et l'envoie dans `pose`, pour un QR de 1 m de côté : `devant` (distance le long de la normale du panneau), `lateral` (vers la droite d'une personne qui regarde le panneau), `hauteur` (du centre du QR au-dessus de la caméra), `angle` (cap de la caméra moins le cap « face au panneau », rad, positif vers la droite). Le module multiplie les longueurs par la taille imprimée du repère (`taille`, m) ; avec l'orientation du panneau (`orientation`), il en déduit la position et le cap de la caméra sur le plan (`front-3d/src/moteur/guidage-ar.ts`).
 
 ## Affluence (Bluetooth)
 

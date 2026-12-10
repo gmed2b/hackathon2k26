@@ -1,5 +1,5 @@
 // Convertit les lieux du Mega Serena (services relevés sur l'app officielle, en unités des SVG
-// du check-in) en mètres dans le repère du modèle 3D, et écrit front/src/plan/navire-mse.ts.
+// du check-in) en mètres dans le repère du modèle 3D, et écrit front-3d/src/plan/navire-mse.ts.
 //
 // Lancer depuis la racine du dépôt :
 //   node app/data/outils/lieux_navire_mse.mjs
@@ -19,7 +19,7 @@ const ici = dirname(fileURLToPath(import.meta.url))
 const app = resolve(ici, '../..')
 const NAVIRE = resolve(app, 'design/plan-navire/navire-mse.json')
 const CABINES_GA = resolve(app, 'design/modele-3d/donnees/cabines-ga.json')
-const SORTIE = resolve(app, 'front/src/plan/navire-mse.ts')
+const SORTIE = resolve(app, 'front-3d/src/plan/navire-mse.ts')
 
 const navire = JSON.parse(readFileSync(NAVIRE, 'utf8'))
 const ga = JSON.parse(readFileSync(CABINES_GA, 'utf8'))
