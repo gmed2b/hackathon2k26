@@ -52,6 +52,14 @@ def aire(poly):
     return 0.5 * sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
 
 
+def dist_segment(pt, a, b):
+    ax, ay = a; bx, by = b; px, py = pt
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    t = 0 if L2 == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L2))
+    return math.hypot(px - ax - t * dx, py - ay - t * dy)
+
+
 def dans_boite(x, y, b, marge=0.0):
     x0, y0, x1, y1 = min(b[0], b[2]), min(b[1], b[3]), max(b[0], b[2]), max(b[1], b[3])
     return x0 - marge <= x <= x1 + marge and y0 - marge <= y <= y1 + marge
@@ -319,15 +327,29 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
         sols.plat([tuple(q) for q in r["poly"]], z0 + 0.008, mat)
     sols.objet(f"Sols_pont_{p}", colls["Ponts"], pivot, {"pont": p})
 
-    # 3. cloisons du plan (traits qui séparent deux salles), linteaux au-dessus des portes
+    aretes = list(zip(contour, contour[1:] + contour[:1]))
+
+    def d_contour(pt):
+        return min(dist_segment(pt, a_, b_) for a_, b_ in aretes)
+
+    # 3. cloisons du plan (traits qui séparent deux salles), linteaux au-dessus des portes ;
+    # les traits collés au bordé (embrasures de fenêtres) sont remplacés par la façade
     murs = Maille()
     for mur in plan["murs"]:
         if mur["type"] != "cloison":
             continue
         ep = min(max(mur.get("trait_m", 0.1), 0.07), 0.2)
         pts = mur["pts"]
+        t_cotes = [(-1 if r_ == -1 else type_region.get(r_)) for r_ in mur.get("cotes", [0, 0])]
+        # pas de mur entre deux espaces ouverts du même genre (bord de plateforme de garage, limite de pont extérieur)
+        if t_cotes[0] == t_cotes[1] and t_cotes[0] in ("garage", "pont_exterieur", "pont_soleil"):
+            continue
+        ouvert = [t == -1 or t in EXTERIEUR for t in t_cotes]
+        mat = "peinture_blanche" if any(ouvert) else "cloison_creme"     # paroi extérieure d'un rouf : blanche
         for a, b in zip(pts, pts[1:]):
-            murs.segment(a, b, ep, z0, z0 + hauteur, "cloison_creme", prolonge=ep / 2)
+            if d_contour(a) < 0.4 and d_contour(b) < 0.4:
+                continue
+            murs.segment(a, b, ep, z0, z0 + hauteur, mat, prolonge=ep / 2)
         stats["cloisons"] += 1
     portes = Maille()
     for d in plan["portes"]:
@@ -350,6 +372,28 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
 
     # 4. façades et garde-corps sur le contour : façade vitrée si la salle intérieure est couverte, garde-corps sinon
     fac, gc, vit = Maille(), Maille(), Maille()
+    # une fenêtre par cabine extérieure, centrée sur la cabine (projetée sur le contour le plus proche)
+    fen_cabines = []
+    for c in cabines.get(p, []):
+        if not dans_poly(c["x"], c["y"], contour):
+            continue
+        cote = 1 if c["y"] > 0 else -1
+        bord = c["y_haut"] if cote > 0 else c["y_bas"]
+        cible = (c["x"], bord + cote * 0.4)
+        a_, b_ = min(aretes, key=lambda e: dist_segment(cible, *e))
+        if dist_segment(cible, a_, b_) > 1.2:
+            continue                                   # cabine intérieure, sans hublot
+        dx, dy = b_[0] - a_[0], b_[1] - a_[1]
+        L2 = dx * dx + dy * dy or 1
+        t = max(0, min(1, ((cible[0] - a_[0]) * dx + (cible[1] - a_[1]) * dy) / L2))
+        px, py = a_[0] + t * dx, a_[1] + t * dy
+        Ls = math.sqrt(L2); ux_, uy_ = dx / Ls, dy / Ls
+        nx_, ny_ = (0.0, 1.0) if cote > 0 else (0.0, -1.0)
+        cx, cy = px + nx_ * 0.09, py + ny_ * 0.09
+        lf_ = min(0.95, c["l"] - 0.5)
+        vit.segment((cx - ux_ * lf_ / 2, cy - uy_ * lf_ / 2), (cx + ux_ * lf_ / 2, cy + uy_ * lf_ / 2), 0.03,
+                    z0 + 1.2 - 0.38, z0 + 1.2 + 0.38, "vitrage_exterieur")
+        fen_cabines.append((px, py, c["l"]))
     n = len(contour)
     sens = 1 if aire(contour) > 0 else -1
     for i in range(n):
@@ -378,6 +422,8 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
             for s in range(k):
                 c = (s + 0.5) / k
                 cx, cy = a[0] + ux * L * c - ix * 0.09, a[1] + uy * L * c - iy * 0.09
+                if any(abs(cx - xc) < lc / 2 + 0.2 and abs(cy - yc) < 2.0 for xc, yc, lc in fen_cabines):
+                    continue          # la cabine a sa propre fenêtre, centrée
                 lf_ = min(lf, L / k - 0.3)
                 if lf_ < 0.4:
                     continue
@@ -486,6 +532,21 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
                   colls["Equipements_ponts"], pivot, {"pont": p, "type": t})
         stats["equipements"] += 1
 
+    # 6 bis. îlots dessinés fermés (comptoirs, jardinières, blocs…) que la lecture n'a pas identifiés : bloc bas neutre,
+    # à l'empreinte exacte du plan, pour ne pas laisser de vide là où le plan dessine quelque chose
+    couverts = [(min(e["x0"], e["x1"]), min(e["y0"], e["y1"]), max(e["x0"], e["x1"]), max(e["y0"], e["y1"]))
+                for e in sem["equipements"] + sem["mobilier"]]
+    blocs = Maille()
+    for r in plan["regions"]:
+        if "enclave_dans" not in r or r["aire_m2"] > 25 or len(r["poly"]) < 3:
+            continue
+        x, y = r["repere"]
+        if any(dans_boite(x, y, b, 0.2) for b in couverts):
+            continue
+        blocs.prisme([tuple(q) for q in r["poly"]], z0, z0 + 0.9, "stratifie_blanc", "stratifie_gris")
+    blocs.objet(f"Ilots_dessines_pont_{p}", colls["Mobilier"], pivot,
+                {"pont": p, "fiabilite": "forme exacte du plan, nature non identifiée (comptoir, jardinière, meuble…)"})
+
     # 7. salles nommées : un vide par salle avec ses métadonnées (étiquettes et recherche dans la visionneuse)
     for k, s in enumerate(sem["salles"]):
         if s["type"].startswith("cabine") and s["nom"].startswith("Cabine "):
@@ -510,6 +571,9 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
 
     # 8. cabines numérotées : sol de la cabine (région du plan) nommé et renseigné, couchettes
     for c in cabines.get(p, []):
+        if not dans_poly(c["x"], c["y"], contour):
+            print(f"  cabine {c['numero']} hors du pont {p} (position erronée dans la source) : ignorée")
+            continue
         t, r = type_au_point(c["x"], c["y"] - 0.6 if c["y"] > 0 else c["y"] + 0.6)
         if r is None or r["aire_m2"] > 25:
             poly = [(c["x"] - c["l"] / 2, c["y_bas"]), (c["x"] + c["l"] / 2, c["y_bas"]), (c["x"] + c["l"] / 2, c["y_haut"]), (c["x"] - c["l"] / 2, c["y_haut"])]
