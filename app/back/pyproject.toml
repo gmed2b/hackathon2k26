@@ -1,0 +1,18 @@
+[project]
+name = "navire-back"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.166.0",
+    "sqlmodel>=0.0.50",
+    "svgelements>=1.9.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
