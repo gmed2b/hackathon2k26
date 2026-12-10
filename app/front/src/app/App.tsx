@@ -7,7 +7,7 @@ import { createCabinApi } from '../services/api';
 import { configureBooking, useBooking } from '../stores/bookingStore';
 import { useHostResize } from '../hooks/useHostResize';
 import { StandaloneHeader } from '../components/StandaloneHeader';
-import { ContextSteps } from '../components/ContextSteps';
+import { TunnelHeader } from '../components/TunnelHeader';
 import { Footer } from '../components/Footer';
 import { ConnectionStatus } from '../components/ConnectionStatus';
 import { HomePage } from '../pages/HomePage';
@@ -30,7 +30,14 @@ export function App() {
   const ship = getShip(runtime.ship);
 
   // Dépendances injectées une seule fois (adaptateur API + pont hôte).
-  useMemo(() => configureBooking({ api: createCabinApi(runtime.params), emit: e => bridge.emit(e) }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // L'adaptateur ne change que si l'on bascule entre le backend et l'API simulée (`?mock`).
+  const mock = runtime.params.get('mock');
+  const configured = useRef<string | null | undefined>(undefined);
+  if (configured.current !== mock) {
+    if (configured.current !== undefined) useBooking.setState({ status: 'idle', data: null, reservationId: '', selected: [], submit: { status: 'idle' } });
+    configured.current = mock;
+    configureBooking({ api: createCabinApi(runtime.params), emit: e => bridge.emit(e) });
+  }
 
   useEffect(() => {
     const sync = () => setRuntime(readRuntime());
@@ -70,8 +77,7 @@ export function App() {
   return <AppContext.Provider value={value}>
     <div className="fp-root" ref={root} data-embedded={runtime.embedded} data-route={runtime.route} lang="fr">
       <a className="fp-skip" href="#fp-main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Aller au contenu</a>
-      {!runtime.embedded && <StandaloneHeader />}
-      {!runtime.embedded && runtime.route === 'booking' && <ContextSteps />}
+      {!runtime.embedded && (runtime.route === 'booking' ? <TunnelHeader /> : <StandaloneHeader />)}
       <main id="fp-main" className="fp-main" ref={main} tabIndex={-1}>
         {runtime.embedded && <div className="fp-embedded-status"><ConnectionStatus /></div>}
         {page}

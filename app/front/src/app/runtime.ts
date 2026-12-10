@@ -6,6 +6,7 @@
  * Les mêmes routes fonctionnent en hash (#/booking) pour un hébergement statique sans réécriture.
  */
 import { moduleDirectory } from './paths';
+import { backendUrl } from '../services/api';
 
 export type Route = 'home' | 'booking' | 'navigation' | 'explore';
 export const ROUTES: Route[] = ['home', 'booking', 'navigation', 'explore'];
@@ -20,7 +21,10 @@ export interface Runtime {
   params: URLSearchParams;
 }
 
+/** Réservation de démonstration de l'API simulée en mémoire. */
 export const DEFAULT_RESERVATION = 'DEMO-PLAN-001';
+/** Réservation de démonstration du backend de l'équipe (persona principal, back/README.md). */
+export const BACKEND_DEFAULT_RESERVATION = 'FAMILLE-001';
 
 export function routeFromLocation(loc: Pick<Location, 'pathname' | 'hash'> = location): Route {
   const fromHash = loc.hash.replace(/^#\/?/, '').split(/[?/]/)[0];
@@ -31,11 +35,14 @@ export function routeFromLocation(loc: Pick<Location, 'pathname' | 'hash'> = loc
 
 export function readRuntime(loc: Pick<Location, 'pathname' | 'hash' | 'search'> = location): Runtime {
   const params = new URLSearchParams(loc.search);
-  const id = params.get('reservationId') ?? DEFAULT_RESERVATION;
+  // En production, l'identifiant vient de la session du tunnel (paramètre ou commande de l'hôte) :
+  // le passager ne le saisit jamais. Sans lui, on ouvre la réservation de démonstration.
+  const fallback = backendUrl(params) ? BACKEND_DEFAULT_RESERVATION : DEFAULT_RESERVATION;
+  const id = params.get('reservationId') ?? fallback;
   return {
     route: routeFromLocation(loc),
     embedded: params.get('embedded') === 'true' || params.get('embedded') === '1',
-    reservationId: /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(id) ? id : DEFAULT_RESERVATION,
+    reservationId: /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(id) ? id : fallback,
     ship: (params.get('ship') ?? 'MSE').toUpperCase(),
     webgl: params.get('webgl') === 'off' ? 'off' : 'auto',
     params,

@@ -23,14 +23,37 @@ export interface Passengers {
   mobiliteReduite: boolean;
 }
 
-/** Réponse de GET /reservation/:id/cabines */
+/** Traversée de la réservation (ajout du backend de l'équipe au contrat, facultatif). */
+export interface Crossing {
+  id: string;
+  depart: string;
+  arrivee: string;
+  /** Date et heure locales, ex. « 2026-12-12T17:00 ». */
+  dateDepart: string;
+  dateArrivee: string;
+}
+
+/**
+ * Réponse de GET /reservation/:id/cabines.
+ * Les champs facultatifs sont les ajouts du backend de l'équipe (back/README.md) : le front les
+ * affiche s'ils sont présents et ne les invente jamais s'ils manquent.
+ */
 export interface ReservationCabins {
   reservationId: string;
   navire: string;
   passagers: Passengers;
   nbCabinesAChoisir: number;
   cabinesDisponibles: Cabin[];
+  /** Numéros des cabines déjà choisies (le backend renvoie des objets Cabine : voir normalizeReservation). */
   cabinesChoisies: string[];
+  /** Catégorie payée à la réservation : « interieure », « exterieure » ou « suite ». */
+  categorie?: string;
+  placesParCabine?: number;
+  traversee?: Crossing;
+  /** « fictif » : réservation simulée pour la démonstration. */
+  source?: string;
+  /** Type de véhicule, ou null sans véhicule. Absent de GET /cabines à ce jour (seulement dans /paquet). */
+  vehicule?: string | null;
 }
 
 /** Corps de POST /reservation/:id/cabines */
