@@ -105,13 +105,36 @@ const COULEURS: Record<string, string> = {
   'Garage poisson': '#2E9E5B',
   'Garage étoile': '#E0452B',
   'Garage hippocampe': '#1C7CC4',
+  // modèle v2 (noms de app/design/modele-3d/objets/materiaux.py) : mêmes codes couleur que la v1
+  peinture_jaune: '#FFE600',
+  antifouling: '#2B3170',
+  peinture_blanche: '#FFFFFF',
+  cloison_creme: '#8E98D8',
+  moquette_bleue: '#3A4189',
+  moquette_grise: '#E3E7F3',
+  lino_gris: '#E3E7F3',
+  lino_bleu: '#DCE3F5',
+  marbre_blanc: '#FFE94A',
+  parquet: '#CFE9DA',
+  moquette_rouge: '#CFE9DA',
+  moquette_beige: '#CFE9DA',
+  carrelage_blanc: '#E6F2EA',
+  carrelage_gris: '#E3E7F3',
+  sol_teck: '#CDD5E8',
+  sol_resine_vert: '#CDD5E8',
+  sol_garage: '#D5D9E6',
+  peinture_verte: '#2E9E5B',
+  peinture_rouge: '#E0452B',
+  peinture_bleue: '#1C7CC4',
+  stratifie_blanc: '#FFFFFF',
+  vitrage_exterieur: '#33407A',
 }
 
-type Role = 'sol' | 'cabines' | 'facade' | 'equipements' | 'plan'
+type Role = 'sol' | 'cabines' | 'cloisons' | 'mobilier' | 'facade' | 'equipements' | 'reperes' | 'plan'
 
 /** Couleurs propres à un rôle : la tranche blanche des dalles devient un liseré bleuté qui détache chaque pont. */
 const COULEURS_ROLE: Partial<Record<Role, Record<string, string>>> = {
-  sol: { 'Peinture blanche': '#9FA8CF' },
+  sol: { 'Peinture blanche': '#9FA8CF', peinture_grise: '#9FA8CF' },
 }
 
 interface PontInterne {
@@ -503,6 +526,8 @@ export class Accueil3D {
             color: (role && COULEURS_ROLE[role]?.[std.name]) ?? COULEURS[std.name] ?? std.color ?? 0xffffff,
             map: std.map ?? null,
             side: std.side,
+            // Le GLB allégé n'a pas de normales (facettes calculées au pixel) : rendu « maquette », fichier plus léger.
+            flatShading: true,
           })
           if (std.map) mat.color.set(0xffffff)
           materiaux.push(mat)
@@ -550,12 +575,14 @@ export class Accueil3D {
       }
       this.navire.add(noeud)
     }
-    // Cloisons des cabines abaissées (style maquette) : on voit le sol de chaque cabine d'en haut.
+    // Cloisons abaissées (style maquette) : on voit le sol de chaque cabine et de chaque salle d'en haut.
     for (const p of brut) {
-      const cabines = p.roles.get('cabines')?.noeud
-      if (cabines) {
-        cabines.scale.y = ECHELLE_CLOISONS
-        cabines.position.y = p.altitude * (1 - ECHELLE_CLOISONS)
+      for (const role of ['cabines', 'cloisons'] as const) {
+        const g = p.roles.get(role)?.noeud
+        if (g) {
+          g.scale.y = ECHELLE_CLOISONS
+          g.position.y = p.altitude * (1 - ECHELLE_CLOISONS)
+        }
       }
     }
     brut.sort((a, b) => a.altitude - b.altitude)
@@ -600,7 +627,8 @@ export class Accueil3D {
       }
       if (!focus) p.opaciteCible = 1
       else if (p === focus) p.opaciteCible = 1
-      else if (!this.eclate && p.index > focus.index) p.opaciteCible = 0 // assemblé : on retire les ponts du dessus
+      // On retire les ponts du dessus : avec toutes leurs cloisons, même en fantôme, ils voileraient le pont choisi.
+      else if (p.index > focus.index) p.opaciteCible = 0
       else p.opaciteCible = 0.14
       // Vue éclatée : cloisons extérieures en fantôme, pour garder la silhouette du navire
       p.facadeCible = focus ? 0 : this.eclate ? FACADE_ECLATEE : 1
