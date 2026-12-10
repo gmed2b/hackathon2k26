@@ -1,0 +1,24 @@
+{
+  "_avertissement": "DONNÉES FICTIVES inventées pour la démo du hackathon. Elles ne décrivent pas le vrai Mega Serena.",
+  "_regles": [
+    "Les départs sont réels (data/reel/traversees.json) ; seul le navire affecté est inventé."
+  ],
+  "donnees": [
+    {
+      "id": "TLN-BIA-2026-12-10",
+      "navire": "MSE"
+    },
+    {
+      "id": "BIA-TLN-2026-12-11",
+      "navire": "MSE"
+    },
+    {
+      "id": "TLN-BIA-2026-12-12",
+      "navire": "MSE"
+    },
+    {
+      "id": "BIA-TLN-2026-12-13",
+      "navire": "MSE"
+    }
+  ]
+}
