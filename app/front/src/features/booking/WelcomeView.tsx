@@ -9,6 +9,8 @@ const ICONS: Record<FactIcon, typeof Users> = { users: Users, paw: PawPrint, acc
 
 interface Props {
   data: ReservationCabins;
+  /** En page autonome, ces informations sont dans le bandeau « Votre réservation » du haut. */
+  showKnown?: boolean;
   onGuide: () => void;
   onPlan: () => void;
 }
@@ -17,7 +19,7 @@ interface Props {
  * Accueil du choix de cabine (maquette W01) : ce que la réservation dit déjà,
  * puis deux chemins — se laisser guider, ou choisir soi-même sur le plan.
  */
-export function WelcomeView({ data, onGuide, onPlan }: Props) {
+export function WelcomeView({ data, showKnown = true, onGuide, onPlan }: Props) {
   const [tour, setTour] = useState<CabinShowcase | null>(null);
   const facts = knownFacts(data);
   const many = data.nbCabinesAChoisir > 1;
@@ -27,7 +29,7 @@ export function WelcomeView({ data, onGuide, onPlan }: Props) {
   const category = data.categorie ?? (types.length === 1 ? types[0] : null);
 
   return <div className="fp-welcome">
-    <section className="fp-wcard" aria-labelledby="fp-known-title">
+    {showKnown && <section className="fp-wcard" aria-labelledby="fp-known-title">
       <div className="fp-wcard__head">
         <h2 id="fp-known-title" tabIndex={-1}>Ce que nous savons déjà</h2>
         <span className="fp-tag fp-tag--ok"><Check className="fp-icon" aria-hidden /> Rien à ressaisir</span>
@@ -38,7 +40,7 @@ export function WelcomeView({ data, onGuide, onPlan }: Props) {
           return <li key={f.label}><Icon className="fp-icon" aria-hidden /> {f.label}</li>;
         })}
       </ul>
-    </section>
+    </section>}
 
     <div className="fp-paths">
       <section className="fp-wcard fp-path" data-primary="true" aria-labelledby="fp-path-guide">

@@ -163,6 +163,7 @@
 }
 .fp-header__brand strong { font-size: 1.35rem; font-weight: var(--fp-fw-bold); letter-spacing: -0.01em; text-transform: lowercase; }
 .fp-header__brand span { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); text-transform: uppercase; }
+.fp-header__logo { display: block; width: auto; height: 44px; }
 .fp-header__nav { display: flex; align-items: stretch; flex: 1; padding: 0 var(--fp-space-4); gap: var(--fp-space-2); }
 .fp-header__nav a {
   display: inline-flex; align-items: center; gap: var(--fp-space-2); padding: 0 var(--fp-space-3);

@@ -5,7 +5,7 @@
 - Pages publiques consultées le 10/12/2026 dans un navigateur, sans authentification, en nombre limité (accueil et pages de contenu), sans aucune réservation, aucun paiement ni saisie de données personnelles. Le moteur de réservation n'a pas été copié.
 - Valeurs **mesurées** avec `getComputedStyle` (couleurs, polices, tailles, rayons, ombres, hauteurs, transitions) et comptage des occurrences ; points de rupture relevés dans les feuilles de style.
 - Écran de choix de cabine existant (GWT) : vidéo fournie pour le hackathon.
-- Le logo, les photos et les feuilles de style de Corsica Ferries **ne sont pas redistribués** : leurs droits d'usage ne sont pas établis. Le module affiche la marque en texte (« corsica ferries ») sur le bloc jaune. Aucune capture du site n'est stockée dans le dépôt ; la comparaison ci-dessous s'appuie sur les mesures.
+- Logo : à la demande de l'équipe, pour la cohérence avec le site, le module affiche le logo PNG officiel (`corsica-logo_fr.png`, 237 × 83, servi par `co.corsicaferries.com`, copié dans `src/assets/brand/corsica-ferries-logo.png`) sur le bloc jaune, **toujours accompagné de la mention « Prototype hackathon · non officiel »**. Son usage hors du hackathon reste à valider avec Corsica Ferries. Les photos de cabines sont celles du site, présentées comme « photos d'illustration ». Les feuilles de style ne sont pas redistribuées, et aucune capture du site n'est stockée dans le dépôt ; la comparaison ci-dessous s'appuie sur les mesures.
 
 Résultat : `src/styles/tokens.css`. Les valeurs non mesurées sont marquées `[décision]` dans le fichier.
 
@@ -61,7 +61,7 @@ Résultat : `src/styles/tokens.css`. Les valeurs non mesurées sont marquées `[
 
 | Élément | corsica-ferries.fr / écran GWT | Module | Écart assumé |
 |---|---|---|---|
-| En-tête | logo image sur bloc jaune, 98 px | marque en texte sur bloc jaune, 98 px | logo non redistribué |
+| En-tête | logo image sur bloc jaune, 98 px | logo image sur bloc jaune (98 px accueil, 64 px choix de cabine) + mention « non officiel » | prototype hackathon |
 | Boutons | jaune, capitales, 3 px, 44 px | identiques (tokens) | — |
 | Plan de cabines | vertical, un tiers de pont | pont entier, horizontal sur grand écran, mini-carte | choix d'ergonomie |
 | États | couleur seule | couleur + motif + pictogramme | accessibilité |

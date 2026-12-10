@@ -18,6 +18,10 @@ interface Props {
   onChoose: (combo: Combo) => void;
   onManual: () => void;
   describe?: (numero: string) => { title: string; lines: string[] } | null;
+  /** Cabine dont la fiche est affichée (colonne de droite). */
+  focused?: string | null;
+  /** Clic sur une cabine (liste ou plan) : sa fiche s'affiche. */
+  onCabin?: (numero: string) => void;
 }
 
 const MARK = { oui: '✓', partiel: '≈', non: '✗', 'non-evaluable': '?' } as const;
@@ -27,7 +31,7 @@ const SAY = { oui: 'Oui', partiel: 'En partie', non: 'Non', 'non-evaluable': 'No
  * Écran « Notre conseil » : une proposition à la fois, ses raisons en clair, son emplacement
  * sur le plan officiel, un seul bouton pour la choisir. Les autres possibilités restent à un clic.
  */
-export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, describe }: Props) {
+export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, describe, focused, onCabin }: Props) {
   const { preview, setPreview, restart } = useAdvisor();
   const { combos, unmet } = advice;
   const index = Math.min(preview, Math.max(0, combos.length - 1));
@@ -57,7 +61,8 @@ export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, 
   const many = combo.cabins.length > 1;
   const good = combo.criteria.filter(c => c.verdict === 'oui' || c.verdict === 'partiel');
   const limits = combo.criteria.filter(c => c.verdict === 'non' || c.verdict === 'non-evaluable');
-  const focusOnDeck = combo.cabins.find(c => c.pont === deck && locate(c))?.numero ?? null;
+  const focusOnDeck = (focused && combo.cabins.some(c => c.numero === focused && c.pont === deck) ? focused : null)
+    ?? combo.cabins.find(c => c.pont === deck && locate(c))?.numero ?? null;
 
   return <div className="fp-advice-view">
     {unmet.length > 0 && <Notice tone="warning" title="Une de vos demandes est impossible">
@@ -72,8 +77,10 @@ export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, 
         <CabinPhotos cabins={combo.cabins} />
 
         <ul className="fp-offer__cabins">
-          {combo.cabins.map(c => <li key={c.numero}>
-            <span className="fp-offer__num">{c.numero}</span>
+          {combo.cabins.map(c => <li key={c.numero} data-focused={focused === c.numero}>
+            {onCabin
+              ? <button type="button" className="fp-offer__num" onClick={() => onCabin(c.numero)} aria-pressed={focused === c.numero} aria-label={`Voir le détail de la cabine ${c.numero}`}>{c.numero}</button>
+              : <span className="fp-offer__num">{c.numero}</span>}
             <span>
               <strong>{typeLabel(c.type)}</strong> · {c.capacite} place{c.capacite > 1 ? 's' : ''}
               {(c.animauxAcceptes || c.accessiblePMR || c.serrureConnectee) && <span className="fp-offer__extras">
@@ -117,7 +124,7 @@ export function AdviceView({ advice, ship, visuals, locate, onChoose, onManual, 
           ? <>
             <p className="fp-offer__maptitle"><strong>Pont {deck}</strong> · où se trouvent ces cabines</p>
             <div className="fp-stage fp-stage--preview">
-              <DeckPlan2D ship={ship} deck={deck} visuals={deckVisuals} focused={focusOnDeck} minimap={false} wheelZoom={false} describe={describe} />
+              <DeckPlan2D ship={ship} deck={deck} visuals={deckVisuals} focused={focusOnDeck} minimap={false} wheelZoom={false} describe={describe} onCabin={onCabin} />
             </div>
             <p className="fp-offer__legend"><span className="fp-swatch fp-swatch--recommended" aria-hidden>★</span> Cabines conseillées · les autres cabines sont estompées</p>
           </>

@@ -12,7 +12,8 @@ export const BOOKING_TITLE = /^(Choisissons vo(tre cabine|s cabines)|Choisir mon
 export async function openWelcome(page: Page, query = '') {
   await page.goto(`/module/booking${query}`);
   await expect(page.getByRole('heading', { level: 1, name: BOOKING_TITLE })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Ce que nous savons déjà' })).toBeVisible();
+  // Page autonome : bandeau « Votre réservation » en haut ; mode intégré : carte « Ce que nous savons déjà ».
+  await expect(page.getByRole('heading', { level: 2, name: /^(Ce que nous savons déjà|Votre réservation)/ })).toBeVisible();
 }
 
 /** Ouvre le choix de cabine avec le conseiller (« Trouver ma cabine ») : il pose d'abord ses questions. */

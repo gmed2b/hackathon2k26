@@ -15,7 +15,7 @@ const VIEWPORTS = [
 
 const PAGES: { name: string; url: string; ready: (page: Page) => Promise<void> }[] = [
   { name: 'accueil', url: '/module/', ready: async page => { await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); } },
-  { name: 'reservation-accueil', url: '/module/booking', ready: async page => { await expect(page.getByRole('heading', { level: 2, name: 'Ce que nous savons déjà' })).toBeVisible(); } },
+  { name: 'reservation-accueil', url: '/module/booking', ready: async page => { await expect(page.getByRole('heading', { level: 2, name: /^Votre réservation/ })).toBeVisible(); } },
   { name: 'reservation', url: '/module/booking', ready: advisorReady },
   { name: 'reservation-conseils', url: '/module/booking', ready: adviceReady },
   { name: 'reservation-plan', url: '/module/booking', ready: manualReady },

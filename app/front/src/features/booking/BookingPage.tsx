@@ -18,7 +18,8 @@ import { CabinDetails } from './CabinDetails';
 import { CabinList } from './CabinList';
 import { FiltersPanel } from './FiltersPanel';
 import { RecapView } from './RecapView';
-import { ReservationSummary } from './ReservationSummary';
+import { ReservationBand } from './ReservationBand';
+import { CabinPanel } from './CabinPanel';
 import { WelcomeView } from './WelcomeView';
 import { SelectionBar } from './SelectionBar';
 import { typeLabel } from './filters';
@@ -80,6 +81,15 @@ export function BookingPage() {
     top.current?.scrollIntoView({ block: 'start' });
     requestAnimationFrame(() => top.current?.querySelector<HTMLElement>('.fp-flow-body h2[tabindex="-1"]')?.focus({ preventScroll: true }));
   }, [screen]);
+
+  // Écran des conseils : la fiche de droite montre d'emblée la première cabine de la proposition affichée.
+  const shownCombo = phase === 'done' ? view.advice?.combos[Math.min(preview, Math.max(0, (view.advice?.combos.length ?? 1) - 1))] : undefined;
+  const comboKey = shownCombo?.cabins.map(c => c.numero).join('+') ?? '';
+  useEffect(() => {
+    if (screen !== 'conseils' || !shownCombo?.cabins.length) return;
+    const current = useBooking.getState().focused;
+    if (!current || !shownCombo.cabins.some(c => c.numero === current)) booking.focus(shownCombo.cabins[0].numero);
+  }, [screen, comboKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ctx = useMemo<AdvisorContext | null>(() => data ? {
     passengers: data.passagers, required: data.nbCabinesAChoisir, cabins: data.cabinesDisponibles, services: ship.services,
@@ -164,9 +174,15 @@ export function BookingPage() {
   const focusedCabin = focused ? view.byNumero.get(focused) : undefined;
   const planOnlyInfo = planOnly && focused === planOnly.numero
     ? locateNumber(config, planOnly.numero).map(f => ({ deck: f.deck, cabin: f.cabin }))[0] ?? null : null;
+  // Fiche de la cabine cliquée : colonne de droite (page autonome), sous le plan (mode intégré)
+  // ou panneau du bas (mobile).
+  const showPanel = !runtime.embedded && !isMobile && (current === 'conseils' || current === 'plan');
   const details = <CabinDetails numero={focused} cabin={focusedCabin} plan={focusedCabin ? view.locate(focusedCabin) : undefined}
     planOnly={planOnlyInfo} recommendation={focused && phase === 'done' ? view.recommendationFor.get(focused) : undefined}
-    onShowOnPlan={c => { setDeck(c.pont); booking.focus(c.numero); setSheet(false); planRef.current?.scrollIntoView({ block: 'start' }); }} compact={isMobile} />;
+    onShowOnPlan={c => {
+      setDeck(c.pont); booking.focus(c.numero); setSheet(false);
+      if (current === 'plan') planRef.current?.scrollIntoView({ block: 'start' }); else go('plan');
+    }} compact={isMobile} />;
   const badge = (d: number) => {
     const n = view.countByDeck.get(d);
     return n ? `${n} proposée${n > 1 ? 's' : ''}` : config.decks.find(x => x.number === d)?.status === 'plan' ? 'aucune' : null;
@@ -178,19 +194,22 @@ export function BookingPage() {
     : already ? `Vous avez déjà choisi ${data.cabinesChoisies.length > 1 ? 'les cabines' : 'la cabine'} ${data.cabinesChoisies.join(' et ')}. Vous pouvez encore changer.`
       : `${data.cabinesDisponibles.length} cabine${data.cabinesDisponibles.length > 1 ? 's sont libres' : ' est libre'} dans votre catégorie. Vérifions ensemble ${many ? 'lesquelles vous conviennent' : 'laquelle vous convient'}.`;
 
-  return <div className="fp-flow fp-checkin" ref={top} data-screen={current} data-aside={!runtime.embedded}>
+  return <div className="fp-flow fp-checkin" ref={top} data-screen={current} data-standalone={!runtime.embedded} data-panel={showPanel}>
+    {!runtime.embedded && <ReservationBand />}
+    <div className="fp-checkin__cols">
     <div className="fp-checkin__main">
     <div className="fp-flow-head">
       <div>
         {!runtime.embedded && <p className="fp-eyebrow">{EYEBROW[current]}</p>}
         <h1 className="fp-title fp-title--accent">{runtime.embedded ? 'Choisir mon emplacement cabine' : many ? 'Choisissons vos cabines' : 'Choisissons votre cabine'}</h1>
         {lead && <p className="fp-flow-head__lead">{lead}</p>}
-        <p className="fp-flow-head__trip">
-          Réservation <strong>{data.reservationId}</strong> · {p.adultes + p.enfants} passager{p.adultes + p.enfants > 1 ? 's' : ''}
-          {p.animaux ? ` et ${p.animaux > 1 ? `${p.animaux} animaux` : '1 animal'}` : ''} · <strong>{required} cabine{many ? 's' : ''} à choisir</strong>
-          {api?.mode === 'mock' && <span className="fp-badge fp-badge--sim">API simulée · données fictives</span>}
-          {api?.mode === 'http' && data.source === 'fictif' && <span className="fp-badge fp-badge--sim">Réservation de démonstration · données fictives</span>}
-        </p>
+        {runtime.embedded
+          ? <p className="fp-flow-head__trip">
+            Réservation <strong>{data.reservationId}</strong> · {p.adultes + p.enfants} passager{p.adultes + p.enfants > 1 ? 's' : ''}
+            {p.animaux ? ` et ${p.animaux > 1 ? `${p.animaux} animaux` : '1 animal'}` : ''} · <strong>{required} cabine{many ? 's' : ''} à choisir</strong>
+            {api?.mode === 'mock' && <span className="fp-badge fp-badge--sim">API simulée · données fictives</span>}
+          </p>
+          : api?.mode === 'mock' && <p className="fp-flow-head__trip"><span className="fp-badge fp-badge--sim">API simulée · données fictives</span></p>}
       </div>
       {runtime.embedded && submit.status !== 'confirmed' && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={booking.cancel}>Annuler et revenir</button>}
     </div>
@@ -207,7 +226,7 @@ export function BookingPage() {
     </Notice>}
 
     {current === 'accueil' && <div className="fp-flow-body">
-      <WelcomeView data={data} onGuide={() => go('questions')} onPlan={openPlan} />
+      <WelcomeView data={data} showKnown={runtime.embedded} onGuide={() => go('questions')} onPlan={openPlan} />
     </div>}
 
     {current === 'questions' && <div className="fp-flow-body fp-flow-body--narrow">
@@ -218,7 +237,8 @@ export function BookingPage() {
     </div>}
 
     {current === 'conseils' && view.advice && <div className="fp-flow-body">
-      <AdviceView advice={view.advice} ship={config} visuals={view.visuals} locate={view.locate} onChoose={choose} onManual={openPlan} describe={describe} />
+      <AdviceView advice={view.advice} ship={config} visuals={view.visuals} locate={view.locate} onChoose={choose} onManual={openPlan} describe={describe}
+        focused={focused} onCabin={n => focusCabin(n)} />
     </div>}
 
     {current === 'plan' && <div className="fp-flow-body fp-manual">
@@ -233,7 +253,7 @@ export function BookingPage() {
       </div>
       <div ref={planRef} className="fp-manual__plan">
         <ShipViewer ship={config} visuals={view.visuals} focused={focused} onCabin={n => focusCabin(n)} deckBadge={badge} describe={describe}
-          decks={offeredDecks} wheelZoom={false} below={!isMobile && details}
+          decks={offeredDecks} wheelZoom={false} below={runtime.embedded && !isMobile && details}
           description={<p>Les cabines proposées sont aussi listées sous le plan, avec leurs caractéristiques et un bouton de sélection.</p>} />
       </div>
       <details className="fp-more">
@@ -245,7 +265,6 @@ export function BookingPage() {
       </details>
       <SelectionBar selectedCabins={view.selectedCabins} onFocus={n => { focusCabin(n, { openSheet: false }); planRef.current?.scrollIntoView({ block: 'start' }); }}
         onContinue={() => go('recap')} />
-      <BottomSheet open={isMobile && sheet} title={focused ? `Cabine ${focused}` : 'Cabine'} onClose={() => setSheet(false)}>{details}</BottomSheet>
     </div>}
 
     {current === 'recap' && <div className="fp-flow-body fp-flow-body--narrow">
@@ -253,6 +272,8 @@ export function BookingPage() {
         onBack={() => go(back === 'conseils' && phase === 'done' ? 'conseils' : 'plan')} />
     </div>}
     </div>
-    {!runtime.embedded && <ReservationSummary />}
+    {showPanel && <CabinPanel hasFocus={!!focused}>{details}</CabinPanel>}
+    </div>
+    {(current === 'plan' || current === 'conseils') && <BottomSheet open={isMobile && sheet} title={focused ? `Cabine ${focused}` : 'Cabine'} onClose={() => setSheet(false)}>{details}</BottomSheet>}
   </div>;
 }
