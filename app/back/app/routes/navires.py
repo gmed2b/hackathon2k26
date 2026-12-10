@@ -8,12 +8,13 @@ from sqlmodel import Session, select
 from app import itineraires
 from app.db import session
 from app.erreurs import ErreurApi
-from app.modeles import Cabine, Garage, Liaison, Lieu, Navire, Pont, Traversee
+from app.modeles import Cabine, Garage, Liaison, Lieu, Navire, Pont, QrCode, Traversee
 from app.schemas import (
     CabineLecture,
     GarageLecture,
     Itineraire,
     LiaisonLecture,
+    QrCodeLecture,
     LieuLecture,
     NavireDetail,
     NavireResume,
@@ -105,6 +106,19 @@ def lister_liaisons(code: str, s: SessionDep):
 
 
 @routeur.get(
+    "/{code}/qr-codes",
+    response_model=list[QrCodeLecture],
+    summary="Points repérés à bord (7A, 8B…), très probablement les QR codes : à confirmer",
+)
+def lister_qr_codes(code: str, s: SessionDep, pont: int | None = None):
+    navire = _navire(s, code)
+    requete = select(QrCode).where(QrCode.navire_code == navire.code)
+    if pont is not None:
+        requete = requete.where(QrCode.pont == pont)
+    return [QrCodeLecture.model_validate(q) for q in s.exec(requete.order_by(QrCode.pont, QrCode.id))]
+
+
+@routeur.get(
     "/{code}/itineraire",
     response_model=Itineraire,
     responses={400: {"description": "POINT_INVALIDE"}, 404: {"description": "POINT_INCONNU ou ITINERAIRE_IMPOSSIBLE"}},
@@ -114,11 +128,11 @@ def calculer_itineraire(
     code: str,
     requete: Request,
     s: SessionDep,
-    depart: Annotated[str, Query(description="cabine:NUMERO, garage:ZONE ou lieu:ID", examples=["garage:5C-5D"])],
+    depart: Annotated[str, Query(description="cabine:NUMERO, garage:ZONE, lieu:ID ou qr:ID (point scanné, par exemple qr:7B)", examples=["garage:5C-5D", "qr:7B"])],
     arrivee: Annotated[
         str,
         Query(
-            description="cabine:NUMERO, garage:ZONE, lieu:ID, ou type:TYPE pour le lieu de ce type le plus proche "
+            description="cabine:NUMERO, garage:ZONE, lieu:ID, qr:ID, ou type:TYPE pour le lieu de ce type le plus proche "
             "(toilettes, animaux, restaurant…). La réponse donne le lieu choisi dans « arrivee ».",
             examples=["cabine:7233", "lieu:dolce-vita", "type:toilettes"],
         ),

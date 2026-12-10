@@ -1,55 +1,110 @@
 {
-  "_description": "Les 12 ponts du Mega Serena et ce qu'on y trouve, d'après la légende et le profil du panneau de bord (source panneau-pont-10) et les plans SVG (source plans-svg-mentor). « zone » : avant, milieu ou arrière du navire.",
+  "_description": "Les 12 ponts du Mega Serena et ce qu'on y trouve, d'après la légende et le profil du panneau de bord (source panneau-pont-10), les plans SVG (source plans-svg-mentor) et le plan d'aménagement du chantier (source plan-ga-chantier). « zone » : avant, milieu ou arrière du navire. « altitudeM » : hauteur du pont au-dessus de la ligne de base, en mètres ; lue sur le plan du chantier pour les ponts 6 à 12, estimée sur sa vue de profil pour les ponts 1 à 5 (à 0,3 m près). « cabinesPassagersPlanChantier » : nombre de cabines passagers du tableau des capacités du plan du chantier.",
   "donnees": [
-    { "numero": 12, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] },
     {
-      "numero": 11, "usage": "cabines et bar extérieur", "planSvg": "MSE-DECK-11.svg",
-      "cabines": { "de": 1151, "a": 1192, "nombre": 42 },
+      "numero": 12, "usage": null, "altitudeM": 34.15,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "inconnu": ["usage"],
+      "remarque": "Sur le plan du chantier : zone de treuillage pour hélicoptère (« WINCH ONLY »), cheminée et mâts. Rien n'indique un accès passagers."
+    },
+    {
+      "numero": 11, "usage": "cabines et bar extérieur", "planSvg": "MSE-DECK-11.svg", "altitudeM": 30.5,
+      "cabines": { "de": 1151, "a": 1192, "nombre": 42 }, "cabinesPassagersPlanChantier": 42,
       "lieux": ["lido-beach-bar"],
-      "decalageY": -610,
-      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "app-plan-navire"],
-      "aVerifier": ["decalageY"],
-      "remarque": "Le SVG du pont 11 place le bloc de cabines environ 61 m trop à l'arrière par rapport au plan de l'application officielle et au panneau de bord. Décalé de 610 unités vers la proue, il se superpose au plan de l'application. Les coordonnées servies par l'API incluent ce décalage : pour superposer le SVG brut, le décaler d'autant."
+      "recalage": {
+        "formule": "x = 16.3 + 0.8637 × x du SVG ; y = -463.1 + 0.8896 × y du SVG",
+        "x": { "origine": 16.3, "echelle": 0.8637 },
+        "y": { "origine": -463.1, "echelle": 0.8896 },
+        "cabines": {
+          "1163": { "x": 112.6, "y": 608.4, "largeur": 25.4, "hauteur": 27.8 },
+          "1164": { "x": 112.6, "y": 636.2, "largeur": 25.4, "hauteur": 27.8 },
+          "1165": { "x": 112.6, "y": 664.1, "largeur": 25.4, "hauteur": 27.8 },
+          "1166": { "x": 112.6, "y": 691.9, "largeur": 25.4, "hauteur": 27.8 },
+          "1167": { "x": 112.6, "y": 719.8, "largeur": 25.4, "hauteur": 27.8 },
+          "1168": { "x": 112.6, "y": 747.6, "largeur": 25.4, "hauteur": 27.8 },
+          "1169": { "x": 112.6, "y": 775.5, "largeur": 25.4, "hauteur": 27.8 },
+          "1170": { "x": 138.1, "y": 775.5, "largeur": 25.4, "hauteur": 27.8 },
+          "1171": { "x": 138.1, "y": 747.6, "largeur": 25.4, "hauteur": 27.8 },
+          "1172": { "x": 138.1, "y": 719.8, "largeur": 25.4, "hauteur": 27.8 },
+          "1173": { "x": 138.1, "y": 691.9, "largeur": 25.4, "hauteur": 27.8 },
+          "1174": { "x": 138.1, "y": 664.1, "largeur": 25.4, "hauteur": 27.8 },
+          "1175": { "x": 205.1, "y": 675.5, "largeur": 34.5, "hauteur": 28.2 },
+          "1176": { "x": 205.1, "y": 703.7, "largeur": 34.5, "hauteur": 28.2 },
+          "1177": { "x": 205.1, "y": 731.8, "largeur": 34.5, "hauteur": 28.2 },
+          "1178": { "x": 205.1, "y": 760.0, "largeur": 34.5, "hauteur": 28.2 },
+          "1179": { "x": 205.1, "y": 788.1, "largeur": 34.5, "hauteur": 28.2 },
+          "1180": { "x": 205.1, "y": 816.3, "largeur": 34.5, "hauteur": 28.2 }
+        }
+      },
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "app-plan-navire", "plan-ga-chantier"],
+      "aVerifier": ["recalage"],
+      "remarque": "Le SVG du pont 11 est un schéma : son bloc de cabines est environ 61 m trop à l'arrière, environ 11 % trop long, et ses rangées intérieures ne sont pas à leur place. Le plan du chantier et celui de l'application concordent entre eux. La formule de « recalage » superpose exactement les deux rangées extérieures (1151-1162 et 1181-1192) au plan du chantier ; les 18 cabines intérieures y sont placées une par une. Les coordonnées servies par l'API incluent ce recalage : pour dessiner le pont 11, partir des cabines de l'API plutôt que du SVG brut."
     },
     {
-      "numero": 10, "usage": "espaces publics",
+      "numero": 10, "usage": "espaces publics", "altitudeM": 27.75,
       "lieux": ["palace-dancing-bar", "toilettes-pont-10", "zone-hygiene-animaux-pont-10"],
-      "vueDeDessus": "visible sur le panneau de bord : à redessiner (statut a_verifier)",
-      "source": "reel", "sources": ["panneau-pont-10"]
+      "remarque": "Le plan du chantier y montre aussi des cabines d'équipage et d'officiers (1017 à 1070), hors parcours passagers.",
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
     {
-      "numero": 9, "usage": "espaces publics",
-      "lieux": ["yellows", "riviera-lounge", "sweet-cafe", "dolce-vita", "main-street-burger", "salle-jeux-enfants", "salle-jeux-video", "wellness-spa", "fauteuils-pullman", "toilettes-pont-9"],
-      "source": "reel", "sources": ["panneau-pont-10"]
+      "numero": 9, "usage": "espaces publics", "altitudeM": 24.75,
+      "lieux": ["yellows", "riviera-lounge", "sweet-cafe", "sweet-cafe-avant", "dolce-vita", "main-street-burger", "salle-jeux-enfants", "salle-jeux-video", "wellness-spa", "fauteuils-pullman", "toilettes-pont-9", "toilettes-pont-9-arriere", "toilettes-pont-9-avant"],
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
     {
-      "numero": 8, "usage": "cabines et boutique", "planSvg": "MSE-DECK-8.svg",
+      "numero": 8, "usage": "cabines et boutique", "planSvg": "MSE-DECK-8.svg", "altitudeM": 22.025,
       "cabines": {
         "de": 8101, "a": 8466, "nombre": 172,
         "zoneSelonCentaine": { "81": "1er quart (avant)", "82": "2e quart", "84": "4e quart (arrière)" },
         "remarque": "Aucune cabine 83xx : le 3e quart du pont accueille la boutique, comme le montre le profil du panneau."
       },
+      "cabinesPassagersPlanChantier": 180,
       "lieux": ["boutique", "top-position"],
-      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "plan-ga-chantier"],
+      "remarque": "Le plan du chantier compte 180 cabines passagers, le SVG 172. Il dessine 8201 à 8205 et 8217 à 8219, absentes du SVG, et numérote la rangée haute du 2e quart deux cabines plus bas que le SVG (8259 du chantier = 8261 du SVG). Ses cabines 8401 à 8422 correspondent aux 22 cabines d'équipage de son tableau. À faire trancher par le mentor."
     },
     {
-      "numero": 7, "usage": "cabines et réception", "planSvg": "MSE-DECK-7.svg",
+      "numero": 7, "usage": "cabines et réception", "planSvg": "MSE-DECK-7.svg", "altitudeM": 19.8,
       "cabines": {
         "de": 7101, "a": 7466, "nombre": 218,
         "zoneSelonCentaine": { "71": "1er quart (avant)", "72": "2e quart", "73": "3e quart", "74": "4e quart (arrière)" }
       },
+      "cabinesPassagersPlanChantier": 219,
       "lieux": ["reception", "toilettes-pont-7", "zone-hygiene-animaux-pont-7"],
-      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor"]
+      "source": "reel", "sources": ["panneau-pont-10", "plans-svg-mentor", "plan-ga-chantier"],
+      "remarque": "Le plan du chantier compte 219 cabines passagers, le SVG 218. Ses cabines 7201 à 7212, 7324 à 7326 et 7343, absentes du SVG, font exactement les 16 cabines d'équipage de son tableau. Autour du hall avant, le SVG place 7101 sur une case « VOID » du plan du chantier. À faire trancher par le mentor."
     },
-    { "numero": 6, "usage": "garage", "garages": ["6A-6B", "6C-6D", "6E-6F"], "source": "reel", "sources": ["panneau-pont-10"] },
-    { "numero": 5, "usage": "garage", "garages": ["5A-5B", "5C-5D", "5E-5F"], "source": "reel", "sources": ["panneau-pont-10"] },
-    { "numero": 4, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"], "remarque": "Présent sur le profil, absent de la légende." },
     {
-      "numero": 3, "usage": "garage et sortie", "garages": ["3A-3B", "3C-3D", "3E-3F"],
-      "lieux": ["sortie-pont-3"],
-      "source": "reel", "sources": ["panneau-pont-10"]
+      "numero": 6, "usage": "garage", "garages": ["6A-6B", "6C-6D", "6E-6F"], "altitudeM": 16.5,
+      "metresDeVoiesVoitures": 305,
+      "remarque": "Plateformes à voitures suspendues (« CAR PLATFORM ») au-dessus du pont 5, d'après le plan du chantier.",
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"]
     },
-    { "numero": 2, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] },
-    { "numero": 1, "usage": null, "source": "reel", "sources": ["panneau-pont-10"], "inconnu": ["usage"] }
+    {
+      "numero": 5, "usage": "garage", "garages": ["5A-5B", "5C-5D", "5E-5F"], "altitudeM": 14.3,
+      "metresDeVoiesRemorques": 1124, "metresDeVoiesVoitures": 1400,
+      "remarque": "Dont 325 mètres de voies pour marchandises dangereuses.",
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"]
+    },
+    {
+      "numero": 4, "usage": "garage (voitures)", "altitudeM": 11.3,
+      "metresDeVoiesVoitures": 420,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"],
+      "remarque": "Absent de la légende du panneau ; 420 mètres de voies pour voitures d'après le plan du chantier, sans doute un pont suspendu au-dessus du pont 3. Aucune zone de garage ni aucun escalier de couleur connus."
+    },
+    {
+      "numero": 3, "usage": "garage et sortie", "garages": ["3A-3B", "3C-3D", "3E-3F"], "altitudeM": 9.0,
+      "metresDeVoiesRemorques": 1080, "metresDeVoiesVoitures": 1375,
+      "lieux": ["sortie-pont-3"],
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"]
+    },
+    {
+      "numero": 2, "usage": "cabines", "altitudeM": 6.0, "cabinesPassagersPlanChantier": 54,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "aVerifier": ["altitudeM"],
+      "remarque": "54 cabines passagers selon le tableau du plan du chantier, sans plan connu (feuille 3/3 manquante)."
+    },
+    {
+      "numero": 1, "usage": null, "altitudeM": 2.2,
+      "source": "reel", "sources": ["panneau-pont-10", "plan-ga-chantier"], "inconnu": ["usage"], "aVerifier": ["altitudeM"]
+    }
   ]
 }

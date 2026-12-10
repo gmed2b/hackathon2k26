@@ -33,7 +33,8 @@ class Pont(SQLModel, table=True):
     plan_svg: str | None = None  # fichier servi sous /plans/
     largeur_plan: float | None = None
     hauteur_plan: float | None = None
-    decalage_y: float = 0  # recalage du plan SVG le long du navire, déjà appliqué aux coordonnées servies
+    altitude_m: float | None = None  # hauteur du pont au-dessus de la ligne de base
+    recalage: dict = _objet()  # correction du plan SVG, déjà appliquée aux coordonnées servies (pont 11)
     source: str = "reel"
     sources: list = _liste()
     a_verifier: list = _liste()
@@ -137,6 +138,22 @@ class Garage(SQLModel, table=True):
     sources: list = _liste()
     a_verifier: list = _liste()
     champs_fictifs: list = _liste()
+
+
+class QrCode(SQLModel, table=True):
+    """Un point repéré à bord (7A, 8B…), très probablement un QR code : point de départ d'un itinéraire."""
+
+    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
+    id: str = Field(primary_key=True)
+    pont: int = Field(index=True)
+    x: float
+    y: float
+    emplacement: str
+    source: str = "a_verifier"
+    sources: list = _liste()
+    a_verifier: list = _liste()
+    champs_fictifs: list = _liste()
+    details: dict = _objet()
 
 
 class Liaison(SQLModel, table=True):

@@ -12,11 +12,26 @@
     ],
     "chantier": "Stocznia Gdynia (Pologne)",
     "miseEnService": 1987,
-    "longueurM": 175.37,
-    "largeurM": 30.8,
-    "tirantDEauM": 6.75,
-    "vitesseNoeuds": 21.5,
-    "jaugeBrute": "environ 39 200",
+    "longueurM": 175.48,
+    "longueurEntrePerpendiculairesM": 154.2,
+    "largeurM": 30.82,
+    "largeurHorsMembresM": 30.3,
+    "tirantDEauM": 6.8,
+    "tirantDAirMaxM": 43.0,
+    "vitesseMaxNoeuds": 19.9,
+    "vitesseNoeudsALaConstruction": 21.5,
+    "jaugeBrute": 39191,
+    "jaugeNette": 17791,
+    "portEnLourdT": 5129.4,
+    "poseDeLaQuille": "1980-10-30",
+    "capacitesPlanChantier": {
+      "cabinesPassagers": { "2": 54, "7": 219, "8": 180, "11": 42, "total": 495 },
+      "cabinesEquipage": 60,
+      "cabinesOfficiers": 31,
+      "metresDeVoiesRemorques": { "3": 1080, "5": 1124, "total": 2204, "dontMarchandisesDangereuses": 325 },
+      "metresDeVoiesVoitures": { "3": 1375, "4": 420, "5": 1400, "6": 305, "total": 3500 },
+      "remarque": "Remorques ou voitures : les deux totaux ne s'additionnent pas. Le détail par pont des cabines d'équipage et d'officiers est mal lisible sur le scan : seuls les totaux sont repris."
+    },
     "passagersMax": 2000,
     "vehiculesMax": 670,
     "refonte": "Chantiers San Giorgio, Gênes (2026)",
@@ -33,8 +48,9 @@
     "lignesObservees": ["Toulon - Bastia", "Livourne - Bastia"],
     "ponts": "numérotés de 1 à 12 sur le profil du panneau de bord",
     "sources": {
-      "nom, imo, anciensNoms, chantier, miseEnService, longueurM, largeurM, tirantDEauM, vitesseNoeuds": ["wikipedia-mega-serena"],
-      "jaugeBrute, passagersMax, refonte, branchementElectriqueAQuai": ["corsenetinfos-2026-05-29", "shippingitaly-2026-05-29", "worldports-2025-11-21"],
+      "nom, imo, anciensNoms, chantier, miseEnService, vitesseNoeudsALaConstruction": ["wikipedia-mega-serena"],
+      "longueurM, longueurEntrePerpendiculairesM, largeurM, largeurHorsMembresM, tirantDEauM, tirantDAirMaxM, vitesseMaxNoeuds, jaugeBrute, jaugeNette, portEnLourdT, poseDeLaQuille, capacitesPlanChantier": ["plan-ga-chantier"],
+      "passagersMax, refonte, branchementElectriqueAQuai": ["corsenetinfos-2026-05-29", "shippingitaly-2026-05-29", "worldports-2025-11-21"],
       "vehiculesMax": ["corsenetinfos-2026-05-29"],
       "premiereTraversee": ["corsenetinfos-2026-05-29"],
       "lignesObservees": ["corsenetinfos-2026-05-29", "shippingitaly-2026-05-29", "commons-mega-serena"],
@@ -43,7 +59,7 @@
     },
     "remarques": [
       "Capacité en véhicules : 670 selon Corse Net Infos, « plus de 600 » dans le communiqué de la compagnie.",
-      "Dimensions de Wikipédia : celles de la construction ; la refonte n'a pas changé la coque."
+      "Dimensions et jauge : plan du chantier (décembre 2025). Wikipédia donnait 175,37 m, 30,80 m, 6,75 m, environ 39 200 de jauge brute et 21,5 nœuds (vitesse à la construction) ; le plan du chantier donne 19,9 nœuds au maximum aujourd'hui."
     ]
   }
 }

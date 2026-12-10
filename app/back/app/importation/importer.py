@@ -14,7 +14,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 from app.config import DOSSIER_DATA
 from app.importation.svg import PlanPont, lire_plan, verifier_plan
-from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, Reservation, Traversee
+from app.modeles import Affectation, Cabine, Garage, Liaison, Lieu, Navire, Pont, QrCode, Reservation, Traversee
 from app.sources import (
     DOMAINES,
     charger_domaine,
@@ -36,6 +36,7 @@ class Rapport:
     cabines_par_pont: dict[int, int] = field(default_factory=dict)
     lieux: int = 0
     garages: int = 0
+    qr_codes: int = 0
     traversees_du_navire: int = 0
     reservations: int = 0
     cabines_prises: int = 0
@@ -56,21 +57,36 @@ def hypothese_type(forme: str, largeur: float, hauteur: float) -> str:
     return "exterieure" if forme == "encoche" else "interieure"
 
 
-def _cabines_reelles(plan: PlanPont, decalage_y: float = 0) -> list[dict]:
-    """Cabines du plan, recalées le long du navire si le plan du pont l'exige (pont 11)."""
+def recaler(c, recalage: dict | None) -> dict:
+    """Rectangle d'une cabine du SVG, corrigé si le plan de son pont l'exige (pont 11).
+
+    `recalage` : une échelle et une origine par axe, et des cabines placées une par une.
+    """
+    if not recalage:
+        return {"x": c.x, "y": c.y, "largeur": c.largeur, "hauteur": c.hauteur}
+    if c.numero in recalage.get("cabines", {}):
+        return dict(recalage["cabines"][c.numero])
+    ax, ay = recalage["x"], recalage["y"]
+    return {
+        "x": round(ax["origine"] + ax["echelle"] * c.x, 2),
+        "y": round(ay["origine"] + ay["echelle"] * c.y, 2),
+        "largeur": round(ax["echelle"] * c.largeur, 2),
+        "hauteur": round(ay["echelle"] * c.hauteur, 2),
+    }
+
+
+def _cabines_reelles(plan: PlanPont, recalage: dict | None = None) -> list[dict]:
+    """Cabines du plan, recalées si le plan du pont l'exige (pont 11)."""
     return [
         {
             "numero": c.numero,
             "pont": c.pont,
-            "x": c.x,
-            "y": round(c.y + decalage_y, 2),
-            "largeur": c.largeur,
-            "hauteur": c.hauteur,
+            **recaler(c, recalage),
             "forme": c.forme,
             "sectionPlan": c.section_plan,
             "source": "reel",
-            "sources": ["plans-svg-mentor"],
-            "aVerifier": ["position"] if decalage_y else [],
+            "sources": ["plans-svg-mentor"] + (["plan-ga-chantier"] if recalage else []),
+            "aVerifier": ["position"] if recalage else [],
             "inconnu": ["type", "capacite", "accessiblePMR", "animauxAcceptes", "serrureConnectee"],
             "hypotheses": {"type": hypothese_type(c.forme, c.largeur, c.hauteur)},
         }
@@ -108,10 +124,10 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     plans_par_pont = {plan.pont: plan for plan in plans}
 
     ponts = charger_domaine("ponts", actifs, dossier)
-    decalages = {p["numero"]: p.get("decalageY", 0) for p in ponts}
+    recalages = {p["numero"]: p.get("recalage") for p in ponts}
 
     # Cabines : la position vient des plans, les attributs du fictif, le type par défaut de la forme.
-    cabines_reelles = [c for plan in plans for c in _cabines_reelles(plan, decalages.get(plan.pont, 0))]
+    cabines_reelles = [c for plan in plans for c in _cabines_reelles(plan, recalages.get(plan.pont))]
     attributs_fictifs: list[dict] = []
     chemin_fictif = fichier_fictif(DOMAINES["cabines"], dossier)
     if "cabines" in actifs and chemin_fictif:
@@ -121,12 +137,13 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     lieux = charger_domaine("lieux", actifs, dossier)
     garages = charger_domaine("garages", actifs, dossier)
     liaisons = charger_domaine("liaisons", actifs, dossier)
+    qr_codes = charger_domaine("qr-codes", actifs, dossier)
     traversees = charger_domaine("traversees", actifs, dossier)
     reservations = charger_domaine("reservations", actifs, dossier)
     occupation = charger_domaine("occupation", actifs, dossier)
 
     domaines = {
-        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages, "liaisons": liaisons,
+        "cabines": cabines, "ponts": ponts, "lieux": lieux, "garages": garages, "liaisons": liaisons, "qr-codes": qr_codes,
         "traversees": traversees, "reservations": reservations, "occupation": occupation,
     }
     for nom, elements in domaines.items():
@@ -164,8 +181,13 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                     plan_svg=plan.fichier if plan else None,
                     largeur_plan=plan.largeur if plan else None,
                     hauteur_plan=plan.hauteur if plan else None,
-                    decalage_y=p.get("decalageY", 0),
-                    details={k: v for k, v in p.items() if k in ("cabines", "lieux", "garages", "remarque", "vueDeDessus")},
+                    altitude_m=p.get("altitudeM"),
+                    recalage=p.get("recalage") or {},
+                    details={
+                        k: v
+                        for k, v in p.items()
+                        if k in ("cabines", "lieux", "garages", "remarque", "cabinesPassagersPlanChantier", "metresDeVoiesVoitures", "metresDeVoiesRemorques")
+                    },
                     **_etiquettes(p),
                 )
             )
@@ -233,6 +255,21 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
                 )
             )
 
+        for q in qr_codes:
+            x, y = _position(q)
+            session.add(
+                QrCode(
+                    navire_code=code,
+                    id=q["id"],
+                    pont=q["pont"],
+                    x=x,
+                    y=y,
+                    emplacement=q["emplacement"],
+                    details={k: v for k, v in q.items() if k == "remarque"},
+                    **_etiquettes(q),
+                )
+            )
+
         colonnes_liaison = {"id", "type", "nom", "couleur", "zone", "position", "ponts"}
         for l in liaisons:
             x, y = _position(l)
@@ -293,6 +330,7 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     rapport.cabines_par_pont = dict(sorted(Counter(c["pont"] for c in cabines).items()))
     rapport.lieux = len(lieux)
     rapport.garages = len(garages)
+    rapport.qr_codes = len(qr_codes)
     rapport.traversees_du_navire = len(traversees_du_navire)
     rapport.reservations = len(reservations)
     return rapport
