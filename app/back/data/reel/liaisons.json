@@ -16,7 +16,7 @@
       "remarque": "La réception du pont 7 apparaît à son niveau sur le profil du panneau."
     },
     {
-      "id": "escalier-vert", "type": "escalier", "couleur": "vert", "zone": "arrière",
+      "id": "escalier-vert", "type": "escalier", "couleur": "vert", "zone": "arriere",
       "garages": ["3E-3F", "5E-5F", "6E-6F"],
       "source": "reel", "sources": ["panneau-pont-10", "aferry-stena-vision"],
       "aVerifier": ["position", "pontsDesservis"]

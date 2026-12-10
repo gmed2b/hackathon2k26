@@ -1,0 +1,210 @@
+"""Construit la base SQLite à partir des sources : plans SVG, data/reel/ et data/fictif/.
+
+La base est reconstruite de zéro à chaque import : elle ne contient rien qui ne soit
+dans les fichiers sources, et deux imports des mêmes fichiers donnent la même base.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from sqlmodel import Session, SQLModel, create_engine
+
+from app.config import DOSSIER_DATA
+from app.importation.svg import PlanPont, lire_plan, verifier_plan
+from app.modeles import Cabine, Garage, Lieu, Navire, Pont
+from app.sources import (
+    DOMAINES,
+    charger_domaine,
+    fichier_fictif,
+    fichiers_reels,
+    fusionner_listes,
+    lire_donnees,
+)
+
+# Surface d'une cabine standard sur les plans (40 × 30 unités).
+SURFACE_STANDARD = 40 * 30
+
+
+@dataclass
+class Rapport:
+    """Ce que l'import a fait, pour l'afficher et pour les tests."""
+
+    navire: str = ""
+    cabines_par_pont: dict[int, int] = field(default_factory=dict)
+    lieux: int = 0
+    garages: int = 0
+    domaines_fictifs_utilises: list[str] = field(default_factory=list)
+    anomalies: list[str] = field(default_factory=list)
+
+
+def hypothese_type(forme: str, largeur: float, hauteur: float) -> str:
+    """Type de cabine supposé d'après son dessin, en attendant la vraie liste (statut « à vérifier »).
+
+    - les plus grandes cabines (au moins deux fois la surface standard), aux deux coins avant
+      des ponts 7 et 8, sont supposées être des suites ;
+    - les cabines dessinées avec une encoche le long de la coque sont supposées avoir un hublot ;
+    - les autres sont supposées intérieures.
+    """
+    if largeur * hauteur >= 2 * SURFACE_STANDARD:
+        return "suite"
+    return "exterieure" if forme == "encoche" else "interieure"
+
+
+def _cabines_reelles(plan: PlanPont) -> list[dict]:
+    return [
+        {
+            "numero": c.numero,
+            "pont": c.pont,
+            "x": c.x,
+            "y": c.y,
+            "largeur": c.largeur,
+            "hauteur": c.hauteur,
+            "forme": c.forme,
+            "sectionPlan": c.section_plan,
+            "source": "reel",
+            "sources": ["plans-svg-mentor"],
+            "inconnu": ["type", "capacite", "accessiblePMR", "animauxAcceptes", "serrureConnectee"],
+            "hypotheses": {"type": hypothese_type(c.forme, c.largeur, c.hauteur)},
+        }
+        for c in plan.cabines
+    ]
+
+
+def _position(element: dict) -> tuple[float | None, float | None]:
+    position = element.get("position") or {}
+    return position.get("x"), position.get("y")
+
+
+def _etiquettes(element: dict) -> dict:
+    return {
+        "source": element.get("source", "reel"),
+        "sources": element.get("sources", []),
+        "a_verifier": element.get("aVerifier", []),
+        "champs_fictifs": element.get("champsFictifs", []),
+    }
+
+
+def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) -> Rapport:
+    """Reconstruit la base `chemin_base`. `actifs` : domaines dont le fictif est allumé."""
+    rapport = Rapport()
+
+    navire_json = lire_donnees(dossier / "reel" / "navire.json")
+    code = navire_json["codePlans"]
+    rapport.navire = code
+
+    plans = [lire_plan(chemin) for chemin in fichiers_reels(DOMAINES["cabines"], dossier)]
+    for plan in plans:
+        if plan.navire != code:
+            rapport.anomalies.append(f"{plan.fichier} : navire « {plan.navire} », attendu « {code} »")
+        rapport.anomalies += verifier_plan(plan)
+    plans_par_pont = {plan.pont: plan for plan in plans}
+
+    # Cabines : la position vient des plans, les attributs du fictif, le type par défaut de la forme.
+    cabines_reelles = [c for plan in plans for c in _cabines_reelles(plan)]
+    attributs_fictifs: list[dict] = []
+    chemin_fictif = fichier_fictif(DOMAINES["cabines"], dossier)
+    if "cabines" in actifs and chemin_fictif:
+        attributs_fictifs = lire_donnees(chemin_fictif)
+    cabines = fusionner_listes(cabines_reelles, attributs_fictifs, "numero", garder_fictifs_seuls=False)
+
+    ponts = charger_domaine("ponts", actifs, dossier)
+    lieux = charger_domaine("lieux", actifs, dossier)
+    garages = charger_domaine("garages", actifs, dossier)
+
+    for nom, elements in (("cabines", cabines), ("ponts", ponts), ("lieux", lieux), ("garages", garages)):
+        if any(e["source"] == "fictif" or e["champsFictifs"] for e in elements):
+            rapport.domaines_fictifs_utilises.append(nom)
+
+    chemin_base.parent.mkdir(parents=True, exist_ok=True)
+    chemin_base.unlink(missing_ok=True)
+    moteur = create_engine(f"sqlite:///{chemin_base}")
+    SQLModel.metadata.create_all(moteur)
+
+    with Session(moteur) as session:
+        session.add(Navire(code=code, nom=navire_json["nom"], details=navire_json))
+
+        for p in ponts:
+            plan = plans_par_pont.get(p["numero"])
+            session.add(
+                Pont(
+                    navire_code=code,
+                    numero=p["numero"],
+                    usage=p.get("usage"),
+                    plan_svg=plan.fichier if plan else None,
+                    largeur_plan=plan.largeur if plan else None,
+                    hauteur_plan=plan.hauteur if plan else None,
+                    details={k: v for k, v in p.items() if k in ("cabines", "lieux", "garages", "remarque", "vueDeDessus")},
+                    **_etiquettes(p),
+                )
+            )
+
+        for c in cabines:
+            session.add(
+                Cabine(
+                    navire_code=code,
+                    numero=c["numero"],
+                    pont=c["pont"],
+                    x=c["x"],
+                    y=c["y"],
+                    largeur=c["largeur"],
+                    hauteur=c["hauteur"],
+                    forme=c["forme"],
+                    section_plan=c.get("sectionPlan"),
+                    type=c.get("type"),
+                    capacite=c.get("capacite"),
+                    accessible_pmr=c.get("accessiblePMR"),
+                    animaux_acceptes=c.get("animauxAcceptes"),
+                    serrure_connectee=c.get("serrureConnectee"),
+                    source=c["source"],
+                    a_verifier=c["aVerifier"],
+                    champs_fictifs=c["champsFictifs"],
+                )
+            )
+
+        colonnes_lieu = {"id", "nom", "type", "pont", "zone", "description", "position", "horaires"}
+        for l in lieux:
+            x, y = _position(l)
+            session.add(
+                Lieu(
+                    navire_code=code,
+                    id=l["id"],
+                    nom=l["nom"],
+                    type=l.get("type"),
+                    pont=l["pont"],
+                    zone=l.get("zone"),
+                    description=l.get("description"),
+                    x=x,
+                    y=y,
+                    horaires=l.get("horaires"),
+                    details={k: v for k, v in l.items() if k not in colonnes_lieu and k not in ("source", "sources", "aVerifier", "champsFictifs", "inconnu")},
+                    **_etiquettes(l),
+                )
+            )
+
+        for g in garages:
+            x, y = _position(g)
+            session.add(
+                Garage(
+                    navire_code=code,
+                    id=g["id"],
+                    pont=g["pont"],
+                    couleur=g["couleur"],
+                    pictogramme=g["pictogramme"],
+                    zone=g["zone"],
+                    escalier=g["escalier"],
+                    x=x,
+                    y=y,
+                    **_etiquettes(g),
+                )
+            )
+
+        session.commit()
+
+    moteur.dispose()
+    rapport.cabines_par_pont = dict(sorted(Counter(c["pont"] for c in cabines).items()))
+    rapport.lieux = len(lieux)
+    rapport.garages = len(garages)
+    return rapport

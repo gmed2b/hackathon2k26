@@ -2,20 +2,20 @@
   "_description": "Lieux à bord du Mega Serena. Le nom et le pont viennent de la légende du panneau de bord (source panneau-pont-10). La zone est lue sur le profil, plus flou : d'où « aVerifier ». Les descriptions résument les pages officielles de Corsica Ferries, communes à toute la flotte. Les champs listés dans « inconnu » seront complétés par la couche fictive, avec leur étiquette.",
   "donnees": [
     {
-      "id": "lido-beach-bar", "nom": "Lido Beach Bar", "type": "bar", "pont": 11, "zone": "arrière",
+      "id": "lido-beach-bar", "nom": "Lido Beach Bar", "type": "bar", "pont": 11, "zone": "arriere",
       "description": "Bar en plein air : boissons fraîches, snacks, sandwichs.",
       "source": "reel", "sources": ["panneau-pont-10", "cf-restauration"],
       "aVerifier": ["zone"], "inconnu": ["position", "horaires"]
     },
     {
-      "id": "palace-dancing-bar", "nom": "Palace Dancing Bar", "type": "bar", "pont": 10, "zone": "arrière",
+      "id": "palace-dancing-bar", "nom": "Palace Dancing Bar", "type": "bar", "pont": 10, "zone": "arriere",
       "description": null,
       "source": "reel", "sources": ["panneau-pont-10"],
       "inconnu": ["position", "horaires", "description"],
       "remarque": "Zone confirmée par le profil et par le plan du pont 10."
     },
     {
-      "id": "toilettes-pont-10", "nom": "Toilettes", "type": "toilettes", "pont": 10, "zone": "arrière",
+      "id": "toilettes-pont-10", "nom": "Toilettes", "type": "toilettes", "pont": 10, "zone": "arriere",
       "accessibles": true,
       "source": "reel", "sources": ["panneau-pont-10"],
       "aVerifier": ["zone", "accessibles"], "inconnu": ["position"]
@@ -115,7 +115,7 @@
       "inconnu": ["zone", "position"]
     },
     {
-      "id": "sortie-pont-3", "nom": "Sortie", "nomSurLePanneau": "EXIT", "type": "sortie", "pont": 3, "zone": "arrière",
+      "id": "sortie-pont-3", "nom": "Sortie", "nomSurLePanneau": "EXIT", "type": "sortie", "pont": 3, "zone": "arriere",
       "source": "reel", "sources": ["panneau-pont-10"],
       "aVerifier": ["zone"], "inconnu": ["position"]
     }

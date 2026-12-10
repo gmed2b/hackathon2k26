@@ -1,0 +1,96 @@
+"""Formes des réponses de l'API. Les clés JSON sont en camelCase, comme dans docs/contrat-api.md."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.alias_generators import to_camel
+
+
+class Schema(BaseModel):
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        validate_by_name=True,
+        validate_by_alias=True,
+        serialize_by_alias=True,
+        from_attributes=True,
+    )
+
+
+class Etiquettes(Schema):
+    """D'où vient l'élément : voir DONNEES-FICTIVES.md, section 2."""
+
+    source: str = Field(description="reel, a_verifier ou fictif")
+    a_verifier: list[str] = Field(default_factory=list, description="champs douteux, à afficher « À vérifier »")
+    champs_fictifs: list[str] = Field(default_factory=list, description="champs inventés, à afficher « Donnée fictive »")
+
+
+class NavireResume(Schema):
+    code: str
+    nom: str
+
+
+class NavireDetail(NavireResume):
+    details: dict
+
+
+class PontLecture(Etiquettes):
+    numero: int
+    usage: str | None
+    plan_svg: str | None = Field(description="fichier servi sous /plans/, s'il existe")
+    largeur_plan: float | None
+    hauteur_plan: float | None
+    sources: list[str]
+    details: dict
+
+
+class CabineLecture(Etiquettes):
+    # Champs du contrat d'API
+    numero: str
+    pont: int
+    type: str | None = Field(description="interieure, exterieure ou suite")
+    capacite: int | None
+    accessible_pmr: bool | None = Field(alias="accessiblePMR")
+    animaux_acceptes: bool | None
+    serrure_connectee: bool | None
+    # Position sur le plan du pont (unités SVG, environ 10 par mètre, proue en haut)
+    x: float
+    y: float
+    largeur: float
+    hauteur: float
+    forme: str = Field(description="rectangle, ou encoche pour les cabines le long de la coque")
+    section_plan: str | None = Field(description="avant, centre ou arriere, comme sur le site d'enregistrement")
+
+
+class LieuLecture(Etiquettes):
+    id: str
+    nom: str
+    type: str | None
+    pont: int
+    zone: str | None = Field(description="avant, milieu ou arriere")
+    description: str | None
+    x: float | None
+    y: float | None
+    horaires: str | None
+    sources: list[str]
+    details: dict
+
+
+class GarageLecture(Etiquettes):
+    id: str
+    pont: int
+    couleur: str
+    pictogramme: str
+    zone: str
+    escalier: str = Field(description="identifiant de l'escalier de même couleur, qui dessert cette zone")
+    x: float | None
+    y: float | None
+    sources: list[str]
+
+
+class EtatSource(Schema):
+    domaine: str
+    description: str
+    fichiers_reels: list[str]
+    fichier_fictif: str | None
+    fictif_actif: bool
+    statut: str = Field(description="reel, reel+fictif, fictif ou vide")
