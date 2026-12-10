@@ -16,13 +16,15 @@ def main() -> int:
 
     base = arguments.base or chemin_base()
     actifs = domaines_fictifs_actifs()
-    rapport = importer(base, actifs)
+    rapport = importer(base, actifs, graphe_de_circulation=True)
 
     print(f"Base reconstruite : {base}")
     print(f"Navire : {rapport.navire}")
     for pont, nombre in rapport.cabines_par_pont.items():
         print(f"  pont {pont} : {nombre} cabines")
     print(f"Lieux : {rapport.lieux}, zones de garage : {rapport.garages}")
+    if rapport.graphe:
+        print(f"Graphe de circulation du paquet hors ligne : {rapport.graphe[0]} nœuds, {rapport.graphe[1]} arêtes")
     print(
         f"Traversées du navire : {rapport.traversees_du_navire}, réservations : {rapport.reservations}, "
         f"cabines déjà prises : {rapport.cabines_prises}"

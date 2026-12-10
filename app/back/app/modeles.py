@@ -140,6 +140,13 @@ class Garage(SQLModel, table=True):
     champs_fictifs: list = _liste()
 
 
+class GrapheCirculation(SQLModel, table=True):
+    """Graphe de circulation compact, au format du front, calculé à l'import (une dizaine de secondes)."""
+
+    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
+    graphe: dict = _objet()
+
+
 class Liaison(SQLModel, table=True):
     """Un escalier ou un ascenseur, avec les ponts qu'il dessert."""
 

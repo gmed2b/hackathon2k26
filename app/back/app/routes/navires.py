@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, Request
 from sqlmodel import Session, select
 
-from app import itineraires
+from app import itineraires, paquet
 from app.db import session
 from app.erreurs import ErreurApi
 from app.modeles import Cabine, Garage, Liaison, Lieu, Navire, Pont, Traversee
@@ -17,6 +17,7 @@ from app.schemas import (
     LieuLecture,
     NavireDetail,
     NavireResume,
+    PaquetNavire,
     PontLecture,
     TraverseeLecture,
 )
@@ -126,10 +127,17 @@ def calculer_itineraire(
     pmr: Annotated[bool, Query(description="sans aucun escalier ; avec type:toilettes, des toilettes accessibles")] = False,
 ):
     navire = _navire(s, code)
-    reseaux = requete.app.state.reseaux
-    if navire.code not in reseaux:  # construit au premier appel (quelques secondes), puis gardé en mémoire
-        reseaux[navire.code] = itineraires.construire_reseau(s, navire.code)
-    resultat = itineraires.calculer(
-        reseaux[navire.code], itineraires.lire_point(depart), itineraires.lire_point(arrivee, arrivee=True), pmr
-    )
+    reseau = itineraires.reseau_du_navire(requete.app.state.reseaux, s, navire.code)
+    resultat = itineraires.calculer(reseau, itineraires.lire_point(depart), itineraires.lire_point(arrivee, arrivee=True), pmr)
     return Itineraire.model_validate(resultat)
+
+
+@routeur.get(
+    "/{code}/paquet",
+    response_model=PaquetNavire,
+    responses={304: {"description": "Le paquet n'a pas changé depuis l'empreinte envoyée dans If-None-Match"}},
+    summary="Paquet hors ligne du navire : plans, lieux, escaliers, origine des données et graphe de circulation",
+)
+def lire_paquet_navire(code: str, requete: Request, s: SessionDep):
+    navire = _navire(s, code)
+    return paquet.reponse(requete, paquet.paquet_navire(requete.app.state, s, navire))

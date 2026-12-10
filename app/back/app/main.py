@@ -10,6 +10,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import create_engine
 
@@ -34,6 +35,7 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
             raise RuntimeError(f"Base introuvable : {chemin}. Lancez d'abord : uv run python -m app.importation")
         app.state.moteur = create_engine(f"sqlite:///{chemin}", connect_args={"check_same_thread": False})
         app.state.reseaux = {}  # graphes d'itinéraire, un par navire, construits au premier appel
+        app.state.paquets = {}  # paquets hors ligne des navires, préparés au premier appel
         yield
         app.state.moteur.dispose()
 
@@ -42,8 +44,10 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origin_regex=config.regex_origines(),
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "If-None-Match"],
+        expose_headers=["ETag"],
     )
+    app.add_middleware(GZipMiddleware, minimum_size=1000)  # un paquet hors ligne pèse environ 5 fois moins
     app.add_exception_handler(ErreurApi, gerer_erreur_api)
     app.add_exception_handler(RequestValidationError, gerer_requete_invalide)
     app.include_router(etat.routeur)
