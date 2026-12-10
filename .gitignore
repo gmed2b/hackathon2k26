@@ -21,3 +21,6 @@ app/data/fac/qr/
 # Se régénèrent avec : python3 app/design/maquettes/generer_maquettes.py
 app/design/maquettes/corsica-ferries.figcraft
 app/design/maquettes/rendus/
+
+# Cache de Vite
+.vite/

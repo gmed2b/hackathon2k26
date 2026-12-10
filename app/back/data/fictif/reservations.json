@@ -1,0 +1,95 @@
+{
+  "_avertissement": "DONNÉES FICTIVES inventées pour la démo du hackathon. Elles ne décrivent pas le vrai Mega Serena.",
+  "_regles": [
+    "Une réservation par persona, toutes sur la traversée TLN-BIA-2026-12-12.",
+    "La catégorie de cabine est celle payée à la réservation : le passager ne choisit que parmi elle (briefing du mentor).",
+    "Identifiants lisibles pour la démo ; en production, l'accès passerait par la session du site de réservation."
+  ],
+  "donnees": [
+    {
+      "id": "EXEMPLE-001",
+      "persona": "Groupe de l'exemple du contrat d'API : deux cabines à choisir",
+      "traversee": "TLN-BIA-2026-12-12",
+      "passagers": {
+        "adultes": 4,
+        "enfants": 2,
+        "animaux": 0,
+        "mobiliteReduite": false
+      },
+      "cabines": {
+        "categorie": "interieure",
+        "placesParCabine": 4,
+        "nombre": 2
+      },
+      "vehicule": "voiture"
+    },
+    {
+      "id": "FAMILLE-001",
+      "persona": "Famille en voiture, traversée de nuit (persona principal)",
+      "traversee": "TLN-BIA-2026-12-12",
+      "passagers": {
+        "adultes": 2,
+        "enfants": 2,
+        "animaux": 0,
+        "mobiliteReduite": false
+      },
+      "cabines": {
+        "categorie": "exterieure",
+        "placesParCabine": 4,
+        "nombre": 1
+      },
+      "vehicule": "voiture"
+    },
+    {
+      "id": "PMR-001",
+      "persona": "Couple dont une personne à mobilité réduite",
+      "traversee": "TLN-BIA-2026-12-12",
+      "passagers": {
+        "adultes": 2,
+        "enfants": 0,
+        "animaux": 0,
+        "mobiliteReduite": true
+      },
+      "cabines": {
+        "categorie": "interieure",
+        "placesParCabine": 2,
+        "nombre": 1
+      },
+      "vehicule": "voiture"
+    },
+    {
+      "id": "CHIEN-001",
+      "persona": "Couple qui voyage avec son chien",
+      "traversee": "TLN-BIA-2026-12-12",
+      "passagers": {
+        "adultes": 2,
+        "enfants": 0,
+        "animaux": 1,
+        "mobiliteReduite": false
+      },
+      "cabines": {
+        "categorie": "exterieure",
+        "placesParCabine": 2,
+        "nombre": 1
+      },
+      "vehicule": "voiture"
+    },
+    {
+      "id": "SUITE-001",
+      "persona": "Couple en suite, sans véhicule",
+      "traversee": "TLN-BIA-2026-12-12",
+      "passagers": {
+        "adultes": 2,
+        "enfants": 0,
+        "animaux": 0,
+        "mobiliteReduite": false
+      },
+      "cabines": {
+        "categorie": "suite",
+        "placesParCabine": 2,
+        "nombre": 1
+      },
+      "vehicule": null
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+ "_description": "Données 100 % FICTIVES de démonstration. Numéros de cabine réels issus des plans SVG du Mega Serena ; type déduit du pictogramme hublot du plan ; capacité, accessibilité PMR, animaux, serrure connectée et disponibilités tirés au hasard (graine fixe). Ne représente aucune disponibilité réelle.",
+ "_genere_par": "scripts/generate-demo-reservation.ts",
+ "_simulation": {
+  "_explication": "Avec ?mock=conflit, le mock renvoie 409 CABINE_INDISPONIBLE au premier POST contenant ces cabines, puis les retire des disponibilités.",
+  "conflitsAuPost": [
+   "7140"
+  ]
+ },
+ "reponse": {
+  "reservationId": "DEMO-PLAN-001",
+  "navire": "Mega Serena (démonstration)",
+  "passagers": {
+   "adultes": 4,
+   "enfants": 2,
+   "animaux": 1,
+   "mobiliteReduite": false
+  },
+  "nbCabinesAChoisir": 2,
+  "cabinesDisponibles": [
+   {
+    "numero": "7127",
+    "pont": 7,
+    "type": "exterieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7140",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7141",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7144",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7159",
+    "pont": 7,
+    "type": "exterieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7223",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7224",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7232",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7305",
+    "pont": 7,
+    "type": "exterieure",
+    "capacite": 2,
+    "accessiblePMR": true,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7322",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7330",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7331",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7403",
+    "pont": 7,
+    "type": "exterieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7414",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7416",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": true,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7418",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "7437",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "7443",
+    "pont": 7,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8119",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8138",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": true,
+    "animauxAcceptes": true,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8142",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": true,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8147",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8158",
+    "pont": 8,
+    "type": "exterieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8162",
+    "pont": 8,
+    "type": "exterieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8209",
+    "pont": 8,
+    "type": "exterieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8226",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8246",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8267",
+    "pont": 8,
+    "type": "exterieure",
+    "capacite": 4,
+    "accessiblePMR": true,
+    "animauxAcceptes": true,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8425",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8429",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "8430",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": true,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "8437",
+    "pont": 8,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "1165",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1168",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": true,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1170",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1172",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 4,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1176",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": true,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1179",
+    "pont": 11,
+    "type": "interieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1181",
+    "pont": 11,
+    "type": "exterieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": true
+   },
+   {
+    "numero": "1184",
+    "pont": 11,
+    "type": "exterieure",
+    "capacite": 3,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "1187",
+    "pont": 11,
+    "type": "exterieure",
+    "capacite": 2,
+    "accessiblePMR": true,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   },
+   {
+    "numero": "1191",
+    "pont": 11,
+    "type": "exterieure",
+    "capacite": 2,
+    "accessiblePMR": false,
+    "animauxAcceptes": false,
+    "serrureConnectee": false
+   }
+  ],
+  "cabinesChoisies": []
+ }
+}

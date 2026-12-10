@@ -1,0 +1,73 @@
+# État des fonctionnalités
+
+Légende : ✅ réalisé et couvert par un test exécuté · 🟡 réalisé, simulé ou non testé automatiquement · ⛔ bloqué par des données manquantes · ➖ non réalisé.
+
+Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chromium, build de production). Les résultats de la dernière exécution sont rapportés dans le compte rendu de livraison ; relancer `npm run test` et `npm run test:e2e` pour les vérifier.
+
+## Choix de cabine
+
+| Fonction | État | Test |
+|---|---|---|
+| Chargement des plans 7, 8, 11 (218 / 172 / 42 cabines), changement de pont, ponts sans plan signalés | ✅ | e2e `booking` « chargement du plan… », unit `planData` |
+| Plan 2D : orientation adaptative, cadrage de lecture, mini-carte, zoom/déplacement | ✅ | e2e « zoom du plan 2D », unit `geometry` |
+| Recherche par numéro (proposée, présente seulement sur le plan, introuvable) | ✅ | e2e « recherche, sélection sur le plan et détail » |
+| Sélection multiple limitée au nombre de la réservation, message de limite | ✅ | e2e « limite de sélection », unit `selection`, `bookingStore` |
+| Filtres (type, capacité, PMR, animaux, serrure), estompage des non proposées | ✅ | e2e « filtres… », unit `filters` |
+| Capacité vs passagers, alertes animal / PMR | ✅ | unit `selection` |
+| Validation (règles du contrat, dans l'ordre du serveur) et confirmation **simulée** | ✅ | e2e « confirmation simulée… », unit `api`, `bookingStore` |
+| Erreurs 400 (nombre, doublon), 404, 409 avec actualisation, réseau, format | ✅ | unit `api`, e2e « conflit HTTP 409 » |
+| Cabines de l'API absentes des plans signalées (EXEMPLE-001) | ✅ | e2e « réservation dont les cabines ne figurent pas… », unit `planData` |
+| Assistant explicable, critères non évaluables sans points | ✅ | unit `recommendation` |
+| Mobile : panneau du bas, barre de validation | ✅ | e2e « fiche en panneau, barre de validation » (390 × 844) |
+| Clavier : lien d'évitement, cabines du plan, boutons | ✅ | e2e « navigation au clavier… » |
+| Sélection d'une cabine en cliquant dans la 3D | 🟡 | vérifiée manuellement, pas de test automatique |
+
+## Visualisation 3D
+
+| Fonction | État | Test |
+|---|---|---|
+| Ponts extrudés depuis les SVG, empilés / éclatés / pont seul, transparence des ponts supérieurs | ✅ | e2e `viewer3d` |
+| Rotation, zoom, recentrage, caméras perspective / dessus / profil | ✅ (rotation, zoom, recentrage) · 🟡 (dessus / profil) | e2e `viewer3d` |
+| Repli 2D sans WebGL (`?webgl=off`, perte de contexte) | ✅ | e2e « repli 2D forcé » |
+| Coque | 🟡 illustrative (contour du fond de plan), annoncée comme telle | — |
+| Ponts 3, 5, 6, 9, 10 | ⛔ plans non fournis : contour seul, « plan non fourni » | — |
+
+## Exploration et repérage
+
+| Fonction | État | Test |
+|---|---|---|
+| Annuaire des services issu des panneaux (ponts 3 à 11) | ✅ | e2e « exploration… » |
+| Emplacement précis des services sur le pont | ⛔ non fourni (affiché comme tel) | unit `planData` (aucune coordonnée) |
+| Position par QR (format court ou URL), saisie, appui sur le plan | ✅ lecture du code · 🟡 caméra (`BarcodeDetector`, non testée) | unit `positioning` |
+| Indications factuelles (pont, zone, côté, plage de numéros) | ✅ | e2e « repérage… », unit `positioning` |
+| Itinéraire pas à pas (A*) | ⛔ graphe de circulation non fourni ; algorithme ✅ sur un graphe de test fictif | unit `graph` |
+| Mode PMR : aucun trajet présenté comme accessible | ✅ | e2e « mode PMR… », unit `graph` |
+| Serrure connectée (Salto) | 🟡 information affichée ; **aucune ouverture tentée** | — |
+
+## Intégration, hors connexion, sécurité
+
+| Fonction | État | Test |
+|---|---|---|
+| Mode intégré sans en-tête ni pied de page, CSS isolé | ✅ | e2e « mode intégré… » |
+| `postMessage` validé dans les deux sens (page hôte simulée) | ✅ | e2e « page hôte simulée… », unit `bridge` |
+| Ponts natifs Android / iOS | 🟡 code présent, non testé sur appareil | — |
+| Adaptateur HTTP (`VITE_API_URL`) | ✅ avec `fetch` simulé · 🟡 jamais branché sur un vrai backend | unit `api` |
+| Service worker, application disponible hors ligne, confirmation désactivée | ✅ | e2e « hors connexion… » |
+| Disponibilités enregistrées (IndexedDB, 24 h) marquées obsolètes | 🟡 | non couvert par un test automatique |
+| Routes et paramètres d'intégration conservés | ✅ | unit `runtime` |
+
+## Qualité
+
+| Sujet | État |
+|---|---|
+| Captures 375 × 812, 390 × 844, 768 × 1024, 1440 × 900, 1920 × 1080 | ✅ `npm run screenshots` → `artifacts/screenshots/` |
+| Navigateurs | 🟡 Chromium seulement (Firefox, Safari, WebView non testés) |
+| Lecteur d'écran | 🟡 sémantique et attributs ARIA en place ; pas de test manuel NVDA / VoiceOver |
+| Audit automatique (axe, Lighthouse) | ➖ non exécuté |
+| Performance sur téléphone d'entrée de gamme | ➖ non mesurée |
+
+## Hors périmètre ou non réalisé
+
+- Données open data de Corsica (critère du cahier des charges) : ➖ non utilisées.
+- Prix, prestations, paiement : hors périmètre (le moteur existant les gère).
+- Authentification et session Corsica Ferries : ➖ à définir avec leurs équipes.

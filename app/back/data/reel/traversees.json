@@ -1,0 +1,25 @@
+{
+  "_description": "Vrais départs Toulon <-> Bastia relevés sur le site officiel le 10/12/2026 (source cf-horaires). Le site ne dit pas quel navire assure chaque départ : le champ « navire » est donc inconnu ici, et rempli par la couche fictive. Ces quatre départs se suivent sans chevauchement, comme les rotations d'un même navire.",
+  "donnees": [
+    {
+      "id": "TLN-BIA-2026-12-10", "depart": "Toulon", "arrivee": "Bastia",
+      "dateDepart": "2026-12-10T19:00", "dateArrivee": "2026-12-11T08:00",
+      "source": "reel", "sources": ["cf-horaires"], "inconnu": ["navire"]
+    },
+    {
+      "id": "BIA-TLN-2026-12-11", "depart": "Bastia", "arrivee": "Toulon",
+      "dateDepart": "2026-12-11T19:30", "dateArrivee": "2026-12-12T07:45",
+      "source": "reel", "sources": ["cf-horaires"], "inconnu": ["navire"]
+    },
+    {
+      "id": "TLN-BIA-2026-12-12", "depart": "Toulon", "arrivee": "Bastia",
+      "dateDepart": "2026-12-12T17:00", "dateArrivee": "2026-12-13T09:00",
+      "source": "reel", "sources": ["cf-horaires"], "inconnu": ["navire"]
+    },
+    {
+      "id": "BIA-TLN-2026-12-13", "depart": "Bastia", "arrivee": "Toulon",
+      "dateDepart": "2026-12-13T18:30", "dateArrivee": "2026-12-14T07:15",
+      "source": "reel", "sources": ["cf-horaires"], "inconnu": ["navire"]
+    }
+  ]
+}

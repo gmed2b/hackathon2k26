@@ -1,0 +1,139 @@
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Box, Layers, Map as MapIcon, RotateCcw } from 'lucide-react';
+import type { ShipConfig } from '../../types/ship';
+import { useViewer, type CameraView, type DeckLayout } from '../../stores/viewerStore';
+import { hasWebGL } from '../../three/webgl';
+import { useApp } from '../../app/context';
+import { DeckPlan2D } from './DeckPlan2D';
+import { Legend, type LegendKind } from './Legend';
+import type { PlanMarker, VisualsByDeck } from './types';
+
+const Ship3D = lazy(() => import('../../three/Ship3D'));
+
+interface Props {
+  ship: ShipConfig;
+  visuals: VisualsByDeck;
+  focused: string | null;
+  markers?: PlanMarker[];
+  highlightDecks?: number[];
+  onCabin?: (numero: string) => void;
+  /** Compteur affiché sous chaque onglet de pont (ex. cabines proposées). */
+  deckBadge?: (deck: number) => string | null;
+  legend?: LegendKind;
+  interactiveAll?: boolean;
+  /** Alternative textuelle complémentaire (liste, faits). */
+  description?: ReactNode;
+  forceWebglOff?: boolean;
+  headingId?: string;
+}
+
+const CAMERAS: { id: CameraView; label: string }[] = [
+  { id: 'iso', label: 'Perspective' }, { id: 'top', label: 'Dessus' }, { id: 'side', label: 'Profil' },
+];
+const LAYOUTS: { id: DeckLayout; label: string }[] = [
+  { id: 'stack', label: 'Empilés' }, { id: 'explode', label: 'Éclatés' }, { id: 'isolate', label: 'Pont seul' },
+];
+
+export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId }: Props) {
+  const v = useViewer();
+  // `?webgl=off` force le repli 2D (démonstration, appareils faibles, tests).
+  const webglOff = useApp().runtime.webgl === 'off' || !!forceWebglOff;
+  const [failure, setFailure] = useState<string | null>(null);
+  const decks = [...ship.decks].sort((a, b) => b.number - a.number);
+  const info = ship.decks.find(d => d.number === v.deck);
+
+  useEffect(() => {
+    if (v.webgl !== 'unknown') return;
+    v.setWebgl(!webglOff && hasWebGL() ? 'ok' : 'indisponible');
+  }, [v, webglOff]);
+
+  const onFailure = useCallback((reason: string) => {
+    setFailure(reason);
+    useViewer.getState().setWebgl('indisponible');
+  }, []);
+
+  const is3d = v.mode === '3d' && v.webgl === 'ok';
+
+  // Onglet du pont actif toujours visible quand la rangée défile (mobile).
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const active = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !active) return;
+    const left = active.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft || left + active.offsetWidth > row.scrollLeft + row.clientWidth) {
+      row.scrollTo({ left: left - (row.clientWidth - active.offsetWidth) / 2, behavior: 'auto' });
+    }
+  }, [v.deck]);
+
+  return <section className="fp-viewer" aria-labelledby={headingId}>
+    <div className="fp-viewer__bar">
+      <div className="fp-deck-tabs" role="group" aria-label="Choisir un pont" ref={tabsRef}>
+        {decks.map(d => {
+          const badge = deckBadge?.(d.number);
+          return <button key={d.number} type="button" className="fp-deck-tab" data-status={d.status}
+            aria-pressed={d.number === v.deck} onClick={() => v.setDeck(d.number)}
+            aria-label={`Pont ${d.number}${d.status === 'plan' ? '' : ', plan non fourni'}${badge ? `, ${badge}` : ''}`}>
+            <span>Pont {d.number}</span>
+            <small>{d.status === 'plan' ? (badge ?? 'plan') : 'sans plan'}</small>
+          </button>;
+        })}
+      </div>
+      <div className="fp-segmented" role="group" aria-label="Type de vue">
+        <button type="button" aria-pressed={!is3d} onClick={() => v.setMode('2d')}><MapIcon className="fp-icon" aria-hidden /> Plan 2D</button>
+        <button type="button" aria-pressed={is3d} disabled={v.webgl === 'indisponible'} onClick={() => v.setMode('3d')}
+          title={v.webgl === 'indisponible' ? 'Vue 3D indisponible sur cet appareil' : undefined}>
+          <Box className="fp-icon" aria-hidden /> Vue 3D
+        </button>
+      </div>
+    </div>
+
+    {is3d && <div className="fp-viewer__bar fp-viewer__bar--3d" role="toolbar" aria-label="Réglages de la vue 3D">
+      <div className="fp-segmented fp-segmented--sm" role="group" aria-label="Angle de caméra">
+        {CAMERAS.map(c => <button key={c.id} type="button" aria-pressed={v.camera === c.id} onClick={() => v.setCamera(c.id)}>{c.label}</button>)}
+      </div>
+      <div className="fp-segmented fp-segmented--sm" role="group" aria-label="Disposition des ponts">
+        {LAYOUTS.map(l => <button key={l.id} type="button" aria-pressed={v.layout === l.id} onClick={() => v.setLayout(l.id)}>
+          {l.id === 'explode' && <Layers className="fp-icon" aria-hidden />}{l.label}
+        </button>)}
+      </div>
+      <label className="fp-check fp-check--inline">
+        <input type="checkbox" checked={v.ghostUpper} onChange={e => v.setGhostUpper(e.target.checked)} />
+        <span>Ponts supérieurs transparents</span>
+      </label>
+      <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={v.resetCamera}><RotateCcw className="fp-icon" aria-hidden /> Recentrer</button>
+    </div>}
+
+    <div className="fp-stage" data-mode={is3d ? '3d' : '2d'}>
+      {is3d
+        ? <Suspense fallback={<p className="fp-stage__caption" role="status">Chargement de la vue 3D…</p>}>
+          <Ship3D ship={ship} deck={v.deck} visuals={visuals} focused={focused} markers={markers}
+            highlightDecks={highlightDecks} interactiveAll={interactiveAll} camera={v.camera} layout={v.layout} ghostUpper={v.ghostUpper}
+            cameraRevision={v.cameraRevision} onCabin={onCabin} onDeck={v.setDeck} onFailure={onFailure} />
+          <p className="fp-stage__caption">
+            Coque et volumes <strong>illustratifs</strong> · cabines et contours issus des plans officiels · {info?.status === 'plan' ? `pont ${v.deck} actif` : `pont ${v.deck} : plan non fourni`}
+          </p>
+        </Suspense>
+        : <DeckPlan2D ship={ship} deck={v.deck} visuals={visuals.get(v.deck)} focused={focused} markers={markers}
+          interactiveAll={interactiveAll} onCabin={onCabin} />}
+    </div>
+
+    {failure && <p className="fp-notice fp-notice--warning" role="status">
+      La vue 3D a été désactivée ({failure}). Le plan 2D reste entièrement utilisable.
+    </p>}
+    {v.webgl === 'indisponible' && !failure && <p className="fp-muted fp-small">Vue 3D indisponible sur cet appareil : le plan 2D offre toutes les fonctions.</p>}
+
+    <Legend kind={legend} />
+
+    <details className="fp-textalt">
+      <summary>Description textuelle du navire</summary>
+      <ul>
+        {decks.map(d => <li key={d.number}>
+          <strong>Pont {d.number}</strong> — {d.summary}{d.status === 'plan' ? '' : ' (plan non fourni)'}
+          {deckBadge?.(d.number) ? ` · ${deckBadge(d.number)}` : ''}
+        </li>)}
+      </ul>
+      {description}
+    </details>
+  </section>;
+}
