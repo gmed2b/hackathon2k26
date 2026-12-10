@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env.local
+
+# Fichiers générés et locaux (ajout équipe module)
+artifacts/playwright-report/
+artifacts/test-results/
+.claude/
+*.log
+.env
+.env.*
+!.env.example
