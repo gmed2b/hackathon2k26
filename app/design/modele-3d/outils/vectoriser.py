@@ -445,6 +445,8 @@ def traiter(p, GA, travail):
     est_cellule[0] = False
     reg[(reg == 0) & est_cellule[lab2]] = -2
     reg[coque == 0] = -1
+    # zones colorées du plan (salons, halls) : pleines de mobilier, on y applique la règle stricte salle / salle
+    colore = cv2.dilate((cv2.medianBlur(hsv[..., 1], 5) > 35).astype(np.uint8), np.ones((5, 5), np.uint8))
     def etiquette(x_, y_):
         xi, yi = int(round(x_)), int(round(y_))
         if 0 <= yi < Hc and 0 <= xi < Wc:
@@ -455,6 +457,7 @@ def traiter(p, GA, travail):
         separe = masse = 0
         total = 0
         L_droit = 0.0
+        cotes_g, cotes_d = Counter(), Counter()
         for (xa, ya), (xb, yb) in zip(P, P[1:]):
             L = math.hypot(xb - xa, yb - ya)
             if L < 1:
@@ -467,12 +470,17 @@ def traiter(p, GA, travail):
                 mx, my = xa + t * (xb - xa), ya + t * (yb - ya)
                 total += 1
                 vu_masse = False
+                strict = bool(colore[min(Hc - 1, max(0, int(my))), min(Wc - 1, max(0, int(mx)))])
+                cotes_g[etiquette(mx + nx_ * 7, my + ny_ * 7)] += 1
+                cotes_d[etiquette(mx - nx_ * 7, my - ny_ * 7)] += 1
                 for dd in (4, 7):
                     g, d_ = etiquette(mx + nx_ * dd, my + ny_ * dd), etiquette(mx - nx_ * dd, my - ny_ * dd)
                     if -2 in (g, d_):
                         continue
                     if g == 0 and d_ == 0:
-                        vu_masse = True
+                        vu_masse = not strict
+                        continue
+                    if strict and 0 in (g, d_):
                         continue
                     if g != d_:
                         separe += 1
@@ -481,6 +489,8 @@ def traiter(p, GA, travail):
                     masse += vu_masse
         # une cloison sépare deux salles (ou une salle et une masse refermée, ou l'extérieur) ; un long trait droit
         # pris dans une masse refermée (entrée de cabine, bloc sanitaire) est aussi une cloison
+        # salles de part et d'autre (identifiants de région ; -1 extérieur, 0 masse, -2 mobilier)
+        mur["cotes"] = [cotes_g.most_common(1)[0][0] if cotes_g else 0, cotes_d.most_common(1)[0][0] if cotes_d else 0]
         mur["type"] = "cloison" if total and (separe / total >= 0.34 or (masse / total >= 0.6 and L_droit >= 1.0 * S)) else "interieur"
     # petites cellules fermées (assises, plateaux de table, lits, transats…) avec la salle qui les contient
     cellules = []
@@ -509,11 +519,21 @@ def traiter(p, GA, travail):
         L2 = dx * dx + dy * dy
         t = 0 if L2 == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / L2))
         return math.hypot(px - ax - t * dx, py - ay - t * dy)
+    def dist_min(pt, paires):
+        if not paires:
+            return 9.0
+        A = np.array([q[0] for q in paires], float); B = np.array([q[1] for q in paires], float)
+        D = B - A
+        L2 = np.maximum((D ** 2).sum(1), 1e-12)
+        t = np.clip(((np.array(pt) - A) * D).sum(1) / L2, 0, 1)
+        P = A + D * t[:, None]
+        return float(np.sqrt(((P - np.array(pt)) ** 2).sum(1)).min())
+    aretes_c = list(zip(contour, contour[1:] + contour[:1]))
     gardees = []
     for d in portes:
-        dh = min(dist_seg(d["charniere"], a_, b_) for a_, b_ in segs) if segs else 9
-        dj = min(dist_seg(d["jambage"], a_, b_) for a_, b_ in segs) if segs else 9
-        if dh <= 0.35:
+        dh = dist_min(d["charniere"], segs)
+        dc = dist_min(d["charniere"], aretes_c)
+        if dh <= 0.35 and dc > 0.6:
             d.pop("_px")
             gardees.append(d)
     portes = gardees
