@@ -1,0 +1,163 @@
+{
+  "_description": "Lieux à bord du Mega Serena. Nom et pont : légende du panneau de bord (panneau-pont-10). Position : pictogramme ou logo du lieu sur le plan de l'application officielle (app-plan-navire), converti en unités des plans SVG avec l'échelle vérifiée sur les ponts 7 et 8 ; précision de l'ordre de quelques mètres, d'où « aVerifier ». Zone : avant (y < 620), milieu ou arrière (y > 1250), comme les zones de garage. Descriptions : résumé des pages officielles de Corsica Ferries, communes à toute la flotte. « libelle » : le nom avec son article, pour les phrases d'itinéraire. Les champs listés dans « inconnu » seront complétés par la couche fictive, avec leur étiquette.",
+  "donnees": [
+    {
+      "id": "lido-beach-bar", "nom": "Lido Beach Bar", "libelle": "le Lido Beach Bar", "type": "bar", "pont": 11, "zone": "arriere",
+      "position": { "x": 174, "y": 1603 },
+      "description": "Bar en plein air : boissons fraîches, snacks, sandwichs.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "palace-dancing-bar", "nom": "Palace Dancing Bar", "libelle": "le Palace Dancing Bar", "type": "bar", "pont": 10, "zone": "arriere",
+      "position": { "x": 151, "y": 1553 },
+      "description": null,
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["horaires", "description"]
+    },
+    {
+      "id": "toilettes-pont-10", "nom": "Toilettes", "libelle": "les toilettes", "type": "toilettes", "pont": 10, "zone": "arriere",
+      "position": { "x": 215, "y": 1318 }, "accessibles": true,
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position", "accessibles"]
+    },
+    {
+      "id": "zone-hygiene-animaux-pont-10", "nom": "Zone hygiène animaux", "libelle": "la zone hygiène animaux", "nomSurLePanneau": "Pet Toilet", "type": "animaux", "pont": 10, "zone": "milieu",
+      "position": { "x": 37, "y": 940 },
+      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-animaux"],
+      "aVerifier": ["position"],
+      "remarque": "Sur le pont extérieur, côté bâbord, d'après le pictogramme du plan de l'application."
+    },
+    {
+      "id": "yellows", "nom": "Yellow's", "libelle": "le Yellow's", "type": "self-service", "pont": 9, "zone": "arriere",
+      "position": { "x": 145, "y": 1625 },
+      "description": "Self-service : entrées, plats, desserts, petit-déjeuner, plats sans gluten.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "riviera-lounge", "nom": "Riviera Lounge", "libelle": "le Riviera Lounge", "type": "bar", "pont": 9, "zone": "milieu",
+      "position": { "x": 42, "y": 1140 },
+      "description": "Bar à cocktails, avec en-cas salés ou sucrés et planches à partager.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "sweet-cafe", "nom": "Sweet Café", "libelle": "le Sweet Café", "type": "cafe", "pont": 9, "zone": "milieu",
+      "position": { "x": 102, "y": 812 },
+      "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "sweet-cafe-avant", "nom": "Sweet Café (avant)", "libelle": "le Sweet Café de l'avant", "type": "cafe", "pont": 9, "zone": "avant",
+      "position": { "x": 205, "y": 327 },
+      "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
+      "source": "reel", "sources": ["app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"],
+      "remarque": "Second logo Sweet Café du plan de l'application, à l'avant du pont 9 ; le panneau de bord n'en cite qu'un."
+    },
+    {
+      "id": "dolce-vita", "nom": "Dolce Vita", "libelle": "le Dolce Vita", "nomSurLePanneau": "Dolce Vita Restaurant", "type": "restaurant", "pont": 9, "zone": "milieu",
+      "position": { "x": 268, "y": 683 },
+      "description": "Restaurant brasserie de cuisine italienne.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "main-street-burger", "nom": "Main Street Burger", "libelle": "le Main Street Burger", "type": "restaurant", "pont": 9, "zone": "avant",
+      "position": { "x": 54, "y": 588 },
+      "description": "Burgers maison.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-restauration"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "salle-jeux-enfants", "nom": "Salle de jeux enfants", "libelle": "la salle de jeux enfants", "nomSurLePanneau": "Children Play Room", "type": "enfants", "pont": 9, "zone": "avant",
+      "position": { "x": 60, "y": 259 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["horaires"],
+      "remarque": "Salle marquée « PLAY ROOM » sur le plan de l'application."
+    },
+    {
+      "id": "salle-jeux-video", "nom": "Salle de jeux vidéo", "libelle": "la salle de jeux vidéo", "nomSurLePanneau": "Video Games Room", "type": "enfants", "pont": 9, "zone": "avant",
+      "position": { "x": 30, "y": 422 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["horaires"]
+    },
+    {
+      "id": "wellness-spa", "nom": "Wellness SPA", "libelle": "le Wellness SPA", "type": "detente", "pont": 9, "zone": "avant",
+      "position": { "x": 262, "y": 140 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["horaires", "description"]
+    },
+    {
+      "id": "fauteuils-pullman", "nom": "Fauteuils Pullman 901 à 930", "libelle": "les fauteuils Pullman 901 à 930", "nomSurLePanneau": "Pullman Seats 901 - 930", "type": "fauteuils", "pont": 9, "zone": "avant",
+      "position": { "x": 116, "y": 93 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"]
+    },
+    {
+      "id": "toilettes-pont-9", "nom": "Toilettes", "libelle": "les toilettes", "type": "toilettes", "pont": 9, "zone": "milieu",
+      "position": { "x": 107, "y": 1028 }, "accessibles": false,
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position", "accessibles"]
+    },
+    {
+      "id": "toilettes-pont-9-arriere", "nom": "Toilettes", "libelle": "les toilettes", "type": "toilettes", "pont": 9, "zone": "arriere",
+      "position": { "x": 130, "y": 1336 }, "accessibles": true,
+      "source": "reel", "sources": ["app-plan-navire"],
+      "aVerifier": ["position", "accessibles"],
+      "remarque": "Bloc de quatre pictogrammes, dont un fauteuil roulant, près du Yellow's."
+    },
+    {
+      "id": "toilettes-pont-9-avant", "nom": "Toilettes", "libelle": "les toilettes", "type": "toilettes", "pont": 9, "zone": "avant",
+      "position": { "x": 95, "y": 149 }, "accessibles": false,
+      "source": "reel", "sources": ["app-plan-navire"],
+      "aVerifier": ["position", "accessibles"]
+    },
+    {
+      "id": "boutique", "nom": "Boutique", "libelle": "la boutique", "nomSurLePanneau": "Boutique Shop", "type": "boutique", "pont": 8, "zone": "milieu",
+      "position": { "x": 103, "y": 1104 },
+      "description": "Produits du terroir corse, parfums et cosmétiques.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-boutique", "plans-svg-mentor"],
+      "aVerifier": ["position"], "inconnu": ["horaires"],
+      "remarque": "Dans le 3e quart du pont 8, là où il n'y a aucune cabine 83xx."
+    },
+    {
+      "id": "top-position", "nom": "TOP POSITION", "libelle": "le point « TOP POSITION »", "type": null, "pont": 8, "zone": "milieu",
+      "position": { "x": 167, "y": 1169 },
+      "source": "a_verifier", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["type", "description"],
+      "remarque": "Libellé jaune avec un pictogramme de piéton, relié à la sortie du pont 3. Sens inconnu : affiché tel quel, comme sur le panneau et l'application."
+    },
+    {
+      "id": "reception", "nom": "Réception", "libelle": "la réception", "nomSurLePanneau": "Reception", "type": "information", "pont": 7, "zone": "milieu",
+      "position": { "x": 207, "y": 938 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"], "inconnu": ["horaires"],
+      "remarque": "À côté de l'ascenseur du milieu."
+    },
+    {
+      "id": "toilettes-pont-7", "nom": "Toilettes", "libelle": "les toilettes", "type": "toilettes", "pont": 7, "zone": "milieu",
+      "position": { "x": 264, "y": 832 }, "accessibles": true,
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position", "accessibles"]
+    },
+    {
+      "id": "zone-hygiene-animaux-pont-7", "nom": "Zone hygiène animaux", "libelle": "la zone hygiène animaux", "nomSurLePanneau": "Pet Toilet", "type": "animaux", "pont": 7, "zone": "arriere",
+      "position": { "x": 292, "y": 1722 },
+      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire", "cf-animaux"],
+      "aVerifier": ["position"],
+      "remarque": "Tout à l'arrière du pont 7, côté tribord, d'après le pictogramme du plan de l'application."
+    },
+    {
+      "id": "sortie-pont-3", "nom": "Sortie", "libelle": "la sortie", "nomSurLePanneau": "EXIT", "type": "sortie", "pont": 3, "zone": "arriere",
+      "position": { "x": 165, "y": 1686 },
+      "source": "reel", "sources": ["panneau-pont-10", "app-plan-navire"],
+      "aVerifier": ["position"],
+      "remarque": "Position estimée : l'arrière du pont 3, côté rampe, où le profil du panneau place la sortie."
+    }
+  ]
+}

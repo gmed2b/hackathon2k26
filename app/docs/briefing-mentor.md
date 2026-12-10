@@ -48,9 +48,21 @@ Le projet porte sur deux volets complémentaires :
 
 ## 3. Ressources du mentor et fichiers intégrés
 
-1. **Plan SVG du navire** *(annoncé par mail, en attente)* :
-   - Le fond (*background*) représentant le navire.
-   - Les différents étages et zones : avant, milieu, proue et poupe du navire, avec tous les **numéros de cabine et leur type**.
+1. **Plan SVG du navire** — reçu le 10/12/2026, intégré dans [app/back/data/plans/](../back/data/plans/) :
+   - **Annoncé à l'oral** : le fond (*background*) représentant le navire, et les différents étages et zones (avant, milieu, proue et poupe) avec tous les **numéros de cabine et leur type**.
+   - **Reçu** : 4 fichiers dessinés sous Inkscape, tous marqués `navire="MSE"` (Mega Serena, ce qui confirme le navire ciblé) :
+     - `MSE-Background.svg` : la coque, la proue, la poupe et les canots de sauvetage ;
+     - `MSE-DECK-7.svg` : 218 cabines, de 7101 à 7466 ;
+     - `MSE-DECK-8.svg` : 172 cabines, de 8101 à 8466 ;
+     - `MSE-DECK-11.svg` : 42 cabines, de 1151 à 1192 (le pont montré dans la vidéo d'enregistrement).
+   - **Écarts avec l'annonce** :
+     - **pas de type de cabine** : toutes les cabines ont la même classe `cls-1`. Les cabines le long de la coque ont une encoche sur la paroi extérieure, peut-être un hublot : à confirmer avec le mentor ;
+     - **escaliers et ascenseurs en commentaire**, aux mêmes coordonnées sur les trois ponts : positions à vérifier ;
+     - **aucun lieu** (restaurants, boutiques, zones pour les chiens, information) ni **garage**. Une partie a été retrouvée depuis sur le panneau de bord du Mega Serena : voir [app/back/data/reel/](../back/data/reel/README.md) ;
+     - **seuls les ponts 7, 8 et 11** sont fournis ;
+     - une cabine « 6328 » en commentaire, hors du plan, sur le pont 8 : un reste d'un autre fichier.
+   - Analyse détaillée : [app/back/CHOIX-TECHNIQUES.md](../back/CHOIX-TECHNIQUES.md), section 4.
+   - **À demander au mentor** : le type de chaque cabine, la position réelle des escaliers et ascenseurs, les plans des garages et des ponts publics.
 2. **Vidéo d'enregistrement** — intégrée dans [checkin_cabine.mp4](../../sources/checkin-cabine/checkin_cabine.mp4) :
    - Capture web (`Booking Web`, *INSTALLATIONS — Choix cabine en cours de modification*) illustrant le parcours actuel sur **Pont 11** :
      - **Panneau de droite (*Votre réservation*)** : trajet, passagers, véhicule, type d'installation payé (`1 Cabine sans hublot pour 3 passagers`).
