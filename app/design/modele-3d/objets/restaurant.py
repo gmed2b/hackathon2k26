@@ -112,9 +112,12 @@ def _cercle(r, n=32, cx=0.0, cy=0.0):
 
 
 def _decaler(poly, d):
-    """Polygone (sens trigonométrique) rétréci de d vers l'intérieur (d < 0 : agrandi), le long des bissectrices."""
-    if abs(d) < 1e-9:
-        return list(poly)
+    """Polygone (sens trigonométrique) rétréci de d vers l'intérieur (d < 0 : agrandi), le long des bissectrices ;
+    d peut être une liste (un retrait par sommet)."""
+    if not isinstance(d, (list, tuple)):
+        if abs(d) < 1e-9:
+            return list(poly)
+        d = [d] * len(poly)
     n = len(poly)
     res = []
     for i in range(n):
@@ -123,7 +126,7 @@ def _decaler(poly, d):
         n1, n2 = Vector((-t1.y, t1.x)), Vector((-t2.y, t2.x))
         m = n1 + n2
         m = m.normalized() if m.length > 1e-6 else n1
-        Q = P + m * (d / max(0.35, m.dot(n1)))
+        Q = P + m * (d[i] / max(0.35, m.dot(n1)))
         res.append((Q.x, Q.y))
     return res
 
@@ -183,11 +186,14 @@ def _galette(p, poly, z0, z1, mat, r_bas=0.0, r_haut=0.0, seg=2, plat=False, tra
     p.loft(sections, mat, transfo=transfo)
 
 
-def _coussin(p, profil, x0, x1, mat, rayon=0.02, seg=2, galbe=None, n_milieu=0, transfo=None):
+def _coussin(p, profil, x0, x1, mat, rayon=0.02, seg=2, galbe=None, n_milieu=0, plat=False, transfo=None):
     """Profil fermé (y, z) extrudé selon X de x0 à x1, bouts arrondis (coussins, traverses, joues).
-    galbe(u) -> décalage en y, u allant de -1 à 1 sur la largeur (dossier cintré en plan)."""
+    galbe(u) -> décalage en y, u allant de -1 à 1 sur la largeur (dossier cintré en plan).
+    plat : anneau coplanaire sur les deux faces d'extrémité pour qu'elles restent planes à l'ombrage (joues)."""
     prof = _ccw(profil)
     etapes = _etapes(x0, x1, rayon, rayon, seg)
+    if plat and rayon > 1e-4:
+        etapes = [(x0, etapes[0][1] + 0.012)] + etapes + [(x1, etapes[-1][1] + 0.012)]
     if n_milieu:
         g, d = etapes[:len(etapes) // 2], etapes[len(etapes) // 2:]
         xa, xb = g[-1][0], d[0][0]
@@ -206,11 +212,12 @@ def _barre(p, sections, mat, r=0.004, seg=2):
     p.loft(secs, mat)
 
 
-def _fuseau(p, sections, mat, n=12):
-    """Montant à sections horizontales circulaires [(x, y, z, r), ...] de bas en haut (pieds ronds, fûts)."""
+def _fuseau(p, sections, mat, n=12, bouts=True):
+    """Montant à sections horizontales circulaires [(x, y, z, r), ...] de bas en haut (pieds ronds, fûts).
+    bouts=False : sans fonds, quand les deux extrémités sont noyées dans d'autres pièces."""
     secs = [[(x + r * math.cos(2 * math.pi * k / n), y + r * math.sin(2 * math.pi * k / n), z) for k in range(n)]
             for x, y, z, r in sections]
-    p.loft(secs, mat)
+    p.loft(secs, mat, capuchons=bouts)
 
 
 def _poutre(p, a, b, lx, lz, mat, r=0.003, seg=1, lx1=None, lz1=None, lisse=True):
@@ -387,8 +394,8 @@ def _chaise_restaurant(largeur=0.46, profondeur=0.54, hauteur=0.86, hauteur_assi
     # dossier : traverse haute cintrée et galette garnie (ou barrettes de bois)
     z0, z1 = (H - 0.07, H - 0.008) if dossier_garni else (H - 0.11, H - 0.008)
     xt = x_dos(z1) - e_dos(z1) / 2 + 0.003
-    _coussin(p, _arrondir([pt(z0, -0.011), pt(z0, 0.011), pt(z1, 0.011), pt(z1, -0.011)], 0.005, seg=1),
-             -xt, xt, bois, rayon=0.0, galbe=cintre, n_milieu=4)
+    _coussin(p, _arrondir([pt(z0, -0.012), pt(z0, 0.008), pt(z1, 0.008), pt(z1, -0.012)], 0.005, seg=1),
+             -xt, xt, bois, rayon=0.0, galbe=lambda u: 0.007 * (1 - u * u), n_milieu=4)
     if dossier_garni:
         za, zb = zc + 0.14, H - 0.085
         xi_dos = min(x_dos(z) - e_dos(z) / 2 for z in (za, zb)) - 0.002
@@ -398,8 +405,8 @@ def _chaise_restaurant(largeur=0.46, profondeur=0.54, hauteur=0.86, hauteur_assi
     else:
         za, zb = zc + 0.17, zc + 0.23
         xb = x_dos(zb) - e_dos(zb) / 2 + 0.003
-        _coussin(p, _arrondir([pt(za, -0.01), pt(za, 0.01), pt(zb, 0.01), pt(zb, -0.01)], 0.004, seg=1),
-                 -xb, xb, bois, rayon=0.0, galbe=cintre, n_milieu=4)
+        _coussin(p, _arrondir([pt(za, -0.012), pt(za, 0.008), pt(zb, 0.008), pt(zb, -0.012)], 0.004, seg=1),
+                 -xb, xb, bois, rayon=0.0, galbe=lambda u: 0.007 * (1 - u * u), n_milieu=4)
     return p
 
 
@@ -444,7 +451,7 @@ def _chaise_bistrot(largeur=0.44, profondeur=0.53, hauteur=0.82, hauteur_assise=
     # patins
     for x, y in ((-xs - ev, y_fl - 0.03), (xs + ev, y_fl - 0.03), (-xs - ev, y_rl + 0.07), (xs + ev, y_rl + 0.07)):
         p.cylindre(x, y, 0.0, zp + 0.003, rp, "plastique_noir", n=8)
-    # assise : six lattes posées sur les longerons, la première au nez arrondi
+    # assise : six lattes à arêtes adoucies posées sur les longerons
     ya, yb = y_fl - rt - 0.012, y_rl - rt - 0.004
     n, g = 6, 0.008
     w = (yb - ya - (n - 1) * g) / n
@@ -517,14 +524,22 @@ def _plateau(p, poly, z_haut, mat, ep=EP_PLATEAU):
     _galette(p, poly, z_haut - ep, z_haut, mat, r_bas=0.003, r_haut=0.007, seg=2, plat=True)
 
 
-def _nappe(p, poly, z_haut, mat="literie_blanche", tombee=0.26, ep=EP_PLATEAU):
-    """Nappe posée sur le plateau (poly = contour du plateau) : dessus, retombée légèrement évasée, ourlet ;
-    l'intérieur de la retombée remonte jusque sous le plateau. Déborde de 20 mm au plus."""
-    prof = _ccw(poly)
-    etapes = [(z_haut + 0.002, 0.014), (z_haut + 0.002, 0.004), (z_haut - 0.004, -0.005), (z_haut - 0.03, -0.008),
-              (z_haut - tombee, -0.02), (z_haut - tombee - 0.004, -0.018), (z_haut - tombee, -0.016),
-              (z_haut - 0.03, -0.004), (z_haut - ep, 0.002)]
-    p.loft([[(x, y, z) for x, y in _decaler(prof, d)] for z, d in etapes], mat)
+def _nappe(p, poly, z_haut, mat="literie_blanche", tombee=0.26, ep=EP_PLATEAU, pli=0.18):
+    """Nappe posée sur le plateau (poly = contour du plateau) : dessus tendu, retombée à plis réguliers (un tous les
+    `pli` mètres) qui s'ouvrent vers l'ourlet ; l'intérieur remonte jusque sous le plateau. Déborde de 20 mm au plus."""
+    ferme = _ccw(poly)
+    s_cum = _abscisses(ferme + [ferme[0]])
+    nplis = max(6, round(s_cum[-1] / pli))
+    n = 4 * nplis
+    contour = [tuple(_sur_chemin(ferme + [ferme[0]], s_cum, s_cum[-1] * i / n)[0]) for i in range(n)]
+    ondes = [0.5 - 0.5 * math.cos(2 * math.pi * i / 4) for i in range(n)]
+    A = 0.012  # profondeur des plis à l'ourlet
+    # (altitude, retrait, force des plis)
+    etapes = [(z_haut + 0.002, 0.014, 0.0), (z_haut + 0.002, 0.004, 0.0), (z_haut - 0.004, -0.005, 0.0),
+              (z_haut - 0.03, -0.006, 0.15), (z_haut - 0.55 * tombee, -0.007, 0.6), (z_haut - tombee, -0.008, 1.0),
+              (z_haut - tombee - 0.003, -0.006, 1.0), (z_haut - tombee, -0.004, 1.0), (z_haut - 0.03, -0.002, 0.15),
+              (z_haut - ep, 0.002, 0.0)]
+    p.loft([[(x, y, z) for x, y in _decaler(contour, [d - f * A * o for o in ondes])] for z, d, f in etapes], mat)
 
 
 def _platine(p, cx, cy, zd, longueur, mat, angle=0.0, croix=True):
@@ -544,7 +559,7 @@ def _pied_croix(p, cx, cy, zd, rayon, base, fut, angle=45.0, croisillon=0.5):
         _poutre(p, (cx, cy, zb + 0.026), (cx + c * (rp + 0.012), cy + s * (rp + 0.012), zb + 0.013), 0.055, 0.05, base,
                 r=0.006, seg=2, lx1=0.036, lz1=0.024)
         p.cylindre(cx + c * rp, cy + s * rp, 0.0, zb + 0.004, 0.02, "plastique_noir", n=10)
-    p.cylindre(cx, cy, zb, zb + 0.075, 0.048, base, n=16, biseau=0.006)
+    p.cylindre(cx, cy, zb, zb + 0.075, 0.048, base, n=12)
     _fuseau(p, [(cx, cy, zb + 0.07, 0.032), (cx, cy, zd - 0.011, 0.032)], fut, n=16)
     _platine(p, cx, cy, zd, croisillon, base, angle)
 
@@ -564,7 +579,7 @@ def _pied_t(p, cx, cy, zd, longueur, base, fut):
         _poutre(p, (cx, cy, zb + 0.022), (cx, cy + s * (longueur / 2 - 0.01), zb + 0.013), 0.06, 0.042, base,
                 r=0.006, seg=2, lx1=0.045, lz1=0.024)
         p.cylindre(cx, cy + s * (longueur / 2 - 0.022), 0.0, zb + 0.004, 0.02, "plastique_noir", n=10)
-    p.cylindre(cx, cy, zb, zb + 0.06, 0.045, base, n=16, biseau=0.006)
+    p.cylindre(cx, cy, zb, zb + 0.06, 0.045, base, n=12)
     _fuseau(p, [(cx, cy, zb + 0.055, 0.032), (cx, cy, zd - 0.011, 0.032)], fut, n=16)
     p.cylindre(cx, cy, zd - 0.012, zd, 0.06, base, n=16)
     p.boite_c(cx, cy, zd - 0.009, 0.05, longueur * 0.95, 0.018, base, biseau=0.003, segments=1)
@@ -588,7 +603,7 @@ def _pieds_ceinture(p, lx, ly, zd, mat, e=0.045):
 
 def _dessus(p, poly, hauteur, plateau, nappe):
     if nappe:
-        _nappe(p, poly, hauteur, nappe if isinstance(nappe, str) else "literie_blanche")
+        _nappe(p, poly, hauteur - 0.002, nappe if isinstance(nappe, str) else "literie_blanche")
     else:
         _plateau(p, poly, hauteur, plateau)
 
@@ -610,7 +625,7 @@ def _table_carree(largeur=0.80, profondeur=None, hauteur=Z_TABLE, plateau="bois_
 
 
 def _table_ronde(largeur=0.90, profondeur=None, hauteur=Z_TABLE, plateau="bois_moyen", structure="metal_noir",
-                 pied="auto", nappe=False):
+                 pied="auto", nappe=False, rayon_pied_max=None):
     d = min(largeur, profondeur or largeur)
     p = Piece("Table ronde", angle_lisse=ANGLE_LISSE)
     R = d / 2 - (0.021 if nappe else 0.0)
@@ -618,10 +633,11 @@ def _table_ronde(largeur=0.90, profondeur=None, hauteur=Z_TABLE, plateau="bois_m
     zd = hauteur - EP_PLATEAU
     if pied == "auto":
         pied = "disque" if d <= 0.8 else "croix"
+    rmax = rayon_pied_max or 1.0  # (ensembles : le piètement reste hors de portée des pieds de chaise)
     if pied == "disque":
-        _pied_disque(p, 0, 0, zd, min(0.26, 0.33 * d), structure, structure, 0.55 * d)
+        _pied_disque(p, 0, 0, zd, max(0.11, min(0.26, 0.33 * d, rmax)), structure, structure, 0.55 * d)
     else:
-        _pied_croix(p, 0, 0, zd, min(0.48, 0.33 * d), structure, structure, 45.0, 0.55 * d)
+        _pied_croix(p, 0, 0, zd, max(0.11, min(0.48, 0.33 * d, rmax)), structure, structure, 45.0, 0.55 * d)
     return p
 
 
@@ -629,13 +645,20 @@ def _table_rectangulaire(largeur=1.20, profondeur=0.80, hauteur=Z_TABLE, plateau
                          pietement="central", nappe=False):
     L, P = largeur, profondeur
     p = Piece("Table rectangulaire", angle_lisse=ANGLE_LISSE)
+    if P > L + 1e-6:
+        # plus profonde que large : même table construite selon X, puis tournée d'un quart de tour
+        t = _table_rectangulaire(P, L, hauteur, plateau, structure, pietement, nappe)
+        p.ajouter(t, rot_z(90))
+        t.bm.free()
+        return p
     m = 0.021 if nappe else 0.0
     lx, ly = L - 2 * m, P - 2 * m
+    # au-delà de 2 m, plateaux aboutés (joints de 4 mm), chaque joint repose sur un pied
+    nseg = max(1, math.ceil(lx / 2.0 - 1e-6))
+    joints = [-lx / 2 + lx * i / nseg for i in range(1, nseg)]
     if nappe:
-        _nappe(p, _rect_arrondi(lx, ly, 0.025, seg=3), hauteur, nappe if isinstance(nappe, str) else "literie_blanche")
+        _nappe(p, _rect_arrondi(lx, ly, 0.025, seg=3), hauteur - 0.002, nappe if isinstance(nappe, str) else "literie_blanche")
     else:
-        # au-delà de 2,40 m, plateaux aboutés (joints de 4 mm)
-        nseg = max(1, math.ceil(lx / 2.4 - 1e-6))
         for i in range(nseg):
             x0 = -lx / 2 + lx * i / nseg + (0.002 if i else 0.0)
             x1 = -lx / 2 + lx * (i + 1) / nseg - (0.002 if i < nseg - 1 else 0.0)
@@ -649,11 +672,16 @@ def _table_rectangulaire(largeur=1.20, profondeur=0.80, hauteur=Z_TABLE, plateau
         c = min(lx, ly)
         _pied_croix(p, 0, 0, zd, min(0.42 * c, (c / 2 - 0.06) * math.sqrt(2)), structure, structure, 45.0, 0.6 * c)
     else:
+        # pieds en T : un à chaque bout (à 0,30 m du chant), un sous chaque joint, jamais plus de 2 m entre deux
         a = min(0.30, lx / 4)
-        n = max(2, math.ceil((lx - 2 * a) / 1.8 - 1e-6) + 1)
+        cles = [-(lx / 2 - a)] + joints + [lx / 2 - a]
+        xs = [cles[0]]
+        for x0, x1 in zip(cles, cles[1:]):
+            m = max(1, math.ceil((x1 - x0) / 2.0 - 1e-6))
+            xs += [x0 + (x1 - x0) * j / m for j in range(1, m + 1)]
         lt = min(0.75 * ly, ly - 0.10)
-        for i in range(n):
-            _pied_t(p, -(lx / 2 - a) + (lx - 2 * a) * i / (n - 1), 0.0, zd, lt, structure, structure)
+        for x in xs:
+            _pied_t(p, x, 0.0, zd, lt, structure, structure)
     return p
 
 
@@ -684,21 +712,22 @@ def _tabouret_bar(largeur=0.45, profondeur=0.45, hauteur=None, hauteur_assise=0.
     p = Piece("Tabouret de bar", angle_lisse=ANGLE_LISSE)
     rb = R - 0.005
     # disque de base bombé, corps de vérin, collerette, tige
-    p.revolution([(0.0, 0.0), (rb - 0.004, 0.0), (rb, 0.004), (rb, 0.009), (rb - 0.014, 0.015), (0.07, 0.03),
-                  (0.045, 0.036), (0.0, 0.036)], structure, n=40)
-    _fuseau(p, [(0, 0, 0.03, 0.03), (0, 0, 0.50, 0.03)], structure, n=16)
-    p.cylindre(0, 0, 0.50, 0.525, 0.034, "plastique_noir", n=16, biseau=0.005)
-    _fuseau(p, [(0, 0, 0.52, 0.02), (0, 0, Za - 0.10, 0.02)], structure, n=12)
+    # (les faces cachées, sous le disque ou noyées dans une autre pièce, ne sont pas modélisées)
+    p.revolution([(rb - 0.003, 0.0), (rb, 0.007), (rb - 0.016, 0.015), (0.065, 0.031), (0.0, 0.036)],
+                 structure, n=26, fermer_bas=False)
+    _fuseau(p, [(0, 0, 0.03, 0.03), (0, 0, 0.50, 0.03)], structure, n=14, bouts=False)
+    p.cylindre(0, 0, 0.50, 0.525, 0.034, "plastique_noir", n=14)
+    _fuseau(p, [(0, 0, 0.52, 0.02), (0, 0, Za - 0.10, 0.02)], structure, n=12, bouts=False)
     p.boite_c(0, 0, Za - 0.098, 0.15, 0.15, 0.026, "metal_noir", biseau=0.004, segments=1)
     # coque et garniture
     rs = min(0.19, R - 0.01)
-    p.revolution([(0.0, Za - 0.085), (rs - 0.04, Za - 0.085), (rs - 0.01, Za - 0.078), (rs - 0.002, Za - 0.066),
-                  (rs - 0.004, Za - 0.06), (0.0, Za - 0.06)], "plastique_noir", n=32)
-    p.revolution([(0.0, Za - 0.064), (rs - 0.01, Za - 0.064), (rs, Za - 0.052), (rs, Za - 0.024), (rs - 0.012, Za - 0.004),
-                  (rs - 0.05, Za), (0.08, Za - 0.002), (0.0, Za - 0.006)], assise, n=32)
+    p.revolution([(0.0, Za - 0.085), (rs - 0.035, Za - 0.085), (rs - 0.004, Za - 0.07), (rs - 0.006, Za - 0.058)],
+                 "plastique_noir", n=28, fermer_haut=False)
+    p.revolution([(rs - 0.01, Za - 0.064), (rs, Za - 0.05), (rs, Za - 0.024), (rs - 0.014, Za - 0.003),
+                  (rs - 0.06, Za), (0.0, Za - 0.006)], assise, n=28, fermer_bas=False)
     # repose-pieds annulaire sur trois rayons
     rr, z = min(0.18, R - 0.035), 0.30
-    _tube(p, [(x, y, z) for x, y in _cercle(rr, 32)], 0.011, structure, ferme=True)
+    _tube(p, [(x, y, z) for x, y in _cercle(rr, 22)], 0.011, structure, n=8, ferme=True)
     for i in range(3):
         a = math.radians(90 + 120 * i)
         _tube(p, [(0.028 * math.cos(a), 0.028 * math.sin(a), z), ((rr - 0.006) * math.cos(a), (rr - 0.006) * math.sin(a), z)],
@@ -706,11 +735,11 @@ def _tabouret_bar(largeur=0.45, profondeur=0.45, hauteur=None, hauteur_assise=0.
     if dossier:
         # dossier bas cintré, garni, tenu par un fer plat chromé
         rd, t = rs - 0.02, 0.04
-        arc = [(rd * math.cos(math.radians(a)), rd * math.sin(math.radians(a))) for a in range(30, 151, 10)]
-        _bande(p, list(reversed(arc)), t, Za + 0.08, H, assise, r_bout=0.015, pas=0.05)
-        yb = rd + t / 2 + 0.006
-        _tube(p, _arrondir3d([(0, 0.05, Za - 0.098), (0, yb, Za - 0.098), (0, yb, Za + 0.20)], 0.04, seg=3),
-              0.008, structure, n=8)
+        arc = [(rd * math.cos(math.radians(a)), rd * math.sin(math.radians(a))) for a in range(30, 151, 15)]
+        _bande(p, list(reversed(arc)), t, Za + 0.08, H, assise, r_bout=0.015, pas=0.06, seg_haut=4)
+        yb = rd + t / 2 + 0.004
+        _poutre(p, (0, 0.06, Za - 0.092), (0, yb + 0.004, Za - 0.092), 0.03, 0.008, structure, r=0.002)
+        _poutre(p, (0, yb, Za - 0.096), (0, yb, Za + 0.20), 0.03, 0.008, structure, r=0.002)
     return p
 
 
@@ -718,6 +747,7 @@ def _tabouret_bar(largeur=0.45, profondeur=0.45, hauteur=None, hauteur_assise=0.
 def _cote_banquette(p, L, ej, yF, yB, H, Za, tissu, bois, socle):
     """Un côté de banquette tourné vers -Y entre yF (nez d'assise) et yB (face de la cloison de dossier)."""
     x0, x1 = -L / 2 + ej, L / 2 - ej
+    yB -= 0.001             # 1 mm de jeu contre la cloison (pas de faces confondues)
     zk = Za - 0.10          # dessus du caisson
     tb = 0.15               # épaisseur du coussin de dossier en bas
     p.boite(x0, yF + 0.07, 0.0, x1, yB, 0.08, socle)                                  # socle en retrait
@@ -769,7 +799,8 @@ def _banquette_box(largeur=1.80, profondeur=None, hauteur=1.15, double=True, hau
         rayons = [0, 0, 0, 0.05, 0.15, 0.04]
     prof = _arrondir(prof, rayons, seg=3)
     for s in (-1, 1):
-        _coussin(p, prof, min(s * L / 2, s * (L / 2 - ej)), max(s * L / 2, s * (L / 2 - ej)), bois, rayon=0.005, seg=1)
+        _coussin(p, prof, min(s * L / 2, s * (L / 2 - ej)), max(s * L / 2, s * (L / 2 - ej)), bois, rayon=0.005, seg=1,
+                 plat=True)
     return p
 
 
@@ -789,11 +820,85 @@ def _encombrement(wc, dc, theta):
     return c * wc / 2 + s * dc / 2, s * wc / 2 + c * dc / 2
 
 
-def _ensemble(nb, largeur, profondeur, ronde, chaise, hauteur, plateau, structure, nappe, tissu, bois, pietement):
-    W, D = largeur, profondeur
-    fab, wc, dc, rentre = _CHAISES[chaise]
-    p = Piece(f"Ensemble table {nb} places" + (" ronde" if ronde else ""), angle_lisse=ANGLE_LISSE)
-    marge = 0.021 if nappe else 0.0
+F_MIN = 0.12  # distance minimale du nez d'assise à l'axe de la table : les pieds de chaise restent hors du piètement
+
+
+def _rect_chaise(x, y, a, wc, dc):
+    """Les quatre coins de l'emprise au sol d'une chaise posée en (x, y), dos vers l'angle a (degrés)."""
+    t = math.radians(a)
+    ux, uy, vx, vy = math.cos(t), math.sin(t), -math.sin(t), math.cos(t)
+    return [(x + i * dc / 2 * ux + j * wc / 2 * vx, y + i * dc / 2 * uy + j * wc / 2 * vy)
+            for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def _chevauchent(r1, r2, jeu=0.01):
+    """Vrai si deux rectangles (listes de coins) sont à moins de `jeu` l'un de l'autre (axes séparateurs)."""
+    for poly in (r1, r2):
+        for i in range(4):
+            (ax, ay), (bx, by) = poly[i], poly[(i + 1) % 4]
+            nx, ny = by - ay, ax - bx
+            n = math.hypot(nx, ny)
+            p1 = [(x * nx + y * ny) / n for x, y in r1]
+            p2 = [(x * nx + y * ny) / n for x, y in r2]
+            if max(p1) + jeu <= min(p2) or max(p2) + jeu <= min(p1):
+                return False
+    return True
+
+
+def _ecarter(places, wc, dc, W, D, wc_min):
+    """Chaises voisines qui se touchent : on les recule d'abord dans l'empreinte, puis on les décale toutes dans le
+    même sens (en moulinet), puis on réduit leur largeur (jusqu'à wc_min), enfin on les recule hors de l'empreinte
+    (empreinte trop petite pour le nombre de places)."""
+    places = [list(q) for q in places]
+
+    def en_conflit():
+        rs = [_rect_chaise(x, y, a, wc, dc) for x, y, a in places]
+        return sorted({k for i in range(len(rs)) for j in range(i + 1, len(rs)) if _chevauchent(rs[i], rs[j])
+                       for k in (i, j)})
+
+    for etape in ("reculer", "decaler", "affiner", "deborder"):
+        avant = [list(q) for q in places]
+        for _ in range(80):
+            conflit = en_conflit()
+            if not conflit:
+                return places, wc
+            if etape == "affiner":
+                if wc - 0.01 < wc_min:
+                    break
+                wc -= 0.01
+                continue
+            bouge = False
+            for i in conflit:
+                x, y, a = places[i]
+                t = math.radians(a)
+                if etape == "decaler":
+                    nx, ny = x - 0.01 * math.sin(t), y + 0.01 * math.cos(t)
+                else:
+                    nx, ny = x + 0.01 * math.cos(t), y + 0.01 * math.sin(t)
+                ex, ey = _encombrement(wc, dc, t)
+                if etape == "deborder" or (abs(nx) + ex <= W / 2 + 1e-9 and abs(ny) + ey <= D / 2 + 1e-9):
+                    places[i] = [nx, ny, a]
+                    bouge = True
+            if not bouge:
+                break
+        if etape == "decaler" and en_conflit():
+            places = avant  # le moulinet seul ne suffit pas : on le défait
+    return places, wc
+
+
+def _deborde(places, wc, dc, W, D):
+    """Vrai si une chaise sort de l'empreinte W x D."""
+    for x, y, a in places:
+        ex, ey = _encombrement(wc, dc, math.radians(a))
+        if abs(x) + ex > W / 2 + 1e-4 or abs(y) + ey > D / 2 + 1e-4:
+            return True
+    return False
+
+
+def _disposer(nb, W, D, ronde, wc, dc, rentre, wc_min):
+    """Place nb chaises wc x dc autour d'une table dans l'empreinte W x D.
+    Renvoie (places [(x, y, angle vers le centre)], largeur de chaise retenue, table) ;
+    table = ("carree" | "rect", lx, ly) ou ("ronde", diamètre, rayon maximal du piètement)."""
     places = []  # (x, y, angle en degrés vers le centre)
     long_x = W >= D
 
@@ -804,39 +909,49 @@ def _ensemble(nb, largeur, profondeur, ronde, chaise, hauteur, plateau, structur
             angles = [0.0, 90.0, 180.0, 270.0]
         else:
             angles = [60.0 * i + (0.0 if long_x else 90.0) for i in range(6)]
-        # rayon des chaises : le plus grand qui tient dans l'empreinte
-        rc = min(min((W / 2 - _encombrement(wc, dc, math.radians(a))[0]) / max(1e-6, abs(math.cos(math.radians(a))))
-                     for a in angles), min((D / 2 - _encombrement(wc, dc, math.radians(a))[1]) /
-                                           max(1e-6, abs(math.sin(math.radians(a)))) for a in angles))
+        # rayon de chaque place : la chaise touche au plus le bord de l'empreinte (une empreinte allongée laisse
+        # reculer les chaises du grand axe)
+        rcs = []
+        for a in angles:
+            t = math.radians(a)
+            ex, ey = _encombrement(wc, dc, t)
+            ca, sa = abs(math.cos(t)), abs(math.sin(t))
+            rcs.append(min((W / 2 - ex) / ca if ca > 1e-6 else 1e9, (D / 2 - ey) / sa if sa > 1e-6 else 1e9))
         r_max = {2: 0.40, 4: 0.55, 6: 0.70}[nb]
-        R = max(0.30, min(r_max, rc - dc / 2 + rentre, min(W, D) / 2))
-        rc = min(rc, R - rentre + dc / 2)
-        table = _table_ronde(2 * R, None, hauteur, plateau, structure, "auto", nappe)
-        places = [(rc * math.cos(math.radians(a)), rc * math.sin(math.radians(a)), a) for a in angles]
+        R = max(0.30, min(r_max, min(rcs) - dc / 2 + rentre, min(W, D) / 2))
+        places = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), a)
+                  for a, r in zip(angles, (min(r, R - rentre + dc / 2) for r in rcs))]
+        table = None  # construite une fois les chaises placées
     else:
         L, C = (W, D) if long_x else (D, W)        # grande et petite dimension de l'empreinte
         saillie = dc - rentre
+        # lt x ct : table (lt selon la grande dimension) ; wc est réduit si les chaises ne tiennent pas côte à côte
         if nb == 2:
             # chaises face à face aux deux bouts de la grande dimension
-            lt = max(0.55, min(0.80, L - 2 * saillie))
-            ct = max(0.55, min(0.80, C))
+            lt = min(L, max(0.55, min(0.80, L - 2 * saillie)))
+            ct = min(C, max(0.55, min(0.80, C)))
+            wc = min(wc, C)
             xs = [(lt / 2 - rentre + dc / 2, 0.0, 0.0), (-(lt / 2 - rentre + dc / 2), 0.0, 180.0)]
         elif nb == 4 and L / C < 1.3:
-            lt = max(0.60, min(1.00, L - 2 * saillie))
-            ct = max(0.60, min(1.00, C - 2 * saillie))
+            # une chaise par côté
+            lt = min(L, max(0.60, min(1.00, L - 2 * saillie)))
+            ct = min(C, max(0.60, min(1.00, C - 2 * saillie)))
             dx, dy = lt / 2 - rentre + dc / 2, ct / 2 - rentre + dc / 2
             xs = [(dx, 0.0, 0.0), (0.0, dy, 90.0), (-dx, 0.0, 180.0), (0.0, -dy, 270.0)]
         elif nb == 6 and L / C < 1.25:
-            lt = max(1.10, min(1.60, L - 2 * saillie))
-            ct = max(0.70, min(1.00, C - 2 * saillie))
+            # deux chaises sur chaque grand côté, une à chaque bout
+            lt = min(L, max(1.10, min(1.60, L - 2 * saillie)))
+            ct = min(C, max(0.70, min(1.00, C - 2 * saillie)))
+            wc = min(wc, lt / 2 - 0.03, ct - 2 * rentre - 0.01)
             dx, dy = lt / 2 - rentre + dc / 2, ct / 2 - rentre + dc / 2
             xs = [(dx, 0.0, 0.0), (-dx, 0.0, 180.0)] + [(sx * lt / 4, sy * dy, 90.0 if sy > 0 else 270.0)
                                                          for sx in (-1, 1) for sy in (-1, 1)]
         else:
             # chaises sur les deux grands côtés uniquement
             par_cote = nb // 2
-            lt = max(par_cote * (wc + 0.10), min(0.80 * par_cote + 0.2, L))
-            ct = max(0.60, min(1.00, C - 2 * saillie))
+            lt = min(L, max(par_cote * (wc + 0.10), min(0.60 * par_cote + 0.20, L)))
+            ct = min(C, max(0.60, min(1.00, C - 2 * saillie)))
+            wc = min(wc, lt / par_cote - 0.03)
             dy = ct / 2 - rentre + dc / 2
             xs = [(-lt / 2 + lt * (i + 0.5) / par_cote, sy * dy, 90.0 if sy > 0 else 270.0)
                   for i in range(par_cote) for sy in (-1, 1)]
@@ -847,24 +962,58 @@ def _ensemble(nb, largeur, profondeur, ronde, chaise, hauteur, plateau, structur
         else:
             lx, ly = ct, lt
             places = [(-y, x, a + 90.0) for x, y, a in xs]
-        if nb == 4 and L / C < 1.3:
-            table = _table_carree(lx, ly, hauteur, plateau, structure, pietement, nappe)
-        else:
-            table = _table_rectangulaire(lx, ly, hauteur, plateau, structure, pietement, nappe)
-    p.ajouter(table)
-    table.bm.free()
+        table = ("carree" if nb == 4 and L / C < 1.3 else "rect", lx, ly)
+    # recadrage dans l'empreinte (table plus grande que la place disponible) : la chaise se glisse sous la table,
+    # mais son nez d'assise reste à F_MIN au moins de l'axe (piètement) ; puis chaises voisines écartées
+    recadre = []
+    for x, y, a in places:
+        t = math.radians(a)
+        ex, ey = _encombrement(wc, dc, t)
+        x, y = max(-W / 2 + ex, min(W / 2 - ex, x)), max(-D / 2 + ey, min(D / 2 - ey, y))
+        manque = F_MIN + dc / 2 - (x * math.cos(t) + y * math.sin(t))
+        if manque > 0:
+            x, y = x + manque * math.cos(t), y + manque * math.sin(t)
+        recadre.append((x, y, a))
+    places, wc = _ecarter(recadre, wc, dc, W, D, wc_min)
+    if table is None:
+        f = min(math.hypot(x, y) for x, y, _ in places) - dc / 2
+        table = ("ronde", 2 * R, f - 0.01)
+    return places, wc, table
 
-    kw = {"tissu": tissu} if chaise != "bistrot" else {}
+
+def _ensemble(nb, largeur, profondeur, ronde, chaise, hauteur, plateau, structure, nappe, tissu, bois, pietement):
+    W, D = largeur, profondeur
+    fab, wc0, dc0, rentre = _CHAISES[chaise]
+    if nappe and chaise == "fauteuil":
+        rentre = 0.02  # les accoudoirs (0,64 m) ne passent pas sous l'ourlet de la nappe (0,49 m)
+    p = Piece(f"Ensemble table {nb} places" + (" ronde" if ronde else ""), angle_lisse=ANGLE_LISSE)
+    # empreinte serrée : chaises d'abord plus étroites (dans _ecarter), puis moins profondes (jusqu'à 85 %) ;
+    # si rien ne tient, la dernière disposition est gardée (les chaises débordent plutôt que de se heurter)
+    for f in (1.0, 0.95, 0.90, 0.85):
+        dc = round(dc0 * f, 4)
+        places, wc, table = _disposer(nb, W, D, ronde, wc0, dc, rentre, 0.85 * wc0)
+        if not _deborde(places, wc, dc, W, D):
+            break
+    if table[0] == "carree":
+        t = _table_carree(table[1], table[2], hauteur, plateau, structure, pietement, nappe)
+    elif table[0] == "rect":
+        t = _table_rectangulaire(table[1], table[2], hauteur, plateau, structure, pietement, nappe)
+    else:
+        t = _table_ronde(table[1], None, hauteur, plateau, structure, "auto", nappe, table[2])
+    p.ajouter(t)
+    t.bm.free()
+
+    kw = {"largeur": round(wc, 4)} if wc < wc0 else {}
+    if dc < dc0:
+        kw["profondeur"] = dc
+    if chaise != "bistrot":
+        kw["tissu"] = tissu
     if chaise == "bistrot":
-        kw["structure"] = bois if bois in ("metal_noir", "aluminium", "inox_brosse", "chrome") else "metal_noir"
+        kw["structure"] = structure   # chaises bistrot assorties au piètement de la table
     else:
         kw["bois"] = bois
     modele = fab(**kw)
     for x, y, a in places:
-        # recadrage dans l'empreinte si la table imposée est plus grande que la place disponible
-        ex, ey = _encombrement(wc, dc, math.radians(a))
-        x = max(-W / 2 + ex, min(W / 2 - ex, x))
-        y = max(-D / 2 + ey, min(D / 2 - ey, y))
         p.ajouter(modele, translation(x, y, 0) @ rot_z(a - 90.0))
     modele.bm.free()
     return p
@@ -875,8 +1024,8 @@ def _dims_ensemble(nb, ronde, chaise, largeur, profondeur):
     _, wc, dc, rentre = _CHAISES[chaise]
     s = 2 * (dc - rentre)
     if ronde:
-        d = {2: 0.70, 4: 0.90, 6: 1.20}[nb] + s
-        return largeur or d, profondeur or d
+        d = {2: 0.70, 4: 0.90, 6: 1.20}[nb]
+        return largeur or (d if nb == 2 else d + s), profondeur or d + s
     if nb == 2:
         return largeur or 0.70, profondeur or 0.70 + s
     if nb == 4:
@@ -919,8 +1068,9 @@ def creer_table_restaurant_ronde(largeur=0.90, profondeur=None, hauteur=Z_TABLE,
 
 def creer_table_rectangulaire(largeur=1.20, profondeur=0.80, hauteur=Z_TABLE, plateau="bois_moyen",
                               structure="metal_noir", pietement="central", nappe=False):
-    """Table rectangulaire de 0,6 à 12 m : pieds en T répétés tous les 1,80 m au plus (ou pied en croix jusqu'à 1 m),
-    ou pietement="pieds" (pieds et ceinture, une paire tous les 2 m) ; plateaux aboutés au-delà de 2,40 m."""
+    """Table rectangulaire de 0,6 à 12 m : pieds en T à chaque bout et sous chaque joint, 2 m au plus entre deux (pied
+    en croix jusqu'à 1 m), ou pietement="pieds" (pieds et ceinture, une paire tous les 2 m) ; plateaux aboutés
+    au-delà de 2 m."""
     return _table_rectangulaire(largeur, profondeur, hauteur, plateau, structure, pietement, nappe).objet()
 
 
@@ -947,7 +1097,10 @@ def creer_banquette_box(largeur=1.80, profondeur=None, hauteur=1.15, double=True
 def creer_ensemble_table_2(largeur=None, profondeur=None, ronde=False, chaise="restaurant", hauteur=Z_TABLE,
                            plateau="bois_moyen", structure="metal_noir", nappe=False, tissu="tissu_bleu_marine",
                            bois="bois_moyen", pietement="central"):
-    """Table de 2 : deux chaises face à face sur la grande dimension de l'empreinte (défaut 0,70 x 1,58 m)."""
+    """Table de 2 : deux chaises face à face sur la grande dimension de l'empreinte (défaut 0,70 x 1,58 m).
+    Empreinte serrée : chaises glissées sous le plateau, puis rétrécies (largeur, puis profondeur, jusqu'à 85 %).
+    Empreinte minimale 0,60 x 1,16 m (bistrot 1,14 ; fauteuil 1,22) : en dessous, les chaises débordent plutôt que
+    de heurter le piètement."""
     W, D = _dims_ensemble(2, ronde, chaise, largeur, profondeur)
     return _ensemble(2, W, D, ronde, chaise, hauteur, plateau, structure, nappe, tissu, bois, pietement).objet()
 
@@ -956,7 +1109,9 @@ def creer_ensemble_table_4(largeur=None, profondeur=None, ronde=False, chaise="r
                            plateau="bois_moyen", structure="metal_noir", nappe=False, tissu="tissu_bleu_marine",
                            bois="bois_moyen", pietement="central"):
     """Table de 4 : empreinte carrée -> une chaise par côté (ou table ronde) ; empreinte allongée -> table
-    rectangulaire et deux chaises sur chaque grand côté (défaut 1,68 x 1,68 m)."""
+    rectangulaire et deux chaises sur chaque grand côté (défaut 1,68 x 1,68 m). Dans une empreinte serrée, les
+    chaises se glissent sous la table, se décalent en moulinet, puis rétrécissent (jusqu'à 85 %). Empreinte minimale
+    1,16 x 1,16 m (fauteuil 1,24) : en dessous, les chaises débordent plutôt que de se chevaucher."""
     W, D = _dims_ensemble(4, ronde, chaise, largeur, profondeur)
     return _ensemble(4, W, D, ronde, chaise, hauteur, plateau, structure, nappe, tissu, bois, pietement).objet()
 
@@ -965,7 +1120,9 @@ def creer_ensemble_table_6(largeur=None, profondeur=None, ronde=False, chaise="r
                            plateau="bois_moyen", structure="metal_noir", nappe=False, tissu="tissu_bleu_marine",
                            bois="bois_moyen", pietement="central"):
     """Table de 6 : trois chaises sur chaque grand côté (empreinte allongée, défaut 1,80 x 1,68 m), deux par côté et
-    une à chaque bout (empreinte presque carrée), ou table ronde Ø 1,20 m et six chaises à 60°."""
+    une à chaque bout (empreinte presque carrée), ou table ronde Ø 1,20 m et six chaises à 60° (défaut 2,08 m).
+    Empreinte minimale 1,34 x 1,34 m en rectangle (bistrot 1,32 ; fauteuil 1,50) et 1,66 x 1,66 m en rond (bistrot
+    1,60 ; fauteuil 1,88) : en dessous, les chaises débordent plutôt que de se chevaucher."""
     W, D = _dims_ensemble(6, ronde, chaise, largeur, profondeur)
     return _ensemble(6, W, D, ronde, chaise, hauteur, plateau, structure, nappe, tissu, bois, pietement).objet()
 
@@ -1011,7 +1168,7 @@ VARIANTES = [
     ("ensemble_table_2", {"ronde": True, "chaise": "bistrot"}),
     ("ensemble_table_4", {}),
     ("ensemble_table_4", {"ronde": True, "chaise": "fauteuil", "nappe": True, "bois": "bois_fonce"}),
-    ("ensemble_table_4", {"largeur": 1.20, "profondeur": 1.70}),
+    ("ensemble_table_4", {"largeur": 1.40, "profondeur": 1.90}),
     ("ensemble_table_6", {}),
     ("ensemble_table_6", {"ronde": True, "nappe": True}),
 ]

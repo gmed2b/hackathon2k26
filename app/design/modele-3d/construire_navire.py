@@ -218,9 +218,25 @@ CABINES = {}
 for c in json.loads((ICI / "donnees" / "cabines-ga.json").read_text()):
     CABINES.setdefault(c["pont"], []).append(c)
 COLLS = {k: C[k] for k in ("Ponts", "Facades", "Cloisons", "Cabines", "Mobilier", "Equipements_ponts", "Salles", "Garages", "Vehicules")}
+# Cabines « vitrines » meublées (les autres n'ont que leur sol cliquable et leur porte) : sur les ponts 7 et 8,
+# une extérieure et une intérieure vers le milieu du navire, plus la plus grande (suite probable).
+VITRINES = set()
+for p in (7, 8):
+    cs = [c for c in CABINES.get(p, []) if c["source"] != "svg-relatif"]
+    ext = lambda c: c["y_haut"] > 13.6 or c["y_bas"] < -13.6
+    for groupe in ([c for c in cs if ext(c)], [c for c in cs if not ext(c)]):
+        if groupe:
+            VITRINES.add(min(groupe, key=lambda c: abs(c["x"] - 75))["numero"])
+    if cs:
+        VITRINES.add(max(cs, key=lambda c: c["l"] * (c["y_haut"] - c["y_bas"]))["numero"])
+# Escaliers et ascenseurs lus sur le pont 8, prolongés vers les ponts 9 à 12 là où le plan dessine un hall
+f8 = ICI / "donnees" / "semantique-pont-8.json"
+CAGES = [dict(e) for e in json.loads(f8.read_text())["equipements"] if e["type"] in ("escalier", "ascenseur")] if f8.exists() else []
 STATS = {}
 for p in (6, 7, 8, 9, 10, 11, 12):
-    STATS[p] = interieur.construire_pont(p, PONTS[p], SUIVANT[p], PIVOT[p], COLLS, CABINES)
+    STATS[p] = interieur.construire_pont(p, PONTS[p], SUIVANT[p], PIVOT[p], COLLS, CABINES,
+                                         cages_sup=CAGES if p >= 9 else None, vitrines=VITRINES)
+print("cabines vitrines :", sorted(VITRINES))
 
 # ------------------------------------------------------------------ garages 3 et 5 (reconstruits), véhicules du pont 6
 for p in (3, 5):

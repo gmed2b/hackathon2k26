@@ -12,7 +12,7 @@ Les meubles identiques partagent le même maillage (instances) : export glTF ave
 """
 import bpy, bmesh, json, math, importlib.util, sys, hashlib
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ICI = Path(__file__).resolve().parent
 DONNEES = ICI / "donnees"
@@ -287,7 +287,10 @@ def lacet(face_vers):
 
 
 # ------------------------------------------------------------------ construction d'un pont
-def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
+def construire_pont(p, z0, z_suivant, pivot, colls, cabines, cages_sup=None, vitrines=None):
+    """cages_sup : escaliers et ascenseurs lus sur un autre pont, posés ici s'ils tombent dans un hall d'escalier
+    du plan (teinte orange) et que la lecture de ce pont n'en donne pas déjà un. vitrines : numéros des cabines
+    meublées (quelques cabines par catégorie ; les autres n'ont que leur sol, cliquable)."""
     plan = json.loads((DONNEES / f"plan-pont-{p}.json").read_text())
     f_sem = DONNEES / f"semantique-pont-{p}.json"
     sem = json.loads(f_sem.read_text()) if f_sem.exists() else {"salles": [], "mobilier": [], "equipements": [], "reperes_manuscrits": []}
@@ -442,9 +445,21 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
     candidats = [dict(c, _src="cellule") for c in plan["cellules"]] + \
                 [dict(cx=i["cx"], cy=i["cy"], l=i["l"], p=i["p"], angle=i["angle"], aire_m2=i["plein_m2"], rondeur=0.0, _src="ilot")
                  for i in plan["ilots"] if i["plein_m2"] > 0.12 and min(i["l"], i["p"]) > 0.3]
-    for z in sem["mobilier"]:
-        bz = (z["x0"], z["y0"], z["x1"], z["y1"])
+    zones = [dict(z) for z in sem["mobilier"]]
+    # Repli sans lecture : dans les espaces publics du plan (teinte verte), les petites formes fermées dessinées
+    # deviennent tables et chaises (rondes → tables rondes, petits carrés → chaises tournées vers la table voisine).
+    for r in plan["regions"]:
+        if r["teinte"] != "vert" or r["aire_m2"] < 4:
+            continue
+        xs_, ys_ = [q[0] for q in r["poly"]], [q[1] for q in r["poly"]]
+        zones.append({"genre": "ensembles_table_chaises", "orientation": "vers_tables", "x0": min(xs_), "y0": min(ys_),
+                      "x1": max(xs_), "y1": max(ys_), "_region": r["id"]})
+    for z in zones:
+        bz = (min(z["x0"], z["x1"]), min(z["y0"], z["y1"]), max(z["x0"], z["x1"]), max(z["y0"], z["y1"]))
         dedans = [c for c in candidats if dans_boite(c["cx"], c["cy"], bz, 0.1) and not c.get("_pris")]
+        if "_region" in z:   # repli : seulement les cellules de cette salle, de taille de meuble
+            dedans = [c for c in dedans if c["_src"] == "cellule" and c.get("salle") == z["_region"]
+                      and 0.35 <= min(c["l"], c["p"]) and max(c["l"], c["p"]) <= 2.4]
         if not dedans:
             continue
         # cellules « tables » de la zone (les plus grandes) pour orienter les assises
@@ -484,10 +499,18 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
                 cand = (axe_long + 90.0, axe_long - 90.0)                            # Y local le long du grand côté
                 rz = min(cand, key=lambda a: abs(((a - rz) + 180) % 360 - 180))
             poser(nom, params, c["cx"], c["cy"], z0 + 0.01, rz, colls["Mobilier"], meubles_parent,
-                  {"pont": p, "zone": z["genre"], "source": "dessiné sur le plan GA"})
+                  {"pont": p, "zone": z["genre"],
+                   "source": "dessiné sur le plan GA" + (" ; nature supposée d'après la forme" if "_region" in z else "")})
             stats["meubles"] += 1
 
     # 6. équipements (escaliers, ascenseurs, comptoirs, piscine, canots…)
+    halls = [r for r in plan["regions"] if r["teinte"] == "orange"]
+    for q in cages_sup or []:
+        cx_, cy_ = (q["x0"] + q["x1"]) / 2, (q["y0"] + q["y1"]) / 2
+        deja = any(e["type"] == q["type"] and math.hypot((e["x0"] + e["x1"]) / 2 - cx_, (e["y0"] + e["y1"]) / 2 - cy_) < 2.5
+                   for e in sem["equipements"])
+        if not deja and any(dans_poly(cx_, cy_, r["poly"]) for r in halls):
+            sem["equipements"].append(dict(q, notes="cage d'un autre pont prolongée : tombe dans un hall d'escalier du plan"))
     for e in sem["equipements"]:
         x0, x1 = sorted((e["x0"], e["x1"])); y0, y1 = sorted((e["y0"], e["y1"]))
         lx, ly = x1 - x0, y1 - y0
@@ -600,13 +623,18 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
         m = Maille()
         m.plat(poly, z0 + 0.012, "moquette_bleue")
         ext = c["y_haut"] > 13.6 or c["y_bas"] < -13.6
-        o = m.objet(f"Cabine_{c['numero']}", colls["Cabines"], pivot,
-                    {"numero": c["numero"], "pont": p, "exterieure": ext, "proposee_checkin": c.get("checkin", True),
-                     "source_position": c["source"], "x_m": c["x"], "y_m": c["y"],
-                     "surface_m2": round(abs(aire(poly)), 1)})
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        vitrine = c["numero"] in (vitrines or ())
+        o = m.objet(f"Cabine_{c['numero']}", colls["Cabines"], pivot,
+                    {"numero": c["numero"], "pont": p, "exterieure": ext, "proposee_checkin": c.get("checkin", True),
+                     "vitrine": vitrine, "source_position": c["source"], "x_m": round(cx, 2), "y_m": round(cy, 2),
+                     "largeur_m": round(x1 - x0, 2), "profondeur_m": round(y1 - y0, 2),
+                     "surface_m2": round(abs(aire(poly)), 1)})
+        # origine du nœud au centre du sol de la cabine : ancre des étiquettes et des travellings dans three.js
+        o.data.transform(Matrix.Translation((-cx, -cy, -z0)))
+        o.location = (cx, cy, z0)
         # côté de la porte : la cloison longitudinale qui sépare la cabine d'un grand espace (coursive, hall)
         long_cote = {"-Y": 0.0, "+Y": 0.0}
         ep_cote = {"-Y": 0.1, "+Y": 0.1}
@@ -633,7 +661,11 @@ def construire_pont(p, z0, z_suivant, pivot, colls, cabines):
         larg, prof = x1 - x0, y1 - y0
         if larg < 1.5 or prof < 1.8 or larg > 5 or prof > 6:
             continue
-        cab = poser("cabine_type",
+        if not vitrine:   # porte seule : position déduite comme pour les vitrines, sans aménagement
+            cab = {"porte_x": (1 if int(c["numero"]) % 2 else -1) * (larg / 2 - 0.55), "porte_largeur": 0.8}
+        else:
+            cab = None
+        cab = cab or poser("cabine_type",
                     {"largeur": larg, "profondeur": prof, "hauteur": min(2.1, hauteur - 0.15), "couchettes": 2,
                      "exterieure": ext, "cote_porte": cote_porte,
                      "cote_salle_eau": "+X" if int(c["numero"]) % 2 else "-X"},

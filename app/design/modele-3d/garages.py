@@ -80,7 +80,7 @@ def stationner(p, z0, pivot, colls, demi_largeur, x_min, x_max, boites, largeur_
             if x + L > x_max:
                 break
             ok = all(abs(yc) + l / 2 + 0.35 < demi_largeur(xx, z0 + 0.6) for xx in (x, x + L))
-            if ok and not _bloque(x, x + L, yc - l / 2, yc + l / 2, boites) and rng.random() < 0.82:
+            if ok and not _bloque(x, x + L, yc - l / 2, yc + l / 2, boites) and rng.random() < 0.55:
                 sens = 90.0 if rng.random() < 0.92 else -90.0      # avant du véhicule vers l'avant du navire (sortie par l'étrave)
                 o = poser(nom, {"largeur": l, "profondeur": L}, x + L / 2, yc, z0 + 0.005, sens, colls["Vehicules"], parent,
                           {"pont": p, "fiabilite": "illustratif"}, nom_objet=f"{nom}_{p}_{nb:03d}")

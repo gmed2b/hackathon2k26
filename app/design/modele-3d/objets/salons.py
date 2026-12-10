@@ -265,10 +265,10 @@ def _plan_yz(x0):
     return Matrix(((0, 0, 1, x0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 
 
-def _boucle_tube(p, poly_yz, rayon_coude, r, x0, mat, n=8):
+def _boucle_tube(p, poly_yz, rayon_coude, r, x0, mat, n=8, seg=3):
     """Tube cintré fermé dans le plan vertical X = x0 (piétement luge) ; poly_yz = sommets (y, z) avant cintrage."""
-    pts = _arrondir(poly_yz, rayon_coude, seg=2)
-    k = 3  # chaque coude donne 3 points : on démarre au milieu du premier tronçon droit
+    pts = _arrondir(poly_yz, rayon_coude, seg=seg)
+    k = seg + 1  # chaque coude donne seg + 1 points : on démarre au milieu du premier tronçon droit
     debut = ((pts[k - 1][0] + pts[k][0]) / 2, (pts[k - 1][1] + pts[k][1]) / 2)
     boucle = [debut] + pts[k:] + pts[:k]
     p.tube([(y, z, 0.0) for y, z in boucle], r, mat, n=n, ferme=True, transfo=_plan_yz(x0))
@@ -309,7 +309,7 @@ def creer_fauteuil_club(largeur=0.80, profondeur=0.82, hauteur=0.78, hauteur_ass
     y_db = y_dh - (H - z_e) * math.tan(incl)
     dos = _arrondir([(y_db, zp), (P / 2, zp), (P / 2 - 0.02, H), (y_dh, H), (y_db, z_e)],
                     [0, 0, 0.06, 0.09, 0], seg=3)
-    _coussin(p, dos, -L / 2 + 0.012, L / 2 - 0.012, 0.05, revetement, seg=2)
+    _coussin(p, dos, -L / 2 + 0.012, L / 2 - 0.012, 0.05, revetement, seg=3)
 
     # accoudoirs pleins : manchette roulée vers l'avant, plastron rapporté sur la face avant
     y_ar = P / 2 - 0.025
@@ -384,6 +384,7 @@ def creer_fauteuil_cabriolet(largeur=0.70, profondeur=0.68, hauteur=0.74, hauteu
             haut = Vector((sx * (L / 2 - 0.13), sy * (P / 2 - 0.14), zb + 0.01))
             bas = Vector((haut.x + sx * 0.03, haut.y + sy * 0.03, 0.0))
             axe = (haut - bas).normalized()
+            bas.z = 0.0125 * math.sqrt(1 - axe.z ** 2)  # le bord du sabot incliné affleure le sol
             p.cylindre_axe(bas + axe * 0.028, haut, 0.0135, pieds, n=8, r1=0.021)
             p.cylindre_axe(bas, bas + axe * 0.03, 0.0125, sabots, n=8, r1=0.0142)
     return p.objet()
@@ -431,22 +432,33 @@ def creer_fauteuil_lounge(largeur=0.76, profondeur=0.82, hauteur=0.78, hauteur_a
              bombe=0.012, transfo=M_ass)
     s0 = (e_c + 0.01) / math.cos(i) + 0.02
     O = J + dv * s0 + nv * (e_sh / 2)
-    L_c = (H - 0.004 - O.y - e_d * math.sin(i)) / math.cos(i)
+    r_h, z_t = 0.04, e_d - 0.012                     # congé et dessus (hors bombé) du coussin
+    L_c = (H - O.y - r_h - (z_t - r_h) * math.sin(i)) / math.cos(i) + r_h
     M_dos = translation(0, O.x, O.y) @ rot_x(90.0 - inclinaison)
     _galette(p, _rect_arrondi(-wc, 0.0, wc, L_c, 0.05), 0.0, e_d, tissu, r_bas=0.02, r_haut=0.04,
              bombe=0.012, transfo=M_dos)
 
     # ---- piétement luge : boucle trapézoïdale de chaque côté, deux traverses
-    yf0, yf1 = -P / 2 + rt + 0.02, -P / 2 + 0.07
+    yf1 = -P / 2 + 0.07
     z_tr = za - 0.07                                  # traverse arrière, derrière le dossier
     y_tr = J.x + (z_tr - J.y) * math.tan(i) + (e_sh / 2) / math.cos(i) + rt + 0.001
-    yr0 = P / 2 - rt
-    yr1 = yr0 + (y_tr - yr0) * (za - rt) / (z_tr - rt)
-    boucle = [(yf0, rt), (yr0, rt), (yr1, za), (yf1, za)]
+    r_coude = 0.055
+
+    def luge(yf0, yr0):
+        yr1 = yr0 + (y_tr - yr0) * (za - rt) / (z_tr - rt)
+        return [(yf0, rt), (yr0, rt), (yr1, za), (yf1, za)]
+
+    yf0, yr0 = -P / 2 + rt, P / 2 - rt
+    for _ in range(4):  # les coudes arrondis rognent l'empreinte : on allonge le patin jusqu'à la remplir
+        pts = _arrondir(luge(yf0, yr0), r_coude, seg=3)
+        yf0 += (-P / 2 + rt) - min(q[0] for q in pts)
+        yr0 += (P / 2 - rt) - max(q[0] for q in pts)
+    boucle = luge(yf0, yr0)
+    yr1 = boucle[2][0]
     for sx in (-1, 1):
-        _boucle_tube(p, boucle, 0.055, rt, sx * xt, structure, n=8)
+        _boucle_tube(p, boucle, r_coude, rt, sx * xt, structure, n=8)
         # manchette en bois posée sur le tube supérieur
-        p.boite(sx * xt - 0.025 + (0.0 if sx < 0 else 0.0), yf1 - 0.012, za + rt - 0.002,
+        p.boite(sx * xt - 0.025, yf1 - 0.012, za + rt - 0.002,
                 sx * xt + 0.025, yr1 + 0.01, za + rt + 0.022, manchettes, biseau=0.007, segments=2)
     z_tf = z_s0 - e_sh / 2 - rt - 0.004
     y_tf = yf0 + (yf1 - yf0) * (z_tf - rt) / (za - rt)
@@ -457,16 +469,21 @@ def creer_fauteuil_lounge(largeur=0.76, profondeur=0.82, hauteur=0.78, hauteur_a
 
 # ------------------------------------------------------------------ canapé
 def _profil_coussin_dossier(y_ar, z_bas, z_haut, ep_bas, ep_haut, incl, ventre=0.02):
-    """Profil (y, z) d'un coussin de dossier appuyé sur une face inclinée passant par (y_ar, z_bas)."""
+    """Profil (y, z) d'un coussin de dossier appuyé sur une face inclinée (incl depuis la verticale) passant par
+    (y_ar, z_bas), épais de ep_bas en bas et ep_haut en haut ; son sommet arrondi atteint exactement z_haut."""
     R0 = Vector((y_ar, z_bas))
     dv = Vector((math.sin(incl), math.cos(incl)))
     nv = Vector((-math.cos(incl), math.sin(incl)))
-    Lc = (z_haut - z_bas - ep_haut * math.sin(incl)) / math.cos(incl)
-    R1 = R0 + dv * Lc
-    F1 = R1 + nv * ep_haut
-    F0 = Vector((y_ar - ep_bas, z_bas))
-    M = (F0 + F1) / 2 + nv * ventre
-    return _arrondir([tuple(F0), tuple(R0), tuple(R1), tuple(F1), tuple(M)], [0.05, 0.05, 0.05, 0.07, 0.3], seg=2)
+    cible = z_haut
+    for _ in range(3):  # les congés abaissent le sommet : on relève la cible d'autant
+        Lc = (cible - z_bas - ep_haut * math.sin(incl)) / math.cos(incl)
+        R1 = R0 + dv * Lc
+        F1 = R1 + nv * ep_haut
+        F0 = Vector((y_ar - ep_bas, z_bas))
+        M = (F0 + F1) / 2 + nv * ventre
+        prof = _arrondir([tuple(F0), tuple(R0), tuple(R1), tuple(F1), tuple(M)], [0.05, 0.05, 0.05, 0.07, 0.3], seg=2)
+        cible += z_haut - max(z for _, z in prof)
+    return prof
 
 
 def creer_canape(places=3, largeur=None, profondeur=0.92, hauteur=0.80, hauteur_assise=0.44,
@@ -531,20 +548,16 @@ def _chauffeuse(nom, angle, cote, L, P, H, zs, tissu, socle):
     # dossier arrière
     dos = _arrondir([(y_df, zp), (P / 2, zp), (P / 2, z_dos), (y_df, z_dos)], [0, 0, 0.03, 0.045], seg=3)
     _coussin(p, dos, xg, xd, 0.02, tissu, seg=2)
-    cd = _profil_coussin_dossier(y_df, zs + 0.004, H, 0.20, 0.12, 0.0, ventre=0.025)
-    cd = [(y - (z - zs) * 0.0, z) for y, z in cd]
     _galette(p, _rect_arrondi(xg + 0.003, -P / 2 + 0.005, xd - 0.003, y_df - 0.003, 0.05), zs - e_ass, zs, tissu,
              r_bas=0.03, r_haut=0.045, bombe=0.012)
     # coussin de dossier en coin (plus épais en bas : il donne l'inclinaison)
-    cdi = _arrondir([(y_df - 0.20, zs + 0.004), (y_df, zs + 0.004), (y_df, H), (y_df - 0.12, H),
-                     (y_df - 0.185, (zs + H) / 2)], [0.05, 0.05, 0.05, 0.07, 0.3], seg=2)
+    cdi = _profil_coussin_dossier(y_df, zs + 0.004, H, 0.20, 0.12, 0.0, ventre=0.025)
     _coussin(p, cdi, xg + 0.004, xd - 0.004, 0.045, tissu, seg=2)
     if angle:
         # dossier latéral : même profil, construit selon Y puis tourné de 90° (L/2 joue le rôle de P/2)
         y_lf = L / 2 - ep
         lat = _arrondir([(y_lf, zp), (L / 2, zp), (L / 2, z_dos), (y_lf, z_dos)], [0, 0, 0.03, 0.045], seg=3)
-        cdl = _arrondir([(y_lf - 0.20, zs + 0.004), (y_lf, zs + 0.004), (y_lf, H), (y_lf - 0.12, H),
-                         (y_lf - 0.185, (zs + H) / 2)], [0.05, 0.05, 0.05, 0.07, 0.3], seg=2)
+        cdl = _profil_coussin_dossier(y_lf, zs + 0.004, H, 0.20, 0.12, 0.0, ventre=0.025)
         fin = y_df - 0.16                   # le coussin latéral bute contre le coussin arrière
         if gauche:
             t = rot_z(90)                   # (x, y) local -> (-y, x) : le dos local (+Y) part vers -X
@@ -578,10 +591,11 @@ def creer_banquette_murale(largeur=3.0, profondeur=0.68, hauteur=1.05, hauteur_a
     """Banquette adossée à la cloison (+Y), longueur « largeur » de 0,6 à 12 m découpée en modules d'au plus
     module_max : plinthe en retrait, caisson à façade bois, coussins d'assise, dossier incliné de 8° garni de
     panneaux capitonnés (« losanges » à boutons, « cotes » verticales ou « lisse »), main courante en bois,
-    joues aux deux bouts. finesse : 2 (fin) ou 1 (allégé) ; par défaut 2 jusqu'à 6 m."""
+    joues aux deux bouts. finesse : 2 (fin, par défaut) ou 1 (allégé : 4 triangles par losange).
+    Au-delà de 6 m les boutons passent de 6 à 4 pans."""
     L, P, H, zs = largeur, profondeur, hauteur, hauteur_assise
     p = Piece(f"Banquette murale {L:.2f} m", angle_lisse=ANGLE_LISSE)
-    fin = finesse or (2 if L <= 6.0 else 1)
+    fin = finesse or 2
     ej = 0.045 if joues else 0.0
     xi0, xi1 = -L / 2 + ej, L / 2 - ej
     n_mod = max(1, math.ceil((xi1 - xi0) / module_max - 1e-6))
@@ -601,7 +615,7 @@ def creer_banquette_murale(largeur=3.0, profondeur=0.68, hauteur=1.05, hauteur_a
     # plinthe, caisson à façade bois, dossier fixe, main courante
     p.boite(xi0 + 0.01, -P / 2 + 0.07, 0.0, xi1 - 0.01, P / 2 - 0.01, z_pl, "plastique_noir")
     p.boite(xi0, -P / 2 + 0.012, z_pl, xi1, y_bf(z_ca) + 0.03, z_ca, bois, biseau=0.004, segments=2, lisse=False)
-    dossier = [(y_bf(z_ca) + 0.03, z_ca - 0.002), (P / 2, z_ca - 0.002), (P / 2, z_mc), (P / 2 - e_haut, z_mc)]
+    dossier = [(y_bf(z_ca) + 0.03, z_pl), (P / 2, z_pl), (P / 2, z_mc), (P / 2 - e_haut, z_mc), (y_bf(z_ca), z_ca)]
     _coussin(p, dossier, xi0, xi1, 0.0, tissu, appui=0.0)
     p.boite(xi0, P / 2 - e_haut - 0.035, z_mc, xi1, P / 2, H, bois, biseau=0.006, segments=2, lisse=False)
 
@@ -637,21 +651,24 @@ def creer_banquette_murale(largeur=3.0, profondeur=0.68, hauteur=1.05, hauteur_a
             _champ(p, us, vs, h_cotes, tissu, diagonale=lambda i, j: i % 2 == 0, transfo=M)
             continue
         # capitonnage en losanges : boutons aux nœuds pairs du réseau, gonflants au centre des losanges
-        n_c = max(1, round((fu1 - fu0) / 0.22))
-        n_r = max(1, round((fv1 - fv0) / 0.16))
+        n_c = max(1, round((fu1 - fu0) / 0.20))
+        n_r = max(1, round((fv1 - fv0) / 0.18))
         ni, nj = 2 * fin * n_c, 2 * fin * n_r
         us = [fu0 + (fu1 - fu0) * k / ni for k in range(ni + 1)]
         vs = [fv0 + (fv1 - fv0) * k / nj for k in range(nj + 1)]
+        amorti = 0.5 * min((fu1 - fu0) / n_c, (fv1 - fv0) / n_r)
 
-        def h_losange(i, j, ni=ni, nj=nj):
-            if i in (0, ni) or j in (0, nj):
-                return e_pl
+        def h_losange(i, j, ni=ni, nj=nj, amorti=amorti):
             if fin == 1 or (i % 2 == 0 and j % 2 == 0):
                 U, V = (i, j) if fin == 1 else (i // 2, j // 2)
-                return e_pl + (0.005 if (U + V) % 2 == 0 else hp)
-            if i % 2 == 1 and j % 2 == 1:
-                return e_pl + 0.36 * hp                    # milieu d'un pli, entre deux boutons
-            return e_pl + 0.70 * hp                        # flanc du gonflant
+                h = 0.0 if (U + V) % 2 == 0 else hp        # bouton ou centre du losange
+            elif i % 2 == 1 and j % 2 == 1:
+                h = 0.36 * hp                              # milieu d'un pli, entre deux boutons
+            else:
+                h = 0.70 * hp                              # flanc du gonflant
+            # le rembourrage s'aplatit en approchant du bord du panneau
+            t = min(1.0, min(us[i] - fu0, fu1 - us[i], vs[j] - fv0, fv1 - vs[j]) / amorti)
+            return e_pl + h * t * t * (3 - 2 * t)
 
         if fin == 1:
             diag = lambda i, j: (i + j) % 2 == 0           # la diagonale passe par les boutons
@@ -663,9 +680,9 @@ def creer_banquette_murale(largeur=3.0, profondeur=0.68, hauteur=1.05, hauteur_a
             for i in range(pas, ni, pas):
                 for j in range(pas, nj, pas):
                     if ((i // pas) + (j // pas)) % 2 == 0:
-                        w = e_pl + 0.002
-                        p.revolution([(0.011, w), (0.009, w + 0.006), (0.0, w + 0.009)], tissu, cx=us[i], cy=vs[j],
-                                     n=6 if fin == 2 else 4, transfo=M, fermer_bas=False)
+                        w = e_pl - 0.002
+                        p.revolution([(0.012, w), (0.0095, w + 0.007), (0.0, w + 0.0095)], tissu, cx=us[i], cy=vs[j],
+                                     n=6 if (fin == 2 and L <= 6.0) else 4, transfo=M, fermer_bas=False)
 
     # joues en bois aux deux bouts : accoudoir bas à l'avant, remontant jusqu'au haut du dossier
     if joues:
@@ -687,15 +704,15 @@ def creer_pouf(forme="rond", largeur=0.48, profondeur=None, hauteur=0.43, tissu=
     H = hauteur
     p = Piece("Pouf " + ("rond" if forme == "rond" else "carré"), angle_lisse=ANGLE_LISSE)
     if forme == "rond":
-        plan = _ellipse(0.0, 0.0, L / 2, P / 2, 28)
+        plan = _ellipse(0.0, 0.0, L / 2, P / 2, 32)
     else:
         plan = _rect_arrondi(-L / 2, -P / 2, L / 2, P / 2, 0.07, seg=3)
     zs = 0.03
     z_couture = H - 0.085
     h_bouton = 0.008 if bouton else 0.0
     _galette(p, _decaler(_ccw(plan), 0.04), 0.0, zs + 0.005, socle, r_haut=0.0)
-    _galette(p, plan, zs, z_couture, tissu, r_bas=0.035, r_haut=0.022)
-    _galette(p, plan, z_couture, H - h_bouton * 0.6, tissu, r_bas=0.022, r_haut=0.04, bombe=0.014)
+    _galette(p, plan, zs, z_couture, tissu, r_bas=0.035, r_haut=0.012)
+    _galette(p, plan, z_couture, H - h_bouton * 0.6, tissu, r_bas=0.012, r_haut=0.04, bombe=0.014)
     if bouton:
         z = H - h_bouton * 0.6 - 0.003
         p.revolution([(0.014, z), (0.011, z + 0.0055), (0.0, H)], tissu, n=8, fermer_bas=False)
@@ -721,8 +738,8 @@ def creer_table_basse(forme="rectangulaire", largeur=None, profondeur=None, haut
                  appui=0.003, seg=2)
         rt = 0.011
         kx, ky = rx - 0.07, ry - 0.07      # cercle des pieds
-        anneau = lambda z: [(kx * math.cos(2 * math.pi * k / 24), ky * math.sin(2 * math.pi * k / 24), z)
-                            for k in range(24)]
+        anneau = lambda z: [(kx * math.cos(2 * math.pi * k / 36), ky * math.sin(2 * math.pi * k / 36), z)
+                            for k in range(36)]
         p.tube(anneau(z_cadre - rt), rt, structure, n=6, ferme=True)
         if tablette:
             p.tube(anneau(z_tab - 0.018 - rt), rt, structure, n=6, ferme=True)
@@ -818,7 +835,7 @@ VARIANTES = [
     ("pouf", {}),
     ("pouf", {"forme": "carre", "largeur": 0.45, "tissu": "cuir_brun"}),
     ("table_basse", {}),
-    ("table_basse", {"forme": "ronde", "plateau": "bois_fonce", "structure": "laiton"}),
+    ("table_basse", {"forme": "ronde", "plateau": "marbre", "structure": "laiton", "bois": "bois_fonce"}),
     ("table_appoint", {}),
     ("table_appoint", {"forme": "carree", "plateau": "bois_fonce", "structure": "metal_noir"}),
     ("chauffeuse", {}),
