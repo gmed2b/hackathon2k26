@@ -43,7 +43,7 @@ navires/<CODE>/
   modele/           le brouillon : manifest.json + un .geojson par type (trié par id, pour des différences lisibles)
   catalogue.json    attributs commerciaux des cabines (catégorie, capacité, PMR, animaux, serrure) : hors plan
   versions/         versions publiées, immuables : v0001.json, v0002.json…
-  sources/          documents d'origine (plan général, SVG du check-in, relevés) ; les PDF et images ne sont pas versionnés
+  sources/          documents d'origine (plan général, SVG du check-in, relevés) ; PDF et images compris (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication)
   exploitation.json fermetures du jour (ascenseur en panne…), hors git
 ```
 

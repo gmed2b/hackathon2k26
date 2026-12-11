@@ -113,7 +113,7 @@ Les fichiers générés sont versionnés. Le front peut s'en servir comme donné
 - **Avec Mehdi** :
   - ajouter le champ `source` aux objets de l'API. C'est un ajout, compatible avec le contrat actuel, mais [contrat-api.md](../docs/contrat-api.md) est un fichier partagé ;
   - faire pointer la section 8 de SPEC.md vers ce document.
-- **Avec le mentor** : chaque réponse remplace des champs fictifs. À demander en priorité :
+- **Avec le mentor** : le 11/12/2026, il a confirmé n'avoir rien de plus que ce qui est déjà dans le dépôt. Les champs ci-dessous restent donc fictifs (et marqués comme tels) pour la démo. Ce qu'il aurait fallu :
   - le type de chaque cabine ;
   - la position des escaliers, ascenseurs et lieux ;
   - les plans des ponts 3, 5, 6, 9 et 10 ;

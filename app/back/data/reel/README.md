@@ -51,7 +51,7 @@ Capture de l'écran « Plan du navire » de l'application Corsica Ferries (ongle
   - arrière, vert : ponts 3 à 8.
 - **Les ponts 9 et 10 dessinés en entier**, avec leurs lieux. Chaque lieu est placé sur son logo ou son pictogramme. Le plan montre aussi deux Sweet Café et trois blocs de toilettes au pont 9, là où le panneau n'en cite qu'un.
 
-La capture n'est pas versionnée (droits de Corsica Ferries) : seules ses mesures sont ici.
+La capture est dans `docs/fournis/` (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication).
 
 ## Comparaison avec le plan reconstruit du front
 
@@ -65,7 +65,7 @@ Mehdi a reconstruit un plan vectoriel du navire (`plan-navire-mse.svg`, 10/12, �
 
 ## Ce qu'apporte le plan du chantier
 
-Plan d'aménagement général (« General Arrangement ») du Mega Serena, dessiné par Tekno Consulting pour Forship, le propriétaire, mis à jour « as built » le 11/12/2025, au 1:200. Scan de deux feuilles sur trois (ponts 6 à 12 et profil), reçu le 10/12. **Document propriétaire** : il ne peut être ni reproduit ni communiqué sans l'autorisation de Forship. Il n'est donc pas versionné, et seules des mesures en sont tirées.
+Plan d'aménagement général (« General Arrangement ») du Mega Serena, dessiné par Tekno Consulting pour Forship, le propriétaire, mis à jour « as built » le 11/12/2025, au 1:200. Scan de deux feuilles sur trois (ponts 6 à 12 et profil), reçu le 10/12. **Document propriétaire** : il ne peut être ni reproduit ni communiqué sans l'autorisation de Forship. Il est dans `navires/MSE/sources/` (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication).
 
 On l'a recalé sur les SVG du mentor : leurs cabines s'y superposent mur pour mur sur la plus grande partie des ponts 7 et 8. Les numéros de couple de l'axe permettent de passer d'une feuille à l'autre.
 
@@ -82,6 +82,8 @@ On l'a recalé sur les SVG du mentor : leurs cabines s'y superposent mur pour mu
 - On garde le SVG pour les cabines : c'est lui qui concorde avec l'application officielle, et le plan du chantier date de décembre 2025, avant la fin de la refonte.
 
 ## Ce qui reste inconnu
+
+Le mentor n'a pas ces éléments (réponse du 11/12/2026) et il n'y aura pas d'autre envoi : on construit avec ce qu'on a. Ce qui manque reste affiché « non fourni » dans les apps, jamais estimé.
 
 - **La position exacte des lieux** : placés d'après le plan de l'application, à quelques mètres près. Le pont 3 n'y a pas de pictogramme de sortie : sa position est estimée.
 - **Les toilettes accessibles** : déduites du pictogramme fauteuil roulant du plan, à vérifier.

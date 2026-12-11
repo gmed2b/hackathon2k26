@@ -3,9 +3,6 @@
 # Audio de la vidéo source, retéléchargeable avec yt-dlp
 sources/video/video.wav
 
-# Fichiers remis par Corsica Ferries : à ne pas publier tant que le dépôt est public
-app/docs/fournis/
-
 # Dépendances et environnements
 node_modules/
 .venv/
@@ -16,11 +13,6 @@ app/data/fac/qr/
 # GLB de travail du modèle 3D (≈ 50 Mo) : se régénère depuis mega-serena.blend avec exporter_glb.py ;
 # l'application charge app/data/navire/mega-serena-accueil.glb, qui reste suivi
 app/design/modele-3d/mega-serena.glb
-
-# Maquettes FigCraft : elles embarquent des images de app/docs/fournis/ et des photos Corsica Ferries.
-# Se régénèrent avec : python3 app/design/maquettes/generer_maquettes.py
-app/design/maquettes/corsica-ferries.figcraft
-app/design/maquettes/rendus/
 
 # Cache de Vite
 .vite/

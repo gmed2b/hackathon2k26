@@ -15,6 +15,6 @@
 | [guide-hackathon.md](guide-hackathon.md) | Guide de l'équipe : méthode, pitch, jury |
 | [recherche/](recherche/) | Veilles : app et site Corsica Ferries, charte, parcours de check-in, Corsica Linea, capteurs, localisation, AR |
 | [app-officielle/](app-officielle/) | Captures de l'app officielle |
-| `fournis/` | Fichiers remis par Corsica Ferries (**non versionnés**, dépôt public) |
+| `fournis/` | Fichiers remis par Corsica Ferries (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication) |
 
 La documentation propre à chaque appli est dans son dossier : [front/docs/](../front/docs/README.md), [back/README.md](../back/README.md), [mobile/README.md](../mobile/README.md).

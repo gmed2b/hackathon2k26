@@ -8,11 +8,5 @@ __pycache__/
 .DS_Store
 .claude/settings.local.json
 
-# Plan général du Mega Serena (document propriétaire Forship / Corsica Ferries) et ses images dérivées : jamais versionnés
-navires/*/sources/*.pdf
-navires/*/sources/*.jpg
-navires/*/sources/*.jpeg
-navires/*/sources/*.png
-
 # État d'exploitation du jour (fermetures temporaires), propre à chaque poste
 navires/*/exploitation.json

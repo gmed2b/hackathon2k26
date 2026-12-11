@@ -35,7 +35,7 @@ Confirmé par les coaches (10/12/2026) :
 - à bord, un **QR code** figure sur le plan affiché à chaque pont, en général près des escaliers (« SCAN & GO »), et ouvre l'application mobile ;
 - l'application mobile est en **React Native**.
 
-Format de l'API mock : `docs/fournis/exemple-api-cabines.json` (`GET` puis `POST /reservation/{id}/cabines`). Les fichiers de `docs/fournis/` ne sont pas versionnés tant que le dépôt est public.
+Format de l'API mock : `docs/fournis/exemple-api-cabines.json` (`GET` puis `POST /reservation/{id}/cabines`). Les fichiers de `docs/fournis/` sont versionnés (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication).
 
 L'app officielle (onglet « À bord ») montre aussi le plan du pont après le scan d'un QR code, ouvre la cabine avec le téléphone, et permet de choisir sa cabine 7 jours avant le départ. Sur le Mega Victoria, un « Parking Memo » (QR codes au garage) aide à retrouver sa voiture. Détail : [docs/recherche/app-corsica-ferries.md](docs/recherche/app-corsica-ferries.md).
 

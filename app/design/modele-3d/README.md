@@ -108,6 +108,6 @@ Un seul fichier pour le choix de cabine web, la WebView et le mobile.
 - **Les SVG du check-in sont schématiques**, pas à l'échelle. La cabine 7119, par exemple, y est décalée d'environ 20 m par rapport au plan réel. Pour un choix de cabine fondé sur la distance aux escaliers ou aux services, il faut ce modèle-ci.
 - **Les cabines 7201-7212 et 8401-8422 existent bien**, mais elles ne figurent pas dans le SVG du check-in. Elles ne sont donc pas proposées au choix. Les cabines 1109-1114 du pont 11 sont les cabines d'officiers (6 au tableau des capacités).
 - **Le tableau des capacités du GA** compte 495 cabines passagers : 219 au pont 7, 180 au pont 8, 42 au pont 11 et 54 au pont 2.
-- **Les repères manuscrits 7A à 11F** sont entourés aux paliers d'escalier sur le GA. Il s'agit probablement des emplacements des QR codes « SCAN & GO ». **À confirmer avec les coaches** : ce serait la base exacte du repérage à bord.
+- **Les repères manuscrits 7A à 11F** sont entourés aux paliers d'escalier sur le GA. Il s'agit probablement des emplacements des QR codes « SCAN & GO ». **Non confirmé** (le mentor n'a pas l'information, 11/12/2026 : ils ne servent donc pas au recalage) : ce serait la base exacte du repérage à bord.
 
 Le plan général et les données qui en sont tirées viennent de Corsica Ferries. **Ne pas publier ce dossier sur un dépôt public sans leur accord.**

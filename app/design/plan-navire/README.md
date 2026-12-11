@@ -29,4 +29,4 @@ uv run --with svgelements python extraire_cabines.py && python3 generer_plan.py
 3. **Bâbord et tribord.** Nous supposons que le haut du plan correspond à bâbord.
 4. **Cabines extérieures.** Nous supposons qu'une cabine contre le bordé a un hublot.
 
-Les fichiers de `docs/fournis/` ne sont pas versionnés tant que le dépôt est public. Ce dossier contient des données qui en sont tirées : à ne pas pousser sur un dépôt public sans accord.
+Les fichiers de `docs/fournis/` et les données qui en sont tirées sont versionnés (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication).

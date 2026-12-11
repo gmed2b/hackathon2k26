@@ -16,7 +16,7 @@
     {
       "name": "metro-mobile",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "cd app/mobile && CI=1 npx expo start --dev-client --port 8091"],
+      "runtimeArgs": ["-c", "cd app/mobile && EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 npx expo start --dev-client --port 8091 --clear"],
       "port": 8091
     },
     {
