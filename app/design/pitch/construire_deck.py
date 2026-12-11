@@ -137,18 +137,20 @@ ECRANS = [(os.path.join(MOB, f), t) for f, t in ECRANS_NEUFS] if MOBILE_NEUF els
                                                 ('voiture-memo-apres.jpg', 'Le matin, retour\nà la voiture')]]
 METEO = os.path.join(CAP, '07-meteo.png')
 
-# ---------------------------------------------------------------- 0 · L'accroche
-diapo(MARINE, """[0:00 → 0:20] ACCROCHE. Pas de présentation de l'équipe ici : elle vient à la fin.
+# ---------------------------------------------------------------- 0 · Slide d'attente
+diapo(MARINE, """[0:00 → 0:20] SLIDE D'ATTENTE, rien d'écrit : l'accroche se dit à l'oral.
 « Bon… est-ce que vous avez tous réservé vos vacances au ski ?
 Vous partez en bateau, vous prenez une cabine avec votre famille.
 Et trois jours avant, vous recevez le mail d'enregistrement… »""")
-boite(M, 48, 150, 56, JAUNE)
-image(LOGO, M + 16, 48 + 7.4, 118, 41.3)
-texte(M, 150, 860, 120, 'Vous avez tous réservé\nvos vacances au ski ?', size=44, color=BLANC, font=FX, ls=1.02)
-boite(M, 284, 40, 4, JAUNE)
-texte(M, 306, 800, 90, 'Vous partez en bateau. Une cabine, en famille.\nEt trois jours avant, le mail d\'enregistrement arrive…', size=20, color=FOND, ls=1.35)
-texte(M, 440, 700, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True)
-texte(M, 514, 700, 12, 'Hackathon de l\'Université de Corse 2026 · projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=GRIS)
+boite(330, 150, 300, 112, JAUNE)
+image(LOGO, 330 + 32, 150 + 14.8, 236, 82.6)
+texte(M, 372, 864, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True, align='center')
+for i, (nom, niveau) in enumerate(EQUIPE):
+    x = M + 24 + i * 204
+    texte(x, 410, 200, 20, nom, size=14, color=BLANC, font=FB, bold=True, align='center')
+    texte(x, 432, 200, 16, niveau, size=10.5, color=GRIS, align='center')
+texte(M, 478, 864, 14, 'Équipe PNJ · Hackathon de l\'Université de Corse 2026', size=10.5, color=GRIS, align='center')
+texte(M, 514, 864, 12, 'Projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=GRIS, align='center')
 
 # ---------------------------------------------------------------- 1 · Le défi
 diapo(FOND, """[0:10 → 0:30] LE DÉFI.
