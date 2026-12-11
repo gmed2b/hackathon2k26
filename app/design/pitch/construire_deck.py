@@ -30,7 +30,7 @@ LOGO = os.path.join(APP, 'front', 'src', 'assets', 'brand', 'corsica-ferries-log
 MARINE, JAUNE, GRIS, FOND, BLANC, SECOND, NUIT = '#252B6A', '#FFED00', '#DCE0EC', '#F1F3F8', '#FFFFFF', '#5A5F8C', '#1A1F52'
 M, W, H = 48, 960, 540
 F, FB, FX = 'Montserrat', 'Montserrat', 'Montserrat ExtraBold'
-TOTAL = 12
+TOTAL = 13
 EQUIPE = [('Lysandre-Ange', 'Licence 3'), ('Mohamed', 'Master 1'), ('Mélissa', 'Master 2'), ('Mehdi', 'Master 1')]
 
 cmds = []
@@ -137,23 +137,18 @@ ECRANS = [(os.path.join(MOB, f), t) for f, t in ECRANS_NEUFS] if MOBILE_NEUF els
                                                 ('voiture-memo-apres.jpg', 'Le matin, retour\nà la voiture')]]
 METEO = os.path.join(CAP, '07-meteo.png')
 
-# ---------------------------------------------------------------- 0 · Titre neutre
-diapo(MARINE, """[0:00 → 0:10] PRÉSENTATION. Slide affichée pendant l'installation, puis :
-« Bonjour, nous sommes l'équipe PNJ : Lysandre-Ange, Mohamed, Mélissa et moi, Mehdi.
-Notre défi, proposé par Corsica Ferries : le prototype. »""")
+# ---------------------------------------------------------------- 0 · L'accroche
+diapo(MARINE, """[0:00 → 0:20] ACCROCHE. Pas de présentation de l'équipe ici : elle vient à la fin.
+« Bon… est-ce que vous avez tous réservé vos vacances au ski ?
+Vous partez en bateau, vous prenez une cabine avec votre famille.
+Et trois jours avant, vous recevez le mail d'enregistrement… »""")
 boite(M, 48, 150, 56, JAUNE)
 image(LOGO, M + 16, 48 + 7.4, 118, 41.3)
-texte(M, 172, 600, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True)
-texte(M, 192, 760, 60, 'Corsica Ferries', size=44, color=BLANC, font=FX, ls=1.0)
-texte(M, 258, 620, 60, 'Aider les passagers à choisir leur cabine\net à se repérer à bord.', size=18.5, color=FOND, ls=1.3)
-boite(M, 336, 40, 4, JAUNE)
-texte(M, 358, 400, 18, 'Équipe PNJ', size=14, color=JAUNE, font=FB, bold=True)
-for i, (nom, niveau) in enumerate(EQUIPE):
-    x = M + i * 210
-    texte(x, 386, 200, 20, nom, size=14, color=BLANC, font=FB, bold=True)
-    texte(x, 408, 200, 16, niveau, size=10.5, color=GRIS)
-texte(M, 470, 700, 14, 'Hackathon de l\'Université de Corse 2026', size=10.5, color=GRIS)
-texte(M, 514, 700, 12, 'Projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=GRIS)
+texte(M, 150, 860, 120, 'Vous avez tous réservé\nvos vacances au ski ?', size=44, color=BLANC, font=FX, ls=1.02)
+boite(M, 284, 40, 4, JAUNE)
+texte(M, 306, 800, 90, 'Vous partez en bateau. Une cabine, en famille.\nEt trois jours avant, le mail d\'enregistrement arrive…', size=20, color=FOND, ls=1.35)
+texte(M, 440, 700, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True)
+texte(M, 514, 700, 12, 'Hackathon de l\'Université de Corse 2026 · projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=GRIS)
 
 # ---------------------------------------------------------------- 1 · Le défi
 diapo(FOND, """[0:10 → 0:30] LE DÉFI.
@@ -421,19 +416,36 @@ for i, (a, b) in enumerate(roles):
 texte(rx, 395, 240, 60, 'Le bâtiment de la fac joue le Mega Serena. Un bandeau « Démonstration » le signale à l\'écran.', size=10, color=GRIS, ls=1.35)
 pied(11, sombre=True)
 
-# ---------------------------------------------------------------- 12 · Fin
-diapo(MARINE, """[4:45 → 5:00] FIN. Lentement.
-« De la voiture à la cabine, et retour, sans demander son chemin. Merci. Vos questions ? »
+# ---------------------------------------------------------------- 12 · Le sketch
+diapo(NUIT, """[4:30 → 4:50] SKETCH. Le pote dans l'amphi, au mégaphone : « LIBÉREZ LES CABINES ! »
+On fait mine de sortir de la cabine, perdus : « Bon… on est garé où ? C'est où, Poisson 4 ?? »
+Momo, sur scène : « Bah… ouvre l'application. Elle te guide. »""")
+cartouche(M, 36, '7 h du matin · arrivée au port')
+texte(M, 96, 864, 120, '« Libérez\nles cabines ! »', size=60, color=JAUNE, font=FX, ls=0.98)
+texte(M, 262, 600, 18, 'L\'équipage, au mégaphone, dans toutes les coursives.', size=13, color=GRIS)
+boite(M, 312, 4, 54, JAUNE)
+texte(M + 18, 310, 820, 60, '« Bon… on est garé où ? C\'est où, Poisson 4 ? »', size=22, color=BLANC, font=FB, bold=True, anchor='middle')
+boite(M, 394, 4, 54, JAUNE)
+texte(M + 18, 392, 820, 60, '« Ouvre l\'application : elle te guide. »', size=22, color=JAUNE, font=FB, bold=True, anchor='middle')
+pied(12, sombre=True)
+
+# ---------------------------------------------------------------- 13 · Fin
+diapo(MARINE, """[4:50 → 5:00] FIN ET ÉQUIPE. Lentement.
+« De la voiture à la cabine, et retour, sans demander son chemin.
+Nous sommes l'équipe PNJ : Lysandre-Ange, Mohamed, Mélissa et Mehdi. Merci. Vos questions ? »
 Laisser cette slide pendant les questions.""")
 iw, ih = taille(os.path.join(CAP, '12-maquette-3d.png'))
 hi = round(W * ih / iw, 1)
 image(os.path.join(CAP, '12-maquette-3d.png'), 0, H - hi, W, hi)
 boite(0, H - hi - 4, W, 4, JAUNE)
-cartouche(M, 30, 'équipe PNJ')
-texte(M, 58, 560, 70, 'De la voiture à la cabine, et retour,\nsans demander son chemin.', size=25, color=BLANC, font=FX, ls=1.05)
-texte(640, 52, 272, 50, 'Merci.\nVos questions ?', size=18.5, color=JAUNE, font=FB, bold=True, ls=1.25, align='right')
-texte(560, 112, 352, 14, 'Lysandre-Ange · Mohamed · Mélissa · Mehdi', size=10, color=GRIS, align='right')
-texte(M, 142, 700, 12, 'Projet étudiant, Hackathon de l\'Université de Corse 2026. Pas une application officielle de Corsica Ferries. Maquette 3D réalisée par l\'équipe.', size=7.5, color=GRIS)
+cartouche(M, 24, 'Équipe PNJ · le prototype')
+texte(M, 50, 560, 60, 'De la voiture à la cabine, et retour,\nsans demander son chemin.', size=22, color=BLANC, font=FX, ls=1.05)
+for i, (nom, niveau) in enumerate(EQUIPE):
+    x = M + i * 140
+    texte(x, 116, 136, 16, nom, size=11.5, color=BLANC, font=FB, bold=True)
+    texte(x, 133, 136, 14, niveau, size=8.5, color=GRIS)
+texte(640, 44, 272, 50, 'Merci.\nVos questions ?', size=18.5, color=JAUNE, font=FB, bold=True, ls=1.25, align='right')
+texte(600, 108, 312, 40, 'Hackathon de l\'Université de Corse 2026. Projet étudiant, pas une application officielle de Corsica Ferries. Maquette 3D réalisée par l\'équipe.', size=7, color=GRIS, align='right', ls=1.3)
 
 # ---------------------------------------------------------------- finitions
 c('slide.delete', index=0)
