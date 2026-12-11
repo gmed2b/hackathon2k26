@@ -45,7 +45,7 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         allow_origin_regex=config.regex_origines(),
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Content-Type", "If-None-Match", "Authorization", "X-Auteur"],
-        expose_headers=["ETag"],
+        expose_headers=["ETag", "Content-Disposition"],
     )
     app.add_middleware(GZipMiddleware, minimum_size=1000)  # un paquet hors ligne pèse environ 5 fois moins
     app.add_exception_handler(ErreurApi, gerer_erreur_api)

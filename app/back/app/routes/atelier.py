@@ -12,9 +12,12 @@ from __future__ import annotations
 
 import copy
 import json
+import mimetypes
 import os
 import re
 import secrets
+import shutil
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Body, Depends, Header, Query, Request, Response
@@ -111,7 +114,21 @@ def creer(donnees: dict = Body(..., examples=[{"code": "MVI", "nom": "Mega Victo
     return {"code": code, "nom": nom, "comptes": comptes(n)}
 
 
+@routeur.delete("/navires/{code}", summary="Supprimer un navire qui n'a jamais été publié (navire d'essai)")
+def supprimer(code: str) -> dict:
+    n = brouillon(code)
+    if depot.versions(n.code):
+        raise ErreurApi(409, "NAVIRE_PUBLIE", f"{n.code} a des versions publiées : on ne le supprime pas.")
+    shutil.rmtree(depot.dossier_navire(n.code))
+    return {"supprime": n.code}
+
+
 # --- brouillon ----------------------------------------------------------------------------------
+
+@routeur.get("/navires/{code}/empreinte", summary="Empreinte du brouillon, pour voir si quelqu'un d'autre l'a modifié")
+def empreinte(code: str) -> dict:
+    return {"empreinte": brouillon(code).empreinte()}
+
 
 @routeur.get("/navires/{code}/brouillon", summary="Le brouillon complet (modèle + catalogue)")
 def lire(code: str) -> dict[str, Any]:
@@ -211,6 +228,22 @@ def plan(code: str, cle_pont: str, version: str = "brouillon") -> Response:
     n = version_ou_brouillon(code, version)
     p = pont(n, cle_pont.removesuffix(".svg"))
     return Response(compilation.svg_pont(n, p["id"], service.ids_fermes(code)), media_type="image/svg+xml")
+
+
+RACINE_DEPOT = Path(__file__).resolve().parents[4]  # le dossier qui contient app/
+
+
+@routeur.get("/navires/{code}/fonds/{cle_pont}", response_class=Response, summary="Calque du plan général d'un pont (cf.plan_fond)")
+def fond(code: str, cle_pont: str) -> Response:
+    n = brouillon(code)
+    plan_fond = pont(n, cle_pont)["properties"]["cf"].get("plan_fond") or {}
+    if not plan_fond.get("fichier"):
+        raise ErreurApi(404, "FOND_INCONNU", "Pas de calque de fond pour ce pont.")
+    chemin = (RACINE_DEPOT / plan_fond["fichier"]).resolve()
+    type_mime = mimetypes.guess_type(chemin.name)[0] or ""
+    if not chemin.is_relative_to(RACINE_DEPOT) or not type_mime.startswith("image/") or not chemin.exists():
+        raise ErreurApi(404, "FOND_INCONNU", "Calque de fond introuvable.")
+    return Response(chemin.read_bytes(), media_type=type_mime, headers={"Cache-Control": "max-age=3600"})
 
 
 @routeur.get("/navires/{code}/itineraire", summary="Tester un itinéraire sur le brouillon ou une version")
