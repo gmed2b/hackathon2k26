@@ -52,7 +52,7 @@ SORTIE = ICI.parent.parent / "navires" / "FAC" / "sources" / "batiment-v2.json"
 ECHELLE_CORRECTION = 1.0   # multiplie toutes les longueurs : = cote mesurée / cote du dessin
 HAUTEUR_RDC_R1 = 5.0       # m, estimée : l'escalier hélicoïdal monte toute la hauteur de l'amphi
 HAUTEUR_R1_R2 = 3.6        # m, estimée (hauteur d'étage courante)
-DEMI_NIVEAU_R2 = 1.5       # m, estimée : volée haute de l'escalier A du R+2 vers le couloir
+DEMI_NIVEAU_R2 = 1.2       # m, estimée : petite volée de l'escalier A (7 marches comptées × 17 cm)
 HAUTEUR_MARCHE = 0.17      # m, norme ERP (16-17 cm)
 GIRON = 0.28               # m, norme ERP (28-30 cm)
 COUT_ASCENSEUR = 15.0      # « longueur » conventionnelle d'un trajet d'ascenseur (attente), reprise de cf-plan/1
@@ -82,9 +82,9 @@ def P(x: float, y: float) -> tuple[float, float]:
     return (round(x * K, 3), round(-y * K, 3))
 
 
-# Demi-niveau du R+2 : le couloir, l'ascenseur et les salles nord-est sont en haut de la volée haute.
-ESPACES_HAUT_R2 = {"r2-couloir", "r2-ascenseur", "r2-bureau-1", "r2-bureau-2"}
-ZONE_HAUT_R2 = Polygon([px("R2", 1155, 1664), px("R2", 1222, 1664), px("R2", 1222, 1891), px("R2", 1155, 1891)])
+# Demi-niveau du R+2 : le couloir, l'ascenseur, les salles nord-est, le palier de l'escalier A et la salle
+# de cours sud sont en haut de la petite volée ; la salle nord est au pied, au niveau de la grande volée.
+ESPACES_HAUT_R2 = {"r2-couloir", "r2-ascenseur", "r2-bureau-1", "r2-bureau-2", "r2-palier-a", "r2-salle-1"}
 
 # Nœuds placés par configuration : id → (niveau, espace, type, position ou None = centre de l'espace)
 NOEUDS_FIXES = {
@@ -96,8 +96,8 @@ NOEUDS_FIXES = {
     "rdc-esc-b": ("RDC", "rdc-escalier-b", "palier", px("RDC", 1895, 2850)),
     "r1-esc-b": ("R1", "r1-escalier-b", "palier", px("R1", 1870, 2625)),
     "r1-esc-a": ("R1", "r1-escalier-a", "palier", px("R1", 760, 1760)),
-    "r2-esc-a": ("R2", "r2-escalier-a", "palier", px("R2", 1050, 1850)),
-    "r2-palier-haut": ("R2", "r2-escalier-a", "palier", px("R2", 1190, 1838)),
+    "r2-esc-a": ("R2", "r2-escalier-a", "palier", px("R2", 968, 1828)),        # haut de la grande volée
+    "r2-palier-haut": ("R2", "r2-palier-a", "palier", px("R2", 1165, 1712)),   # haut de la petite volée
 }
 # Liaisons verticales : (de, à, mode, note)
 VERTICALES = [
@@ -105,8 +105,9 @@ VERTICALES = [
     ("r1-asc", "r2-asc", "ascenseur", "au R+2, l'ascenseur ouvre sur le demi-niveau du couloir"),
     ("rdc-esc-b", "r1-esc-b", "escalier",
      "escalier B, hélicoïdal : monte toute la hauteur de l'amphi, arrive au R+1 dans la zone de la flèche verte"),
-    ("r1-esc-a", "r2-esc-a", "escalier", "escalier A (au nord de l'amphi) : volée basse du R+2 vers le R+1"),
-    ("r2-esc-a", "r2-palier-haut", "escalier", "escalier A, volée haute du R+2 : demi-niveau vers le couloir et l'ascenseur"),
+    ("r1-esc-a", "r2-esc-a", "escalier", "escalier A (au nord de l'amphi) : grande volée du R+1 à la salle nord du R+2"),
+    ("r2-esc-a", "r2-palier-haut", "escalier",
+     "escalier A, petite volée (7 marches) : de la salle nord au palier de la porte du couloir"),
 ]
 # Lieux : (id, nœud, espace du nœud, nom, catégorie, rôle dans la démo)
 LIEUX = [
@@ -119,11 +120,12 @@ LIEUX = [
     ("lieu-r1-salle-nord", "r1-salle-nord", "r1-salle-nord", "Salle nord R+1", "salle", None),
     ("lieu-r1-amphi-haut", "r1-amphi-haut", "r1-amphi-haut", "Amphithéâtre (haut)", "salle", None),
     ("lieu-r1-sanitaires", "r1-wc-ne", "r1-wc-ne", "Toilettes R+1", "sanitaires", None),
-    ("lieu-r2-salle-1", "r2-salle-1", "r2-salle-1", "Salle de cours R+2", "cabine", "Cabine 8014"),
-    ("lieu-r2-grande-salle", "r2-grande-salle", "r2-salle-sud", "Salle sud R+2", "pont-exterieur", "Lido Beach Bar"),
+    ("lieu-r2-salle-1", "r2-salle-1", "r2-salle-1", "Salle de cours R+2 sud", "cabine", "Cabine 8014"),
+    # la salle du fond n'a pas de porte vers l'intérieur sur le plan : le bar passe dans la salle nord
+    ("lieu-r2-salle-nord", "r2-salle-nord", "r2-salle-nord", "Salle de cours R+2 nord", "pont-exterieur", "Lido Beach Bar"),
 ]
 ESCALIERS_EXTERIEURS = {"ESC-EXT-NE"}
-ESCALIERS_DANS_GRAPHE = {"ESC-A", "ESC-B"}
+ESCALIERS_DANS_GRAPHE = {"ESC-A", "ESC-A-PETITE", "ESC-B"}
 
 
 class Erreur(Exception):
@@ -257,7 +259,7 @@ def construire(etages: dict) -> dict:
         return min(cands, key=lambda s: s["geom"].area)["id"] if cands else None
 
     def sous_niveau(niv, esp, p: Point):
-        if niv == "R2" and (esp in ESPACES_HAUT_R2 or (esp == "r2-escalier-a" and ZONE_HAUT_R2.contains(p))):
+        if niv == "R2" and esp in ESPACES_HAUT_R2:
             return "haut"
         return None
 

@@ -4,7 +4,7 @@
  "features": [
   {
    "type": "Feature",
-   "id": "FAC:occupant:lieu-r2-grande-salle",
+   "id": "FAC:occupant:lieu-r2-salle-nord",
    "feature_type": "occupant",
    "geometry": null,
    "properties": {
@@ -12,17 +12,17 @@
     "name": {
      "fr": "Lido Beach Bar"
     },
-    "anchor_id": "FAC:anchor:lieu-r2-grande-salle",
+    "anchor_id": "FAC:anchor:lieu-r2-salle-nord",
     "hours": null,
     "cf": {
-     "description": "Salle sud R+2 (rôle de démonstration)",
+     "description": "Salle de cours R+2 nord (rôle de démonstration)",
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "saisie",
       "verifie": false
      }
     },
-    "uuid": "29b3cff2-118d-4447-9792-7daa9bdf8d51"
+    "uuid": "71c2bb6c-ed58-4d8c-8dc0-2dca696f6eb4"
    }
   },
   {

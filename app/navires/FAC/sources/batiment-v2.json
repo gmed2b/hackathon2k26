@@ -18,7 +18,7 @@
  "hauteurs": {
   "RDC-R1": 5.0,
   "R1-R2": 3.6,
-  "demi_niveau_R2": 1.5,
+  "demi_niveau_R2": 1.2,
   "statut": "estimées, aucune mesure sur place"
  },
  "niveaux": [
@@ -1018,13 +1018,21 @@
    "fiabilite": "sûr"
   },
   {
-   "id": "r2-salle-1",
+   "id": "r2-salle-nord",
    "niveau": "R2",
    "type": "salle",
-   "nom": "Salle de cours R+2",
+   "nom": "Salle de cours R+2 nord",
    "polygone": [
     [
      0.061,
+     8.084
+    ],
+    [
+     9.252,
+     8.084
+    ],
+    [
+     9.252,
      6.281
     ],
     [
@@ -1033,11 +1041,35 @@
     ],
     [
      11.62,
-     25.199
+     13.193
+    ],
+    [
+     8.239,
+     13.193
+    ],
+    [
+     8.239,
+     14.653
+    ],
+    [
+     7.494,
+     14.653
+    ],
+    [
+     7.494,
+     16.604
+    ],
+    [
+     6.288,
+     16.604
+    ],
+    [
+     6.288,
+     14.221
     ],
     [
      0.061,
-     25.199
+     14.221
     ]
    ],
    "source": "plan d'évacuation, relevé CAO",
@@ -1050,24 +1082,112 @@
    "nom": "Escalier A",
    "polygone": [
     [
-     7.494,
+     8.239,
      13.193
     ],
     [
-     11.62,
+     10.027,
      13.193
     ],
     [
-     11.62,
-     16.574
+     10.027,
+     14.653
+    ],
+    [
+     10.548,
+     14.653
+    ],
+    [
+     10.548,
+     16.604
     ],
     [
      7.494,
-     16.574
+     16.604
+    ],
+    [
+     7.494,
+     14.653
+    ],
+    [
+     8.239,
+     14.653
     ]
    ],
    "source": "plan d'évacuation, relevé CAO",
    "fiabilite": "sûr"
+  },
+  {
+   "id": "r2-palier-a",
+   "niveau": "R2",
+   "type": "palier",
+   "nom": "Palier de l'escalier A",
+   "polygone": [
+    [
+     10.027,
+     13.193
+    ],
+    [
+     11.62,
+     13.193
+    ],
+    [
+     11.62,
+     16.604
+    ],
+    [
+     10.548,
+     16.604
+    ],
+    [
+     10.548,
+     14.653
+    ],
+    [
+     10.027,
+     14.653
+    ]
+   ],
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "sûr",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8
+  },
+  {
+   "id": "r2-salle-1",
+   "niveau": "R2",
+   "type": "salle",
+   "nom": "Salle de cours R+2 sud",
+   "polygone": [
+    [
+     0.061,
+     14.221
+    ],
+    [
+     6.288,
+     14.221
+    ],
+    [
+     6.288,
+     16.604
+    ],
+    [
+     11.62,
+     16.604
+    ],
+    [
+     11.62,
+     25.199
+    ],
+    [
+     0.061,
+     25.199
+    ]
+   ],
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "sûr",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8
   },
   {
    "id": "r2-couloir",
@@ -1095,7 +1215,7 @@
    "source": "plan d'évacuation, relevé CAO",
    "fiabilite": "sûr",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1
+   "altitude": 9.8
   },
   {
    "id": "r2-ascenseur",
@@ -1123,7 +1243,7 @@
    "source": "plan d'évacuation, relevé CAO",
    "fiabilite": "déduit",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1
+   "altitude": 9.8
   },
   {
    "id": "r2-bureau-1",
@@ -1151,7 +1271,7 @@
    "source": "plan d'évacuation, relevé CAO",
    "fiabilite": "sûr",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1
+   "altitude": 9.8
   },
   {
    "id": "r2-bureau-2",
@@ -1179,13 +1299,13 @@
    "source": "plan d'évacuation, relevé CAO",
    "fiabilite": "sûr",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1
+   "altitude": 9.8
   },
   {
    "id": "r2-salle-sud",
    "niveau": "R2",
    "type": "salle",
-   "nom": "Salle sud R+2",
+   "nom": "Salle du fond R+2",
    "polygone": [
     [
      0.061,
@@ -1642,25 +1762,25 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-p-salle-couloir-1",
+   "id": "r2-p-palier-couloir-1",
    "niveau": "R2",
    "x": 11.12,
-   "y": 16.262,
+   "y": 15.553,
    "type": "porte",
-   "espace": "r2-escalier-a",
+   "espace": "r2-palier-a",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-p-salle-couloir-2",
+   "id": "r2-p-palier-couloir-2",
    "niveau": "R2",
    "x": 12.12,
-   "y": 16.262,
+   "y": 15.553,
    "type": "porte",
    "espace": "r2-couloir",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -1671,7 +1791,7 @@
    "type": "porte",
    "espace": "r2-couloir",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -1682,43 +1802,65 @@
    "type": "porte",
    "espace": "r2-ascenseur",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-o-palier-salle-1",
+   "niveau": "R2",
+   "x": 11.046,
+   "y": 17.104,
+   "type": "porte",
+   "espace": "r2-salle-1",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-o-palier-salle-2",
+   "niveau": "R2",
+   "x": 11.046,
+   "y": 16.104,
+   "type": "porte",
+   "espace": "r2-palier-a",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
    "id": "r2-o-escalier-a-1",
    "niveau": "R2",
-   "x": 9.058,
-   "y": 17.074,
+   "x": 6.994,
+   "y": 15.628,
    "type": "porte",
-   "espace": "r2-salle-1",
+   "espace": "r2-salle-nord",
    "source": "plan d'évacuation, relevé CAO"
   },
   {
    "id": "r2-o-escalier-a-2",
    "niveau": "R2",
-   "x": 9.058,
-   "y": 16.074,
+   "x": 7.994,
+   "y": 15.628,
    "type": "porte",
    "espace": "r2-escalier-a",
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-p-salle-sud-1",
+   "id": "r2-o-escalier-a-petite-1",
    "niveau": "R2",
-   "x": 9.535,
-   "y": 25.699,
+   "x": 7.739,
+   "y": 13.922,
    "type": "porte",
-   "espace": "r2-salle-sud",
+   "espace": "r2-salle-nord",
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-p-salle-sud-2",
+   "id": "r2-o-escalier-a-petite-2",
    "niveau": "R2",
-   "x": 9.535,
-   "y": 24.699,
+   "x": 8.739,
+   "y": 13.922,
    "type": "porte",
-   "espace": "r2-salle-1",
+   "espace": "r2-escalier-a",
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -1756,7 +1898,7 @@
    "type": "ascenseur",
    "espace": "r2-ascenseur",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -1789,8 +1931,8 @@
   {
    "id": "r2-esc-a",
    "niveau": "R2",
-   "x": 9.058,
-   "y": 15.964,
+   "x": 7.837,
+   "y": 15.636,
    "type": "palier",
    "espace": "r2-escalier-a",
    "source": "plan d'évacuation, relevé CAO"
@@ -1798,12 +1940,12 @@
   {
    "id": "r2-palier-haut",
    "niveau": "R2",
-   "x": 11.144,
-   "y": 15.785,
+   "x": 10.771,
+   "y": 13.908,
    "type": "palier",
-   "espace": "r2-escalier-a",
+   "espace": "r2-palier-a",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -2104,12 +2246,99 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
+   "id": "r2-salle-nord",
+   "niveau": "R2",
+   "x": 5.773,
+   "y": 11.149,
+   "type": "lieu",
+   "espace": "r2-salle-nord",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-salle-nord-coin-1",
+   "niveau": "R2",
+   "x": 9.95,
+   "y": 8.782,
+   "type": "passage",
+   "espace": "r2-salle-nord",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-salle-nord-coin-5",
+   "niveau": "R2",
+   "x": 7.541,
+   "y": 12.495,
+   "type": "passage",
+   "espace": "r2-salle-nord",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-salle-nord-coin-7",
+   "niveau": "R2",
+   "x": 6.796,
+   "y": 13.955,
+   "type": "passage",
+   "espace": "r2-salle-nord",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-salle-nord-coin-10",
+   "niveau": "R2",
+   "x": 6.986,
+   "y": 13.523,
+   "type": "passage",
+   "espace": "r2-salle-nord",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-escalier-a-coin-2",
+   "niveau": "R2",
+   "x": 9.329,
+   "y": 15.351,
+   "type": "passage",
+   "espace": "r2-escalier-a",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-escalier-a-coin-7",
+   "niveau": "R2",
+   "x": 8.937,
+   "y": 15.351,
+   "type": "passage",
+   "espace": "r2-escalier-a",
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-palier-a-coin-4",
+   "niveau": "R2",
+   "x": 11.043,
+   "y": 14.158,
+   "type": "passage",
+   "espace": "r2-palier-a",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
    "id": "r2-salle-1",
    "niveau": "R2",
-   "x": 5.841,
-   "y": 19.42,
+   "x": 4.554,
+   "y": 20.726,
    "type": "lieu",
    "espace": "r2-salle-1",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-salle-1-coin-2",
+   "niveau": "R2",
+   "x": 5.59,
+   "y": 17.302,
+   "type": "passage",
+   "espace": "r2-salle-1",
+   "sous_niveau": "R2-haut",
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -2120,7 +2349,7 @@
    "type": "passage",
    "espace": "r2-couloir",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -2131,27 +2360,7 @@
    "type": "passage",
    "espace": "r2-couloir",
    "sous_niveau": "R2-haut",
-   "altitude": 10.1,
-   "source": "plan d'évacuation, relevé CAO"
-  },
-  {
-   "id": "r2-couloir-axe-2",
-   "niveau": "R2",
-   "x": 12.846,
-   "y": 15.703,
-   "type": "passage",
-   "espace": "r2-couloir",
-   "sous_niveau": "R2-haut",
-   "altitude": 10.1,
-   "source": "plan d'évacuation, relevé CAO"
-  },
-  {
-   "id": "r2-grande-salle",
-   "niveau": "R2",
-   "x": 3.844,
-   "y": 28.983,
-   "type": "lieu",
-   "espace": "r2-salle-sud",
+   "altitude": 9.8,
    "source": "plan d'évacuation, relevé CAO"
   }
  ],
@@ -2301,8 +2510,8 @@
    "longueur": 1.0
   },
   {
-   "de": "r2-p-salle-couloir-1",
-   "a": "r2-p-salle-couloir-2",
+   "de": "r2-p-palier-couloir-1",
+   "a": "r2-p-palier-couloir-2",
    "mode": "marche",
    "longueur": 1.0
   },
@@ -2313,14 +2522,20 @@
    "longueur": 1.0
   },
   {
+   "de": "r2-o-palier-salle-1",
+   "a": "r2-o-palier-salle-2",
+   "mode": "marche",
+   "longueur": 1.0
+  },
+  {
    "de": "r2-o-escalier-a-1",
    "a": "r2-o-escalier-a-2",
    "mode": "marche",
    "longueur": 1.0
   },
   {
-   "de": "r2-p-salle-sud-1",
-   "a": "r2-p-salle-sud-2",
+   "de": "r2-o-escalier-a-petite-1",
+   "a": "r2-o-escalier-a-petite-2",
    "mode": "marche",
    "longueur": 1.0
   },
@@ -2913,50 +3128,146 @@
    "longueur": 0.53
   },
   {
-   "de": "r2-o-escalier-a-1",
-   "a": "r2-salle-1",
+   "de": "r2-salle-nord-coin-7",
+   "a": "r2-salle-nord-coin-10",
    "mode": "marche",
-   "longueur": 3.98
+   "longueur": 0.47
   },
   {
-   "de": "r2-p-salle-sud-2",
-   "a": "r2-salle-1",
+   "de": "r2-o-escalier-a-petite-1",
+   "a": "r2-salle-nord-coin-10",
    "mode": "marche",
-   "longueur": 6.44
+   "longueur": 0.85
+  },
+  {
+   "de": "r2-o-escalier-a-petite-1",
+   "a": "r2-salle-nord-coin-7",
+   "mode": "marche",
+   "longueur": 0.94
+  },
+  {
+   "de": "r2-salle-nord-coin-5",
+   "a": "r2-salle-nord-coin-10",
+   "mode": "marche",
+   "longueur": 1.17
+  },
+  {
+   "de": "r2-o-escalier-a-petite-1",
+   "a": "r2-salle-nord-coin-5",
+   "mode": "marche",
+   "longueur": 1.44
   },
   {
    "de": "r2-o-escalier-a-1",
-   "a": "r2-p-salle-sud-2",
+   "a": "r2-salle-nord-coin-7",
    "mode": "marche",
-   "longueur": 7.64
+   "longueur": 1.68
+  },
+  {
+   "de": "r2-o-escalier-a-1",
+   "a": "r2-o-escalier-a-petite-1",
+   "mode": "marche",
+   "longueur": 1.86
+  },
+  {
+   "de": "r2-salle-nord",
+   "a": "r2-salle-nord-coin-5",
+   "mode": "marche",
+   "longueur": 2.22
+  },
+  {
+   "de": "r2-salle-nord",
+   "a": "r2-salle-nord-coin-10",
+   "mode": "marche",
+   "longueur": 2.67
+  },
+  {
+   "de": "r2-salle-nord-coin-1",
+   "a": "r2-salle-nord-coin-5",
+   "mode": "marche",
+   "longueur": 4.43
+  },
+  {
+   "de": "r2-salle-nord",
+   "a": "r2-salle-nord-coin-1",
+   "mode": "marche",
+   "longueur": 4.8
   },
   {
    "de": "r2-o-escalier-a-2",
    "a": "r2-esc-a",
    "mode": "marche",
-   "longueur": 0.11
+   "longueur": 0.16
   },
   {
-   "de": "r2-p-salle-couloir-1",
-   "a": "r2-palier-haut",
+   "de": "r2-escalier-a-coin-2",
+   "a": "r2-escalier-a-coin-7",
    "mode": "marche",
-   "longueur": 0.48
+   "longueur": 0.39
   },
   {
-   "de": "r2-p-salle-couloir-2",
-   "a": "r2-couloir-axe-2",
+   "de": "r2-o-escalier-a-2",
+   "a": "r2-escalier-a-coin-7",
    "mode": "marche",
-   "longueur": 0.92
+   "longueur": 0.98
+  },
+  {
+   "de": "r2-o-escalier-a-petite-2",
+   "a": "r2-escalier-a-coin-7",
+   "mode": "marche",
+   "longueur": 1.44
+  },
+  {
+   "de": "r2-o-escalier-a-petite-2",
+   "a": "r2-escalier-a-coin-2",
+   "mode": "marche",
+   "longueur": 1.55
+  },
+  {
+   "de": "r2-o-escalier-a-2",
+   "a": "r2-o-escalier-a-petite-2",
+   "mode": "marche",
+   "longueur": 1.86
+  },
+  {
+   "de": "r2-palier-haut",
+   "a": "r2-palier-a-coin-4",
+   "mode": "marche",
+   "longueur": 0.37
+  },
+  {
+   "de": "r2-p-palier-couloir-1",
+   "a": "r2-o-palier-salle-2",
+   "mode": "marche",
+   "longueur": 0.56
+  },
+  {
+   "de": "r2-p-palier-couloir-1",
+   "a": "r2-palier-a-coin-4",
+   "mode": "marche",
+   "longueur": 1.4
+  },
+  {
+   "de": "r2-salle-1",
+   "a": "r2-salle-1-coin-2",
+   "mode": "marche",
+   "longueur": 3.58
+  },
+  {
+   "de": "r2-o-palier-salle-1",
+   "a": "r2-salle-1-coin-2",
+   "mode": "marche",
+   "longueur": 5.46
+  },
+  {
+   "de": "r2-o-palier-salle-1",
+   "a": "r2-salle-1",
+   "mode": "marche",
+   "longueur": 7.43
   },
   {
    "de": "r2-couloir-axe-0",
    "a": "r2-couloir-axe-1",
-   "mode": "marche",
-   "longueur": 3.89
-  },
-  {
-   "de": "r2-couloir-axe-1",
-   "a": "r2-couloir-axe-2",
    "mode": "marche",
    "longueur": 3.89
   },
@@ -2967,16 +3278,16 @@
    "longueur": 4.62
   },
   {
+   "de": "r2-p-palier-couloir-2",
+   "a": "r2-couloir-axe-1",
+   "mode": "marche",
+   "longueur": 4.62
+  },
+  {
    "de": "r2-p-asc-2",
    "a": "r2-asc",
    "mode": "marche",
    "longueur": 0.73
-  },
-  {
-   "de": "r2-p-salle-sud-1",
-   "a": "r2-grande-salle",
-   "mode": "marche",
-   "longueur": 6.57
   },
   {
    "de": "rdc-asc",
@@ -2992,7 +3303,7 @@
    "a": "r2-asc",
    "mode": "ascenseur",
    "longueur": 15.0,
-   "denivele": 5.1,
+   "denivele": 4.8,
    "estime": true,
    "note": "au R+2, l'ascenseur ouvre sur le demi-niveau du couloir"
   },
@@ -3012,16 +3323,16 @@
    "longueur": 6.89,
    "denivele": 3.6,
    "estime": true,
-   "note": "escalier A (au nord de l'amphi) : volée basse du R+2 vers le R+1"
+   "note": "escalier A (au nord de l'amphi) : grande volée du R+1 à la salle nord du R+2"
   },
   {
    "de": "r2-esc-a",
    "a": "r2-palier-haut",
    "mode": "escalier",
-   "longueur": 2.93,
-   "denivele": 1.5,
+   "longueur": 2.3,
+   "denivele": 1.2,
    "estime": true,
-   "note": "escalier A, volée haute du R+2 : demi-niveau vers le couloir et l'ascenseur"
+   "note": "escalier A, petite volée (7 marches) : de la salle nord au palier de la porte du couloir"
   }
  ],
  "reperes": [
@@ -3094,7 +3405,7 @@
   {
    "id": "QR-R2-ESC-A",
    "type": "qr",
-   "noeud": "r2-palier-haut",
+   "noeud": "r2-p-palier-couloir-1",
    "niveau": "R2",
    "x": 11.144,
    "y": 15.219,
@@ -3190,15 +3501,15 @@
   {
    "id": "lieu-r2-salle-1",
    "noeud": "r2-salle-1",
-   "nom": "Salle de cours R+2",
+   "nom": "Salle de cours R+2 sud",
    "categorie": "cabine",
    "role_demo": "Cabine 8014",
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "lieu-r2-grande-salle",
-   "noeud": "r2-grande-salle",
-   "nom": "Salle sud R+2",
+   "id": "lieu-r2-salle-nord",
+   "noeud": "r2-salle-nord",
+   "nom": "Salle de cours R+2 nord",
    "categorie": "pont-exterieur",
    "role_demo": "Lido Beach Bar",
    "source": "plan d'évacuation, relevé CAO"
@@ -5369,6 +5680,31 @@
     ],
     [
      0.165,
+     25.497
+    ],
+    [
+     -0.043,
+     25.497
+    ]
+   ],
+   "epaisseur": 0.208,
+   "longueur": 1.639,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-mur-2",
+   "niveau": "R2",
+   "polygone": [
+    [
+     -0.043,
+     26.54
+    ],
+    [
+     0.165,
+     26.54
+    ],
+    [
+     0.165,
      33.049
     ],
     [
@@ -5377,11 +5713,11 @@
     ]
    ],
    "epaisseur": 0.208,
-   "longueur": 9.191,
+   "longueur": 6.509,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-2",
+   "id": "r2-mur-3",
    "niveau": "R2",
    "polygone": [
     [
@@ -5406,7 +5742,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-3",
+   "id": "r2-mur-4",
    "niveau": "R2",
    "polygone": [
     [
@@ -5431,53 +5767,28 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-4",
-   "niveau": "R2",
-   "polygone": [
-    [
-     11.501,
-     6.162
-    ],
-    [
-     11.74,
-     6.162
-    ],
-    [
-     11.74,
-     15.74
-    ],
-    [
-     11.501,
-     15.74
-    ]
-   ],
-   "epaisseur": 0.239,
-   "longueur": 9.578,
-   "source": "plan d'évacuation, relevé CAO"
-  },
-  {
    "id": "r2-mur-5",
    "niveau": "R2",
    "polygone": [
     [
      11.501,
-     16.783
+     6.162
     ],
     [
      11.74,
-     16.783
+     6.162
     ],
     [
      11.74,
-     32.99
+     14.995
     ],
     [
      11.501,
-     32.99
+     14.995
     ]
    ],
    "epaisseur": 0.239,
-   "longueur": 16.207,
+   "longueur": 8.833,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5485,24 +5796,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     -0.162,
-     24.976
+     11.501,
+     16.112
     ],
     [
-     8.314,
-     24.976
+     11.74,
+     16.112
     ],
     [
-     8.314,
-     25.422
+     11.74,
+     25.497
     ],
     [
-     -0.162,
-     25.422
+     11.501,
+     25.497
     ]
    ],
-   "epaisseur": 0.446,
-   "longueur": 8.476,
+   "epaisseur": 0.239,
+   "longueur": 9.385,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5510,24 +5821,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     10.756,
-     24.976
+     11.501,
+     26.42
     ],
     [
-     11.844,
-     24.976
+     11.74,
+     26.42
     ],
     [
-     11.844,
-     25.422
+     11.74,
+     32.99
     ],
     [
-     10.756,
-     25.422
+     11.501,
+     32.99
     ]
    ],
-   "epaisseur": 0.446,
-   "longueur": 1.088,
+   "epaisseur": 0.239,
+   "longueur": 6.57,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5535,24 +5846,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     0.508,
-     14.042
+     -0.013,
+     8.009
     ],
     [
-     6.377,
-     14.042
+     9.326,
+     8.009
     ],
     [
-     6.377,
-     14.221
+     9.326,
+     8.158
     ],
     [
-     0.508,
-     14.221
+     -0.013,
+     8.158
     ]
    ],
-   "epaisseur": 0.179,
-   "longueur": 5.869,
+   "epaisseur": 0.149,
+   "longueur": 9.339,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5560,24 +5871,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     7.42,
-     13.118
+     -0.028,
+     14.131
     ],
     [
-     11.695,
-     13.118
+     6.377,
+     14.131
     ],
     [
-     11.695,
-     13.267
+     6.377,
+     14.31
     ],
     [
-     7.42,
-     13.267
+     -0.028,
+     14.31
     ]
    ],
-   "epaisseur": 0.149,
-   "longueur": 4.275,
+   "epaisseur": 0.179,
+   "longueur": 6.405,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5585,24 +5896,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     7.42,
-     13.118
+     6.198,
+     14.131
     ],
     [
-     7.569,
-     13.118
+     6.377,
+     14.131
     ],
     [
-     7.569,
-     16.649
+     6.377,
+     16.693
     ],
     [
-     7.42,
-     16.649
+     6.198,
+     16.693
     ]
    ],
-   "epaisseur": 0.149,
-   "longueur": 3.531,
+   "epaisseur": 0.179,
+   "longueur": 2.562,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5610,24 +5921,24 @@
    "niveau": "R2",
    "polygone": [
     [
-     10.548,
-     16.5
+     6.213,
+     16.53
     ],
     [
-     11.695,
-     16.5
+     10.622,
+     16.53
     ],
     [
-     11.695,
-     16.649
+     10.622,
+     16.679
     ],
     [
-     10.548,
-     16.649
+     6.213,
+     16.679
     ]
    ],
    "epaisseur": 0.149,
-   "longueur": 1.147,
+   "longueur": 4.409,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
@@ -5635,28 +5946,78 @@
    "niveau": "R2",
    "polygone": [
     [
-     6.198,
-     14.042
+     8.165,
+     13.118
     ],
     [
-     6.377,
-     14.042
+     11.695,
+     13.118
     ],
     [
-     6.377,
-     16.664
+     11.695,
+     13.267
     ],
     [
-     6.198,
-     16.664
+     8.165,
+     13.267
     ]
    ],
-   "epaisseur": 0.179,
-   "longueur": 2.622,
+   "epaisseur": 0.149,
+   "longueur": 3.53,
    "source": "plan d'évacuation, relevé CAO"
   },
   {
    "id": "r2-mur-13",
+   "niveau": "R2",
+   "polygone": [
+    [
+     10.503,
+     14.608
+    ],
+    [
+     10.593,
+     14.608
+    ],
+    [
+     10.593,
+     16.649
+    ],
+    [
+     10.503,
+     16.649
+    ]
+   ],
+   "epaisseur": 0.09,
+   "longueur": 2.041,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-mur-14",
+   "niveau": "R2",
+   "polygone": [
+    [
+     -0.162,
+     24.976
+    ],
+    [
+     11.844,
+     24.976
+    ],
+    [
+     11.844,
+     25.422
+    ],
+    [
+     -0.162,
+     25.422
+    ]
+   ],
+   "epaisseur": 0.446,
+   "longueur": 12.006,
+   "source": "plan d'évacuation, relevé CAO"
+  },
+  {
+   "id": "r2-mur-15",
    "niveau": "R2",
    "polygone": [
     [
@@ -5681,7 +6042,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-14",
+   "id": "r2-mur-16",
    "niveau": "R2",
    "polygone": [
     [
@@ -5706,7 +6067,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-15",
+   "id": "r2-mur-17",
    "niveau": "R2",
    "polygone": [
     [
@@ -5731,7 +6092,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-16",
+   "id": "r2-mur-18",
    "niveau": "R2",
    "polygone": [
     [
@@ -5756,7 +6117,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-17",
+   "id": "r2-mur-19",
    "niveau": "R2",
    "polygone": [
     [
@@ -5781,7 +6142,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-18",
+   "id": "r2-mur-20",
    "niveau": "R2",
    "polygone": [
     [
@@ -5806,7 +6167,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-19",
+   "id": "r2-mur-21",
    "niveau": "R2",
    "polygone": [
     [
@@ -5831,7 +6192,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-20",
+   "id": "r2-mur-22",
    "niveau": "R2",
    "polygone": [
     [
@@ -5856,7 +6217,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-21",
+   "id": "r2-mur-23",
    "niveau": "R2",
    "polygone": [
     [
@@ -5881,7 +6242,7 @@
    "source": "plan d'évacuation, relevé CAO"
   },
   {
-   "id": "r2-mur-22",
+   "id": "r2-mur-24",
    "niveau": "R2",
    "polygone": [
     [
@@ -6798,35 +7159,35 @@
    "fiabilite": "déduit"
   },
   {
-   "id": "r2-p-salle-couloir",
+   "id": "r2-p-palier-couloir",
    "niveau": "R2",
    "nature": "porte",
    "milieu": [
     11.62,
-    16.262
+    15.553
    ],
-   "largeur": 1.04,
+   "largeur": 1.12,
    "axe": [
     [
      11.62,
-     15.74
+     14.995
     ],
     [
      11.62,
-     16.783
+     16.112
     ]
    ],
    "orientation": 3.1416,
    "espaces": [
-    "r2-escalier-a",
+    "r2-palier-a",
     "r2-couloir"
    ],
    "noeuds": [
-    "r2-p-salle-couloir-1",
-    "r2-p-salle-couloir-2"
+    "r2-p-palier-couloir-1",
+    "r2-p-palier-couloir-2"
    ],
    "source": "plan d'évacuation, relevé CAO",
-   "fiabilite": "déduit"
+   "fiabilite": "sûr"
   },
   {
    "id": "r2-p-asc",
@@ -6860,27 +7221,58 @@
    "fiabilite": "déduit"
   },
   {
-   "id": "r2-o-escalier-a",
+   "id": "r2-o-palier-salle",
    "niveau": "R2",
    "nature": "baie",
    "milieu": [
-    9.058,
-    16.574
+    11.046,
+    16.604
    ],
-   "largeur": 3.13,
+   "largeur": 0.85,
    "axe": [
     [
-     7.494,
-     16.574
+     10.622,
+     16.604
     ],
     [
-     10.622,
-     16.574
+     11.471,
+     16.604
     ]
    ],
    "orientation": 1.5708,
    "espaces": [
     "r2-salle-1",
+    "r2-palier-a"
+   ],
+   "noeuds": [
+    "r2-o-palier-salle-1",
+    "r2-o-palier-salle-2"
+   ],
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "sûr"
+  },
+  {
+   "id": "r2-o-escalier-a",
+   "niveau": "R2",
+   "nature": "baie",
+   "milieu": [
+    7.494,
+    15.628
+   ],
+   "largeur": 1.71,
+   "axe": [
+    [
+     7.494,
+     14.772
+    ],
+    [
+     7.494,
+     16.485
+    ]
+   ],
+   "orientation": 3.1416,
+   "espaces": [
+    "r2-salle-nord",
     "r2-escalier-a"
    ],
    "noeuds": [
@@ -6891,35 +7283,35 @@
    "fiabilite": "déduit"
   },
   {
-   "id": "r2-p-salle-sud",
+   "id": "r2-o-escalier-a-petite",
    "niveau": "R2",
-   "nature": "porte",
+   "nature": "baie",
    "milieu": [
-    9.535,
-    25.199
+    8.239,
+    13.922
    ],
-   "largeur": 2.44,
+   "largeur": 1.28,
    "axe": [
     [
-     8.314,
-     25.199
+     8.239,
+     13.282
     ],
     [
-     10.756,
-     25.199
+     8.239,
+     14.563
     ]
    ],
-   "orientation": 1.5708,
+   "orientation": 3.1416,
    "espaces": [
-    "r2-salle-sud",
-    "r2-salle-1"
+    "r2-salle-nord",
+    "r2-escalier-a"
    ],
    "noeuds": [
-    "r2-p-salle-sud-1",
-    "r2-p-salle-sud-2"
+    "r2-o-escalier-a-petite-1",
+    "r2-o-escalier-a-petite-2"
    ],
    "source": "plan d'évacuation, relevé CAO",
-   "fiabilite": "incertain"
+   "fiabilite": "déduit"
   },
   {
    "id": "r2-p-sortie-ouest",
@@ -6950,6 +7342,62 @@
    "fiabilite": "déduit"
   },
   {
+   "id": "r2-p-fond-ouest",
+   "niveau": "R2",
+   "nature": "porte",
+   "milieu": [
+    0.061,
+    26.018
+   ],
+   "largeur": 1.04,
+   "axe": [
+    [
+     0.061,
+     25.497
+    ],
+    [
+     0.061,
+     26.54
+    ]
+   ],
+   "orientation": 3.1416,
+   "espaces": [
+    "exterieur",
+    "r2-salle-sud"
+   ],
+   "noeuds": [],
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "incertain"
+  },
+  {
+   "id": "r2-p-fond-est",
+   "niveau": "R2",
+   "nature": "porte",
+   "milieu": [
+    11.62,
+    25.959
+   ],
+   "largeur": 0.92,
+   "axe": [
+    [
+     11.62,
+     25.497
+    ],
+    [
+     11.62,
+     26.42
+    ]
+   ],
+   "orientation": 3.1416,
+   "espaces": [
+    "r2-salle-sud",
+    "exterieur"
+   ],
+   "noeuds": [],
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "sûr"
+  },
+  {
    "id": "r2-p-sortie-nord",
    "niveau": "R2",
    "nature": "porte",
@@ -6970,7 +7418,7 @@
    ],
    "orientation": 1.5708,
    "espaces": [
-    "r2-salle-1",
+    "r2-salle-nord",
     "exterieur"
    ],
    "noeuds": [],
@@ -7121,19 +7569,46 @@
    "polygone": [
     [
      7.494,
-     13.193
+     14.653
     ],
     [
-     10.622,
-     13.193
+     10.548,
+     14.653
     ],
     [
-     10.622,
-     16.574
+     10.548,
+     16.604
     ],
     [
      7.494,
-     16.574
+     16.604
+    ]
+   ],
+   "exterieur": false,
+   "dans_graphe": true,
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "sûr"
+  },
+  {
+   "id": "r2-esc-a-petite",
+   "repere": "ESC-A-PETITE",
+   "niveau": "R2",
+   "polygone": [
+    [
+     8.239,
+     13.193
+    ],
+    [
+     10.027,
+     13.193
+    ],
+    [
+     10.027,
+     14.653
+    ],
+    [
+     8.239,
+     14.653
     ]
    ],
    "exterieur": false,
@@ -7147,20 +7622,47 @@
    "niveau": "R2",
    "polygone": [
     [
-     7.494,
-     6.549
+     7.569,
+     6.654
     ],
     [
-     9.133,
-     6.549
+     9.252,
+     6.654
     ],
     [
-     9.133,
-     7.771
+     9.252,
+     8.009
     ],
     [
-     7.494,
-     7.771
+     7.569,
+     8.009
+    ]
+   ],
+   "exterieur": false,
+   "dans_graphe": false,
+   "source": "plan d'évacuation, relevé CAO",
+   "fiabilite": "incertain"
+  },
+  {
+   "id": "r2-marches-fond-r2",
+   "repere": "MARCHES-FOND-R2",
+   "niveau": "R2",
+   "polygone": [
+    [
+     8.314,
+     25.348
+    ],
+    [
+     10.548,
+     25.348
+    ],
+    [
+     10.548,
+     26.48
+    ],
+    [
+     8.314,
+     26.48
     ]
    ],
    "exterieur": false,
@@ -7205,7 +7707,7 @@
   }
  ],
  "controle": {
-  "liaisons_testees": 137,
+  "liaisons_testees": 154,
   "traversees_de_mur": 0,
   "noeuds_isoles_retires": [
    "r1-p-local-ouest-1",

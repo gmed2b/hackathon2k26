@@ -4,19 +4,19 @@
  "features": [
   {
    "type": "Feature",
-   "id": "FAC:anchor:lieu-r2-grande-salle",
+   "id": "FAC:anchor:lieu-r2-salle-nord",
    "feature_type": "anchor",
    "geometry": {
     "type": "Point",
     "coordinates": [
-     3.844,
-     -28.983
+     5.773,
+     -11.149
     ]
    },
    "properties": {
-    "unit_id": "FAC:unit:r2-salle-sud",
+    "unit_id": "FAC:unit:r2-salle-nord",
     "address_id": null,
-    "uuid": "80f68ca1-0a99-4078-8002-a0d1d3ededb8"
+    "uuid": "c61e8486-403d-4332-a5c0-d80bf7b30112"
    }
   },
   {

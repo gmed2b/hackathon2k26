@@ -133,7 +133,7 @@
     "type": "qr",
     "code": "R2-ESC-A",
     "level_id": "FAC:level:R2",
-    "unit_id": "FAC:unit:r2-escalier-a",
+    "unit_id": "FAC:unit:r2-palier-a",
     "contenu": "cfnav://fac-demo/repere/QR-R2-ESC-A",
     "orientation_deg": null,
     "hauteur_m": 1.5,

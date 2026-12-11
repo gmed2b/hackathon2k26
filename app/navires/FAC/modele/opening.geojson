@@ -654,11 +654,97 @@
     "coordinates": [
      [
       7.494,
-      -16.574
+      -14.772
      ],
      [
+      7.494,
+      -16.485
+     ]
+    ]
+   },
+   "properties": {
+    "category": "pedestrian",
+    "level_id": "FAC:level:R2",
+    "door": {
+     "type": "open",
+     "automatic": false,
+     "material": null
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "cf": {
+     "unites": [
+      "FAC:unit:r2-salle-nord",
+      "FAC:unit:r2-escalier-a"
+     ],
+     "sans_marche": true,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "uuid": "71f8161b-7a11-433c-8993-b47e86048dcc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:opening:r2-o-escalier-a-petite",
+   "feature_type": "opening",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8.239,
+      -13.282
+     ],
+     [
+      8.239,
+      -14.563
+     ]
+    ]
+   },
+   "properties": {
+    "category": "pedestrian",
+    "level_id": "FAC:level:R2",
+    "door": {
+     "type": "open",
+     "automatic": false,
+     "material": null
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "cf": {
+     "unites": [
+      "FAC:unit:r2-salle-nord",
+      "FAC:unit:r2-escalier-a"
+     ],
+     "sans_marche": true,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "uuid": "e3b4162e-2502-48ec-aca2-5aab7ea7b130"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:opening:r2-o-palier-salle",
+   "feature_type": "opening",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
       10.622,
-      -16.574
+      -16.604
+     ],
+     [
+      11.471,
+      -16.604
      ]
     ]
    },
@@ -676,16 +762,16 @@
     "cf": {
      "unites": [
       "FAC:unit:r2-salle-1",
-      "FAC:unit:r2-escalier-a"
+      "FAC:unit:r2-palier-a"
      ],
      "sans_marche": true,
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",
-      "verifie": false
+      "verifie": true
      }
     },
-    "uuid": "71f8161b-7a11-433c-8993-b47e86048dcc"
+    "uuid": "2824d7ca-e5da-477b-b9c6-cf815501a663"
    }
   },
   {
@@ -733,61 +819,18 @@
   },
   {
    "type": "Feature",
-   "id": "FAC:opening:r2-p-salle-couloir",
+   "id": "FAC:opening:r2-p-fond-est",
    "feature_type": "opening",
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
       11.62,
-      -15.74
+      -25.497
      ],
      [
       11.62,
-      -16.783
-     ]
-    ]
-   },
-   "properties": {
-    "category": "pedestrian",
-    "level_id": "FAC:level:R2",
-    "door": {
-     "type": "swinging",
-     "automatic": false,
-     "material": null
-    },
-    "accessibility": [
-     "wheelchair"
-    ],
-    "cf": {
-     "unites": [
-      "FAC:unit:r2-escalier-a",
-      "FAC:unit:r2-couloir"
-     ],
-     "sans_marche": true,
-     "source": {
-      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
-      "methode": "releve",
-      "verifie": false
-     }
-    },
-    "uuid": "75942839-6750-4c89-91e1-d9940510e802"
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "FAC:opening:r2-p-salle-sud",
-   "feature_type": "opening",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      8.314,
-      -25.199
-     ],
-     [
-      10.756,
-      -25.199
+      -26.42
      ]
     ]
    },
@@ -805,7 +848,50 @@
     "cf": {
      "unites": [
       "FAC:unit:r2-salle-sud",
-      "FAC:unit:r2-salle-1"
+      "exterieur"
+     ],
+     "sans_marche": true,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "uuid": "206504bf-b719-4f30-a30c-a7431d2e9c4d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:opening:r2-p-fond-ouest",
+   "feature_type": "opening",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.061,
+      -25.497
+     ],
+     [
+      0.061,
+      -26.54
+     ]
+    ]
+   },
+   "properties": {
+    "category": "pedestrian",
+    "level_id": "FAC:level:R2",
+    "door": {
+     "type": "swinging",
+     "automatic": false,
+     "material": null
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "cf": {
+     "unites": [
+      "exterieur",
+      "FAC:unit:r2-salle-sud"
      ],
      "sans_marche": true,
      "source": {
@@ -814,7 +900,50 @@
       "verifie": false
      }
     },
-    "uuid": "a0797a51-3db3-4b48-ba57-c5b95c036727"
+    "uuid": "051620cb-cb2b-4875-869b-94a363b944ad"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:opening:r2-p-palier-couloir",
+   "feature_type": "opening",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      11.62,
+      -14.995
+     ],
+     [
+      11.62,
+      -16.112
+     ]
+    ]
+   },
+   "properties": {
+    "category": "pedestrian",
+    "level_id": "FAC:level:R2",
+    "door": {
+     "type": "swinging",
+     "automatic": false,
+     "material": null
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "cf": {
+     "unites": [
+      "FAC:unit:r2-palier-a",
+      "FAC:unit:r2-couloir"
+     ],
+     "sans_marche": true,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "uuid": "e471aca8-b868-42d3-bfb2-88a49fd4c064"
    }
   },
   {
@@ -847,7 +976,7 @@
     ],
     "cf": {
      "unites": [
-      "FAC:unit:r2-salle-1",
+      "FAC:unit:r2-salle-nord",
       "exterieur"
      ],
      "sans_marche": true,

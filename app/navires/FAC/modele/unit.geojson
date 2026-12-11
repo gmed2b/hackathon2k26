@@ -1680,23 +1680,39 @@
     "coordinates": [
      [
       [
-       7.494,
+       8.239,
        -13.193
       ],
       [
+       8.239,
+       -14.653
+      ],
+      [
        7.494,
-       -16.574
+       -14.653
       ],
       [
-       11.62,
-       -16.574
+       7.494,
+       -16.604
       ],
       [
-       11.62,
+       10.548,
+       -16.604
+      ],
+      [
+       10.548,
+       -14.653
+      ],
+      [
+       10.027,
+       -14.653
+      ],
+      [
+       10.027,
        -13.193
       ],
       [
-       7.494,
+       8.239,
        -13.193
       ]
      ]
@@ -1723,11 +1739,78 @@
     "display_point": {
      "type": "Point",
      "coordinates": [
-      9.557,
-      -14.884
+      9.021,
+      -15.628
      ]
     },
     "uuid": "d2ee9759-e605-4135-b392-78a060e2e14d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-palier-a",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       10.027,
+       -13.193
+      ],
+      [
+       10.027,
+       -14.653
+      ],
+      [
+       10.548,
+       -14.653
+      ],
+      [
+       10.548,
+       -16.604
+      ],
+      [
+       11.62,
+       -16.604
+      ],
+      [
+       11.62,
+       -13.193
+      ],
+      [
+       10.027,
+       -13.193
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Palier de l'escalier A"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "palier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      11.084,
+      -15.628
+     ]
+    },
+    "uuid": "92cfa16a-8a5b-4e38-9217-4b09595fe5ba"
    }
   },
   {
@@ -1740,7 +1823,7 @@
      [
       [
        0.061,
-       -6.281
+       -14.221
       ],
       [
        0.061,
@@ -1752,11 +1835,19 @@
       ],
       [
        11.62,
-       -6.281
+       -16.604
+      ],
+      [
+       6.288,
+       -16.604
+      ],
+      [
+       6.288,
+       -14.221
       ],
       [
        0.061,
-       -6.281
+       -14.221
       ]
      ]
     ]
@@ -1765,7 +1856,7 @@
     "category": "room",
     "level_id": "FAC:level:R2",
     "name": {
-     "fr": "Salle de cours R+2"
+     "fr": "Salle de cours R+2 sud"
     },
     "accessibility": null,
     "restriction": null,
@@ -1783,10 +1874,101 @@
      "type": "Point",
      "coordinates": [
       5.84,
-      -15.74
+      -20.901
      ]
     },
     "uuid": "2869eaf3-521a-4ced-a509-a8bdc6197165"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-salle-nord",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.061,
+       -8.084
+      ],
+      [
+       0.061,
+       -14.221
+      ],
+      [
+       6.288,
+       -14.221
+      ],
+      [
+       6.288,
+       -16.604
+      ],
+      [
+       7.494,
+       -16.604
+      ],
+      [
+       7.494,
+       -14.653
+      ],
+      [
+       8.239,
+       -14.653
+      ],
+      [
+       8.239,
+       -13.193
+      ],
+      [
+       11.62,
+       -13.193
+      ],
+      [
+       11.62,
+       -6.281
+      ],
+      [
+       9.252,
+       -6.281
+      ],
+      [
+       9.252,
+       -8.084
+      ],
+      [
+       0.061,
+       -8.084
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Salle de cours R+2 nord"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": "Lido Beach Bar",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      5.84,
+      -10.639
+     ]
+    },
+    "uuid": "83362f05-533e-4402-86aa-d738e79890f0"
    }
   },
   {
@@ -1824,14 +2006,14 @@
     "category": "classroom",
     "level_id": "FAC:level:R2",
     "name": {
-     "fr": "Salle sud R+2"
+     "fr": "Salle du fond R+2"
     },
     "accessibility": null,
     "restriction": null,
     "cf": {
      "type": "salle",
      "numero": null,
-     "role_demo": "Lido Beach Bar",
+     "role_demo": null,
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",

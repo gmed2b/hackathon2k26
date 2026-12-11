@@ -62,6 +62,10 @@
      {
       "id": "FAC:unit:r2-escalier-a",
       "feature_type": "unit"
+     },
+     {
+      "id": "FAC:unit:r2-palier-a",
+      "feature_type": "unit"
      }
     ],
     "name": {
@@ -71,12 +75,12 @@
      "couleur": null,
      "pictogramme": null,
      "sans_marche": false,
-     "longueur_m": 6.89,
+     "longueur_m": 4.59,
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "estimee",
       "verifie": false,
-      "note": "escalier A (au nord de l'amphi) : volée basse du R+2 vers le R+1"
+      "note": "escalier A (au nord de l'amphi) : grande volée du R+1 à la salle nord du R+2 ; escalier A, petite volée (7 marches) : de la salle nord au palier de la porte du couloir"
      }
     },
     "uuid": "bc872638-5650-40d7-96cb-4b9b33576200"

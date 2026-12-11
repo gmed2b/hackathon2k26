@@ -333,7 +333,7 @@ test('plan du localisateur natif : niveaux, espaces, graphe, QR, portes', () => 
   assert.ok(p.portes.length >= 30);
   // Numéros à coller à la fac : l'entrée de chaque salle qui joue une cabine, côté circulation.
   const numerotees = p.portes.filter((po) => po.numero).map((po) => `${po.id}=${po.numero}`);
-  assert.deepEqual(numerotees.sort(), ['FAC:opening:r1-p-salle-1=7213', 'FAC:opening:r2-o-escalier-a=8014']);
+  assert.deepEqual(numerotees.sort(), ['FAC:opening:r1-p-salle-1=7213', 'FAC:opening:r2-o-palier-salle=8014']);
 });
 
 test('numéros des portes : une porte par cabine du navire, côté coursive', () => {

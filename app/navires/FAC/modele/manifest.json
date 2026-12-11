@@ -20,7 +20,7 @@
    "id": "releve-cao",
    "titre": "Bâtiment de la fac (démonstration du repérage)",
    "fichier": "sources/batiment-v2.json",
-   "sha256": "3fe148eede04ea76aabdb5518e823480eefdb0b44fa44588099200ba1c3647d8",
+   "sha256": "8150bd44b260e69e42491a4aa2759ae2de2646a440bba6f7f96e00db07ab3062",
    "note": "échelle estimée d'après les normes (portes d'ERP 0,90 / 1,40 m, giron 28-30 cm) : 0.0136 m par pixel de la photo redressée du RDC, ±6 % ; à confirmer par une cote mesurée ; hauteurs d'étage estimées"
   }
  ],

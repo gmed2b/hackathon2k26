@@ -54,7 +54,7 @@ uv run superpose_fac.py       # contrôle visuel → cao/rendus/superposition-*.
 | `ECHELLE_CORRECTION` | 1,0 | `dxf_vers_plan.py` | à régler sans redessiner : cote mesurée / cote du dessin |
 | `HAUTEUR_RDC_R1` | 5,0 m | `dxf_vers_plan.py` | estimée : l'escalier hélicoïdal monte toute la hauteur de l'amphi |
 | `HAUTEUR_R1_R2` | 3,6 m | `dxf_vers_plan.py` | estimée (hauteur d'étage courante) |
-| `DEMI_NIVEAU_R2` | 1,5 m | `dxf_vers_plan.py` | estimée : volée haute de l'escalier A du R+2 |
+| `DEMI_NIVEAU_R2` | 1,2 m | `dxf_vers_plan.py` | estimée : petite volée de l'escalier A du R+2 (7 marches comptées sur le plan × 17 cm) |
 | Marche / giron | 0,17 m / 0,28 m | `dxf_vers_plan.py` | normes d'ERP, sert à la longueur des volées |
 | Origine | pixel (230, 720) de la photo redressée du RDC = coin nord-ouest | `releve_cao_fac.py` | convention |
 
@@ -80,9 +80,9 @@ Les données de la démo viennent des réponses du capitaine.
 - **Départ (« garage »)** : le hall d'entrée du RDC, au point bleu « Vous êtes ici » près de la façade sud-est. Nœud `rdc-entree`, repère `QR-RDC-ENTREE`.
 - **Cabine** : la salle aux tables du R+1, au nord-ouest, à côté des toilettes ouest. Nœud `r1-salle-1`, lieu `lieu-r1-salle-1`, rôle « Cabine 7213 ». La salle du conseil redevient une salle ordinaire.
 - **Restaurant** : l'amphithéâtre du RDC (`rdc-amphi`).
-- **Ascenseur** : il dessert le RDC, le R+1 et le R+2. Au R+1 la porte s'ouvre au sud. Au R+2 la cabine est au bout du couloir : en sortant, on tourne à gauche vers la salle ouest.
+- **Ascenseur** : il dessert le RDC, le R+1 et le R+2. Au R+1 la porte s'ouvre au sud. Au R+2 la cabine est au bout est du couloir : en sortant, on longe le couloir vers l'ouest jusqu'à la porte du palier de l'escalier A.
 - **Escalier B** (près des toilettes du RDC) : escalier hélicoïdal qui monte toute la hauteur de l'amphi. Il arrive au R+1 dans la zone de la flèche verte d'évacuation, à l'est de l'amphi.
-- **Escalier A** (au nord de l'amphi, sous la salle nord-ouest) : il relie le R+1 au R+2. Au R+2, la volée basse descend au R+1 et la volée haute monte d'un demi-niveau vers la porte du couloir et de l'ascenseur. Le couloir, l'ascenseur et les salles nord-est du R+2 forment le sous-niveau `R2-haut` (champs `sous_niveau` et `altitude` des espaces et des nœuds). La liaison r2-esc-a → r2-palier-haut est un escalier de 1,5 m. **Conséquence : la salle de cours du R+2 n'est pas accessible sans marche depuis l'ascenseur.**
+- **Escalier A** (au nord de l'amphi) : escalier en U entre le R+1 et le R+2, retracé le 11/12 d'après le plan et la description du capitaine sur place. La porte du couloir ouvre sur un palier, face à une verrière : derrière, on voit la grande volée, qui descend au R+1. À droite du palier, la petite volée (7 marches) descend vers l'ouest au pied de la salle nord. Elle rejoint le haut de la grande volée. À gauche, le palier se prolonge en passage étroit le long de la verrière et s'ouvre sur la salle sud, de plain-pied. Le couloir, l'ascenseur, les salles nord-est, le palier et la salle sud forment le sous-niveau `R2-haut` (champs `sous_niveau` et `altitude`). La salle nord est un demi-niveau plus bas. Dans le modèle, la liaison « escalier A » enchaîne `r1-escalier-a` → `r2-escalier-a` (grande volée) → `r2-palier-a` (petite volée, avec des marches). **Conséquence : la cabine 8014 (salle sud) est accessible sans marche depuis l'ascenseur ; la salle nord ne l'est pas.**
 - **Grand escalier est (ESC-EXT-NE)** : il est extérieur. Il reste dessiné (`escaliers[].exterieur = true`) mais n'entre pas dans le graphe.
 - Tout est ouvert : aucune porte n'est verrouillée dans le graphe.
 
@@ -113,26 +113,32 @@ Les données de la démo viennent des réponses du capitaine.
 - **Incertain** : locaux entre l'amphi et la salle du conseil (sans porte relevée) ; passage ouest, toilettes ouest et local ouest. Aucune porte relevée ne les relie au reste : ils sont hors du graphe. Le passage sous l'ascenseur, entre le couloir nord et le couloir est, ne fait que 0,4 à 0,6 m entre faces de murs au relevé. Il est sans doute plus large en réalité. Le graphe y passe (marge aux murs de 5 cm).
 
 ### R+2
-- **Sûr** : salle de cours ouest, salle sud, couloir, deux salles nord-est, cage de l'escalier A.
+- **Sûr** :
+  - deux salles de cours séparées par un mur en baïonnette : la salle nord (4 rangées de tables) et la salle sud (6 rangées), qui joue la cabine 8014 ;
+  - escalier A en U : grande volée, petite volée, palier, verrière entre le palier et la grande volée ;
+  - porte du couloir sur le palier, passage du palier vers la salle sud ;
+  - salle du fond, couloir, deux salles nord-est ;
+  - porte est de la salle du fond, avec ses marches.
 - **Déduit** :
   - cabine d'ascenseur (boîte au bout du couloir, sans le cercle du symbole) ;
   - porte de l'ascenseur à l'ouest ;
-  - porte du couloir, en haut de la volée haute ;
-  - sortie ouest ;
-  - demi-niveau.
+  - les deux passages entre la salle nord et l'escalier A (pied de la petite volée, haut de la grande) ;
+  - sortie ouest de la salle sud ;
+  - hauteur du demi-niveau (marches comptées, hauteur de marche supposée).
 - **Incertain** :
-  - le bloc sud-est est traité comme un vide sur les étages inférieurs (`vides`, hors espaces) ;
-  - la porte entre la salle de cours et la salle sud (marches dessinées à côté) ;
-  - l'escalier nord ESC-NORD-R2 ;
+  - le bloc sud-est est traité comme un vide sur les étages inférieurs (`vides`, hors espaces) : la porte est de la salle du fond y mène, elle est donc comptée comme une sortie ;
+  - la salle du fond n'a aucune porte vers la salle sud sur le plan : elle est isolée du reste (alerte des contrôles). Le bar de démonstration (Lido Beach Bar) est passé dans la salle nord ;
+  - l'estrade au nord de la salle nord (7 marches, ESC-NORD-R2) n'est pas modélisée comme un espace ;
+  - la sortie ouest de la salle du fond ;
   - les salles nord-est : aucune porte relevée, hors du graphe.
 
 ## Contrôles
 
 - **Superpositions** : le dessin et les photos concordent à quelques pixels sur les trois étages (voir `rendus/superposition-*.jpg`).
-- **Test des murs** de `dxf_vers_plan.py` : 137 liaisons à plat, **0 traversée de mur**. Tous les lieux sont joignables depuis `rdc-entree`. Huit nœuds isolés sont retirés, ceux du passage ouest du R+1.
+- **Test des murs** de `dxf_vers_plan.py` : 154 liaisons à plat, **0 traversée de mur**. Tous les lieux sont joignables depuis `rdc-entree`. Huit nœuds isolés sont retirés, ceux du passage ouest du R+1.
 - **Tests du front rejoués sur `batiment-v2.json`** : une copie de `front-3d/test/reperage.test.ts` a tourné hors du dépôt, sans rien modifier dans `front-3d/`.
   - **Réussis** : itinéraires entrée → salle du conseil, → amphi et → salle nord-ouest du R+1 sans escalier, et le repérage simulé de ces trajets. Entrée → cabine par l'ascenseur : erreur médiane 1,1 m, erreur finale 1,5 m au plus. Entrée → amphi : erreur médiane 0,5 m. Entrée → salle R+2 par l'ascenseur : erreur médiane 1,2 m.
-  - **« Évite les escaliers » vers `r2-salle-1`** : échoue, et c'est voulu. Le demi-niveau du R+2 impose une volée.
+  - **« Évite les escaliers » vers `r2-salle-1`** : échouait avec le relevé du 10/12, où la salle de cours du R+2 était d'un seul bloc au pied de la volée. Depuis le retracé du 11/12, la salle sud (cabine 8014) est de plain-pied avec le couloir : le trajet par l'ascenseur est sans marche (back et tests du mobile).
   - **Repérage simulé par les escaliers** : il dépasse le seuil de 3 m du test. Erreur médiane : 1,2 m vers la salle du conseil (erreur finale 3,1 m), 3,1 m vers le R+2, 3,7 m vers la salle nord-ouest. En cause, le simulateur du front, qui modélise tout escalier comme deux volées droites avec un demi-tour : l'escalier B est hélicoïdal.
 
 ## Pour passer le front sur la v2 (historique : `front-3d/` est retiré, l'app mobile lit déjà la v2)

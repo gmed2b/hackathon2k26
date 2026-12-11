@@ -234,13 +234,17 @@ ETAGES: dict[str, dict] = {
         "murs": [
             (446, 1190, 446, 2990, 14),      # façade ouest (la coursive ouest est à l'extérieur)
             (440, 1200, 2090, 1200, 27),     # façade nord
-            (1222, 1200, 1222, 2985, 16),    # salle de cours, salle sud / reste de l'étage
-            (446, 2470, 1222, 2470, 30),     # salle de cours / salle sud
-            (482, 1727, 864, 1727, 12),      # cloison partielle dans la salle de cours
-            (945, 1664, 1222, 1664, 10),     # escalier A, nord
-            (945, 1664, 945, 1891, 10),      # escalier A, ouest
-            (1155, 1891, 1222, 1891, 10),    # escalier A, sud (palier haut)
-            (864, 1727, 864, 1891, 12),
+            (1222, 1200, 1222, 2985, 16),    # bloc ouest / reste de l'étage (porte du couloir sur le palier)
+            # Bloc ouest retracé sur la photo (11/12) : deux salles de cours à deux niveaux, reliées par
+            # l'escalier A en U. Petite volée (7 marches) : palier de la porte du couloir → pied de la salle
+            # nord ; grande volée : salle nord → R+1, vue à travers la verrière du palier.
+            (446, 1321, 1063, 1321, 10),     # bord de l'estrade de la salle nord (7 marches, non modélisée)
+            (446, 1733, 864, 1733, 12),      # salle nord / salle sud
+            (864, 1733, 864, 1893, 12),      # salle nord (pied de l'escalier A) / salle sud
+            (864, 1893, 1150, 1893, 10),     # grande volée de l'escalier A / salle sud
+            (995, 1664, 1222, 1664, 10),     # salle nord / petite volée et palier
+            (1150, 1762, 1150, 1893, 6),     # verrière : palier / grande volée (vue, pas d'accès)
+            (446, 2470, 1222, 2470, 30),     # salle sud / salle du fond (aucune porte sur le plan)
             (1550, 1200, 1550, 1750, 25),    # entre les deux salles nord-est
             (2080, 1200, 2080, 1750, 30),    # salle nord-est 2, est
             (1222, 1750, 2349, 1750, 24),    # couloir, nord
@@ -253,29 +257,40 @@ ETAGES: dict[str, dict] = {
         ],
         "obstacles": [],
         "portes": [
-            ("r2-p-salle-couloir", 1222, 1835, 1222, 1905, "déduit"),
+            ("r2-p-palier-couloir", 1222, 1785, 1222, 1860, "sûr"),   # on sort sur le palier, face à la verrière
             ("r2-p-asc", 2170, 1785, 2170, 1890, "déduit"),
-            ("r2-o-escalier-a", 945, 1891, 1155, 1891, "déduit"),
-            ("r2-p-salle-sud", 1000, 2470, 1164, 2470, "incertain"),
+            ("r2-o-palier-salle", 1155, 1893, 1212, 1893, "sûr"),     # à gauche du palier : vers la salle sud
+            ("r2-o-escalier-a", 945, 1770, 945, 1885, "déduit"),       # haut de la grande volée → salle nord
+            ("r2-o-escalier-a-petite", 995, 1670, 995, 1756, "déduit"),  # pied de la petite volée → salle nord
             ("r2-p-sortie-ouest", 446, 2300, 446, 2380, "déduit"),
+            ("r2-p-fond-ouest", 446, 2490, 446, 2560, "incertain"),   # sortie de secours de la salle du fond
+            ("r2-p-fond-est", 1222, 2490, 1222, 2552, "sûr"),         # vers la terrasse, après quelques marches
             ("r2-p-sortie-nord", 1110, 1200, 1180, 1200, "sûr"),
         ],
         "espaces": [
-            ("r2-salle-1", "salle", "Salle de cours R+2", rect(446, 1200, 1222, 2470), "sûr"),
-            # Escalier A du R+2 : volée du bas → descend au R+1 ; volée du haut → monte (demi-niveau)
-            # vers la porte du couloir qui mène à l'ascenseur (réponse du capitaine).
-            ("r2-escalier-a", "escalier", "Escalier A", rect(945, 1664, 1222, 1891), "sûr"),
+            ("r2-salle-nord", "salle", "Salle de cours R+2 nord",
+             [(446, 1321), (1063, 1321), (1063, 1200), (1222, 1200), (1222, 1664), (995, 1664), (995, 1762),
+              (945, 1762), (945, 1893), (864, 1893), (864, 1733), (446, 1733)], "sûr"),
+            ("r2-escalier-a", "escalier", "Escalier A",
+             [(995, 1664), (1115, 1664), (1115, 1762), (1150, 1762), (1150, 1893), (945, 1893), (945, 1762),
+              (995, 1762)], "sûr"),
+            ("r2-palier-a", "palier", "Palier de l'escalier A",
+             [(1115, 1664), (1222, 1664), (1222, 1893), (1150, 1893), (1150, 1762), (1115, 1762)], "sûr"),
+            ("r2-salle-1", "salle", "Salle de cours R+2 sud",
+             [(446, 1733), (864, 1733), (864, 1893), (1222, 1893), (1222, 2470), (446, 2470)], "sûr"),
             ("r2-couloir", "couloir", "Couloir R+2", rect(1222, 1750, 2170, 1915), "sûr"),
             ("r2-ascenseur", "ascenseur", "Ascenseur", rect(2170, 1750, 2335, 1925), "déduit"),
             ("r2-bureau-1", "salle", "Salle nord-est 1", rect(1222, 1200, 1550, 1750), "sûr"),
             ("r2-bureau-2", "salle", "Salle nord-est 2", rect(1550, 1200, 2080, 1750), "sûr"),
-            ("r2-salle-sud", "salle", "Salle sud R+2", rect(446, 2470, 1222, 2978), "sûr"),
+            ("r2-salle-sud", "salle", "Salle du fond R+2", rect(446, 2470, 1222, 2978), "sûr"),
             ("r2-vide", "vide", "Vide sur les étages inférieurs",
              [(1222, 1915), (2335, 1915), (2335, 1925), (2777, 1925), (2777, 2978), (1222, 2978)], "incertain"),
         ],
         "escaliers": [
-            ("ESC-A", rect(945, 1664, 1155, 1891), "sûr"),
-            ("ESC-NORD-R2", rect(945, 1218, 1055, 1300), "incertain"),  # vers la sortie nord (coursive)
+            ("ESC-A", rect(945, 1762, 1150, 1893), "sûr"),            # grande volée, vers le R+1
+            ("ESC-A-PETITE", rect(995, 1664, 1115, 1762), "sûr"),     # petite volée, vers le palier du couloir
+            ("ESC-NORD-R2", rect(950, 1225, 1063, 1316), "incertain"),  # 7 marches vers l'estrade
+            ("MARCHES-FOND-R2", rect(1000, 2480, 1150, 2556), "incertain"),  # entrée est de la salle du fond
         ],
         "ascenseur": rect(2178, 1767, 2321, 1905),
         "reperes": [("QR-R2-ESC-A", 1190, 1800), ("QR-R2-ASC", 2120, 1832)],
@@ -381,6 +396,10 @@ def script_cadcraft() -> str:
                 cx, cy = 900, 2500
             elif eid == "rdc-hall":
                 cx, cy = 2230, 2500
+            elif eid == "r2-palier-a":
+                cx, cy = 1185, 1700
+            elif eid == "r2-escalier-a":
+                cx, cy = 1050, 1830
             # point d'insertion toujours dans le polygone : dxf_vers_plan.py rattache l'étiquette au plus
             # petit espace qui le contient
             texte(niv, cx - min(60, (max(xs) - min(xs)) / 2 - 8), cy, 0.25, f"{eid}|{typ}|{nom}|{fiab}")
