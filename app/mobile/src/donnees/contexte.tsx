@@ -1,5 +1,6 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState } from 'react-native';
 
 import { useDemoFac } from '../explorer/reglages';
 import { garagesDuPlan, type Garage } from '../garages';
@@ -46,6 +47,13 @@ export type Donnees = {
 };
 
 const Contexte = createContext<Donnees | null>(null);
+
+/**
+ * Vérification automatique auprès du back tant que l'app est au premier plan. Chaque requête porte l'ETag du
+ * paquet déjà reçu : sans changement, le serveur répond 304 sans corps. Un choix de cabine fait sur le site
+ * arrive donc sur le téléphone en quelques secondes, sans geste du passager.
+ */
+const INTERVALLE_VERIFICATION_MS = 10_000;
 
 type Instantane = Pick<
   Donnees,
@@ -106,18 +114,73 @@ export function DonneesProvider({ children }: { children: ReactNode }) {
     });
   }, [db, demoFac]);
 
-  const actualiser = useCallback(async () => {
-    setSynchroEnCours(true);
-    try {
-      const resultat = await synchroniser(db, courant.current.reservation, courant.current.navire);
-      setDernierResultat(resultat);
-      if (resultat.etat !== 'sans-api') await relire();
-    } catch (e) {
-      setDernierResultat({ etat: 'erreur', message: String(e) });
-    } finally {
-      setSynchroEnCours(false);
-    }
-  }, [db, relire]);
+  const enCours = useRef(false);
+
+  /**
+   * Demande au back si la réservation ou son navire ont changé. `silencieux` : vérification automatique,
+   * sans l'indicateur « tirer pour actualiser ». Si la cabine a changé (choix fait sur le site), une
+   * notification le dit.
+   */
+  const verifier = useCallback(
+    async (silencieux: boolean) => {
+      if (enCours.current) return;
+      enCours.current = true;
+      if (!silencieux) setSynchroEnCours(true);
+      try {
+        const id = courant.current.reservation;
+        const avant = (await Q.lireCabinesReservation(db, id)).map((c) => c.numero).join(', ');
+        const resultat = await synchroniser(db, id, courant.current.navire);
+        if (!silencieux || resultat.etat !== 'a-jour') setDernierResultat(resultat);
+        if (resultat.etat === 'mis-a-jour') {
+          const apres = await Q.lireCabinesReservation(db, id);
+          const numeros = apres.map((c) => c.numero).join(', ');
+          if (avant && numeros && numeros !== avant) {
+            await Q.ajouterNotification(db, {
+              id: `cabine:${id}:${numeros}:${Date.now()}`,
+              titre: apres.length > 1 ? 'Vos cabines ont changé' : 'Votre cabine a changé',
+              corps: `${apres.length > 1 ? 'Cabines' : 'Cabine'} ${numeros} (au lieu de ${avant}) : votre choix sur le site est enregistré sur ce téléphone.`,
+              recueLe: new Date().toISOString(),
+              lien: '/a-bord',
+              demo: false,
+            });
+          }
+        }
+        if (resultat.etat === 'mis-a-jour' || (!silencieux && resultat.etat !== 'sans-api')) await relire();
+      } catch (e) {
+        setDernierResultat({ etat: 'erreur', message: String(e) });
+      } finally {
+        enCours.current = false;
+        if (!silencieux) setSynchroEnCours(false);
+      }
+    },
+    [db, relire],
+  );
+
+  const actualiser = useCallback(() => verifier(false), [verifier]);
+
+  // Retour au premier plan, puis toutes les 10 s tant que l'app est ouverte : vérification silencieuse.
+  useEffect(() => {
+    if (etat !== 'pret') return;
+    let minuterie: ReturnType<typeof setInterval> | null = null;
+    const demarrer = () => {
+      if (!minuterie) minuterie = setInterval(() => verifier(true), INTERVALLE_VERIFICATION_MS);
+    };
+    const arreter = () => {
+      if (minuterie) clearInterval(minuterie);
+      minuterie = null;
+    };
+    if (AppState.currentState === 'active') demarrer();
+    const abonnement = AppState.addEventListener('change', (etatApp) => {
+      if (etatApp === 'active') {
+        verifier(true);
+        demarrer();
+      } else arreter();
+    });
+    return () => {
+      arreter();
+      abonnement.remove();
+    };
+  }, [etat, verifier]);
 
   // Premier lancement : les paquets embarqués entrent dans la base.
   useEffect(() => {

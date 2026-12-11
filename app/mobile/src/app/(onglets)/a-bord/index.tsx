@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import { Ecran } from '../../../composants/Ecran';
 import { Icone } from '../../../composants/Icone';
@@ -15,7 +15,7 @@ type Entree = { titre: string; aide: string; icone: string; href: Href; demo?: b
  * En haut, ce qu'il faut retenir (voiture, cabine) ; dessous, de gros boutons.
  */
 export default function ABord() {
-  const { cabine, parking, garages, navire } = useDonnees();
+  const { cabine, parking, garages, navire, synchroEnCours, actualiser } = useDonnees();
   const garage = parking ? garages.find((g) => g.id === parking.garageId) : undefined;
 
   const entrees: Entree[] = [
@@ -30,7 +30,7 @@ export default function ABord() {
   ];
 
   return (
-    <Ecran titre="À bord">
+    <Ecran titre="À bord" refreshControl={<RefreshControl refreshing={synchroEnCours} onRefresh={actualiser} tintColor={couleurs.marine} />}>
       <View style={styles.contexte}>
         <Pressable
           onPress={() => router.push('/a-bord/voiture')}

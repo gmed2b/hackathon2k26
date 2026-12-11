@@ -30,6 +30,10 @@ EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 npx expo start --dev-client      # sim
 EXPO_PUBLIC_API_URL=http://<ip-du-mac>:8000 npx expo start --dev-client    # iPhone sur le même Wi-Fi
 ```
 
+Synchronisation, quand l'adresse est donnée : au lancement, au retour au premier plan, puis toutes les 10 s tant que l'app est ouverte, l'app demande `GET /reservation/{id}/paquet` puis `GET /flotte/{code}/paquet` avec l'ETag de ce qu'elle a déjà. Sans changement, le back répond `304` sans corps. Un choix de cabine validé sur le site arrive donc sur le téléphone en moins de 10 s, avec une notification « Votre cabine a changé ». Tirer vers le bas « Ma traversée » ou « À bord » force la vérification. Sans réseau, l'app garde ce qu'elle a.
+
+Metro doit tourner sans `CI=1` : en mode CI, il ne surveille pas les fichiers et l'app garde l'ancien code.
+
 Sans cette variable, l'app tourne avec son paquet embarqué, sans jamais appeler le réseau.
 
 Sur un iPhone, sans Mac ni réseau (version Release) : `EQUIPE_APPLE=XXXXXXXXXX outils/installer-iphone.sh`.
