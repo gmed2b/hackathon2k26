@@ -12,7 +12,6 @@ import logo from '../assets/brand/corsica-ferries-logo.png';
  * Elle reste en haut de l'écran pendant tout le parcours :
  * - les étapes (1 votre cabine, 2 récapitulatif, 3 confirmation), cliquables pour revenir en arrière ;
  * - « Besoin d'aide ? » ouvre ou ferme le panneau du conseiller, à tout moment.
- * La mention « Prototype hackathon · non officiel » est toujours visible (bandeau du haut).
  * En mode intégré, la page hôte fournit son propre habillage et rien de ceci n'est affiché.
  */
 export function CheckinHeader() {
@@ -31,12 +30,10 @@ export function CheckinHeader() {
 
   return <header className="fp-topbar fp-nav">
     <p className="fp-nav__strip">
-      <strong>Prototype hackathon · non officiel</strong>
-      <span className="fp-nav__disclaimer">Ce site n’est pas celui de Corsica Ferries</span>
       <ConnectionStatus />
     </p>
     <div className="fp-nav__bar">
-      <a className="fp-topbar__brand" href="#/" onClick={e => { e.preventDefault(); navigate('home'); }} aria-label="Accueil du prototype">
+      <a className="fp-topbar__brand" href="#/" onClick={e => { e.preventDefault(); navigate('home'); }} aria-label="Accueil">
         <span className="fp-logo"><img src={logo} alt="Corsica Ferries" width={114} height={40} /></span>
         <span className="fp-nav__name"><strong>Corsica Ferries</strong><small>{ship.config.name}</small></span>
       </a>

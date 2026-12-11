@@ -60,7 +60,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = runtime.embedded ? TITLES[runtime.route] : `${TITLES[runtime.route]} — CorsicaFerries`;
+    document.title = runtime.embedded ? TITLES[runtime.route] : `${TITLES[runtime.route]} — Corsica Ferries`;
   }, [runtime.route, runtime.embedded]);
 
   useEffect(() => {
