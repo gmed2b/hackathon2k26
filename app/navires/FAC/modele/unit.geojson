@@ -228,7 +228,7 @@
     "cf": {
      "type": "coursive",
      "numero": null,
-     "role_demo": null,
+     "role_demo": "Garage 3A (départ du passager), devant l'ascenseur",
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",
@@ -395,7 +395,7 @@
     ]
    },
    "properties": {
-    "category": "stairs",
+    "category": "room",
     "level_id": "FAC:level:R1",
     "name": {
      "fr": "Escalier A"
@@ -403,13 +403,14 @@
     "accessibility": null,
     "restriction": null,
     "cf": {
-     "type": "escalier",
-     "numero": null,
-     "role_demo": null,
+     "type": "cabine",
+     "numero": "8014",
+     "role_demo": "Cabine 8014",
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",
-      "verifie": false
+      "verifie": false,
+      "note": "Démonstration : la porte de l'escalier A sur le couloir du R+1 joue la porte de la cabine 8014"
      }
     },
     "display_point": {
@@ -1853,7 +1854,7 @@
     ]
    },
    "properties": {
-    "category": "room",
+    "category": "classroom",
     "level_id": "FAC:level:R2",
     "name": {
      "fr": "Salle de cours R+2 sud"
@@ -1861,9 +1862,9 @@
     "accessibility": null,
     "restriction": null,
     "cf": {
-     "type": "cabine",
-     "numero": "8014",
-     "role_demo": "Cabine 8014",
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",
@@ -2442,7 +2443,7 @@
     "cf": {
      "type": "hall",
      "numero": null,
-     "role_demo": "Garage 3A (départ du passager)",
+     "role_demo": null,
      "source": {
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "releve",

@@ -11,55 +11,47 @@
     "coordinates": [
      [
       [
-       24.29,
-       -14.498
+       26.239,
+       -18.6
       ],
       [
-       24.29,
-       -32.232
+       28.764,
+       -18.6
       ],
       [
-       30.124,
-       -32.232
+       28.764,
+       -17.073
       ],
       [
-       30.124,
-       -16.592
+       28.013,
+       -17.073
       ],
       [
-       28.098,
-       -16.592
+       28.013,
+       -16.503
       ],
       [
-       28.098,
-       -16.619
+       26.239,
+       -16.503
       ],
       [
-       25.663,
-       -16.619
-      ],
-      [
-       25.663,
-       -14.498
-      ],
-      [
-       24.29,
-       -14.498
+       26.239,
+       -18.6
       ]
      ]
     ]
    },
    "properties": {
     "category": "parking",
-    "level_id": "FAC:level:RDC",
+    "level_id": "FAC:level:R1",
     "name": {
      "fr": "Garage 3A"
     },
     "display_point": {
      "type": "Point",
      "coordinates": [
-      28.016,
-      -31.552
+      26.83,
+      -17.5
      ]
     },
     "cf": {
@@ -67,14 +59,13 @@
      "couleur": null,
      "pictogramme": null,
      "liaisons": [
-      "FAC:relationship:escalier-b",
       "FAC:relationship:ascenseur"
      ],
      "source": {
-      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "document": "Démonstration au R+1 (11/12/2026)",
       "methode": "saisie",
       "verifie": false,
-      "note": "Entrée principale : Garage 3A (départ du passager)"
+      "note": "Entrée de la démo : sortie de l'ascenseur du R+1 : Garage 3A (départ du passager)"
      }
     },
     "uuid": "d28c11e5-2c98-4113-a275-24d12ffe8279"

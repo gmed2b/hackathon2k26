@@ -37,10 +37,16 @@ def test_plan_svg_compatible_gwt(client):
 
 
 def test_itineraire_de_la_demo_a_la_fac(client):
-    trajet = client.get("/flotte/FAC/itineraire", params={"de": "FAC:section:garage-3A", "a": "7213"}).json()
+    # La démo se joue au R+1 : de la sortie de l'ascenseur (Garage 3A), le couloir jusqu'aux deux cabines voisines.
+    for numero in ("8014", "7213"):
+        demo = client.get("/flotte/FAC/itineraire", params={"de": "FAC:section:garage-3A", "a": numero}).json()
+        assert demo["trouve"] and 15 < demo["longueur_m"] < 22, numero
+        assert not any(e["type"] in ("escalier", "ascenseur") for e in demo["etapes"]), numero
+    # Depuis le hall du rez-de-chaussée, il faut changer d'étage : l'escalier, ou l'ascenseur en PMR.
+    trajet = client.get("/flotte/FAC/itineraire", params={"de": "FAC:repere:QR-RDC-ENTREE", "a": "7213"}).json()
     assert trajet["trouve"] and 50 < trajet["longueur_m"] < 65
     assert any(e["type"] == "escalier" for e in trajet["etapes"])
-    pmr = client.get("/flotte/FAC/itineraire", params={"de": "FAC:section:garage-3A", "a": "7213", "pmr": True}).json()
+    pmr = client.get("/flotte/FAC/itineraire", params={"de": "FAC:repere:QR-RDC-ENTREE", "a": "7213", "pmr": True}).json()
     assert any(e["type"] == "ascenseur" for e in pmr["etapes"])
     assert not any(e["type"] == "escalier" for e in pmr["etapes"])
 

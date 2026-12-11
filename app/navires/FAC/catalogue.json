@@ -1,7 +1,21 @@
 {
  "_avertissement": "DONNÉES FICTIVES : la fac n'a pas de cabines. Les salles qui jouent les cabines 7213 et 8014 pendant la démonstration reçoivent des attributs inventés, au même format que le Mega Serena.",
  "cabines": {
-  "7213": {"categorie": "interieure", "capacite": 4, "accessiblePMR": true, "animauxAcceptes": false, "serrureConnectee": true, "source": "fictif"},
-  "8014": {"categorie": "interieure", "capacite": 4, "accessiblePMR": false, "animauxAcceptes": true, "serrureConnectee": false, "source": "fictif"}
+  "7213": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "8014": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  }
  }
 }

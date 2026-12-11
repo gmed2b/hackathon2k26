@@ -26,10 +26,11 @@ def test_le_graphe_se_calcule_vite_et_d_un_seul_tenant_pour_le_public():
 
 
 def test_pmr_sans_escalier_et_panne_d_ascenseur():
+    # Du hall du rez-de-chaussée à la cabine 7213 (R+1) : seul l'ascenseur est sans marche.
     n = depot.lire_brouillon("FAC")
-    normal = itineraire.calculer(n, graphe.construire(n), "FAC:section:garage-3A", "7213", pmr=True)
+    normal = itineraire.calculer(n, graphe.construire(n), "FAC:repere:QR-RDC-ENTREE", "7213", pmr=True)
     assert normal["trouve"]
-    sans_ascenseur = itineraire.calculer(n, graphe.construire(n, {"FAC:relationship:ascenseur"}), "FAC:section:garage-3A", "7213", pmr=True)
+    sans_ascenseur = itineraire.calculer(n, graphe.construire(n, {"FAC:relationship:ascenseur"}), "FAC:repere:QR-RDC-ENTREE", "7213", pmr=True)
     assert not sans_ascenseur["trouve"]
 
 
@@ -73,7 +74,7 @@ def test_une_erreur_bloque_la_publication(atelier):
 
 def test_fermeture_change_l_itineraire(atelier):
     assert atelier.post("/atelier/navires/FAC/fermetures", json={"id": "FAC:relationship:ascenseur", "motif": "Panne"}).status_code == 201
-    pmr = atelier.get("/flotte/FAC/itineraire", params={"de": "FAC:section:garage-3A", "a": "7213", "pmr": True}).json()
+    pmr = atelier.get("/flotte/FAC/itineraire", params={"de": "FAC:repere:QR-RDC-ENTREE", "a": "7213", "pmr": True}).json()
     assert pmr["trouve"] is False
     assert atelier.delete("/atelier/navires/FAC/fermetures/FAC:relationship:ascenseur").status_code == 200
 

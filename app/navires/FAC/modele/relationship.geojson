@@ -56,10 +56,6 @@
     "destination": null,
     "intermediary": [
      {
-      "id": "FAC:unit:r1-escalier-a",
-      "feature_type": "unit"
-     },
-     {
       "id": "FAC:unit:r2-escalier-a",
       "feature_type": "unit"
      },
@@ -80,7 +76,7 @@
       "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
       "methode": "estimee",
       "verifie": false,
-      "note": "escalier A (au nord de l'amphi) : grande volée du R+1 à la salle nord du R+2 ; escalier A, petite volée (7 marches) : de la salle nord au palier de la porte du couloir"
+      "note": "escalier A (au nord de l'amphi) : grande volée du R+1 à la salle nord du R+2 ; escalier A, petite volée (7 marches) : de la salle nord au palier de la porte du couloir ; démonstration au R+1 : la cage du R+1 joue la cabine 8014, la volée vers le R+1 est retirée"
      }
     },
     "uuid": "bc872638-5650-40d7-96cb-4b9b33576200"
