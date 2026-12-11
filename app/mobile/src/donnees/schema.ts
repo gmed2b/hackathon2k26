@@ -3,18 +3,28 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 /** Nom du fichier de la base locale (dans le dossier de l'app, conservé entre les lancements). */
 export const NOM_BASE = 'navire.db';
 
-const VERSION_SCHEMA = 1;
+/**
+ * 2 : le navire n'est plus éclaté en tables (ponts, cabines, lieux, garages, liaisons) ; on garde le paquet
+ * `paquet-navire/2` tel que le back le publie, et la réservation `paquet-passager/2`.
+ */
+const VERSION_SCHEMA = 2;
+
+/** Tables du format 1, remplacées par le paquet navire entier. */
+const TABLES_V1 = ['navire', 'ponts', 'cabines', 'lieux', 'garages', 'liaisons', 'itineraires', 'plus_proches', 'reservation', 'reservation_cabine', 'carte_embarquement'];
 
 /**
  * Crée ou met à jour les tables de la base locale. Appelée une fois au démarrage par SQLiteProvider.
- *
- * Les colonnes « *_json » gardent tel quel ce que l'app n'interroge pas par SQL
- * (étiquettes de provenance, détails, étapes d'itinéraire, graphe de circulation).
+ * Le parking mémo et les notifications (données du passager) passent d'une version à l'autre.
  */
 export async function migrer(db: SQLiteDatabase): Promise<void> {
   const ligne = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const version = ligne?.user_version ?? 0;
   if (version >= VERSION_SCHEMA) return;
+
+  if (version === 1) {
+    // Données du serveur au format 1 : on les oublie, les paquets embarqués et la synchronisation les remplacent.
+    await db.execAsync(`${TABLES_V1.map((t) => `DROP TABLE IF EXISTS ${t};`).join('\n')}\nDELETE FROM meta;`);
+  }
 
   await db.execAsync(`
     PRAGMA journal_mode = WAL;
@@ -27,6 +37,7 @@ export async function migrer(db: SQLiteDatabase): Promise<void> {
     CREATE TABLE IF NOT EXISTS reservation (
       id TEXT PRIMARY KEY NOT NULL,
       source TEXT NOT NULL,
+      statut TEXT,
       categorie TEXT,
       places_par_cabine INTEGER,
       adultes INTEGER NOT NULL,
@@ -36,6 +47,7 @@ export async function migrer(db: SQLiteDatabase): Promise<void> {
       vehicule TEXT,
       navire_code TEXT NOT NULL,
       traversee_json TEXT NOT NULL,
+      avertissement TEXT,
       empreinte TEXT NOT NULL,
       genere_le TEXT NOT NULL
     );
@@ -43,6 +55,7 @@ export async function migrer(db: SQLiteDatabase): Promise<void> {
     CREATE TABLE IF NOT EXISTS reservation_cabine (
       reservation_id TEXT NOT NULL,
       numero TEXT NOT NULL,
+      contenu_json TEXT NOT NULL,
       PRIMARY KEY (reservation_id, numero)
     );
 
@@ -54,102 +67,14 @@ export async function migrer(db: SQLiteDatabase): Promise<void> {
       champs_fictifs_json TEXT NOT NULL
     );
 
-    CREATE TABLE IF NOT EXISTS navire (
+    -- Paquet navire reçu du serveur (paquet-navire/2, tel quel). Sans ligne, l'app lit le paquet embarqué.
+    CREATE TABLE IF NOT EXISTS paquet_navire (
       code TEXT PRIMARY KEY NOT NULL,
-      nom TEXT NOT NULL,
-      details_json TEXT NOT NULL,
+      version INTEGER,
       empreinte TEXT NOT NULL,
-      avertissement TEXT,
-      sources_json TEXT,
-      graphe_json TEXT
-    );
-
-    CREATE TABLE IF NOT EXISTS ponts (
-      navire_code TEXT NOT NULL,
-      numero INTEGER NOT NULL,
-      usage TEXT,
-      plan_svg TEXT,
-      altitude_m REAL,
-      provenance_json TEXT NOT NULL,
-      details_json TEXT,
-      PRIMARY KEY (navire_code, numero)
-    );
-
-    CREATE TABLE IF NOT EXISTS cabines (
-      navire_code TEXT NOT NULL,
-      numero TEXT NOT NULL,
-      pont INTEGER NOT NULL,
-      type TEXT,
-      capacite INTEGER,
-      accessible_pmr INTEGER NOT NULL,
-      animaux_acceptes INTEGER NOT NULL,
-      serrure_connectee INTEGER NOT NULL,
-      x REAL, y REAL, largeur REAL, hauteur REAL,
-      forme TEXT,
-      provenance_json TEXT NOT NULL,
-      PRIMARY KEY (navire_code, numero)
-    );
-    CREATE INDEX IF NOT EXISTS cabines_pont ON cabines (navire_code, pont);
-
-    CREATE TABLE IF NOT EXISTS lieux (
-      navire_code TEXT NOT NULL,
-      id TEXT NOT NULL,
-      nom TEXT NOT NULL,
-      type TEXT,
-      pont INTEGER NOT NULL,
-      zone TEXT,
-      description TEXT,
-      x REAL, y REAL,
-      horaires TEXT,
-      provenance_json TEXT NOT NULL,
-      details_json TEXT,
-      PRIMARY KEY (navire_code, id)
-    );
-
-    CREATE TABLE IF NOT EXISTS garages (
-      navire_code TEXT NOT NULL,
-      id TEXT NOT NULL,
-      pont INTEGER NOT NULL,
-      couleur TEXT NOT NULL,
-      pictogramme TEXT NOT NULL,
-      zone TEXT,
-      escalier TEXT,
-      x REAL, y REAL, y_min REAL, y_max REAL,
-      provenance_json TEXT NOT NULL,
-      PRIMARY KEY (navire_code, id)
-    );
-
-    CREATE TABLE IF NOT EXISTS liaisons (
-      navire_code TEXT NOT NULL,
-      id TEXT NOT NULL,
-      type TEXT NOT NULL,
-      nom TEXT NOT NULL,
-      couleur TEXT,
-      zone TEXT,
-      x REAL, y REAL,
-      ponts_json TEXT NOT NULL,
-      provenance_json TEXT NOT NULL,
-      PRIMARY KEY (navire_code, id)
-    );
-
-    CREATE TABLE IF NOT EXISTS itineraires (
-      reservation_id TEXT NOT NULL,
-      depart TEXT NOT NULL,
-      arrivee TEXT NOT NULL,
-      pmr INTEGER NOT NULL,
-      distance_m INTEGER,
-      duree_min INTEGER,
+      etag TEXT,
       contenu_json TEXT NOT NULL,
-      PRIMARY KEY (reservation_id, depart, arrivee, pmr)
-    );
-
-    CREATE TABLE IF NOT EXISTS plus_proches (
-      reservation_id TEXT NOT NULL,
-      depart TEXT NOT NULL,
-      type TEXT NOT NULL,
-      normal TEXT,
-      pmr TEXT,
-      PRIMARY KEY (reservation_id, depart, type)
+      recu_le TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS parking_memo (

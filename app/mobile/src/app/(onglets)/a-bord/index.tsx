@@ -15,13 +15,13 @@ type Entree = { titre: string; aide: string; icone: string; href: Href; demo?: b
  * En haut, ce qu'il faut retenir (voiture, cabine) ; dessous, de gros boutons.
  */
 export default function ABord() {
-  const { cabine, parking, garages } = useDonnees();
+  const { cabine, parking, garages, navire } = useDonnees();
   const garage = parking ? garages.find((g) => g.id === parking.garageId) : undefined;
 
   const entrees: Entree[] = [
-    { titre: 'Explorer le navire', aide: 'Les ponts et les lieux à bord', icone: 'map-outline', href: '/a-bord/explorer' },
+    { titre: navire?.type === 'batiment' ? 'Explorer le bâtiment' : 'Explorer le navire', aide: navire?.type === 'batiment' ? 'Les étages et les lieux' : 'Les ponts et les lieux à bord', icone: 'map-outline', href: '/a-bord/explorer' },
     cabine
-      ? { titre: 'Aller à ma cabine', aide: `Cabine ${cabine.numero}, pont ${cabine.pont}`, icone: 'bed-outline', href: `/a-bord/naviguer?vers=cabine:${cabine.numero}` }
+      ? { titre: 'Aller à ma cabine', aide: `Cabine ${cabine.numero}, ${cabine.nomPont}`, icone: 'bed-outline', href: `/a-bord/naviguer?vers=cabine:${cabine.numero}` }
       : { titre: 'Aller à ma cabine', aide: 'Aucune cabine choisie', icone: 'bed-outline', href: '/a-bord/explorer' },
     { titre: 'Retrouver ma voiture', aide: parking ? `Zone ${parking.pont}${parking.zone} notée` : 'Notez votre zone de garage', icone: 'car-outline', href: '/a-bord/voiture' },
     { titre: 'Que faire à bord', aide: 'Restaurants, bars, enfants, toilettes…', icone: 'restaurant-outline', href: '/a-bord/que-faire' },
@@ -41,7 +41,7 @@ export default function ABord() {
         >
           {garage && parking ? (
             <View style={[styles.pastilleZone, { backgroundColor: couleurGarage(garage).fond }]}>
-              <PictogrammeZone nom={garage.pictogramme} taille={26} />
+              {garage.pictogramme ? <PictogrammeZone nom={garage.pictogramme} taille={26} /> : <Icone nom="car" taille={24} couleur={couleurs.blanc} />}
             </View>
           ) : (
             <View style={[styles.pastilleZone, styles.pastilleVide]}>
@@ -52,7 +52,7 @@ export default function ABord() {
             <Text style={styles.contexteTitre}>Votre voiture</Text>
             <Text style={styles.contexteValeur}>
               {garage && parking
-                ? `Pont ${parking.pont}, zone ${parking.zone} · ${nomPictogramme(garage.pictogramme)} ${couleurGarage(garage).nom}`
+                ? `Pont ${parking.pont}, zone ${parking.zone}${garage.pictogramme || garage.couleur ? ` · ${nomPictogramme(garage.pictogramme)} ${couleurGarage(garage).nom}`.trimEnd() : ''}`
                 : 'Pas encore notée'}
             </Text>
           </View>
@@ -61,14 +61,14 @@ export default function ABord() {
         <View
           style={styles.ligneContexte}
           accessible
-          accessibilityLabel={cabine ? `Votre cabine : ${cabine.numero}, pont ${cabine.pont}` : 'Cabine pas encore choisie'}
+          accessibilityLabel={cabine ? `Votre cabine : ${cabine.numero}, ${cabine.nomPont}` : 'Cabine pas encore choisie'}
         >
           <View style={[styles.pastilleZone, styles.pastilleCabine]}>
             <Icone nom="bed" taille={24} couleur={couleurs.marine} />
           </View>
           <View style={styles.flex}>
             <Text style={styles.contexteTitre}>Votre cabine</Text>
-            <Text style={styles.contexteValeur}>{cabine ? `${cabine.numero}, pont ${cabine.pont}` : 'Pas encore choisie'}</Text>
+            <Text style={styles.contexteValeur}>{cabine ? `${cabine.numero}, ${cabine.nomPont}` : 'Pas encore choisie'}</Text>
           </View>
         </View>
       </View>
@@ -97,9 +97,9 @@ export default function ABord() {
   );
 }
 
-function resumeVoiture(parking: { pont: number; zone: string } | null, garage?: { pictogramme: string; couleur: string }) {
+function resumeVoiture(parking: { pont: number; zone: string } | null, garage?: { pictogramme: string | null; couleur: string | null }) {
   return parking && garage
-    ? `Votre voiture : pont ${parking.pont}, zone ${parking.zone}, ${garage.pictogramme} ${garage.couleur}`
+    ? `Votre voiture : pont ${parking.pont}, zone ${parking.zone}${garage.pictogramme ? `, ${garage.pictogramme}` : ''}${garage.couleur ? ` ${garage.couleur}` : ''}`
     : 'Votre voiture : pas encore notée';
 }
 

@@ -34,7 +34,7 @@ export default function OuvrirCabine() {
       </Bandeau>
       <View style={styles.centre}>
         <Text style={styles.cabine}>{cabine ? `Cabine ${cabine.numero}` : 'Aucune cabine'}</Text>
-        {cabine ? <Text style={texte.petit}>Pont {cabine.pont}</Text> : null}
+        {cabine ? <Text style={texte.petit}>{cabine.nomPont.charAt(0).toUpperCase() + cabine.nomPont.slice(1)}</Text> : null}
         <Pressable
           onPress={ouvrir}
           disabled={!cabine}

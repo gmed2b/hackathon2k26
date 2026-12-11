@@ -46,6 +46,9 @@ export type Etape = {
   fin: number;
   /** Portion du tracé à mettre en évidence sur le plan (même niveau). */
   trace: Point[];
+  /** Escalier ou ascenseur : couleur et pictogramme de sa signalétique (« bleu », « hippocampe »), s'ils sont connus. */
+  couleur?: string | null;
+  pictogramme?: string | null;
 };
 
 export type Consignes = {
@@ -68,7 +71,7 @@ export const SEUIL_TOUT_DROIT = (30 * Math.PI) / 180;
 export const SEUIL_LEGER = (60 * Math.PI) / 180;
 export const SEUIL_DEMI_TOUR = (150 * Math.PI) / 180;
 /** Tolérance de simplification du tracé (m) : absorbe le décalage des nœuds de porte. */
-const TOLERANCE_TRACE = { fac: 0.8, navire: 1.5 };
+const TOLERANCE_TRACE = { batiment: 0.8, navire: 1.5 };
 /** Un tronçon plus court est fusionné avec le virage suivant (« Tournez à droite, puis à gauche »). */
 const SEGMENT_COURT = 2;
 /** Distance latérale maximale d'une porte comptée le long d'un couloir (m). */
@@ -101,13 +104,26 @@ export function ordinalParle(n: number): string {
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** « au pont 8 », « au 1er étage », « à l’entresol » : préposition et article devant un nom de niveau. */
+export function aLArticle(nomNiveau: string): string {
+  return /^[aeéèêiîoôuûh]/i.test(nomNiveau) ? `à l’${nomNiveau}` : `au ${nomNiveau}`;
+}
+
+/** « Suivez les panneaux bleus à l’hippocampe » : la signalétique d'un escalier, quand elle est connue. */
+export function panneaux(couleur: string | null | undefined, pictogramme: string | null | undefined): string | null {
+  if (!couleur && !pictogramme) return null;
+  const c = couleur ? ` ${couleur}${couleur.endsWith('s') ? '' : 's'}` : '';
+  const p = pictogramme ? ` ${/^[aeéèêiîoôuûh]/i.test(pictogramme) ? 'à l’' : 'au '}${pictogramme}` : '';
+  return `Suivez les panneaux${c}${p}`;
+}
+
 export function formaterDuree(min: number): string {
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
 }
 
 // ——— Découpage ———
 
-type PointJambe = Point & { s: number; noeud: Noeud };
+type PointJambe = Point & { s: number; noeud: Noeud; espace: string | null };
 type Jambe = { niveau: string; points: PointJambe[]; troncons: Troncon[] };
 type Groupe = { type: 'jambe'; jambe: Jambe } | { type: 'transport'; troncons: Troncon[] };
 
@@ -118,7 +134,7 @@ function grouper(troncons: Troncon[]): Groupe[] {
     if (t.mode === 'marche') {
       if (der?.type === 'jambe' && der.jambe.niveau === t.de.niveau) {
         der.jambe.troncons.push(t);
-        der.jambe.points.push({ x: t.a.x, y: t.a.y, s: t.abscisse + t.longueur, noeud: t.a });
+        der.jambe.points.push({ x: t.a.x, y: t.a.y, s: t.abscisse + t.longueur, noeud: t.a, espace: t.espace });
       } else {
         g.push({
           type: 'jambe',
@@ -126,8 +142,8 @@ function grouper(troncons: Troncon[]): Groupe[] {
             niveau: t.de.niveau,
             troncons: [t],
             points: [
-              { x: t.de.x, y: t.de.y, s: t.abscisse, noeud: t.de },
-              { x: t.a.x, y: t.a.y, s: t.abscisse + t.longueur, noeud: t.a },
+              { x: t.de.x, y: t.de.y, s: t.abscisse, noeud: t.de, espace: t.espace },
+              { x: t.a.x, y: t.a.y, s: t.abscisse + t.longueur, noeud: t.a, espace: t.espace },
             ],
           },
         });
@@ -182,28 +198,38 @@ function virage(angle: number): { picto: Picto; texte: string; parle: string } {
   return { picto: angle > 0 ? 'droite' : 'gauche', texte: `Tournez à ${cote}`, parle: `Tournez à ${cote}` };
 }
 
-/** Verbe du tronçon selon l'espace traversé : « Longez le couloir », « Traversez le hall ». */
+/** Verbe du tronçon selon l'espace le plus long à traverser : « Longez la coursive », « Traversez le hall ». */
 function verbe(plan: Plan, j: Jambe, s0: number, s1: number): string {
+  if (plan.niveauxSansPlan.includes(j.niveau)) return 'Avancez';
   const longueurs = new Map<string, number>();
   for (const t of j.troncons) {
     const a = Math.max(s0, t.abscisse);
     const b = Math.min(s1, t.abscisse + t.longueur);
     if (b <= a) continue;
-    const e = t.a.espace ?? t.de.espace ?? '';
+    const e = t.espace ?? '';
     longueurs.set(e, (longueurs.get(e) ?? 0) + (b - a));
   }
   const id = [...longueurs.entries()].sort((x, y) => y[1] - x[1])[0]?.[0];
-  const espace = plan.espaces.find((e) => e.id === id);
-  if (plan.source === 'navire') return plan.niveauxSansPlan.includes(j.niveau) ? 'Avancez' : 'Longez la coursive';
-  switch (espace?.type) {
+  const type = plan.espaces.find((e) => e.id === id)?.type;
+  switch (type) {
+    case 'coursive':
     case 'couloir':
-      return 'Longez le couloir';
+      return plan.type === 'navire' ? 'Longez la coursive' : 'Longez le couloir';
     case 'hall':
       return 'Traversez le hall';
     case 'palier':
       return 'Traversez le palier';
-    case 'salle':
+    case 'garage':
+      return 'Traversez le garage';
+    case 'pont-exterieur':
+      return 'Longez le pont extérieur';
     case 'amphi':
+      return 'Traversez l’amphithéâtre';
+    case 'restaurant':
+    case 'self':
+    case 'bar':
+    case 'salon':
+    case 'salle':
       return 'Traversez la salle';
     default:
       return 'Avancez';
@@ -240,17 +266,22 @@ export function compterPortes(
     return { s, lat };
   };
   const c = situer(pc.porte.milieu);
-  if (Math.abs(c.lat) < 0.3) return { rang: 1, cote: 'devant', distance: Math.max(0, c.s) };
-  const cote = c.lat > 0 ? 'droite' : 'gauche';
+  // Le chemin du graphe mène au milieu de la porte : son côté se lit sur la normale de la porte (vers la pièce),
+  // comparée au sens de la marche. Normale dans l'axe de la marche : la porte est devant.
+  const n = pc.normale;
+  if (n.x * dx + n.y * dy > Math.cos((50 * Math.PI) / 180)) return { rang: 1, cote: 'devant', distance: Math.max(0, c.s) };
+  const droite = vectoriel(dx, dy, n.x, n.y) > 0;
+  const cote = droite ? 'droite' : 'gauche';
   const franchies = new Set(it.troncons.filter((t) => t.porte).map((t) => t.porte!.id));
   let avant = 0;
   for (const p of plan.portes) {
     if (p.niveau !== pc.porte.niveau || p.id === pc.porte.id || p.nature === 'baie' || franchies.has(p.id)) continue;
-    const pertinente = p.espaces.some((e) => sectionEspaces.has(e)) || p.noeuds.some((n) => sectionNoeuds.has(n));
+    const pertinente = p.espaces.some((e) => sectionEspaces.has(e)) || (!!p.noeud && sectionNoeuds.has(p.noeud));
     if (!pertinente) continue;
+    // Une porte du même côté, plus près que la nôtre le long du couloir ; pas celle du coin où l'on vient de tourner.
     const q = situer(p.milieu);
-    if (q.s < -0.5 || q.s > c.s - 0.3 || Math.abs(q.lat) > LATERAL_PORTE || Math.abs(q.lat) < 0.3) continue;
-    if (q.lat > 0 === c.lat > 0) avant++;
+    if (q.s < 1 || q.s > c.s - 0.3 || Math.abs(q.lat - c.lat) > LATERAL_PORTE) continue;
+    if (q.lat - c.lat > 0.2 === droite || (Math.abs(q.lat - c.lat) <= 0.2 && Math.abs(q.lat) > 0.2 && q.lat > 0 === droite)) avant++;
   }
   return { rang: avant + 1, cote, distance: Math.max(0, c.s) };
 }
@@ -269,26 +300,28 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
       const depuis = niveauDe(plan, t0.de.niveau);
       const monte = dest.ordre > depuis.ordre;
       const nom = t0.nom ?? (t0.mode === 'ascenseur' ? 'l’ascenseur' : 'l’escalier');
-      const base = { niveau: t0.de.niveau, versNiveau: tn.a.niveau, debut: t0.abscisse, fin: tn.abscisse + tn.longueur, distance: null, trace: [t0.de] };
-      if (t0.mode === 'ascenseur') {
-        const texte = `Prenez ${nom} jusqu’au ${dest.nom}`;
-        etapes.push({
-          ...base,
-          type: 'ascenseur',
-          picto: 'ascenseur',
-          texte,
-          detail: null,
-          annonce: `${texte}.`,
-        });
-      } else {
-        const texte = `${monte ? 'Montez' : 'Descendez'} ${nom} jusqu’au ${dest.nom}`;
-        etapes.push({ ...base, type: 'escalier', picto: monte ? 'monter' : 'descendre', texte, detail: null, annonce: `${texte}.` });
-      }
+      const signaletique = panneaux(t0.couleur, t0.pictogramme);
+      const base = {
+        niveau: t0.de.niveau,
+        versNiveau: tn.a.niveau,
+        debut: t0.abscisse,
+        fin: tn.abscisse + tn.longueur,
+        distance: null,
+        trace: [t0.de],
+        detail: signaletique,
+        couleur: t0.couleur ?? null,
+        pictogramme: t0.pictogramme ?? null,
+      };
+      const jusqua = `jusqu’${aLArticle(dest.nom)}`;
+      const texte = t0.mode === 'ascenseur' ? `Prenez ${nom} ${jusqua}` : `${monte ? 'Montez' : 'Descendez'} ${nom} ${jusqua}`;
+      const annonce = `${texte}.${signaletique ? ` ${signaletique}.` : ''}`;
+      if (t0.mode === 'ascenseur') etapes.push({ ...base, type: 'ascenseur', picto: 'ascenseur', texte, annonce });
+      else etapes.push({ ...base, type: 'escalier', picto: monte ? 'monter' : 'descendre', texte, annonce });
       return;
     }
 
     const j = g.jambe;
-    const S = sommets(j, TOLERANCE_TRACE[plan.source]);
+    const S = sommets(j, TOLERANCE_TRACE[plan.type]);
     const suivant = groupes[gi + 1];
     const versTransport = suivant?.type === 'transport' ? (suivant.troncons[0].nom ?? 'l’escalier') : null;
     const derniere = gi === groupes.length - 1;
@@ -373,7 +406,7 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
     for (const p of j.points) {
       if (p.s < A.s - 0.01) continue;
       sectionNoeuds.add(p.noeud.id);
-      if (p.noeud.espace) sectionEspaces.add(p.noeud.espace);
+      if (p.espace) sectionEspaces.add(p.espace);
     }
     const r = compterPortes(plan, it, A, B, sectionNoeuds, sectionEspaces);
     if (r) {

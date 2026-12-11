@@ -1,6 +1,5 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,13 +10,14 @@ import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { Icone } from '../../../composants/Icone';
 import { useDonnees } from '../../../donnees';
 import { CIBLE_MIN, HAUTEUR_BARRE_ONGLETS, couleurs, espace, police, rayons, texte } from '../../../theme';
+import { trouverRepere } from '../../../navigation/adaptateur';
 import { ecouterReperes } from '../../../navigation/bus';
 import { genererConsignes } from '../../../navigation/consignes';
 import { lePlusProche, lieuxDeDepart, resoudre, type Cible, type ContexteDestinations } from '../../../navigation/destinations';
 import { calculerItineraire, noeudLePlusProche } from '../../../navigation/itineraire';
 import { niveauDe, type Plan } from '../../../navigation/modele';
 import { positionSimulee } from '../../../navigation/simulation';
-import { ecrireDerniereArrivee, lireDerniereArrivee, planDeLaFac, planDuNavire, useSourcePlan } from '../../../navigation/source';
+import { ecrireDerniereArrivee, lireDerniereArrivee } from '../../../navigation/memoire';
 import { ChoixDepart } from '../../../navigation/ui/ChoixDepart';
 import { PasAPas } from '../../../navigation/ui/PasAPas';
 import { cleItineraire, useGuidage } from '../../../navigation/ui/useGuidage';
@@ -37,7 +37,8 @@ const estVoiture = (cle: string) => cle === 'voiture' || cle.startsWith('garage:
  * - `vers`   : `cabine`, `cabine:7243`, `voiture`, `garage:3A-3B`, `lieu:dolce-vita`, `type:toilettes` ou l'id d'un lieu du plan ;
  * - `depuis` : départ facultatif au même format (par défaut : la dernière destination atteinte, sinon votre voiture si elle est notée).
  *
- * Plan : le Mega Serena (paquet hors ligne), ou le bâtiment de la fac si le réglage « Démo dans le bâtiment de la fac » est actif.
+ * Plan : le navire de la réservation (paquet-navire/2 hors ligne, adapté par src/navigation/adaptateur.ts) ;
+ * avec la réservation DEMO-FAC-001, le bâtiment de la fac qui joue le navire.
  * La position viendra du localisateur natif (modules/capteurs-bord) ; en attendant : étapes à la main, QR des paliers, simulation.
  */
 export default function Naviguer() {
@@ -45,33 +46,15 @@ export default function Naviguer() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ vers?: string; depuis?: string }>();
   const versCle = params.vers ?? 'cabine';
-  const db = useSQLiteContext();
   const donnees = useDonnees();
-  const source = useSourcePlan();
 
-  // ——— Plan ———
-  const codeNavire = donnees.reservation?.navireCode ?? 'MSE';
-  const [navire, setNavire] = useState<{ code: string; plan: Plan | null } | null>(null);
-  useEffect(() => {
-    if (source !== 'navire' || donnees.etat !== 'pret') return;
-    let annule = false;
-    planDuNavire(db, codeNavire, donnees.navire?.nom ?? 'Navire', donnees.lieux)
-      .then((p) => !annule && setNavire({ code: codeNavire, plan: p }))
-      .catch(() => !annule && setNavire({ code: codeNavire, plan: null }));
-    return () => {
-      annule = true;
-    };
-  }, [source, db, donnees.etat, codeNavire, donnees.navire?.nom, donnees.lieux]);
-  const plan: Plan | null = source === 'fac' ? planDeLaFac() : navire?.code === codeNavire ? navire.plan : null;
-  const planIntrouvable = source === 'navire' && navire?.code === codeNavire && !navire.plan;
+  // ——— Plan : le navire de la réservation ———
+  const plan: Plan | null = donnees.navire;
+  const planIntrouvable = donnees.etat === 'pret' && !plan;
 
   const ctx = useMemo<ContexteDestinations>(
-    () => ({
-      cabine: donnees.cabine?.numero ?? null,
-      garageVoiture: donnees.parking?.garageId ?? null,
-      lieuxNavire: donnees.lieux.map((l) => ({ id: l.id, nom: l.nom, type: l.type })),
-    }),
-    [donnees.cabine, donnees.parking, donnees.lieux],
+    () => ({ cabine: donnees.cabine?.numero ?? null, garageVoiture: donnees.parking?.garageId ?? null }),
+    [donnees.cabine, donnees.parking],
   );
 
   // ——— Réglages du trajet ———
@@ -81,15 +64,16 @@ export default function Naviguer() {
   const [geste, setGeste] = useState(false);
 
   // ——— Départ ———
-  const voitureConnue = source === 'fac' || !!donnees.parking;
+  // Dans le bâtiment de démonstration, la voiture est au Garage 3A (le hall d'entrée).
+  const voitureConnue = !!plan?.demo || !!donnees.parking;
   const departParDefaut = useMemo(() => {
     if (params.depuis) return params.depuis;
-    const derniere = lireDerniereArrivee(source);
+    const derniere = plan ? lireDerniereArrivee(plan.id) : null;
     if (derniere && derniere !== versCle) return derniere;
-    if (donnees.parking && !estVoiture(versCle)) return 'voiture';
+    if (voitureConnue && !estVoiture(versCle)) return 'voiture';
     if (estVoiture(versCle) && donnees.cabine) return 'cabine';
     return null;
-  }, [params.depuis, source, versCle, donnees.parking, donnees.cabine]);
+  }, [params.depuis, plan, versCle, voitureConnue, donnees.cabine]);
   const [departChoisi, setDepartChoisi] = useState<string | null>(null);
   const [choixOuvert, setChoixOuvert] = useState(false);
   const cleDepart = departChoisi ?? departParDefaut;
@@ -107,9 +91,10 @@ export default function Naviguer() {
   // Un QR scanné pendant le choix du départ devient le départ.
   useEffect(() => {
     if (!plan || !montrerChoix) return;
-    return ecouterReperes((id) => {
-      if (!plan.reperes.some((r) => r.id === id)) return false;
-      setDepartChoisi(`repere:${id}`);
+    return ecouterReperes((cle) => {
+      const r = trouverRepere(plan, cle);
+      if (!r) return false;
+      setDepartChoisi(`repere:${r.id}`);
       setChoixOuvert(false);
       return true;
     });
@@ -162,8 +147,8 @@ export default function Naviguer() {
 
   // Arrivée : on retient la destination, départ du prochain trajet.
   useEffect(() => {
-    if (guidage.arrive) ecrireDerniereArrivee(source, versCle);
-  }, [guidage.arrive, source, versCle]);
+    if (guidage.arrive && plan) ecrireDerniereArrivee(plan.id, versCle);
+  }, [guidage.arrive, plan, versCle]);
 
   const nomNiveau = (id: string) => (plan ? niveauDe(plan, id).nom : id);
   const bas = HAUTEUR_BARRE_ONGLETS + espace.xl + insets.bottom + espace.l;
@@ -172,7 +157,7 @@ export default function Naviguer() {
     <View style={styles.racine}>
       <EnTete titre="Itinéraire" retour={{ libelle: 'À bord' }} />
       <ScrollView scrollEnabled={!geste} contentContainerStyle={[styles.contenu, { paddingBottom: bas }]}>
-        {source === 'fac' ? (
+        {plan?.demo ? (
           <Bandeau icone="school-outline" ton="demo">
             Démonstration dans le bâtiment de la fac : il joue le navire.
           </Bandeau>
@@ -188,7 +173,7 @@ export default function Naviguer() {
           )
         ) : !destination ? (
           <Bandeau icone="alert-circle-outline" ton="alerte">
-            {estVoiture(versCle) && source === 'navire'
+            {estVoiture(versCle) && !plan.demo
               ? 'Notez d’abord où est garée votre voiture (Retrouver ma voiture).'
               : 'Cette destination n’est pas sur le plan.'}
           </Bandeau>
@@ -226,13 +211,13 @@ export default function Naviguer() {
                   mode={mode}
                   onMode={setMode}
                   onRealiteAugmentee={
-                    source === 'fac'
+                    plan.demo
                       ? () =>
                           router.push(
-                            `/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}` as never,
+                            `/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}${pmr ? '&pmr=1' : ''}` as never,
                           )
                       : () =>
-                          // La réalité augmentée a besoin des murs du lieu : seul le plan de la fac les a.
+                          // La réalité augmentée se teste là où l'on peut marcher pendant la démonstration : le bâtiment de la fac.
                           Alert.alert(
                             'Réalité augmentée',
                             'Le guidage en réalité augmentée se fait pour l’instant dans le bâtiment de la fac, qui joue le navire. Passer en démonstration fac ?',
@@ -298,7 +283,7 @@ export default function Naviguer() {
                 )}
 
                 {guidage.arrive ? <Bouton titre="Retour à bord" icone="boat-outline" variante="marine" onPress={() => router.back()} /> : null}
-                {plan.avertissement && plan.source === 'navire' ? <Text style={styles.note}>{plan.avertissement}</Text> : null}
+                {plan.avertissement ? <Text style={styles.note}>{plan.avertissement}</Text> : null}
               </>
             )}
           </>

@@ -1,14 +1,14 @@
-import type { Lieu } from './donnees/types';
+import { niveauDe, type LieuPlan, type Plan } from './navigation/modele';
 
-/** Catégories de l'écran « Que faire à bord ». Les lieux viennent du paquet du navire, aucun n'est inventé ici. */
+/** Catégories de l'écran « Que faire à bord ». Les lieux viennent du modèle du navire, aucun n'est inventé ici. */
 export type Categorie = {
   id: string;
   titre: string;
   /** Nom d'icône Ionicons. */
   icone: string;
-  /** Type du lieu le plus proche à demander dans plusProches (paquet du back). */
+  /** Catégorie dont on montre le plus proche (`type:` des destinations). */
   typeProche?: string;
-  correspond: (l: Lieu) => boolean;
+  correspond: (l: LieuPlan) => boolean;
 };
 
 export const CATEGORIES: Categorie[] = [
@@ -17,37 +17,22 @@ export const CATEGORIES: Categorie[] = [
     titre: 'Restaurants',
     icone: 'restaurant-outline',
     typeProche: 'restaurant',
-    correspond: (l) => l.type === 'restaurant' || l.type === 'self-service' || l.type === 'cafe',
+    correspond: (l) => l.categorie === 'restaurant' || l.categorie === 'self-service' || l.categorie === 'cafe',
   },
-  { id: 'bars', titre: 'Bars', icone: 'wine-outline', typeProche: 'bar', correspond: (l) => l.type === 'bar' },
-  { id: 'boutique', titre: 'Boutique', icone: 'bag-handle-outline', typeProche: 'boutique', correspond: (l) => l.type === 'boutique' },
-  { id: 'enfants', titre: 'Espace enfants', icone: 'happy-outline', typeProche: 'enfants', correspond: (l) => l.type === 'enfants' },
-  {
-    id: 'pont-exterieur',
-    titre: 'Pont extérieur',
-    icone: 'sunny-outline',
-    // Le paquet n'a pas de type « pont extérieur » : on montre les lieux du pont 11, décrit comme
-    // « cabines et bar extérieur » par les données du navire.
-    correspond: (l) => l.pont === 11,
-  },
-  { id: 'toilettes', titre: 'Toilettes', icone: 'man-outline', typeProche: 'toilettes', correspond: (l) => l.type === 'toilettes' },
-  { id: 'chenil', titre: 'Chenil et animaux', icone: 'paw-outline', typeProche: 'animaux', correspond: (l) => l.type === 'animaux' },
-  { id: 'information', titre: 'Information', icone: 'information-circle-outline', typeProche: 'information', correspond: (l) => l.type === 'information' },
+  { id: 'bars', titre: 'Bars', icone: 'wine-outline', typeProche: 'bar', correspond: (l) => l.categorie === 'bar' },
+  { id: 'boutique', titre: 'Boutique', icone: 'bag-handle-outline', typeProche: 'boutique', correspond: (l) => l.categorie === 'boutique' },
+  { id: 'enfants', titre: 'Espace enfants', icone: 'happy-outline', typeProche: 'enfants', correspond: (l) => l.categorie === 'enfants' },
+  { id: 'pont-exterieur', titre: 'Pont extérieur', icone: 'sunny-outline', typeProche: 'pont-exterieur', correspond: (l) => l.categorie === 'pont-exterieur' },
+  { id: 'toilettes', titre: 'Toilettes', icone: 'man-outline', typeProche: 'toilettes', correspond: (l) => l.categorie === 'toilettes' },
+  { id: 'chenil', titre: 'Chenil et animaux', icone: 'paw-outline', typeProche: 'animaux', correspond: (l) => l.categorie === 'animaux' },
+  { id: 'information', titre: 'Information', icone: 'information-circle-outline', typeProche: 'information', correspond: (l) => l.categorie === 'information' },
 ];
 
-const ZONES: Record<string, string> = { avant: 'à l’avant', milieu: 'au milieu', arriere: 'à l’arrière' };
+const TRANCHES: Record<string, string> = { avant: 'à l’avant', milieu: 'au milieu', arriere: 'à l’arrière' };
 
-/** « Pont 9, au milieu » */
-export function situation(l: Pick<Lieu, 'pont' | 'zone'>): string {
-  return l.zone && ZONES[l.zone] ? `Pont ${l.pont}, ${ZONES[l.zone]}` : `Pont ${l.pont}`;
-}
-
-/** Libellé lisible d'une destination « cabine:7243 », « garage:3A-3B », « lieu:dolce-vita ». */
-export function libelleDestination(vers: string, lieux: Lieu[]): string {
-  const [genre, id = ''] = vers.split(':');
-  if (genre === 'cabine') return `Cabine ${id}`;
-  if (genre === 'garage') return `Garage ${id}`;
-  if (genre === 'lieu') return lieux.find((l) => l.id === id)?.nom ?? id;
-  if (genre === 'type') return `${id} le plus proche`;
-  return vers;
+/** « Pont 9, au milieu » ; dans un bâtiment : « 1er étage ». */
+export function situation(plan: Plan, l: Pick<LieuPlan, 'niveau' | 'tranche'>): string {
+  const n = niveauDe(plan, l.niveau);
+  const niveau = plan.type === 'navire' ? n.court : n.nom.charAt(0).toUpperCase() + n.nom.slice(1);
+  return l.tranche && TRANCHES[l.tranche] ? `${niveau}, ${TRANCHES[l.tranche]}` : niveau;
 }

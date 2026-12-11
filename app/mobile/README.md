@@ -49,11 +49,11 @@ src/
       index.tsx             hub : carte de contexte (voiture, cabine) et gros boutons
       voiture.tsx           Retrouver ma voiture (parking mémo)
       que-faire.tsx         lieux par catégorie, le plus proche de la cabine d'abord
-      scanner.tsx           QR codes des panneaux (expo-camera)
+      scanner.tsx           QR codes des panneaux (expo-camera) ; sans caméra : /a-bord/scanner?contenu=cfnav://…
       ouvrir-cabine.tsx     démonstration
-      explorer.tsx          explorer le navire en 3D native (src/explorer/) : /a-bord/explorer?repere=…
+      explorer.tsx          explorer le navire en 3D native (src/explorer/) : /a-bord/explorer?pont=8
       naviguer.tsx          guidage pas à pas sur le plan (src/navigation/) : /a-bord/naviguer?vers=cabine:7243
-      guidage-ar.tsx        réalité augmentée (vue native Swift) : /a-bord/guidage-ar?vers=…&depuis=…
+      guidage-ar.tsx        réalité augmentée (vue native Swift) : /a-bord/guidage-ar?vers=…&depuis=…&pmr=1
     menu/index.tsx, menu/[page].tsx
   composants/               en-tête, barre d'onglets, boutons, QR code, pictogrammes…
   donnees/                  couche hors ligne (voir ci-dessous)
@@ -64,17 +64,34 @@ src/
 modules/capteurs-bord/      module natif Swift (ARKit, QR, pas, baromètre, localisateur v2) : branché sur l'écran AR
 ```
 
+### Un seul modèle par navire (`src/navigation/`)
+
+L'app ne lit qu'un format de navire : le paquet `paquet-navire/2` publié par le back (`GET /flotte/{code}/paquet`), qui porte le modèle `cf-navire/1` (profil IMDF), son catalogue et son graphe de circulation (voir `../navires/README.md`). `adaptateur.ts` le traduit, une seule fois par version, en modèle de guidage :
+
+- ponts (niveaux), espaces (polygones du plan, avec leurs trous), portes, cabines par numéro, lieux (occupants par leur ancre, aménités, zones de garage avec couleur et pictogramme, ponts extérieurs) ;
+- repères QR : `cfnav://CODE/repere/ID` donne la position et le pont (`trouverRepere`) ;
+- graphe : les nœuds `passage=false` (centres de cabine, lieux, repères) ne sont jamais traversés, sauf au départ et à l'arrivée ; les liaisons fermées (`fermetures`) sont retirées ; en mode sans marches, seules les arêtes `sans_marche` ; hors PMR, chaque ascenseur compte 20 m d'attente (même règle que le back, testée à 0,2 m près sur ses itinéraires) ;
+- `exporterPlanLocalisation` produit le JSON lu par le localisateur natif (cloisons déduites des espaces).
+
+Le navire suit la réservation (`traversee.navireCode`) : `MSE` (Mega Serena) pour `FAMILLE-001`, `FAC` (le bâtiment de la fac qui joue le navire) pour `DEMO-FAC-001`.
+
 ### Données hors ligne (`src/donnees/`)
 
-Base locale expo-sqlite (`navire.db`), tables : `reservation`, `reservation_cabine`, `carte_embarquement`, `navire` (avec le graphe de circulation), `ponts`, `cabines`, `lieux`, `garages`, `liaisons`, `itineraires` (calculés d'avance par le back), `plus_proches`, `parking_memo`, `notifications`, `meta`.
+Base locale expo-sqlite (`navire.db`, schéma 2) : `reservation`, `reservation_cabine`, `carte_embarquement`, `paquet_navire` (paquet reçu du serveur, tel quel), `parking_memo`, `notifications`, `meta` (réservation active, ETag, dates de vérification).
 
-1. **Premier lancement** : si la base est vide, l'app charge `paquet-demo.json`, le paquet réel de la réservation `FAMILLE-001` enregistré depuis le back (`GET /reservation/FAMILLE-001/paquet`, environ 700 Ko). La carte d'embarquement s'affiche donc sans jamais avoir eu de réseau.
-2. **Ensuite** : en arrière-plan, et en tirant l'écran Ma traversée vers le bas, l'app appelle `GET {EXPO_PUBLIC_API_URL}/reservation/{id}/paquet` avec `If-None-Match`. `304` : rien ne change. `200` : tout est remplacé en une transaction. Pas de réseau : on garde les données locales.
-3. Le parking mémo, sa photo (copiée dans le dossier de l'app) et les notifications ne quittent jamais le téléphone.
+1. **Paquets embarqués** (`src/donnees/embarque/`) : navires `FAC` et `MSE` (versions publiées 2) et réservations `FAMILLE-001` et `DEMO-FAC-001`, copiés tels que le back les sert, avec leur ETag (`embarque/index.ts`). Au premier lancement, les réservations entrent dans la base ; le navire est lu dans l'app tant que le serveur n'en a pas envoyé de copie. Tout s'affiche sans jamais avoir eu de réseau.
+2. **Ensuite** : en arrière-plan, et en tirant l'écran Ma traversée vers le bas, l'app appelle `GET {EXPO_PUBLIC_API_URL}/reservation/{id}/paquet` (`paquet-passager/2`) puis `GET /flotte/{code}/paquet`, chacun avec `If-None-Match`. `304` : rien ne change. `200` : la réservation est remplacée en une transaction, le paquet navire gardé dans `paquet_navire`. Pas de réseau : on garde les données locales.
+3. **Réglage « Démo dans le bâtiment de la fac »** (Menu) : l'app affiche la réservation `DEMO-FAC-001` ; plan, guidage, QR et explorateur passent sur le bâtiment de la fac.
+4. Le parking mémo, sa photo (copiée dans le dossier de l'app) et les notifications ne quittent jamais le téléphone.
 
-Pour la phase 2 (plan et guidage) : `lireItineraire(db, reservationId, depart, arrivee, pmr)` et `lireGraphe(db, 'MSE')` dans `src/donnees/requetes.ts`, la base s'obtient avec `useSQLiteContext()`.
+Pour régénérer les paquets embarqués (back lancé, voir `../back/README.md`, depuis `app/mobile`) :
 
-Pour régénérer le paquet embarqué : lancer le back (voir `../back/README.md`), choisir la cabine (`POST /reservation/FAMILLE-001/cabines` avec `{"cabinesChoisies": ["7243"]}`), puis `curl http://127.0.0.1:8000/reservation/FAMILLE-001/paquet -o src/donnees/paquet-demo.json`.
+```sh
+for c in FAC MSE; do curl -sD - http://127.0.0.1:8000/flotte/$c/paquet -o src/donnees/embarque/navire-$c.json | grep -i etag; done
+for r in FAMILLE-001 DEMO-FAC-001; do curl -sD - http://127.0.0.1:8000/reservation/$r/paquet -o src/donnees/embarque/reservation-$r.json | grep -i etag; done
+```
+
+puis reporter les ETag, empreintes et versions dans `src/donnees/embarque/index.ts`, et relancer les tests (`npx tsx --test src/navigation/tests/*.test.ts`). Les copies embarquées doivent être prises sans fermeture en cours (champ `fermetures` vide).
 
 ## Ce qui est simulé
 
@@ -87,7 +104,8 @@ Pour régénérer le paquet embarqué : lancer le back (voir `../back/README.md`
 | Réservation | Formulaire inerte : la réservation se fait sur le site de la compagnie |
 | Ouvrir ma cabine | Aucune serrure n'est contactée |
 | Notification « Débarquement dans 30 min » | Déclenchée à la demande (5 s) depuis l'écran Notifications |
-| Positions des escaliers, ascenseurs et zones de garage, distances | Estimées par le back (`aVerifier`), dites indicatives |
+| Positions des escaliers, ascenseurs et zones de garage, distances | Modèle reconstitué d'après les plans (avertissement du paquet navire, affiché sous le plan) ; distances dites indicatives |
+| Réservation `DEMO-FAC-001`, bâtiment de la fac | Le bâtiment joue le navire : entrée = Garage 3A, salle de cours R+1 = cabine 7213, salle de cours R+2 = cabine 8014 (cabine de la réservation par défaut) ; toujours marqué « démonstration » |
 
 Les couleurs des zones de garage suivent les données du back : bleu (hippocampe) pour A-B, rouge (étoile de mer) pour C-D, vert (poisson) pour E-F. Les zones C-D sont orange sur le plan de l'app officielle et rouges sur le panneau du bord.
 
@@ -98,6 +116,6 @@ Libellés et rôles sur tous les éléments touchables, cibles d'au moins 44 poi
 ## Reste à faire
 
 - Mesures réelles à la fac : orientation des affiches QR, marches enregistrées, précision du localisateur (voir `../docs/reperage-ar.md`).
-- Réalité augmentée sur le navire : l'AR ne tourne que sur le plan de la fac ; sur le Mega Serena, le bouton propose la démo fac.
+- Réalité augmentée sur le navire : l'AR se teste dans le bâtiment de la fac ; sur le Mega Serena, le bouton propose la démo fac.
 - Traductions (le menu « Changer la langue » le dit).
 - Rappel de débarquement programmé sur l'heure d'arrivée réelle de la traversée.

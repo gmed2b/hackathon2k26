@@ -1,9 +1,9 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
-import Svg, { Circle, G, Line, Path, Polygon, Polyline, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Line, Path, Polyline, Rect, Text as SvgText } from 'react-native-svg';
 
 import { Icone } from '../../composants/Icone';
-import { CIBLE_MIN, couleurs, espace, police, rayons, texte } from '../../theme';
+import { CIBLE_MIN, couleurs, couleursGarage, espace, police, rayons, texte } from '../../theme';
 import type { Consignes } from '../consignes';
 import type { Itineraire } from '../itineraire';
 import { boite, niveauDe, type Plan, type Point } from '../modele';
@@ -28,37 +28,46 @@ const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 10;
 
 const pts = (p: Point[]) => p.map((q) => `${q.x.toFixed(2)},${q.y.toFixed(2)}`).join(' ');
-const poly = (p: [number, number][]) => p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
+/** Chemin SVG de tous les anneaux d'un espace (les trous se remplissent en pair-impair). */
+const chemin = (anneaux: [number, number][][]) =>
+  anneaux.map((a) => `M${a.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`).join('');
 
+const CIRCULATION = '#FFFFFF';
 const FOND_ESPACE: Record<string, string> = {
-  couloir: '#FFFFFF',
-  hall: '#FFFFFF',
-  palier: '#FFFFFF',
+  coursive: CIRCULATION,
+  couloir: CIRCULATION,
+  hall: CIRCULATION,
+  palier: CIRCULATION,
+  amphi: '#F4F5FA',
+  garage: '#EDEFF5',
+  'pont-exterieur': '#DCEAF5',
   escalier: '#D3D8E8',
   ascenseur: '#D3D8E8',
   cabine: '#E4E8F3',
+  'zone-equipage': '#D9DBE3',
+  local: '#D9DBE3',
 };
 
-/** Fond du plan d'un niveau (espaces, murs, coursives) : ne change pas quand on zoome. */
+/** Fond du plan d'un niveau (espaces, ouvertures des portes) : ne change pas quand on zoome. */
 const Fond = memo(function Fond({ plan, niveau }: { plan: Plan; niveau: string }) {
-  const espaces = plan.espaces.filter((e) => e.niveau === niveau);
-  const murs = plan.murs.filter((m) => m.niveau === niveau);
-  const coursives =
-    plan.source === 'navire'
-      ? plan.aretes.filter((a) => a.mode === 'marche' && plan.noeuds.get(a.de)?.niveau === niveau && plan.noeuds.get(a.de)?.type !== 'cabine' && plan.noeuds.get(a.a)?.type !== 'cabine')
-      : [];
+  const espaces = plan.espaces.filter((e) => e.niveau === niveau && e.anneaux.length);
+  const portes = plan.portes.filter((p) => p.niveau === niveau);
   return (
     <G>
-      {coursives.map((a, i) => {
-        const p = plan.noeuds.get(a.de)!;
-        const q = plan.noeuds.get(a.a)!;
-        return <Line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#FFFFFF" strokeWidth={1.6} strokeLinecap="round" />;
-      })}
       {espaces.map((e) => (
-        <Polygon key={e.id} points={poly(e.polygone)} fill={FOND_ESPACE[e.type] ?? '#EEF0F6'} stroke="#B9BFD3" strokeWidth={0.06} />
+        <Path
+          key={e.id}
+          d={chemin(e.anneaux)}
+          fillRule="evenodd"
+          fill={e.restreint ? '#D9DBE3' : (FOND_ESPACE[e.type] ?? '#EEF0F6')}
+          stroke="#4A4F68"
+          strokeWidth={0.12}
+          strokeLinejoin="round"
+        />
       ))}
-      {murs.map((m, i) => (
-        <Polygon key={i} points={poly(m.polygone)} fill="#4A4F68" />
+      {/* Les portes ouvrent le trait des cloisons. */}
+      {portes.map((p) => (
+        <Line key={p.id} x1={p.a.x} y1={p.a.y} x2={p.b.x} y2={p.b.y} stroke={CIRCULATION} strokeWidth={0.22} strokeLinecap="butt" />
       ))}
     </G>
   );
@@ -89,10 +98,9 @@ export function VuePlan({ plan, itineraire, consignes, etape, position, simulati
   // Cadre du niveau, en mètres.
   const cadre = useMemo(() => {
     const p: Point[] = [];
-    for (const s of plan.espaces) if (s.niveau === niveau) for (const [x, y] of s.polygone) p.push({ x, y });
-    for (const m of plan.murs) if (m.niveau === niveau) for (const [x, y] of m.polygone) p.push({ x, y });
+    for (const s of plan.espaces) if (s.niveau === niveau) for (const [x, y] of s.anneaux[0] ?? []) p.push({ x, y });
     for (const t of itineraire.troncons) if (t.de.niveau === niveau) p.push(t.de, t.a);
-    if (!p.length || plan.source === 'navire') for (const n of plan.noeuds.values()) if (n.niveau === niveau) p.push(n);
+    if (!p.length) for (const n of plan.noeuds.values()) if (n.niveau === niveau) p.push(n);
     const [x0, y0, x1, y1] = boite(p);
     return { x0: x0 - 2, y0: y0 - 2, x1: x1 + 2, y1: y1 + 2 };
   }, [plan, itineraire, niveau]);
@@ -189,10 +197,12 @@ export function VuePlan({ plan, itineraire, consignes, etape, position, simulati
     () =>
       itineraire.troncons.flatMap((t, i) => {
         if (t.mode === 'marche') return [];
-        const out: { p: Point; libelle: string }[] = [];
+        const out: { p: Point; libelle: string; couleur: string }[] = [];
         const nom = t.mode === 'ascenseur' ? 'Ascenseur' : 'Escalier';
-        if (t.de.niveau === niveau && itineraire.troncons[i - 1]?.mode === 'marche') out.push({ p: t.de, libelle: nom });
-        if (t.a.niveau === niveau && itineraire.troncons[i + 1]?.mode !== t.mode) out.push({ p: t.a, libelle: nom });
+        // Couleur de la signalétique de l'escalier (bleu, rouge, vert), sinon blanc.
+        const couleur = (t.couleur && couleursGarage[t.couleur]?.fond) || couleurs.blanc;
+        if (t.de.niveau === niveau && itineraire.troncons[i - 1]?.mode === 'marche') out.push({ p: t.de, libelle: nom, couleur });
+        if (t.a.niveau === niveau && itineraire.troncons[i + 1]?.mode !== t.mode) out.push({ p: t.a, libelle: nom, couleur });
         return out;
       }),
     [itineraire, niveau],
@@ -266,7 +276,7 @@ export function VuePlan({ plan, itineraire, consignes, etape, position, simulati
             ) : null}
             {transports.map((t, i) => (
               <G key={`t${i}`}>
-                <Circle cx={t.p.x} cy={t.p.y} r={px(7)} fill={couleurs.blanc} stroke={couleurs.marine} strokeWidth={px(3)} />
+                <Circle cx={t.p.x} cy={t.p.y} r={px(7)} fill={t.couleur} stroke={couleurs.marine} strokeWidth={px(3)} />
                 {etiquette(t.p, t.libelle, couleurs.blanc, couleurs.marine, `te${i}`)}
               </G>
             ))}

@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Bouton } from '../../composants/elements';
+import { PictogrammeZone } from '../../composants/Pictogramme';
+import { couleurGarage, nomPictogramme } from '../../garages';
 import { couleurs, espace, police, rayons, texte } from '../../theme';
 import { arrondirDistance, type Consignes } from '../consignes';
 import type { Suivi } from '../progression';
@@ -42,6 +44,18 @@ export function PasAPas({ consignes, etape, suivi, nomNiveau, onPrecedente, onSu
         <View style={[styles.picto, arrive && styles.pictoArrivee]}>
           <PictoEtape picto={e.picto} taille={116} />
         </View>
+        {e.couleur || e.pictogramme ? (
+          // Signalétique de l'escalier ou de l'ascenseur : la couleur et le pictogramme des panneaux du bord.
+          <View style={[styles.signaletique, { backgroundColor: couleurGarage({ couleur: e.couleur ?? null }).fond }]}>
+            {e.pictogramme ? <PictogrammeZone nom={e.pictogramme} taille={30} /> : null}
+            <Text style={styles.signaletiqueTexte}>
+              {/* « Vert · Poisson » : ce qui est écrit et dessiné sur les panneaux à suivre. */}
+              {[e.couleur ? nomPictogramme(couleurGarage({ couleur: e.couleur }).nom) : null, nomPictogramme(e.pictogramme ?? null)]
+                .filter(Boolean)
+                .join(' · ')}
+            </Text>
+          </View>
+        ) : null}
         <Text style={styles.texte} maxFontSizeMultiplier={2}>
           {e.texte}
         </Text>
@@ -99,6 +113,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pictoArrivee: { backgroundColor: couleurs.grisBleuClair },
+  signaletique: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espace.s,
+    borderRadius: rayons.pilule,
+    paddingHorizontal: espace.m,
+    paddingVertical: espace.xs,
+  },
+  signaletiqueTexte: { fontFamily: police, fontSize: 17, fontWeight: '700', color: couleurs.blanc },
   texte: { fontFamily: police, fontSize: 28, lineHeight: 34, fontWeight: '700', color: couleurs.marine, textAlign: 'center' },
   detail: { fontFamily: police, fontSize: 18, lineHeight: 25, fontWeight: '500', color: couleurs.texte, textAlign: 'center' },
   message: { backgroundColor: couleurs.grisBleuClair, borderRadius: rayons.m, padding: espace.m, borderWidth: 1, borderColor: couleurs.grisBleu },

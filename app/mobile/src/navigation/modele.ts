@@ -1,32 +1,42 @@
 /**
- * Modèle interne du guidage, commun au navire (paquet du back) et au bâtiment de la fac (cf-plan/2).
+ * Modèle interne du guidage, rempli par l'adaptateur unique (adaptateur.ts) à partir d'un paquet cf-navire.
  *
- * Repère : x vers l'est (ou vers tribord), y vers le sud (ou vers l'arrière), en mètres.
- * Comme y descend, un angle positif (atan2(dy, dx)) tourne dans le sens des aiguilles d'une montre vu de dessus :
- * un virage d'angle positif est un virage à DROITE.
- * Le cap d'une personne s'exprime dans ce même repère : atan2 du vecteur de marche, en radians.
+ * Repère : celui du navire avec l'axe y retourné, en mètres. Sur un navire, x vers l'avant et y vers TRIBORD ;
+ * dans un bâtiment, x vers l'est et y vers le SUD. L'axe y descend comme sur un écran : un angle positif
+ * (atan2(dy, dx)) tourne dans le sens des aiguilles d'une montre vu de dessus, donc un virage d'angle positif
+ * est un virage à DROITE. Le cap d'une personne s'exprime dans ce même repère : atan2 du vecteur de marche.
  */
 
 export type Point = { x: number; y: number };
 
 export type Niveau = {
   id: string;
-  /** « rez-de-chaussée », « R+1 », « pont 7 » : se lit après « au » ou « jusqu'au ». */
+  /** « pont 7 », « rez-de-chaussée », « 1er étage » : se lit après « au » ou « jusqu'au ». */
   nom: string;
-  /** Étiquette courte pour le sélecteur du plan : « RDC », « R+1 », « Pont 7 ». */
+  /** Étiquette courte du sélecteur : « Pont 7 », « RDC », « R+1 ». */
   court: string;
+  /** Ordinal IMDF : numéro du pont sur un navire, étage dans un bâtiment. */
   ordre: number;
+  /** Altitude du plancher (m). */
+  altitude: number;
+  /** Pont garage. */
+  parking: boolean;
 };
-
-export type TypeNoeud = 'porte' | 'passage' | 'lieu' | 'ascenseur' | 'escalier' | 'garage' | 'cabine' | string;
 
 export type Noeud = Point & {
   id: string;
   niveau: string;
-  type: TypeNoeud;
+  /** Type du graphe : « porte », type d'espace (« coursive », « cabine »…), « repere », « ancre », « zone »… */
+  type: string;
+  /** Espace où se trouve le nœud, s'il est connu. */
   espace: string | null;
-  /** Nom lisible quand le nœud est un repère connu (« l’escalier bleu (hippocampe) »). */
-  libelle?: string;
+  /** Feature du modèle que le nœud représente. */
+  ref: string | null;
+  nom: string | null;
+  /** Faux : ce nœud n'est jamais traversé, seulement départ ou arrivée (cabine, lieu, QR). */
+  passage: boolean;
+  /** Point intermédiaire d'une trace de marche (n'existe pas dans le graphe). */
+  intermediaire?: boolean;
 };
 
 export type Mode = 'marche' | 'escalier' | 'ascenseur';
@@ -35,73 +45,162 @@ export type Arete = {
   de: string;
   a: string;
   mode: Mode;
-  /** Longueur en mètres (pour un escalier ou un ascenseur : coût équivalent, estimé). */
+  /** Longueur en mètres, telle que calculée par le back (le long de la trace, ou de la volée d'escalier). */
   longueur: number;
   /** Faux s'il y a au moins une marche : interdit en mode PMR. */
   sansMarche: boolean;
-  /** Nom du moyen de changer d'étage : « l’escalier en colimaçon », « l’escalier bleu (hippocampe) ». */
+  /** Polyligne de la marche, orientée de `de` vers `a`. Vide pour un escalier ou un ascenseur. */
+  trace: Point[];
+  /** Espace traversé (marche). */
+  espace: string | null;
+  /** Liaison verticale (escalier, ascenseur). */
+  liaison: string | null;
+  /** « l’escalier bleu (hippocampe) », « l’ascenseur ». */
   nom?: string;
+  /** Signalétique de l'escalier ou de l'ascenseur : « bleu », « hippocampe ». */
+  couleur?: string | null;
+  pictogramme?: string | null;
 };
 
 export type Espace = {
   id: string;
   niveau: string;
+  /** Type du métier : « cabine », « coursive », « hall », « escalier »… */
   type: string;
   nom: string;
-  polygone: [number, number][];
+  /** Anneaux du contour (extérieurs et trous), à remplir en pair-impair. */
+  anneaux: [number, number][][];
+  traversable: boolean;
+  /** Numéro de cabine. */
+  numero: string | null;
+  /** Bâtiment de démonstration : rôle joué (« Cabine 7213 »). */
+  role: string | null;
+  /** Réservé à l'équipage. */
+  restreint: boolean;
 };
-
-export type Mur = { niveau: string; polygone: [number, number][] };
 
 export type Porte = {
   id: string;
   niveau: string;
   milieu: Point;
-  largeur: number | null;
-  /** « porte », « baie » (ouverture sans porte), « cabine ». */
-  nature: string;
+  /** Extrémités de l'ouverture. */
+  a: Point;
+  b: Point;
+  largeur: number;
+  /** « porte », ou « baie » (ouverture sans battant). */
+  nature: 'porte' | 'baie';
+  /** Espaces que la porte relie. */
   espaces: string[];
-  /** Nœuds du graphe de part et d'autre de la porte. */
-  noeuds: string[];
+  /** Nœud du graphe au milieu de la porte (null si la porte est fermée ce jour). */
+  noeud: string | null;
 };
 
-export type Repere = { id: string; noeud: string | null; niveau: string; x: number; y: number };
-
-/** Destination connue du plan : lieu, cabine, zone de garage. */
-export type LieuPlan = {
+export type Repere = Point & {
+  /** Identifiant du modèle : « FAC:repere:QR-RDC-ENTREE ». */
   id: string;
+  /** Code affiché : « RDC-ENTREE », « 7A ». */
+  code: string | null;
+  /** Ce que lit le téléphone : « cfnav://fac-demo/repere/QR-RDC-ENTREE ». */
+  contenu: string;
+  type: string;
+  noeud: string | null;
+  niveau: string;
+  espace: string | null;
+  /** Nom de l'espace où est collée l'affiche. */
+  nom: string | null;
+  /** Direction vers laquelle regarde l'affiche (degrés, repère interne), si elle a été relevée. */
+  orientation: number | null;
+  taille: number | null;
+};
+
+/** Destination connue du plan : lieu (restaurant, bar, toilettes…), zone de garage, pont extérieur. */
+export type LieuPlan = Point & {
+  /** Clé courte (« dolce-vita », « 3A-3B ») : `lieu:<id>`, `garage:<id>`. */
+  id: string;
+  /** Feature du modèle (« MSE:occupant:dolce-vita »). */
+  ref: string;
   nom: string;
   noeud: string;
+  niveau: string;
+  /** Catégorie de l'app : « restaurant », « bar », « toilettes », « garage », « pont-exterieur »… */
   categorie: string;
-  /** Sur le plan de la fac : le rôle joué pendant la démo (« Cabine 7213 »). */
-  role?: string | null;
+  /** Espace qui contient le lieu. */
+  espace: string | null;
+  /** Bâtiment de démonstration : rôle joué par l'espace (« Restaurant Dolce Vita »). */
+  role: string | null;
+  /** Nom réel de l'espace (bâtiment de démonstration : « Amphithéâtre »). */
+  espaceNom: string | null;
+  /** Tranche du navire : « avant », « milieu », « arriere ». */
+  tranche: string | null;
+  description: string | null;
+  horaires: string | null;
+  /** Position vérifiée sur place (sinon saisie ou estimée : on l'écrit « approximative »). */
+  verifie: boolean;
+  /** Zone de garage : couleur et pictogramme des panneaux, liaisons qui la desservent. */
+  couleur?: string | null;
+  pictogramme?: string | null;
+  liaisons?: string[];
+};
+
+/** Une cabine du plan, retrouvée par son numéro. */
+export type CabinePlan = Point & {
+  numero: string;
+  /** Espace (unit) de la cabine. */
+  espace: string;
+  noeud: string;
+  niveau: string;
+  /** Nom de l'espace (« Cabine 8466 », ou à la fac « Salle de cours R+1 »). */
+  nom: string;
+  /** Bâtiment de démonstration : rôle joué (« Cabine 7213 »). */
+  role: string | null;
+  cote: string | null;
+  tranche: string | null;
+};
+
+/** Liaison verticale : escalier ou ascenseur, avec sa signalétique. */
+export type LiaisonPlan = {
+  id: string;
+  type: 'escalier' | 'ascenseur' | 'rampe';
+  /** « Escalier bleu (hippocampe) », « Ascenseur ». */
+  nom: string;
+  couleur: string | null;
+  pictogramme: string | null;
+  niveaux: string[];
 };
 
 export type Plan = {
+  /** Code du navire (« MSE », « FAC »). */
   id: string;
-  source: 'navire' | 'fac';
+  type: 'navire' | 'batiment';
+  /** Bâtiment qui joue le navire pendant la démonstration. */
+  demo: boolean;
   nom: string;
+  /** Version publiée et empreinte du paquet (cf-navire/1). */
+  version: number | null;
+  empreinte: string;
   niveaux: Niveau[];
   noeuds: Map<string, Noeud>;
   aretes: Arete[];
   voisins: Map<string, { vers: string; arete: Arete }[]>;
   espaces: Espace[];
-  murs: Mur[];
   portes: Porte[];
-  /** Porte franchie par l'arête a–b (clé triée « a|b »). */
-  portesParArete: Map<string, Porte>;
+  /** Porte au milieu de laquelle se trouve un nœud du graphe. */
+  portesParNoeud: Map<string, Porte>;
   reperes: Repere[];
   lieux: LieuPlan[];
-  /** Niveaux dessinés seulement par le graphe (pas de murs connus). */
+  cabines: Map<string, CabinePlan>;
+  liaisons: LiaisonPlan[];
+  /** Identifiant d'une feature du modèle → nœud du graphe (portes, espaces, lieux, QR, zones, liaisons). */
+  points: Map<string, string>;
+  /** Niveaux sans aucun espace dessiné (trajet seulement). */
   niveauxSansPlan: string[];
+  /** Ce qui est estimé ou fictif dans le modèle, à afficher. */
   avertissement: string | null;
+  /** Avertissement du catalogue (attributs commerciaux des cabines fictifs). */
+  avertissementCatalogue: string | null;
 };
 
-export const cleArete = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-
-export function construireIndex(
-  base: Omit<Plan, 'voisins' | 'portesParArete'>,
-): Plan {
+export function construireIndex(base: Omit<Plan, 'voisins' | 'portesParNoeud'>): Plan {
   const voisins = new Map<string, { vers: string; arete: Arete }[]>();
   for (const ar of base.aretes) {
     if (!base.noeuds.has(ar.de) || !base.noeuds.has(ar.a)) continue;
@@ -110,13 +209,13 @@ export function construireIndex(
     voisins.get(ar.de)!.push({ vers: ar.a, arete: ar });
     voisins.get(ar.a)!.push({ vers: ar.de, arete: ar });
   }
-  const portesParArete = new Map<string, Porte>();
-  for (const p of base.portes) if (p.noeuds.length === 2) portesParArete.set(cleArete(p.noeuds[0], p.noeuds[1]), p);
-  return { ...base, voisins, portesParArete };
+  const portesParNoeud = new Map<string, Porte>();
+  for (const p of base.portes) if (p.noeud) portesParNoeud.set(p.noeud, p);
+  return { ...base, voisins, portesParNoeud };
 }
 
 export function niveauDe(plan: Plan, id: string): Niveau {
-  return plan.niveaux.find((n) => n.id === id) ?? { id, nom: id, court: id, ordre: 0 };
+  return plan.niveaux.find((n) => n.id === id) ?? { id, nom: id, court: id, ordre: 0, altitude: 0, parking: false };
 }
 
 // ——— Géométrie ———
@@ -155,6 +254,13 @@ export function pointDansPolygone(p: Point, poly: [number, number][]): boolean {
     const [xj, yj] = poly[j];
     if (yi > p.y !== yj > p.y && p.x < ((xj - xi) * (p.y - yi)) / (yj - yi) + xi) dedans = !dedans;
   }
+  return dedans;
+}
+
+/** Point dans un espace (règle pair-impair sur tous ses anneaux : les trous sont exclus). */
+export function pointDansEspace(p: Point, e: Pick<Espace, 'anneaux'>): boolean {
+  let dedans = false;
+  for (const anneau of e.anneaux) if (pointDansPolygone(p, anneau)) dedans = !dedans;
   return dedans;
 }
 

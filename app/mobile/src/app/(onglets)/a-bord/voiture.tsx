@@ -8,8 +8,8 @@ import { Ecran } from '../../../composants/Ecran';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { Icone } from '../../../composants/Icone';
 import { PictogrammeZone } from '../../../composants/Pictogramme';
-import { useDonnees, type Garage, type ParkingMemo } from '../../../donnees';
-import { couleurGarage, nomPictogramme, pontsGarage, rappelEscalier, zonesDuPont, type ZoneGarage } from '../../../garages';
+import { useDonnees, type ParkingMemo } from '../../../donnees';
+import { couleurGarage, nomPictogramme, pontsGarage, rappelEscalier, zonesDuPont, type Garage, type ZoneGarage } from '../../../garages';
 import * as F from '../../../outils/format';
 import { couleurs, espace, police, rayons, texte } from '../../../theme';
 
@@ -47,9 +47,10 @@ export default function Voiture() {
 
 /** Le mémo enregistré, en grand : ce qu'on cherche des yeux en descendant au garage. */
 function Memo({ memo, onModifier }: { memo: ParkingMemo; onModifier: () => void }) {
-  const { garages, liaisons, effacerParking } = useDonnees();
+  const { garages, navire, effacerParking } = useDonnees();
+  const liaisons = navire?.liaisons ?? [];
   const garage = garages.find((g) => g.id === memo.garageId);
-  if (!garage) return <Bandeau icone="alert-circle-outline" ton="alerte">Zone inconnue dans les données du navire.</Bandeau>;
+  if (!garage) return <Bandeau icone="alert-circle-outline" ton="alerte">Zone inconnue sur le plan du navire.</Bandeau>;
   const c = couleurGarage(garage);
 
   return (
@@ -57,9 +58,9 @@ function Memo({ memo, onModifier }: { memo: ParkingMemo; onModifier: () => void 
       <View
         style={[styles.memo, { backgroundColor: c.fond }]}
         accessible
-        accessibilityLabel={`Votre voiture : pont ${memo.pont}, zone ${memo.zone}, ${garage.pictogramme} ${c.nom}`}
+        accessibilityLabel={`Votre voiture : pont ${memo.pont}, zone ${memo.zone}${garage.pictogramme ? `, ${garage.pictogramme}` : ''} ${c.nom}`.trimEnd()}
       >
-        <PictogrammeZone nom={garage.pictogramme} taille={72} />
+        {garage.pictogramme ? <PictogrammeZone nom={garage.pictogramme} taille={72} /> : <Icone nom="car" taille={64} couleur={couleurs.blanc} />}
         <View style={styles.flex}>
           <Text style={styles.memoCode}>
             {memo.pont}
@@ -113,7 +114,8 @@ function Formulaire({
   prerempli: { pont: number; zone: string | null } | null;
   onFini: () => void;
 }) {
-  const { garages, liaisons, enregistrerParking } = useDonnees();
+  const { garages, navire, enregistrerParking } = useDonnees();
+  const liaisons = navire?.liaisons ?? [];
   const ponts = pontsGarage(garages);
   const depart = prerempli && ponts.includes(prerempli.pont) ? prerempli : initial;
   const [pont, setPont] = useState<number | null>(depart?.pont ?? null);
@@ -247,10 +249,10 @@ function TuileZone({ zone, actif, onPress }: { zone: ZoneGarage; actif: boolean;
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ checked: actif }}
-      accessibilityLabel={`Zone ${zone.code}, ${g.pictogramme} ${c.nom}`}
+      accessibilityLabel={`Zone ${zone.code}${g.pictogramme ? `, ${g.pictogramme}` : ''} ${c.nom}`.trimEnd()}
       style={({ pressed }) => [styles.tuileZone, { backgroundColor: c.fond }, actif && styles.tuileZoneActive, pressed && styles.appui]}
     >
-      <PictogrammeZone nom={g.pictogramme} taille={40} />
+      {g.pictogramme ? <PictogrammeZone nom={g.pictogramme} taille={40} /> : <Icone nom="car" taille={36} couleur={couleurs.blanc} />}
       <View style={styles.flex}>
         <Text style={styles.zoneCode}>{zone.code}</Text>
         <Text style={styles.zoneNom} numberOfLines={2}>

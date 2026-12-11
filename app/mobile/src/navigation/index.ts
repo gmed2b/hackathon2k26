@@ -1,20 +1,19 @@
 /**
  * Guidage à bord, sans réalité augmentée (TypeScript pur, testé : `npx --yes tsx --test src/navigation/tests/*.test.ts`).
  *
- * - modele.ts       : modèle interne commun (niveaux, nœuds, arêtes, espaces, murs, portes, repères, lieux) et géométrie
- * - plan-cf.ts      : chargement d'un plan cf-plan/2 (bâtiment de la fac)
- * - plan-navire.ts  : adaptateur du graphe du paquet navire (Mega Serena)
- * - itineraire.ts   : A*, mode PMR, porte de destination, durée estimée
- * - consignes.ts    : étapes en français (virages, escaliers, ascenseurs, portes comptées)
+ * - cf-navire.ts    : formes du paquet `paquet-navire/2` (modèle cf-navire/1, graphe cf-graphe/1) servi par le back
+ * - adaptateur.ts   : L'ADAPTATEUR UNIQUE paquet → modèle du guidage ; repère d'un QR ; plan du localisateur natif
+ * - modele.ts       : modèle interne (niveaux, nœuds, arêtes, espaces, portes, repères, lieux, cabines) et géométrie
+ * - itineraire.ts   : plus court chemin sur le graphe du paquet (règles du back), PMR, porte de destination, durée
+ * - consignes.ts    : étapes en français (virages, escaliers avec leur couleur, ascenseurs, portes comptées)
  * - progression.ts  : suivi d'une position (étape, arrivée, côté de la porte, dépassement, recalcul)
  * - destinations.ts : « cabine », « voiture », « lieu:… », « type:… », « repere:… » → nœud du plan
  * - simulation.ts   : positions SIMULÉES pour rejouer un parcours
  * - bus.ts          : validerParRepere(), appelé par le scanner de QR codes
- * - source.ts       : plan du navire ou de la fac selon le réglage (dépend d'expo-sqlite, hors tests)
+ * - memoire.ts      : dernière destination atteinte, par navire (dépend d'expo-sqlite, hors tests)
  */
 export * from './modele';
-export { chargerPlanCf, type FichierCfPlan } from './plan-cf';
-export { adapterGrapheNavire, type GrapheNavire, type ComplementsNavire } from './plan-navire';
+export * from './adaptateur';
 export * from './itineraire';
 export * from './consignes';
 export * from './progression';

@@ -35,11 +35,11 @@ export default function Menu() {
           />
         ))}
       </View>
-      {/* Réglage de démonstration : l'explorateur montre le bâtiment de la fac, qui joue le navire. */}
+      {/* Réglage de démonstration : l'app affiche la réservation DEMO-FAC-001, dont le « navire » est le bâtiment de la fac. */}
       <View style={styles.reglage}>
         <View style={styles.reglageTextes}>
           <Text style={styles.reglageTitre}>Démo dans le bâtiment de la fac</Text>
-          <Text style={styles.reglageAide}>Le plan montre la fac, qui joue le navire pour la démonstration.</Text>
+          <Text style={styles.reglageAide}>Affiche la réservation de démonstration où la fac joue le navire : plan, guidage et 3D.</Text>
         </View>
         <Switch
           value={demoFac}

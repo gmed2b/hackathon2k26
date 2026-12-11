@@ -1,10 +1,13 @@
-import type { Cabine, Garage, Lieu, ParkingMemo } from '../donnees/types';
-import planFac from './plan-fac.json';
+import type { CabineBord } from '../donnees/contexte';
+import type { ParkingMemo } from '../donnees/types';
+import { couleurGarage, type Garage } from '../garages';
+import type { LieuPlan, Plan } from '../navigation/modele';
 
 /**
- * Sources de l'explorateur : le Mega Serena (par défaut) ou le bâtiment de la fac (réglage
- * « Démo dans le bâtiment de la fac »). Une source donne le modèle 3D, la façon de ranger ses
- * nœuds par niveau, les niveaux et les lieux, en coordonnées three.js (Y en haut).
+ * Source de l'explorateur, tirée du modèle du navire de la réservation (paquet-navire/2, adapté par
+ * src/navigation/adaptateur.ts) : le modèle 3D à charger, la façon de ranger ses nœuds par niveau, les
+ * niveaux et les lieux, en coordonnées three.js (Y en haut). Plus aucune position recalée à la main :
+ * les lieux sont à leur place dans le modèle, en mètres.
  */
 
 export type NiveauExplo = {
@@ -44,31 +47,14 @@ export type SourceExplo = {
   modele: number;
   /** Niveau d'un nœud racine du GLB, 'coque' pour la coque, null pour l'ignorer. */
   niveauDuNoeud: (nom: string, extras: Record<string, unknown>) => string | null;
-  /** Niveaux connus d'avance (fac) ; pour le navire, ils viennent du GLB. */
+  /** Niveaux connus d'avance (noms du modèle) ; null : ceux du GLB. */
   niveaux: NiveauExplo[] | null;
   lieux: LieuExplo[];
   mention: string;
 };
 
-// ------------------------------------------------------------------ navire
-
-/**
- * Plan du check-in (unités des SVG du paquet, u, v) → mètres du modèle 3D (x vers l'avant,
- * y vers bâbord). Transformation affine ajustée par moindres carrés sur 357 des 432 cabines
- * communes au paquet et au plan général (design/modele-3d/donnees/cabines-ga.json), écart
- * moyen quadratique 1,6 m : les positions restent approximatives.
- */
-const CONVERSION = { x: [-0.003922, -0.090961, 150.961945], y: [-0.086345, -0.000127, 14.192785] } as const;
-
-export function planVersModele(u: number, v: number): { x: number; y: number } {
-  return {
-    x: CONVERSION.x[0] * u + CONVERSION.x[1] * v + CONVERSION.x[2],
-    y: CONVERSION.y[0] * u + CONVERSION.y[1] * v + CONVERSION.y[2],
-  };
-}
-
-/** Type de lieu du paquet → [pictogramme, libellé]. */
-const CATEGORIES_PAQUET: Record<string, [string, string]> = {
+/** Catégorie de lieu du modèle → [pictogramme, libellé]. */
+const CATEGORIES: Record<string, [string, string]> = {
   restaurant: ['restaurant', 'Restaurant'],
   'self-service': ['self-service', 'Self-service'],
   cafe: ['cafe', 'Café'],
@@ -80,161 +66,130 @@ const CATEGORIES_PAQUET: Record<string, [string, string]> = {
   animaux: ['chiens', 'Chenil et animaux'],
   fauteuils: ['fauteuil', 'Fauteuils'],
   detente: ['spa', 'Détente'],
+  'pont-exterieur': ['spa', 'Pont extérieur'],
   sortie: ['sortie', 'Sortie'],
+  garage: ['garage', 'Garage'],
 };
 
-const COULEURS_GARAGE: Record<string, string> = { bleu: '#1769A8', rouge: '#C2410C', vert: '#2E7D32' };
+/** Modèle 3D de chaque navire, et passage du repère du guidage (x, y vers le bas du plan) au repère three.js. */
+const MODELES_3D: Record<string, { source: SourceExplo['id']; modele: () => number; decalage: { x: number; z: number } }> = {
+  // GLB construit dans le repère du modèle cf-navire : X = x (vers l'avant), Z = y du guidage (vers tribord).
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  MSE: { source: 'navire', modele: () => require('../../assets/modeles/navire-mse.glb'), decalage: { x: 0, z: 0 } },
+  // GLB batiment-v2, centré sur le bâtiment : X = x − 17,49, Z = y − 19,602.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  FAC: { source: 'fac', modele: () => require('../../assets/modeles/fac.glb'), decalage: { x: -17.49, z: -19.602 } },
+};
 
-export function sourceNavire(d: { lieux: Lieu[]; garages: Garage[]; cabine: Cabine | null; parking: ParkingMemo | null }): SourceExplo {
+/** L'explorateur a-t-il un modèle 3D pour ce navire ? */
+export function explorable(plan: Plan | null): boolean {
+  return !!plan && plan.id in MODELES_3D;
+}
+
+/** Clé de niveau de l'explorateur : « 9 » sur le navire (numéro du pont), « R1 » à la fac. */
+export function cleNiveauExplo(plan: Plan, niveau: string): string {
+  if (plan.type === 'navire') return String(plan.niveaux.find((n) => n.id === niveau)?.ordre ?? niveau);
+  return niveau.slice(niveau.lastIndexOf(':') + 1);
+}
+
+const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function sourceDuPlan(
+  plan: Plan,
+  d: { garages: Garage[]; cabine: CabineBord | null; parking: ParkingMemo | null },
+): SourceExplo | null {
+  const m3d = MODELES_3D[plan.id];
+  if (!m3d) return null;
+  const { decalage } = m3d;
+  const navire = plan.type === 'navire';
+  const pos = (p: { x: number; y: number }) => ({ x: p.x + decalage.x, z: p.y + decalage.z });
+  const cle = (niveau: string) => cleNiveauExplo(plan, niveau);
+  // Données reconstituées d'après les plans du navire : positions à vérifier à bord, sauf lieu vérifié.
+  const approximatif = (l: Pick<LieuPlan, 'verifie'>) => navire && !l.verifie;
+  const numeroCabine = d.cabine?.numero ?? null;
+
   const lieux: LieuExplo[] = [];
-  for (const l of d.lieux) {
-    if (l.x === null || l.y === null) continue;
-    const m = planVersModele(l.x, l.y);
-    const [categorie, libelle] = CATEGORIES_PAQUET[l.type ?? ''] ?? ['lieu', 'Lieu'];
+  for (const l of plan.lieux) {
+    if (l.categorie === 'garage') continue;
+    const [categorie, libelle] = CATEGORIES[l.categorie] ?? ['lieu', 'Lieu'];
     lieux.push({
       id: `lieu:${l.id}`,
       nom: l.nom,
       categorie,
-      libelleCategorie: libelle,
-      niveau: String(l.pont),
-      x: m.x,
-      z: -m.y,
+      libelleCategorie: plan.demo && l.role ? `${libelle} (démonstration)` : libelle,
+      niveau: cle(l.niveau),
+      ...pos(l),
       vers: `lieu:${l.id}`,
-      approximatif: true,
-      detail: l.horaires,
+      approximatif: approximatif(l),
+      detail: plan.demo && l.espaceNom ? `Dans le bâtiment : ${l.espaceNom}` : l.horaires,
     });
   }
   for (const g of d.garages) {
-    const m = planVersModele(g.x, g.y);
+    const c = couleurGarage(g);
     lieux.push({
       id: `garage:${g.id}`,
-      nom: `Garage ${g.id}`,
+      nom: g.nom,
       categorie: 'garage',
-      libelleCategorie: `Garage, zone ${COULEURS_GARAGE[g.couleur] ? g.couleur : ''}`.trim(),
-      niveau: String(g.pont),
-      x: m.x,
-      z: -m.y,
+      libelleCategorie: g.couleur ? `Garage, zone ${c.nom}` : plan.demo ? 'Garage (démonstration)' : 'Garage',
+      niveau: cle(g.niveau),
+      ...pos(g),
       vers: `garage:${g.id}`,
-      approximatif: true,
-      couleur: COULEURS_GARAGE[g.couleur],
+      approximatif: navire,
+      couleur: g.couleur ? c.fond : undefined,
     });
   }
-  if (d.cabine) {
-    const c = d.cabine;
-    const m = planVersModele(c.x + c.largeur / 2, c.y + c.hauteur / 2);
+  // Toutes les cabines ne sont pas des lieux : seule celle du passager a un marqueur.
+  const cabine = numeroCabine ? plan.cabines.get(numeroCabine) : undefined;
+  if (cabine) {
     lieux.push({
-      id: `cabine:${c.numero}`,
+      id: `cabine:${cabine.numero}`,
       nom: 'Votre cabine',
       categorie: 'cabine',
-      libelleCategorie: `Cabine ${c.numero}`,
-      niveau: String(c.pont),
-      x: m.x,
-      z: -m.y,
-      vers: `cabine:${c.numero}`,
-      approximatif: true,
+      libelleCategorie: plan.demo ? `Cabine ${cabine.numero} (démonstration)` : `Cabine ${cabine.numero}`,
+      niveau: cle(cabine.niveau),
+      ...pos(cabine),
+      vers: `cabine:${cabine.numero}`,
+      approximatif: false,
       marqueur: 'cabine',
+      detail: plan.demo ? `Dans le bâtiment : ${cabine.nom}` : null,
     });
   }
-  if (d.parking) {
-    const g = d.garages.find((x) => x.id === d.parking!.garageId);
-    if (g) {
-      const m = planVersModele(g.x, g.y);
-      lieux.push({
-        id: `voiture:${g.id}`,
-        nom: 'Votre voiture',
-        categorie: 'voiture',
-        libelleCategorie: `Pont ${d.parking.pont}, zone ${d.parking.zone}`,
-        niveau: String(g.pont),
-        x: m.x,
-        z: -m.y + 3,
-        vers: `garage:${g.id}`,
-        approximatif: true,
-        marqueur: 'voiture',
-        detail: d.parking.note,
-      });
-    }
+  // La voiture : la zone notée dans le parking mémo ; dans le bâtiment de démonstration, le Garage 3A.
+  const garageVoiture = d.parking ? d.garages.find((g) => g.id === d.parking!.garageId) : plan.demo ? d.garages[0] : undefined;
+  if (garageVoiture) {
+    lieux.push({
+      id: `voiture:${garageVoiture.id}`,
+      nom: 'Votre voiture',
+      categorie: 'voiture',
+      libelleCategorie: d.parking ? `Pont ${d.parking.pont}, zone ${d.parking.zone}` : `${garageVoiture.nom} (démonstration)`,
+      niveau: cle(garageVoiture.niveau),
+      ...pos({ x: garageVoiture.x, y: garageVoiture.y + 3 }),
+      vers: `garage:${garageVoiture.id}`,
+      approximatif: navire,
+      marqueur: 'voiture',
+      detail: d.parking?.note ?? null,
+    });
   }
+
   return {
-    id: 'navire',
-    titre: 'Mega Serena',
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    modele: require('../../assets/modeles/navire-mse.glb'),
-    niveauDuNoeud: (nom, extras) => {
-      if (nom === 'Coque') return 'coque';
-      const m = /^Pont_(\d+)$/.exec(nom);
-      return m ? String(extras.pont ?? m[1]) : null;
-    },
-    niveaux: null,
+    id: m3d.source,
+    titre: plan.nom,
+    modele: m3d.modele(),
+    niveauDuNoeud: navire
+      ? (nom, extras) => {
+          if (nom === 'Coque') return 'coque';
+          const m = /^Pont_(\d+)$/.exec(nom);
+          return m ? String(extras.pont ?? m[1]) : null;
+        }
+      : (nom) => {
+          const m = /(?:^|-)(rdc|r1|r2)(?:-|$)/i.exec(nom);
+          return m ? m[1].toUpperCase() : null;
+        },
+    // Navire : les ponts du GLB (le pont 12, sans lieu, n'est pas dans le modèle de guidage), nommés « Pont N ».
+    niveaux: navire ? null : plan.niveaux.map((n) => ({ id: cle(n.id), court: n.court, nom: majuscule(n.nom) })),
     lieux,
-    mention: 'Maquette reconstituée d’après le plan du navire. Emplacements approximatifs.',
-  };
-}
-
-// ------------------------------------------------------------------ fac
-
-/** Plan de la fac (x vers l'est, y vers le sud) → GLB batiment-v2 (centré) : X = x − 17,49, Z = y − 19,602. */
-const DECALAGE_FAC = { x: -17.49, z: -19.602 };
-
-const CATEGORIES_FAC: Record<string, [string, string]> = {
-  garage: ['garage', 'Garage (hall d’entrée)'],
-  restaurant: ['restaurant', 'Restaurant (amphithéâtre)'],
-  sanitaires: ['toilettes', 'Toilettes'],
-  cabine: ['cabine', 'Cabine (salle de cours)'],
-  'pont-exterieur': ['bar', 'Bar (salle)'],
-  salle: ['lieu', 'Salle'],
-};
-
-type PlanFac = {
-  niveaux: { id: string; nom: string; ordre: number; altitude: number }[];
-  noeuds: { id: string; niveau: string; x: number; y: number; espace: string }[];
-  lieux: { id: string; noeud: string; nom: string; categorie: string; role_demo: string | null }[];
-};
-
-/**
- * DÉMONSTRATION (simulé, voir SPEC.md) : le bâtiment de la fac joue le navire. Le hall d'entrée est
- * le garage, la salle nord-ouest du R+1 la cabine 7213, l'amphithéâtre le restaurant.
- */
-export function sourceFac(): SourceExplo {
-  const plan = planFac as PlanFac;
-  const lieux: LieuExplo[] = [];
-  for (const l of plan.lieux) {
-    const n = plan.noeuds.find((x) => x.id === l.noeud);
-    if (!n) continue;
-    const [categorie, libelle] = CATEGORIES_FAC[l.categorie] ?? ['lieu', 'Lieu'];
-    const base = {
-      categorie,
-      libelleCategorie: libelle,
-      niveau: n.niveau,
-      x: n.x + DECALAGE_FAC.x,
-      z: n.y + DECALAGE_FAC.z,
-      vers: `lieu:${l.id}`,
-      approximatif: false,
-      detail: l.role_demo ? `Dans la démo : ${l.role_demo}` : null,
-    };
-    // La salle qui joue la cabine 7213 n'a que le marqueur « Votre cabine »
-    if (l.id === 'lieu-r1-salle-1') {
-      lieux.push({ ...base, id: 'cabine:7213', nom: 'Votre cabine', libelleCategorie: 'Cabine 7213 (démonstration)', marqueur: 'cabine' });
-      continue;
-    }
-    lieux.push({ ...base, id: `lieu:${l.id}`, nom: l.nom });
-    if (l.id === 'lieu-rdc-entree') {
-      lieux.push({ ...base, id: 'voiture:fac', nom: 'Votre voiture', categorie: 'voiture', libelleCategorie: 'Garage 3A (démonstration)', marqueur: 'voiture', x: base.x - 4 });
-    }
-  }
-  const niveaux = [...plan.niveaux]
-    .sort((a, b) => a.ordre - b.ordre)
-    .map((n) => ({ id: n.id, court: n.id === 'RDC' ? 'RDC' : n.id.replace('R', 'R+'), nom: n.id === 'R2' ? `${n.nom} et demi-niveau` : n.nom }));
-  return {
-    id: 'fac',
-    titre: 'Bâtiment de la fac',
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    modele: require('../../assets/modeles/fac.glb'),
-    niveauDuNoeud: (nom) => {
-      const m = /(?:^|-)(rdc|r1|r2)(?:-|$)/i.exec(nom);
-      return m ? m[1].toUpperCase() : null;
-    },
-    niveaux,
-    lieux,
-    mention: 'Démonstration : le bâtiment de la fac joue le navire.',
+    mention: plan.demo
+      ? 'Démonstration : le bâtiment de la fac joue le navire.'
+      : 'Maquette reconstituée d’après le plan du navire. Emplacements à vérifier à bord.',
   };
 }

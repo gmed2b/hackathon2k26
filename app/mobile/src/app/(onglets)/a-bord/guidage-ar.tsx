@@ -5,56 +5,46 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GuidageARView, type EstimationGuidage, type PointGuidage } from '../../../../modules/capteurs-bord';
+import { useDonnees } from '../../../donnees';
 import {
   calculerItineraire,
-  chargerPlanCf,
+  exporterPlanLocalisation,
   genererConsignes,
   lePlusProche,
   noeudLePlusProche,
-  pointDansPolygone,
+  pointDansEspace,
   resoudre,
   suivre,
   type EtatSuivi,
-  type FichierCfPlan,
   type Itineraire,
   type Plan,
 } from '../../../navigation';
 import { HAUTEUR_BARRE_ONGLETS, couleurs, espace, police, texte } from '../../../theme';
 
 /**
- * Orientation des affiches QR relevée sur place, en degrés dans le repère du plan
- * (0 = vers +x, l'est du plan ; 90 = vers +y, le sud du plan) : la direction vers laquelle
- * l'affiche regarde, c'est-à-dire vers la personne qui la lit.
- * VIDE tant qu'elle n'est pas mesurée : le QR donne alors la position seule, et le cap se déduit
- * des premiers mètres de marche. Exemple : `'QR-RDC-ENTREE': -90` pour une affiche tournée vers le nord.
+ * Orientation des affiches QR relevée sur place, en degrés dans le repère du guidage
+ * (0 = vers +x ; 90 = vers +y, le sud du plan de la fac) : la direction vers laquelle l'affiche regarde,
+ * c'est-à-dire vers la personne qui la lit. Clé : identifiant du repère, complet ou court (« QR-RDC-ENTREE »).
+ * VIDE tant qu'elle n'est pas mesurée (le modèle la laisse à null) : le QR donne alors la position seule,
+ * et le cap se déduit des premiers mètres de marche. Exemple : `'QR-RDC-ENTREE': -90` pour une affiche tournée vers le nord.
  */
 const ORIENTATIONS_RELEVEES: Record<string, number> = {};
 
-/** Plan de la fac (cf-plan/2) : modèle du guidage et JSON pour le localisateur natif, préparés une fois. */
-let donnees: { plan: Plan; json: string } | null = null;
-function donneesPlan() {
-  if (!donnees) {
-    const fichier = require('../../../navigation/plans/fac-demo.json') as FichierCfPlan & {
-      reperes?: Record<string, unknown>[];
-    };
-    const reperes = (fichier.reperes ?? []).map((r) => {
-      const o = ORIENTATIONS_RELEVEES[String(r.id)];
-      return o === undefined ? r : { ...r, orientation_deg: o };
-    });
-    donnees = { plan: chargerPlanCf(fichier), json: JSON.stringify({ ...fichier, reperes }) };
+/** JSON du plan pour le localisateur natif, préparé une fois par version du modèle. */
+const jsonParPlan = new WeakMap<Plan, string>();
+function jsonLocalisation(plan: Plan): string {
+  let j = jsonParPlan.get(plan);
+  if (!j) {
+    j = exporterPlanLocalisation(plan, ORIENTATIONS_RELEVEES);
+    jsonParPlan.set(plan, j);
   }
-  return donnees;
-}
-
-/** Nœud de départ par défaut : le garage de la démo (hall d'entrée du RDC). */
-function departParDefaut(plan: Plan): string | null {
-  return plan.lieux.find((l) => l.categorie === 'garage')?.noeud ?? plan.lieux[0]?.noeud ?? null;
+  return j;
 }
 
 /** Nœud du graphe le plus proche d'une position, de préférence dans le même espace du plan. */
 function noeudDeLaPosition(plan: Plan, x: number, y: number, niveau: string): string | null {
   const p = { x, y };
-  const espace = plan.espaces.find((e) => e.niveau === niveau && pointDansPolygone(p, e.polygone));
+  const espace = plan.espaces.find((e) => e.niveau === niveau && pointDansEspace(p, e));
   const memeEspace = espace ? noeudLePlusProche(plan, niveau, p, (n) => n.espace === espace.id) : null;
   return (memeEspace ?? noeudLePlusProche(plan, niveau, p))?.id ?? null;
 }
@@ -68,38 +58,48 @@ function pointsDe(it: Itineraire): PointGuidage[] {
 /**
  * Guidage en réalité augmentée vers une destination : `/a-bord/guidage-ar?vers=cabine:7213`.
  *
- * - `vers`   : destination (`cabine`, `cabine:7213`, `lieu:…`, `type:toilettes`, identifiant d'un lieu du plan…),
+ * - `vers`   : destination (`cabine`, `cabine:7213`, `lieu:…`, `type:toilettes`, `repere:…`…),
  *              résolue par `resoudre()` de src/navigation ;
- * - `depuis` : départ facultatif au même format (par défaut le garage de la démo, le hall d'entrée).
+ * - `depuis` : départ facultatif au même format (par défaut votre voiture : le Garage 3A, hall d'entrée de la fac) ;
+ * - `pmr=1`  : itinéraire sans marches.
  *
- * Plan : le bâtiment de la fac (cf-plan/2), le seul où l'on peut marcher pendant la démonstration.
+ * Plan : le navire de la réservation (paquet-navire/2), exporté pour le localisateur natif
+ * (cloisons déduites des espaces). Avec DEMO-FAC-001, le bâtiment de la fac, où l'on peut marcher.
  * L'itinéraire est recalculé depuis la position réelle dès que le localisateur natif est sûr de lui,
  * et quand on s'écarte de plus de 5 m de l'itinéraire.
  */
 export default function GuidageAR() {
   useKeepAwake();
   const insets = useSafeAreaInsets();
-  const { vers, depuis } = useLocalSearchParams<{ vers?: string; depuis?: string }>();
-  const { plan, json } = donneesPlan();
+  const donnees = useDonnees();
+  const { vers, depuis, pmr: pmrParam } = useLocalSearchParams<{ vers?: string; depuis?: string; pmr?: string }>();
+  const pmr = pmrParam === '1';
+  const plan = donnees.navire;
+  const json = useMemo(() => (plan ? jsonLocalisation(plan) : null), [plan]);
+  const ctx = useMemo(
+    () => ({ cabine: donnees.cabine?.numero ?? null, garageVoiture: donnees.parking?.garageId ?? null }),
+    [donnees.cabine, donnees.parking],
+  );
 
   const departInitial = useMemo(() => {
-    const d = depuis ? resoudre(plan, depuis)[0]?.noeud : null;
-    return d ?? departParDefaut(plan);
-  }, [plan, depuis]);
+    if (!plan) return null;
+    return resoudre(plan, depuis ?? 'voiture', ctx)[0]?.noeud ?? resoudre(plan, 'type:garage', ctx)[0]?.noeud ?? null;
+  }, [plan, depuis, ctx]);
   const [depart, setDepart] = useState<string | null>(departInitial);
 
   const cible = useMemo(() => {
-    const candidats = resoudre(plan, vers ?? 'cabine');
+    if (!plan) return null;
+    const candidats = resoudre(plan, vers ?? 'cabine', ctx);
     if (candidats.length <= 1 || !depart) return candidats[0] ?? null;
-    return lePlusProche(plan, depart, candidats, false);
-  }, [plan, vers, depart]);
+    return lePlusProche(plan, depart, candidats, pmr);
+  }, [plan, vers, ctx, depart, pmr]);
 
   const itineraire = useMemo(
-    () => (depart && cible ? calculerItineraire(plan, depart, cible.noeud) : null),
-    [plan, depart, cible],
+    () => (plan && depart && cible ? calculerItineraire(plan, depart, cible.noeud, { pmr }) : null),
+    [plan, depart, cible, pmr],
   );
   const consignes = useMemo(
-    () => (itineraire && cible ? genererConsignes(plan, itineraire, { nomDestination: cible.nom }) : null),
+    () => (plan && itineraire && cible ? genererConsignes(plan, itineraire, { nomDestination: cible.nom }) : null),
     [plan, itineraire, cible],
   );
   const points = useMemo(() => (itineraire ? pointsDe(itineraire) : []), [itineraire]);
@@ -125,7 +125,7 @@ export default function GuidageAR() {
   const surEstimation = useCallback(
     (ev: { nativeEvent: EstimationGuidage }) => {
       const e = ev.nativeEvent;
-      if (e.etat !== 'converge' || e.x == null || e.y == null || !e.niveau || !itineraire || !consignes) {
+      if (e.etat !== 'converge' || e.x == null || e.y == null || !e.niveau || !plan || !itineraire || !consignes) {
         setConsigne((c) => (c === null ? c : null));
         return;
       }
@@ -151,12 +151,16 @@ export default function GuidageAR() {
     [plan, itineraire, consignes, depart],
   );
 
-  if (!cible || !itineraire) {
+  if (!plan || !json || !cible || !itineraire) {
     return (
       <View style={[styles.erreur, { paddingTop: insets.top + espace.xl }]}>
         <Text style={styles.titre}>Destination introuvable</Text>
         <Text style={texte.corps}>
-          {cible ? 'Aucun itinéraire ne mène à cette destination sur ce plan.' : `« ${vers ?? ''} » n'existe pas sur ce plan.`}
+          {!plan
+            ? 'Le plan du navire n’est pas encore sur ce téléphone.'
+            : cible
+              ? 'Aucun itinéraire ne mène à cette destination sur ce plan.'
+              : `« ${vers ?? ''} » n’existe pas sur ce plan.`}
         </Text>
         <Text style={styles.lien} accessibilityRole="button" onPress={() => router.back()}>
           Revenir

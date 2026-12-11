@@ -1,23 +1,38 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
+import { useDemoFac } from '../explorer/reglages';
+import { garagesDuPlan, type Garage } from '../garages';
+import { niveauDe, type LieuPlan, type Plan } from '../navigation/modele';
+import { chargerNavire } from './navires';
 import * as Q from './requetes';
-import { RESERVATION_DEMO, chargerPaquetEmbarqueSiVide, synchroniser, type ResultatSynchro } from './synchro';
-import type { Cabine, CarteEmbarquement, EtatSynchro, Garage, Liaison, Lieu, Notification, ParkingMemo, Pont } from './types';
+import { RESERVATION_DEMO, RESERVATION_DEMO_FAC, chargerEmbarqueSiVide, synchroniser, type ResultatSynchro } from './synchro';
+import type { Cabine, CarteEmbarquement, EtatSynchro, Notification, ParkingMemo } from './types';
+
+/** Cabine de la réservation, située sur le modèle du navire. */
+export type CabineBord = Cabine & {
+  /** Niveau du modèle (« MSE:level:pont-8 »), si la cabine est sur le plan. */
+  niveau: string | null;
+  /** « pont 8 », ou dans le bâtiment de démonstration « 2e étage ». */
+  nomPont: string;
+};
 
 export type Donnees = {
   etat: 'chargement' | 'pret' | 'erreur';
   erreur: string | null;
   reservation: Q.Reservation | null;
-  cabines: Cabine[];
+  cabines: CabineBord[];
   /** Première cabine du passager (la démo n'en a qu'une). */
-  cabine: Cabine | null;
+  cabine: CabineBord | null;
   carte: CarteEmbarquement | null;
-  navire: { code: string; nom: string; avertissement: string | null } | null;
-  ponts: Pont[];
-  lieux: Lieu[];
+  /**
+   * Le navire de la traversée (code de la réservation), au format du guidage : plan, ponts, lieux, cabines, QR.
+   * Null si son paquet n'est pas encore sur le téléphone.
+   */
+  navire: Plan | null;
+  /** Lieux du navire (restaurants, bars, toilettes, ponts extérieurs…), sans les zones de garage. */
+  lieux: LieuPlan[];
   garages: Garage[];
-  liaisons: Liaison[];
   parking: ParkingMemo | null;
   synchro: EtatSynchro | null;
   dernierResultat: ResultatSynchro | null;
@@ -34,55 +49,69 @@ const Contexte = createContext<Donnees | null>(null);
 
 type Instantane = Pick<
   Donnees,
-  'reservation' | 'cabines' | 'cabine' | 'carte' | 'navire' | 'ponts' | 'lieux' | 'garages' | 'liaisons' | 'parking' | 'synchro' | 'notifications'
+  'reservation' | 'cabines' | 'cabine' | 'carte' | 'navire' | 'lieux' | 'garages' | 'parking' | 'synchro' | 'notifications'
 >;
 
 const VIDE: Instantane = {
-  reservation: null, cabines: [], cabine: null, carte: null, navire: null, ponts: [], lieux: [], garages: [], liaisons: [],
-  parking: null, synchro: null, notifications: [],
+  reservation: null, cabines: [], cabine: null, carte: null, navire: null, lieux: [], garages: [], parking: null, synchro: null,
+  notifications: [],
 };
 
 /**
- * Fournit à tous les écrans les données hors ligne lues dans SQLite.
- * Au démarrage : paquet embarqué si la base est vide, lecture locale, puis vérification auprès du back en arrière-plan.
+ * Fournit à tous les écrans les données hors ligne : la réservation (SQLite) et le modèle de son navire
+ * (paquet reçu du serveur, sinon paquet embarqué). Au démarrage : paquets embarqués si la base est vide,
+ * lecture locale, puis vérification auprès du back en arrière-plan.
+ *
+ * Réglage « Démo dans le bâtiment de la fac » : la réservation affichée devient DEMO-FAC-001, dont le
+ * « navire » est le bâtiment de la fac (code FAC).
  */
 export function DonneesProvider({ children }: { children: ReactNode }) {
   const db = useSQLiteContext();
+  const demoFac = useDemoFac();
   const [etat, setEtat] = useState<Donnees['etat']>('chargement');
   const [erreur, setErreur] = useState<string | null>(null);
+  const [pretBase, setPretBase] = useState(false);
   const [donnees, setDonnees] = useState<Instantane>(VIDE);
   const [dernierResultat, setDernierResultat] = useState<ResultatSynchro | null>(null);
   const [synchroEnCours, setSynchroEnCours] = useState(false);
-  const reservationId = useRef<string>(RESERVATION_DEMO);
+  const courant = useRef<{ reservation: string; navire: string | null }>({ reservation: RESERVATION_DEMO, navire: null });
 
   const relire = useCallback(async () => {
-    const id = (await Q.lireReservationActive(db)) ?? RESERVATION_DEMO;
-    reservationId.current = id;
+    const id = demoFac ? RESERVATION_DEMO_FAC : ((await Q.lireReservationActive(db)) ?? RESERVATION_DEMO);
     const reservation = await Q.lireReservation(db, id);
-    const code = reservation?.navireCode ?? 'MSE';
-    const cabines = reservation ? await Q.lireCabinesReservation(db, id, code) : [];
+    const code = reservation?.navireCode ?? null;
+    courant.current = { reservation: id, navire: code };
+    let local: Awaited<ReturnType<typeof chargerNavire>> = null;
+    try {
+      local = code ? await chargerNavire(db, code) : null;
+    } catch (e) {
+      console.warn(`Paquet du navire ${code} illisible :`, e);
+    }
+    const plan = local?.plan ?? null;
+    const cabines: CabineBord[] = (await Q.lireCabinesReservation(db, id)).map((c) => {
+      const sur = plan?.cabines.get(c.numero);
+      return { ...c, niveau: sur?.niveau ?? null, nomPont: sur && plan ? niveauDe(plan, sur.niveau).nom : `pont ${c.pont}` };
+    });
     setDonnees({
       reservation,
       cabines,
       cabine: cabines[0] ?? null,
       carte: await Q.lireCarte(db, id),
-      navire: await Q.lireNavire(db, code),
-      ponts: await Q.lirePonts(db, code),
-      lieux: await Q.lireLieux(db, code),
-      garages: await Q.lireGarages(db, code),
-      liaisons: await Q.lireLiaisons(db, code),
+      navire: plan,
+      lieux: plan ? plan.lieux.filter((l) => l.categorie !== 'garage') : [],
+      garages: garagesDuPlan(plan),
       parking: await Q.lireParking(db, id),
-      synchro: await Q.lireEtatSynchro(db, id),
+      synchro: await Q.lireEtatSynchro(db, id, plan && code ? { code, version: plan.version, origine: local!.origine } : null),
       notifications: await Q.lireNotifications(db),
     });
-  }, [db]);
+  }, [db, demoFac]);
 
   const actualiser = useCallback(async () => {
     setSynchroEnCours(true);
     try {
-      const resultat = await synchroniser(db, reservationId.current);
+      const resultat = await synchroniser(db, courant.current.reservation, courant.current.navire);
       setDernierResultat(resultat);
-      if (resultat.etat === 'mis-a-jour' || resultat.etat === 'a-jour') await relire();
+      if (resultat.etat !== 'sans-api') await relire();
     } catch (e) {
       setDernierResultat({ etat: 'erreur', message: String(e) });
     } finally {
@@ -90,11 +119,12 @@ export function DonneesProvider({ children }: { children: ReactNode }) {
     }
   }, [db, relire]);
 
+  // Premier lancement : les paquets embarqués entrent dans la base.
   useEffect(() => {
     let annule = false;
     (async () => {
       try {
-        const premierLancement = await chargerPaquetEmbarqueSiVide(db);
+        const premierLancement = await chargerEmbarqueSiVide(db);
         if (premierLancement) {
           await Q.ajouterNotification(db, {
             id: 'paquet-embarque',
@@ -105,10 +135,27 @@ export function DonneesProvider({ children }: { children: ReactNode }) {
             demo: false,
           });
         }
+        if (!annule) setPretBase(true);
+      } catch (e) {
+        if (annule) return;
+        setErreur(String(e));
+        setEtat('erreur');
+      }
+    })();
+    return () => {
+      annule = true;
+    };
+  }, [db]);
+
+  // Lecture locale (et à chaque changement de réservation affichée), puis vérification auprès du back sans bloquer.
+  useEffect(() => {
+    if (!pretBase) return;
+    let annule = false;
+    (async () => {
+      try {
         await relire();
         if (annule) return;
         setEtat('pret');
-        // Vérification auprès du back sans bloquer l'affichage.
         actualiser();
       } catch (e) {
         if (annule) return;
@@ -119,18 +166,18 @@ export function DonneesProvider({ children }: { children: ReactNode }) {
     return () => {
       annule = true;
     };
-  }, [db, relire, actualiser]);
+  }, [pretBase, relire, actualiser]);
 
   const enregistrerParking = useCallback<Donnees['enregistrerParking']>(
     async (m) => {
-      await Q.ecrireParking(db, { ...m, reservationId: reservationId.current, enregistreLe: new Date().toISOString() });
+      await Q.ecrireParking(db, { ...m, reservationId: courant.current.reservation, enregistreLe: new Date().toISOString() });
       await relire();
     },
     [db, relire],
   );
 
   const effacerParking = useCallback(async () => {
-    await Q.effacerParking(db, reservationId.current);
+    await Q.effacerParking(db, courant.current.reservation);
     await relire();
   }, [db, relire]);
 

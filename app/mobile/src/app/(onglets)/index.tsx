@@ -60,7 +60,9 @@ export default function MaTraversee() {
             <View style={styles.separateur} />
 
             <Champ icone="boat-outline" titre="Navire" valeur={navire?.nom ?? reservation.navireCode}>
-              {reservation.traversee.champsFictifs.includes('navire') ? (
+              {navire?.demo ? (
+                <EtiquetteDemo texte="Démonstration : le bâtiment de la fac joue le navire" />
+              ) : reservation.traversee.champsFictifs.includes('navire') ? (
                 <EtiquetteDemo texte="Navire affecté : donnée de démonstration" />
               ) : null}
             </Champ>
@@ -75,7 +77,7 @@ export default function MaTraversee() {
               ) : null}
             </Champ>
             {cabine ? (
-              <Champ icone="bed-outline" titre="Cabine" valeur={`${cabine.numero} · pont ${cabine.pont}`}>
+              <Champ icone="bed-outline" titre="Cabine" valeur={`${cabine.numero} · ${cabine.nomPont}`}>
                 <Text style={styles.detail}>
                   {F.typeCabine(cabine.type)}, {cabine.capacite} places
                 </Text>
@@ -142,6 +144,9 @@ function EtatHorsLigne() {
       ? 'Données de démonstration intégrées à l’app.'
       : `Données reçues du serveur (préparées le ${F.horodatage(synchro.genereLe)}).`;
   const verification = synchro.derniereVerification ? ` Vérifiées le ${F.horodatage(synchro.derniereVerification)}.` : '';
+  const plan = synchro.navire
+    ? ` Plan du navire : version ${synchro.navire.version ?? '?'}, ${synchro.navire.origine === 'embarque' ? 'intégrée à l’app' : 'reçue du serveur'}.`
+    : ' Plan du navire pas encore téléchargé.';
   let resultat = '';
   if (dernierResultat?.etat === 'hors-ligne' || dernierResultat?.etat === 'erreur') resultat = ` ${dernierResultat.message}`;
   if (dernierResultat?.etat === 'sans-api') resultat = ' Aucun serveur configuré : l’app fonctionne avec ses données intégrées.';
@@ -149,7 +154,7 @@ function EtatHorsLigne() {
   return (
     <View style={styles.horsLigne}>
       <Bandeau icone="cloud-done-outline">
-        {`Disponible sans réseau. ${origine}${verification}${resultat}`}
+        {`Disponible sans réseau. ${origine}${verification}${plan}${resultat}`}
       </Bandeau>
       {apiConfiguree ? (
         <Bouton

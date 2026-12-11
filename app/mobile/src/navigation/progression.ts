@@ -1,3 +1,4 @@
+import { trouverRepere } from './adaptateur';
 import { arrondirDistance, type Consignes } from './consignes';
 import type { Itineraire, Troncon } from './itineraire';
 import { angleNormalise, distance, projeter, type Plan, type Point } from './modele';
@@ -197,8 +198,8 @@ export function suivre(it: Itineraire, c: Consignes, pos: Position, precedent?: 
  * Étape validée par un QR code scanné : on se place au repère ; s'il est au pied d'un escalier ou d'un ascenseur
  * du trajet, l'étape devient ce changement d'étage ; s'il est à l'arrivée d'un changement d'étage, l'étape qui suit.
  */
-export function etapePourRepere(plan: Plan, it: Itineraire, c: Consignes, idRepere: string): { etape: number; abscisse: number } | null {
-  const r = plan.reperes.find((x) => x.id === idRepere);
+export function etapePourRepere(plan: Plan, it: Itineraire, c: Consignes, cleRepere: string): { etape: number; abscisse: number } | null {
+  const r = trouverRepere(plan, cleRepere);
   if (!r) return null;
   const T = marche(it, r.niveau);
   if (!T.length) return null;

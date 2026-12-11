@@ -1,4 +1,4 @@
-import { distance, type Mode, type Noeud, type Plan, type Point, type Porte, cleArete } from './modele';
+import { distance, type Arete, type Mode, type Noeud, type Plan, type Point, type Porte } from './modele';
 
 /**
  * Vitesses retenues pour estimer la durée : HYPOTHÈSES, aucune mesure à bord.
@@ -7,10 +7,11 @@ import { distance, type Mode, type Noeud, type Plan, type Point, type Porte, cle
 export const VITESSE_MARCHE = 1.0; // m/s
 export const VITESSE_ESCALIER = 0.5; // m/s le long de la volée
 export const FORFAIT_ASCENSEUR = 45; // s par trajet
-/** Hors PMR, l'attente de l'ascenseur compte comme 25 m de marche : l'escalier l'emporte quand il est proche. */
-export const PENALITE_ASCENSEUR = 25; // m équivalents
-/** Espaces où l'on arrive sans passer de porte : la destination est le point lui-même. */
-const ESPACES_OUVERTS = new Set(['hall', 'couloir', 'palier', 'passage', 'escalier', 'ascenseur']);
+/**
+ * Hors PMR, chaque arête d'ascenseur coûte 20 m de plus (attente) : l'escalier l'emporte quand il est proche.
+ * Même règle que le back (app/back/app/navires/graphe.py, ATTENTE_ASCENSEUR_M), pour trouver le même chemin.
+ */
+export const ATTENTE_ASCENSEUR = 20; // m équivalents
 
 export type Troncon = {
   de: Noeud;
@@ -19,14 +20,21 @@ export type Troncon = {
   longueur: number;
   /** Distance cumulée depuis le départ au début du tronçon (m). */
   abscisse: number;
+  /** Espace traversé à pied. */
+  espace: string | null;
+  /** Liaison verticale empruntée (escalier, ascenseur). */
+  liaison: string | null;
+  /** « l’escalier bleu (hippocampe) » */
   nom?: string;
-  /** Porte franchie par ce tronçon, s'il y en a une. */
+  couleur?: string | null;
+  pictogramme?: string | null;
+  /** Porte franchie au bout de ce tronçon, s'il y en a une. */
   porte?: Porte;
 };
 
 export type PorteCible = {
   porte: Porte;
-  /** Nœud devant la porte, côté couloir : fin du guidage. */
+  /** Point devant la porte, côté couloir : fin du guidage. */
   exterieur: Noeud;
   /** Vecteur unitaire de l'extérieur vers l'intérieur (normale de la porte, orientée vers la destination). */
   normale: Point;
@@ -37,12 +45,14 @@ export type Itineraire = {
   depart: string;
   arrivee: string;
   pmr: boolean;
-  /** Tous les nœuds du plus court chemin, jusqu'au centre de la destination. */
+  /** Nœuds du graphe du plus court chemin, jusqu'au nœud de destination. */
   noeuds: string[];
-  /** Tronçons du guidage, arrêtés devant la porte de la destination quand elle est connue. */
+  /** Tronçons du guidage (traces des couloirs comprises), arrêtés à la porte de la destination quand elle est connue. */
   troncons: Troncon[];
-  /** Longueur guidée (m). */
+  /** Longueur guidée (m), jusqu'à la porte. */
   longueur: number;
+  /** Longueur du chemin jusqu'au nœud de destination (m), comme le back. */
+  longueurTotale: number;
   porteCible: PorteCible | null;
   /** Point d'arrivée : milieu de la porte, ou le nœud de destination. */
   cible: Point & { niveau: string };
@@ -55,7 +65,7 @@ export type OptionsItineraire = {
   pmr?: boolean;
 };
 
-/** Tas binaire minimal pour A*. */
+/** Tas binaire minimal. */
 class Tas {
   private t: { id: string; f: number }[] = [];
   get taille() {
@@ -94,46 +104,76 @@ class Tas {
   }
 }
 
-/** Plus court chemin A* (heuristique : distance à vol d'oiseau dans le plan, admissible). */
-export function plusCourtChemin(plan: Plan, depart: string, arrivee: string, opt: OptionsItineraire = {}): string[] | null {
-  const but = plan.noeuds.get(arrivee);
-  if (!plan.noeuds.has(depart) || !but) return null;
+const cout = (a: Arete, pmr: boolean) => a.longueur + (!pmr && a.mode === 'ascenseur' ? ATTENTE_ASCENSEUR : 0);
+
+/**
+ * Dijkstra sur le graphe du paquet. Règles du back :
+ * - un nœud `passage = false` (cabine, lieu, QR) n'est jamais traversé, seulement départ ou arrivée ;
+ * - en PMR, seules les arêtes sans marche ;
+ * - hors PMR, attente forfaitaire de l'ascenseur.
+ * Sans `arrivee`, explore tout le graphe (distances depuis un point).
+ */
+function explorer(plan: Plan, depart: string, arrivee: string | null, pmr: boolean) {
   const g = new Map<string, number>([[depart, 0]]);
-  const prec = new Map<string, string>();
+  const l = new Map<string, number>([[depart, 0]]);
+  const prec = new Map<string, { de: string; arete: Arete }>();
   const fermes = new Set<string>();
   const tas = new Tas();
-  const h = (id: string) => distance(plan.noeuds.get(id)!, but);
-  tas.pousser(depart, h(depart));
+  tas.pousser(depart, 0);
   while (tas.taille) {
     const n = tas.extraire();
     if (fermes.has(n)) continue;
-    if (n === arrivee) break;
     fermes.add(n);
+    if (n === arrivee) break;
+    // On ne traverse pas un point d'arrivée possible (sauf le départ lui-même).
+    if (n !== depart && plan.noeuds.get(n)?.passage === false) continue;
     const gn = g.get(n)!;
     for (const { vers, arete } of plan.voisins.get(n) ?? []) {
-      if (fermes.has(vers)) continue;
-      if (opt.pmr && !arete.sansMarche) continue;
-      const d = gn + arete.longueur + (!opt.pmr && arete.mode === 'ascenseur' ? PENALITE_ASCENSEUR : 0);
+      if (fermes.has(vers) || (pmr && !arete.sansMarche)) continue;
+      const d = gn + cout(arete, pmr);
       if (d < (g.get(vers) ?? Infinity)) {
         g.set(vers, d);
-        prec.set(vers, n);
-        tas.pousser(vers, d + h(vers));
+        l.set(vers, l.get(n)! + arete.longueur);
+        prec.set(vers, { de: n, arete });
+        tas.pousser(vers, d);
       }
     }
   }
-  if (!g.has(arrivee)) return null;
-  const chemin = [arrivee];
-  while (chemin[0] !== depart) chemin.unshift(prec.get(chemin[0])!);
-  return chemin;
+  return { g, l, prec };
 }
 
-function areteEntre(plan: Plan, a: string, b: string, pmr: boolean) {
-  let meilleure = null;
-  for (const v of plan.voisins.get(a) ?? []) {
-    if (v.vers !== b || (pmr && !v.arete.sansMarche)) continue;
-    if (!meilleure || v.arete.longueur < meilleure.longueur) meilleure = v.arete;
+/** Plus court chemin entre deux nœuds : nœuds et arêtes empruntées, ou null. */
+export function plusCourtChemin(
+  plan: Plan,
+  depart: string,
+  arrivee: string,
+  opt: OptionsItineraire = {},
+): { noeuds: string[]; aretes: Arete[] } | null {
+  if (!plan.noeuds.has(depart) || !plan.noeuds.has(arrivee)) return null;
+  if (depart === arrivee) return { noeuds: [depart], aretes: [] };
+  const { prec } = explorer(plan, depart, arrivee, !!opt.pmr);
+  if (!prec.has(arrivee)) return null;
+  const noeuds = [arrivee];
+  const aretes: Arete[] = [];
+  while (noeuds[0] !== depart) {
+    const p = prec.get(noeuds[0])!;
+    aretes.unshift(p.arete);
+    noeuds.unshift(p.de);
   }
-  return meilleure!;
+  return { noeuds, aretes };
+}
+
+/** Longueur du plus court chemin (m) depuis un nœud vers tous les nœuds atteignables. */
+export function distancesDepuis(plan: Plan, depart: string, opt: OptionsItineraire = {}): Map<string, number> {
+  if (!plan.noeuds.has(depart)) return new Map();
+  return explorer(plan, depart, null, !!opt.pmr).l;
+}
+
+/** Points de la marche le long d'une arête, de `de` vers `a` (les extrémités sont les nœuds eux-mêmes). */
+function sommetsArete(ar: Arete, de: Noeud, a: Noeud): Point[] {
+  const sens = ar.de === de.id;
+  const t = sens ? ar.trace : [...ar.trace].reverse();
+  return [de, ...t.slice(1, -1), a];
 }
 
 /** Calcule l'itinéraire guidé entre deux nœuds du plan. */
@@ -142,39 +182,53 @@ export function calculerItineraire(plan: Plan, depart: string, arrivee: string, 
   const chemin = plusCourtChemin(plan, depart, arrivee, { pmr });
   if (!chemin) return null;
 
+  // Tronçons : une arête de marche se découpe le long de sa trace (coudes des couloirs).
   const tous: Troncon[] = [];
   let s = 0;
-  for (let i = 0; i + 1 < chemin.length; i++) {
-    const ar = areteEntre(plan, chemin[i], chemin[i + 1], pmr);
-    const de = plan.noeuds.get(chemin[i])!;
-    const a = plan.noeuds.get(chemin[i + 1])!;
-    const longueur = ar.mode === 'marche' ? distance(de, a) : ar.longueur;
-    tous.push({ de, a, mode: ar.mode, longueur, abscisse: s, nom: ar.nom, porte: plan.portesParArete.get(cleArete(de.id, a.id)) });
-    s += longueur;
-  }
+  chemin.aretes.forEach((ar, i) => {
+    const de = plan.noeuds.get(chemin.noeuds[i])!;
+    const a = plan.noeuds.get(chemin.noeuds[i + 1])!;
+    const commun = { mode: ar.mode, espace: ar.espace, liaison: ar.liaison, nom: ar.nom, couleur: ar.couleur, pictogramme: ar.pictogramme };
+    if (ar.mode !== 'marche') {
+      tous.push({ ...commun, de, a, longueur: ar.longueur, abscisse: s });
+      s += ar.longueur;
+      return;
+    }
+    const pts = sommetsArete(ar, de, a);
+    let prec: Noeud = de;
+    for (let k = 1; k < pts.length; k++) {
+      const suivant: Noeud =
+        k === pts.length - 1
+          ? a
+          : { id: `${de.id}>${a.id}#${k}`, niveau: de.niveau, x: pts[k].x, y: pts[k].y, type: 'trace', espace: ar.espace, ref: null, nom: null, passage: true, intermediaire: true };
+      const longueur = distance(prec, suivant);
+      tous.push({ ...commun, de: prec, a: suivant, longueur, abscisse: s, porte: k === pts.length - 1 ? plan.portesParNoeud.get(a.id) : undefined });
+      s += longueur;
+      prec = suivant;
+    }
+  });
+  const longueurTotale = s;
 
-  // Porte de la destination : la dernière porte franchie qui ouvre sur l'espace de la destination.
+  // Porte de la destination : la dernière porte du chemin qui ouvre sur l'espace d'arrivée, quand on ne
+  // traverse pas cet espace (cabine, salle, toilettes). On s'arrête devant, on ne guide pas dans la pièce.
   const fin = plan.noeuds.get(arrivee)!;
+  const espaceFin = plan.espaces.find((e) => e.id === fin.espace);
   let porteCible: PorteCible | null = null;
   let coupe = tous.length;
-  const typeEspace = plan.espaces.find((e) => e.id === fin.espace)?.type;
-  if (fin.espace && !(typeEspace && ESPACES_OUVERTS.has(typeEspace))) {
+  if (espaceFin && !espaceFin.traversable) {
     for (let i = tous.length - 1; i >= 0; i--) {
       const t = tous[i];
       if (t.mode !== 'marche') break;
-      if (t.porte && t.porte.espaces.includes(fin.espace) && t.de.espace !== fin.espace) {
-        const l = distance(t.de, t.a) || 1;
-        porteCible = { porte: t.porte, exterieur: t.de, normale: { x: (t.a.x - t.de.x) / l, y: (t.a.y - t.de.y) / l } };
-        coupe = i;
+      if (t.porte && t.porte.espaces.includes(espaceFin.id)) {
+        porteCible = { porte: t.porte, exterieur: t.de, normale: normaleVers(t.porte, fin) };
+        coupe = i + 1;
         break;
       }
     }
   }
   const troncons = tous.slice(0, coupe);
   const longueur = troncons.length ? troncons[troncons.length - 1].abscisse + troncons[troncons.length - 1].longueur : 0;
-  const cible = porteCible
-    ? { ...porteCible.porte.milieu, niveau: porteCible.porte.niveau }
-    : { x: fin.x, y: fin.y, niveau: fin.niveau };
+  const cible = porteCible ? { ...porteCible.porte.milieu, niveau: porteCible.porte.niveau } : { x: fin.x, y: fin.y, niveau: fin.niveau };
 
   let dureeS = 0;
   for (let i = 0; i < troncons.length; i++) {
@@ -184,15 +238,25 @@ export function calculerItineraire(plan: Plan, depart: string, arrivee: string, 
     else if (i === 0 || troncons[i - 1].mode !== 'ascenseur') dureeS += FORFAIT_ASCENSEUR;
   }
 
-  return { planId: plan.id, depart, arrivee, pmr, noeuds: chemin, troncons, longueur, porteCible, cible, dureeS };
+  return { planId: plan.id, depart, arrivee, pmr, noeuds: chemin.noeuds, troncons, longueur, longueurTotale, porteCible, cible, dureeS };
 }
 
-/** Nœud du graphe le plus proche d'un point, sur un niveau (pour repartir d'une position ou d'un QR). */
+/** Normale unitaire de la porte, tournée vers le point (l'intérieur de la destination). */
+function normaleVers(p: Porte, vers: Point): Point {
+  const dx = p.b.x - p.a.x;
+  const dy = p.b.y - p.a.y;
+  const l = Math.hypot(dx, dy) || 1;
+  let n = { x: -dy / l, y: dx / l };
+  if (n.x * (vers.x - p.milieu.x) + n.y * (vers.y - p.milieu.y) < 0) n = { x: -n.x, y: -n.y };
+  return n;
+}
+
+/** Nœud de passage le plus proche d'un point, sur un niveau (pour repartir d'une position mesurée). */
 export function noeudLePlusProche(plan: Plan, niveau: string, p: Point, filtre?: (n: Noeud) => boolean): Noeud | null {
   let meilleur: Noeud | null = null;
   let dm = Infinity;
   for (const n of plan.noeuds.values()) {
-    if (n.niveau !== niveau || !plan.voisins.has(n.id) || (filtre && !filtre(n))) continue;
+    if (n.niveau !== niveau || !n.passage || !plan.voisins.has(n.id) || (filtre && !filtre(n))) continue;
     const d = distance(n, p);
     if (d < dm) [meilleur, dm] = [n, d];
   }

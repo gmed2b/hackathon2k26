@@ -2,9 +2,10 @@ import Storage from 'expo-sqlite/kv-store';
 import { useSyncExternalStore } from 'react';
 
 /**
- * Réglage local « Démo dans le bâtiment de la fac » (Menu) : l'explorateur montre alors le bâtiment
- * de la fac, qui joue le navire pour la démonstration du guidage. Stocké sur le téléphone
- * (expo-sqlite/kv-store), jamais envoyé au back. Lisible par les autres écrans avec useDemoFac().
+ * Réglage local « Démo dans le bâtiment de la fac » (Menu) : l'app affiche alors la réservation
+ * DEMO-FAC-001, dont le navire est le bâtiment de la fac (code FAC) ; plan, guidage et explorateur
+ * suivent le navire de la réservation (src/donnees/contexte.tsx). Stocké sur le téléphone
+ * (expo-sqlite/kv-store), jamais envoyé au back. Lisible avec useDemoFac().
  */
 const CLE = 'reglage.demo-fac';
 const abonnes = new Set<() => void>();

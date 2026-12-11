@@ -1,35 +1,34 @@
 import { router } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Ecran } from '../../../composants/Ecran';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { Icone } from '../../../composants/Icone';
-import { lireDistancesDepuis, lirePlusProches, useDonnees, type Lieu } from '../../../donnees';
+import { useDonnees } from '../../../donnees';
 import { CATEGORIES, situation, type Categorie } from '../../../lieux';
+import { arrondirDistance, distancesDepuis, type LieuPlan, type Plan } from '../../../navigation';
 import { couleurs, espace, police, rayons, texte } from '../../../theme';
 
-/** Que faire à bord : les lieux du navire par catégorie, le plus proche de la cabine en premier. */
+/**
+ * Que faire à bord : les lieux du navire par catégorie, le plus proche de la cabine en premier.
+ * Les distances sont calculées sur le téléphone, sur le graphe du modèle (pas de réseau).
+ */
 export default function QueFaire() {
-  const db = useSQLiteContext();
-  const { lieux, cabine, reservation } = useDonnees();
+  const { lieux, cabine, navire, reservation } = useDonnees();
   const [categorie, setCategorie] = useState<Categorie | null>(null);
-  const [distances, setDistances] = useState<Map<string, number>>(new Map());
-  const [proches, setProches] = useState<Map<string, string>>(new Map());
+  const pmr = !!reservation?.passagers.mobiliteReduite;
 
-  useEffect(() => {
-    if (!cabine || !reservation) return;
-    const depart = `cabine:${cabine.numero}`;
-    lireDistancesDepuis(db, reservation.id, depart).then(setDistances);
-    lirePlusProches(db, reservation.id, depart).then(setProches);
-  }, [db, cabine, reservation]);
+  // Longueur à pied depuis la cabine vers chaque nœud du navire.
+  const distances = useMemo(() => {
+    const depart = cabine && navire ? navire.cabines.get(cabine.numero)?.noeud : undefined;
+    return depart && navire ? distancesDepuis(navire, depart, { pmr }) : new Map<string, number>();
+  }, [cabine, navire, pmr]);
+  const distance = (l: LieuPlan) => distances.get(l.noeud);
 
   if (categorie) {
-    const lieuxCategorie = lieux
-      .filter(categorie.correspond)
-      .sort((a, b) => (distances.get(`lieu:${a.id}`) ?? 1e9) - (distances.get(`lieu:${b.id}`) ?? 1e9));
-    const plusProche = categorie.typeProche ? proches.get(categorie.typeProche) : undefined;
+    const lieuxCategorie = lieux.filter(categorie.correspond).sort((a, b) => (distance(a) ?? 1e9) - (distance(b) ?? 1e9));
+    const plusProche = lieuxCategorie.length > 1 && distance(lieuxCategorie[0]) !== undefined ? lieuxCategorie[0].id : undefined;
     return (
       <Ecran titre={categorie.titre} retour={{ libelle: 'À bord' }} key={categorie.id}>
         <Pressable
@@ -42,14 +41,14 @@ export default function QueFaire() {
           <Text style={styles.retourTexte}>Toutes les catégories</Text>
         </Pressable>
         {lieuxCategorie.length === 0 ? (
-          <Bandeau icone="information-circle-outline">Aucun lieu de ce type dans les données du navire pour l’instant.</Bandeau>
+          <Bandeau icone="information-circle-outline">Aucun lieu de ce type dans le plan pour l’instant.</Bandeau>
         ) : (
           lieuxCategorie.map((l) => (
-            <CarteLieu key={l.id} lieu={l} distance={distances.get(`lieu:${l.id}`)} plusProche={plusProche === `lieu:${l.id}`} />
+            <CarteLieu key={l.id} plan={navire!} lieu={l} distance={distance(l)} plusProche={plusProche === l.id} />
           ))
         )}
         {cabine ? (
-          <Text style={styles.petit}>Distances à pied depuis votre cabine {cabine.numero}, indicatives (arrondies à 5 m).</Text>
+          <Text style={styles.petit}>Distances à pied depuis votre cabine {cabine.numero}, indicatives (arrondies).</Text>
         ) : null}
       </Ecran>
     );
@@ -85,7 +84,7 @@ export default function QueFaire() {
 }
 
 /** Un lieu : nom, pont, distance depuis la cabine, description, bouton « Y aller ». */
-function CarteLieu({ lieu, distance, plusProche }: { lieu: Lieu; distance?: number; plusProche: boolean }) {
+function CarteLieu({ plan, lieu, distance, plusProche }: { plan: Plan; lieu: LieuPlan; distance?: number; plusProche: boolean }) {
   return (
     <Bloc style={styles.lieu}>
       <View style={styles.lieuTete}>
@@ -99,10 +98,12 @@ function CarteLieu({ lieu, distance, plusProche }: { lieu: Lieu; distance?: numb
         ) : null}
       </View>
       <Text style={styles.situation}>
-        {situation(lieu)}
-        {distance !== undefined ? ` · environ ${distance} m` : ''}
+        {situation(plan, lieu)}
+        {distance !== undefined ? ` · environ ${arrondirDistance(distance)} m` : ''}
       </Text>
       {lieu.description ? <Text style={texte.corps}>{lieu.description}</Text> : null}
+      {lieu.horaires ? <Text style={texte.petit}>Horaires : {lieu.horaires}</Text> : null}
+      {!lieu.verifie && plan.type === 'navire' ? <Text style={texte.petit}>Informations à confirmer à bord.</Text> : null}
       <Bouton titre="Y aller" variante="marine" icone="navigate-outline" onPress={() => router.push(`/a-bord/naviguer?vers=lieu:${lieu.id}`)} />
     </Bloc>
   );
