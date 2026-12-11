@@ -144,19 +144,30 @@ def icone(nom, x, y, s):
 METEO = os.path.join(CAP, '07-meteo.png')
 
 # ---------------------------------------------------------------- 0 · Slide d'attente
+# Logos : Università di Corsica (site universita.corsica, logo 2025) et sa Fondation (brochure officielle de la Fundazione).
 diapo(MARINE, """[0:00 → 0:20] SLIDE D'ATTENTE, rien d'écrit : l'accroche se dit à l'oral.
 « Bon… est-ce que vous avez tous réservé vos vacances au ski ?
 Vous partez en bateau, vous prenez une cabine avec votre famille.
 Et trois jours avant, vous recevez le mail d'enregistrement… »""")
-boite(330, 150, 300, 112, JAUNE)
-image(LOGO, 330 + 32, 150 + 14.8, 236, 82.6)
-texte(M, 372, 864, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True, align='center')
+
+boite(330, 104, 300, 112, JAUNE)
+image(LOGO, 330 + 32, 104 + 14.8, 236, 82.6)
+texte(M, 262, 864, 14, 'Défi Corsica Ferries', size=10.5, color=JAUNE, font=FB, bold=True, spacing=1.5, caps=True, align='center')
 for i, (nom, niveau) in enumerate(EQUIPE):
     x = M + 24 + i * 204
-    texte(x, 410, 200, 20, nom, size=14, color=BLANC, font=FB, bold=True, align='center')
-    texte(x, 432, 200, 16, niveau, size=10.5, color=GRIS, align='center')
-texte(M, 478, 864, 14, 'Équipe PNJ · Hackathon de l\'Université de Corse 2026', size=10.5, color=GRIS, align='center')
-texte(M, 514, 864, 12, 'Projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=GRIS, align='center')
+    texte(x, 300, 200, 20, nom, size=14, color=BLANC, font=FB, bold=True, align='center')
+    texte(x, 322, 200, 16, niveau, size=10.5, color=GRIS, align='center')
+texte(M, 372, 864, 14, 'Équipe PNJ · Hackathon de l\'Université de Corse 2026', size=10.5, color=GRIS, align='center')
+boite(0, 424, W, 116, BLANC)
+UNIV, FONDA = os.path.join(CAP, 'logos', 'universite-corse.png'), os.path.join(CAP, 'logos', 'fondation-universite-corse.png')
+uw, uh = taille(UNIV); fw, fh = taille(FONDA)
+hu, hf = 46, 62
+wu, wf = round(hu * uw / uh, 1), round(hf * fw / fh, 1)
+x0 = (W - (wu + 56 + wf)) / 2
+image(UNIV, x0, 444 + (hf - hu) / 2, wu, hu)
+boite(x0 + wu + 28, 446, 1, hf - 4, GRIS)
+image(FONDA, x0 + wu + 56, 444, wf, hf)
+texte(M, 518, 864, 12, 'Projet étudiant, pas une application officielle de Corsica Ferries.', size=7.5, color=SECOND, align='center')
 
 # ---------------------------------------------------------------- 1 · L'accroche
 diapo(BLANC, """[0:00 → 0:20] ACCROCHE (à l'oral, les icônes suivent).
