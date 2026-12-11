@@ -83,13 +83,34 @@ export function fetchedLabel(iso: string): string {
 }
 
 /**
- * Conseil quand la mer prévue est agitée ou pire : on suggère (milieu du navire), on n'impose rien.
- * « Mer agitée prévue samedi : si vous êtes sensible au mal de mer, une cabine au milieu du navire bouge en général moins. »
+ * Conseil quand la mer prévue est agitée ou pire : on suggère (milieu du navire, loin des bords), on n'impose rien.
+ * « Mer agitée prévue samedi : si vous êtes sensible au mal de mer, une cabine au milieu du navire, loin des bords
+ * et sur un pont bas, bouge en général moins. »
  */
 export function roughAdvice(forecast: SeaForecast, dateDepart: string): string {
   const day = weekday(dateDepart);
   return `Mer ${forecast.sea.label} prévue${day ? ` ${day}` : ' pour votre traversée'}${NBSP}: si vous êtes sensible au mal de mer, `
-    + 'une cabine au milieu du navire, sur un pont bas, bouge en général moins.';
+    + 'une cabine au milieu du navire, loin des bords et sur un pont bas, bouge en général moins.';
+}
+
+/**
+ * Quand le conseiller parle d'abord de la mer et pose tout de suite « Êtes-vous sensible au mal de mer ? ».
+ * - Mer au moins « peu agitée » : degré 3 de l'échelle de Douglas (vagues de 0,5 à 1,25 m, table de l'OMM),
+ *   le premier degré où les mouvements du navire se sentent à bord.
+ * - Ou vent moyen d'au moins 29 km/h : bas de la force 5 Beaufort (« bonne brise », 29 à 38 km/h),
+ *   quand la mer se creuse au large même si les vagues relevées au départ restent petites.
+ * Valeurs maximales prévues sur la traversée (trois points, heure par heure), jamais une valeur par défaut.
+ */
+export const SEASICK_FIRST_DOUGLAS = 3;
+export const SEASICK_FIRST_WIND_KMH = 29;
+
+export const seasickFirst = (forecast: SeaForecast) =>
+  forecast.sea.code >= SEASICK_FIRST_DOUGLAS || (forecast.wind?.value ?? 0) >= SEASICK_FIRST_WIND_KMH;
+
+/** « La mer sera peu agitée pendant votre traversée : vagues jusqu’à 1,2 m, vent jusqu’à 20 km/h. » */
+export function seaIntro(forecast: SeaForecast): string {
+  const wind = forecast.wind ? `, vent jusqu’à ${kmh(forecast.wind.value)}` : '';
+  return `La mer sera ${forecast.sea.label} pendant votre traversée${NBSP}: vagues jusqu’à ${meters(forecast.wave.value)}${wind}.`;
 }
 
 /** Mention sobre quand la mer prévue est calme à peu agitée. */

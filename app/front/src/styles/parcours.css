@@ -4,13 +4,12 @@
  * [décision] Ne s'applique QU'À la page autonome (data-embedded='false') : intégré dans le moteur de
  * réservation, le module garde son écran unique et les valeurs de tokens.css pour se fondre dans la page
  * hôte. Langage du site (docs/recherche/entreprise-et-charte.md, capture de l'accueil de décembre 2026) :
- * - en-tête blanc, logo sur bloc jaune, liens en capitales marine, bloc marine à droite (« MENU » sur le
- *   site, « BESOIN D'AIDE ? » ici) ; bandeau gris clair au-dessus ;
+ * - en-tête blanc, logo sur bloc jaune, liens en capitales marine ; bandeau gris clair au-dessus ;
  * - photo de mer sous voile bleu nuit (rgb(0 32 110 / 0.75)), bloc marine aux angles droits, titre en
  *   capitales (« RÉSERVER MON FERRY ») ;
  * - boutons jaunes à texte marine, en capitales, angles droits ; cartes blanches sans arrondi.
- * Mouvement : entrées en fondu montant, photo qui avance lentement, vagues, panneau d'aide qui monte,
- * coche dessinée à la confirmation. Tout s'arrête avec prefers-reduced-motion (règle de module.css).
+ * Mouvement : entrées en fondu montant, photo qui avance lentement, vagues, colonne du conseiller qui
+ * se replie et se déplie en douceur, coche dessinée à la confirmation. Tout s'arrête avec prefers-reduced-motion (règle de module.css).
  */
 .fp-root[data-route='booking'][data-embedded='false'] {
   --fp-nav-bar: 64px;
@@ -18,7 +17,12 @@
   /* Hauteur de tout ce qui entoure le plan (barre du haut, bandeau, onglets des ponts, barre du bas) :
      le plan prend le reste de l'écran, et « Continuer » reste visible sans défiler. */
   --fp-chrome: 336px;
-  --fp-help-w: clamp(360px, 30vw, 440px);
+  /* Le conseiller (AdvisorDock) : colonne à droite du plan, poignée quand elle est repliée, bouton rond.
+     --fp-selbar-h et --fp-dock-h sont mesurés par BookingPage. */
+  --fp-dock-w: clamp(380px, 28vw, 420px);
+  --fp-dock-rail: 72px;
+  --fp-dock-fab: 56px;
+  --fp-selbar-h: 72px;
   --fp-p-bg: #f1f3f8;
   --fp-p-line: #dce0ec;
   --fp-p-veil: rgb(0 32 110 / 0.75);
@@ -41,9 +45,9 @@
 
   /* Ce que le navigateur dessine lui-même porte aussi la charte. */
   & ::selection { background: var(--fp-yellow); color: var(--fp-navy); }
-  & .fp-deck-tabs, & .fp-help, & .fp-chat { scrollbar-width: thin; scrollbar-color: var(--fp-border-strong) transparent; }
+  & .fp-deck-tabs, & .fp-chat { scrollbar-width: thin; scrollbar-color: var(--fp-border-strong) transparent; }
 
-  & .fp-main { max-width: none; padding: 0; transition: padding-right 0.55s var(--fp-ease-out); }
+  & .fp-main { max-width: none; padding: 0; }
   & .fp-footer { margin-top: 0; }
 
   /* ---------- Boutons, comme sur le site : jaunes, capitales, angles droits ---------- */
@@ -112,20 +116,6 @@
   }
   & .fp-stepper li[data-state='done'] .fp-stepper__dot { border-color: var(--fp-navy); background: var(--fp-navy); color: var(--fp-yellow); }
 
-  /* « Besoin d'aide ? » : le bloc marine à droite, comme « MENU » sur le site. */
-  & .fp-nav__help {
-    position: relative; flex: none; display: inline-flex; align-items: center; gap: 10px; min-width: 56px; padding: 0 clamp(16px, 2vw, 28px);
-    border: 0; background: var(--fp-navy); color: var(--fp-white); cursor: pointer;
-    font: inherit; font-size: 0.8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  & .fp-nav__help .fp-icon { width: 22px; height: 22px; border-radius: 50%; transition: transform 0.5s var(--fp-ease-spring); animation: fp-p-ring 2s 1.2s ease-out 3; }
-  & .fp-nav__help:hover { background: #1a1f55; }
-  & .fp-nav__help:hover .fp-icon { transform: rotate(90deg); }
-  & .fp-nav__help[data-open='true'] { background: var(--fp-yellow); color: var(--fp-navy); }
-  & .fp-nav__help[data-open='true'] .fp-icon { animation: none; }
-  & .fp-nav__help:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: -6px; }
-
   /* ---------- Bandeau de l'étape : bloc marine compact, le plan juste dessous ---------- */
   & .fp-stepband { position: relative; isolation: isolate; padding: 16px var(--fp-ck-pad) 28px; background: var(--fp-navy); color: var(--fp-white); }
   & .fp-stepband__inner {
@@ -173,11 +163,7 @@
   }
   & .fp-sea__dialog { border-radius: 0; border-top: 4px solid var(--fp-yellow); }
 
-  /* « Me faire conseiller » : secondaire (contour jaune), le seul bouton jaune plein reste « Continuer ». */
   & .fp-stepband__action { grid-area: action; }
-  & .fp-stepband__advice { gap: 10px; min-height: 48px; padding-inline: 18px; border: 2px solid var(--fp-yellow); background: transparent; color: var(--fp-yellow); }
-  & .fp-stepband__advice:hover { background: var(--fp-yellow); color: var(--fp-navy); }
-  & .fp-stepband__advice .fp-icon { width: 20px; height: 20px; }
   & .fp-stepband__wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 14px; fill: var(--fp-p-bg); }
 
   /* Confirmation : la photo de mer revient, le temps du « Bon voyage ». */
@@ -196,7 +182,7 @@
   & .fp-guided__body { position: relative; z-index: 1; display: grid; gap: 12px; width: 100%; max-width: 1440px; margin: 0 auto; padding: 8px var(--fp-ck-pad) 32px; }
   & .fp-choice__plan { gap: 12px; scroll-margin-top: calc(var(--fp-nav-h) + 8px); }
   /* Titres qui reçoivent le focus au changement d'étape (lecteurs d'écran) : pas de cadre visible. */
-  & .fp-guided h2[tabindex='-1']:focus, & .fp-help h2[tabindex='-1']:focus { outline: none; }
+  & .fp-guided h2[tabindex='-1']:focus { outline: none; }
   & .fp-flow { scroll-margin-top: var(--fp-nav-h); }
 
   /* ---------- Plan : le navire entier posé sur la mer, puis zoom en douceur sur la cabine touchée ---------- */
@@ -282,9 +268,6 @@
   & .fp-slot[data-filled='true'] { border-color: var(--fp-yellow); animation: fp-p-pop 0.45s var(--fp-ease-spring) both; }
   & .fp-selbar .fp-btn--primary:not(:disabled):hover { background: var(--fp-white); border-color: var(--fp-white); color: var(--fp-navy); }
   & .fp-selbar .fp-btn--primary:disabled { background: rgb(255 255 255 / 0.14); border-color: transparent; color: rgb(255 255 255 / 0.6); }
-  & .fp-selbar__help { flex: none; gap: 8px; min-height: 44px; padding-inline: 14px; border: 2px solid rgb(255 255 255 / 0.5); background: transparent; color: var(--fp-white); }
-  & .fp-selbar__help .fp-icon { width: 20px; height: 20px; color: var(--fp-yellow); }
-  & .fp-selbar__help:hover { border-color: var(--fp-yellow); color: var(--fp-yellow); }
   & .fp-selbar[data-ready='true'] .fp-selbar__go { position: relative; overflow: hidden; box-shadow: 0 0 0 0 rgb(255 237 0 / 0.6); animation: fp-p-ring 2s ease-out 3; }
   & .fp-selbar[data-ready='true'] .fp-selbar__go::after {
     content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
@@ -295,27 +278,59 @@
   & .fp-more > summary { text-transform: uppercase; font-size: 0.8125rem; letter-spacing: 0.03em; }
   & .fp-cabin-card { border-radius: 0; }
 
-  /* ---------- Panneau « Besoin d'aide ? » : il monte du bas, à droite du plan ---------- */
-  & .fp-help {
-    position: fixed; z-index: 35; top: var(--fp-nav-h); right: 0; bottom: 0; width: var(--fp-help-w);
-    display: flex; flex-direction: column; background: var(--fp-white); box-shadow: -18px 0 40px -22px rgb(0 0 0 / 0.5);
-    transform: translateY(105%); visibility: hidden;
-    transition: transform 0.5s var(--fp-ease-out), visibility 0s linear 0.5s;
+  /* ---------- Étape 1 : le plan et, à sa droite, le conseiller ----------
+     Grand écran : deux colonnes en flex (media ≥ 1024 px plus bas) ; téléphone et tablette en hauteur : le
+     conseiller est un panneau du bas, ouvert par un bouton rond (media ≤ 1023 px). */
+  & .fp-guided__split { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 8px var(--fp-ck-pad) 32px; }
+  & .fp-guided__split > .fp-guided__body { max-width: none; margin: 0; padding: 0; }
+
+  & .fp-dock__panel .fp-advisor { flex: 1; height: auto; min-height: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  /* En-tête : avatar et titre sur la première ligne ; « Question n sur N », « Recommencer » et « Replier » dessous. */
+  & .fp-dock .fp-advisor__head {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'av title title title title' 'av step . restart collapse';
+    align-items: center; gap: 8px 10px;
   }
-  & .fp-help[data-open='true'] { transform: none; visibility: visible; transition: transform 0.65s var(--fp-ease-spring), visibility 0s; }
-  & .fp-help .fp-advisor { flex: 1; height: auto; min-height: 0; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
-  & .fp-help[data-open='true'] .fp-advisor__head > * { animation: fp-p-rise 0.5s 0.15s var(--fp-ease-out) both; }
-  /* En-tête du panneau : avatar, titre sur une ligne, « Question n sur N » dessous, boutons à droite. */
-  & .fp-help .fp-advisor__head {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'av title restart close' 'av step restart close';
-    align-items: center; row-gap: 6px;
+  & .fp-dock .fp-advisor__avatar { grid-area: av; align-self: start; }
+  & .fp-dock .fp-advisor__head > div { grid-area: title; }
+  & .fp-dock .fp-advisor__head :is(h2, p) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  & .fp-dock .fp-advisor__step { grid-area: step; justify-self: start; }
+  & .fp-dock .fp-advisor__restart { grid-area: restart; }
+  & .fp-dock .fp-advisor__collapse { grid-area: collapse; }
+  & .fp-advisor__collapse {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px 0 12px;
+    border: 1px solid rgb(255 255 255 / 0.5); background: transparent; color: var(--fp-white); cursor: pointer;
+    font: inherit; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   }
-  & .fp-help .fp-advisor__avatar { grid-area: av; }
-  & .fp-help .fp-advisor__head > div { grid-area: title; }
-  & .fp-help .fp-advisor__head p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  & .fp-help .fp-advisor__step { grid-area: step; justify-self: start; }
-  & .fp-help .fp-advisor__restart { grid-area: restart; }
-  & .fp-help .fp-advisor__close { grid-area: close; }
+  & .fp-advisor__collapse:hover { background: var(--fp-yellow); border-color: var(--fp-yellow); color: var(--fp-navy); }
+  & .fp-advisor__collapse:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: 2px; }
+  & .fp-advisor__collapse .fp-icon { width: 16px; height: 16px; transition: transform 0.3s var(--fp-ease-out); }
+  & .fp-dock h2[tabindex='-1']:focus { outline: none; }
+  /* Hauteur fixe : en-tête, réponses et saisie gardent leur taille ; le fil garde de quoi montrer la dernière
+     question entière, et la proposition épinglée se resserre (et défile) quand la place manque. */
+  & .fp-dock :is(.fp-advisor__head, .fp-advisor__progress, .fp-advisor__answers, .fp-advisor__input) { flex: none; }
+  & .fp-dock .fp-chat { flex: 1 1 0; min-height: 128px; }
+  & .fp-dock .fp-pin { flex: 0 1 auto; min-height: 88px; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+  /* Réponses sur deux colonnes, plus serrées. */
+  & .fp-dock .fp-advisor__answers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 12px; }
+  & .fp-dock .fp-answer { min-height: 46px; padding: 6px 8px; gap: 8px; font-size: 0.8125rem; line-height: 1.25; }
+  & .fp-dock .fp-answer .fp-icon { width: 28px; height: 28px; padding: 6px; }
+  & .fp-dock .fp-advisor__head { padding: 10px 14px; }
+  & .fp-dock .fp-advisor__avatar { width: 36px; height: 36px; }
+
+  /* Bouton rond, en bas à droite : il replie et rouvre le conseiller. */
+  & .fp-dock__fab {
+    z-index: 3; display: grid; place-content: center; width: var(--fp-dock-fab); height: var(--fp-dock-fab); padding: 0;
+    border: 0; border-radius: 50%; background: var(--fp-yellow); color: var(--fp-navy); cursor: pointer;
+    box-shadow: 0 0 0 3px var(--fp-navy), 0 14px 28px -12px rgb(10 14 60 / 0.7);
+    transition: transform 0.3s var(--fp-ease-spring), opacity 0.2s, background-color 0.2s;
+    animation: fp-p-pop 0.5s 0.3s var(--fp-ease-spring) backwards;
+  }
+  & .fp-dock__fab .fp-icon { width: 24px; height: 24px; transition: transform 0.45s var(--fp-ease-spring); }
+  & .fp-dock__fab:hover { background: var(--fp-white); transform: translateY(-2px); }
+  & .fp-dock__fab:active { transform: none; }
+  & .fp-dock__fab:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: 4px; }
   & .fp-advisor__head { padding: 14px 16px; gap: 10px; }
   & .fp-advisor__head h2 { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
   & .fp-advisor__avatar { width: 40px; height: 40px; box-shadow: 0 0 0 4px rgb(255 237 0 / 0.25); }
@@ -400,15 +415,6 @@
   & .fp-sheet { border-radius: 0; border-top: 4px solid var(--fp-yellow); }
 }
 
-/* ---------- Panneau d'aide ouvert sur grand écran : la page se resserre, le plan reste visible ---------- */
-@media (min-width: 1024px) {
-  .fp-root[data-route='booking'][data-embedded='false'][data-help='open'] .fp-main { padding-right: var(--fp-help-w); }
-}
-
-/* ---------- Grand écran : le conseiller est dans le bandeau, pas dans la barre du bas ---------- */
-@media (min-width: 1024px) {
-  .fp-root[data-route='booking'][data-embedded='false'] .fp-selbar__help { display: none; }
-}
 /* ---------- Écran moyen : le billet passe sous le titre ---------- */
 @media (max-width: 1279px) {
   .fp-root[data-route='booking'][data-embedded='false'] {
@@ -435,11 +441,6 @@
     & .fp-nav .fp-status[data-online='true'] { gap: 0; font-size: 0; }
     & .fp-stepband__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'trip'; }
     & .fp-stepband__action { display: none; }
-    /* Le conseiller monte en panneau du bas ; le haut du plan reste visible derrière. */
-    & .fp-help {
-      top: auto; left: 0; width: auto; height: min(76dvh, 680px);
-      box-shadow: 0 -18px 44px -14px rgb(0 0 0 / 0.5); border-top: 4px solid var(--fp-yellow);
-    }
     & .fp-recap-layout { grid-template-columns: minmax(0, 1fr); }
     /* D'abord ce qu'on vérifie et « Valider » (la tâche de l'étape), puis la carte de la réservation. */
     & .fp-recap-layout__aside { position: static; }
@@ -473,8 +474,6 @@
     & .fp-stepper__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     & .fp-stepper__dot { width: 28px; height: 28px; font-size: 0.75rem; }
     & .fp-nav .fp-status { margin-right: 12px; }
-    & .fp-nav__help { justify-content: center; width: 56px; padding: 0; }
-    & .fp-nav__help-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* Bandeau : le titre, puis le billet replié sur une ligne (heures, date, passagers). */
     & .fp-stepband { padding: 12px 12px 22px; }
@@ -500,9 +499,11 @@
     & .fp-trip__end strong { font-size: 1.125rem; }
 
     & .fp-guided__body { padding: 6px 12px 24px; gap: 8px; }
+    & .fp-guided__split { padding: 6px 12px 24px; }
+    & .fp-guided__split > .fp-guided__body { padding: 0; }
     & .fp-guided .fp-stage__caption { display: none; }
-    /* Commandes du plan en colonne à droite, comme une carte : la gauche reste au conseiller. */
-    & .fp-guided .fp-stage__tools { flex-direction: column; right: 8px; bottom: 8px; }
+    /* Commandes du plan en colonne à droite, comme une carte, au-dessus du bouton rond du conseiller. */
+    & .fp-guided .fp-stage__tools { flex-direction: column; right: 8px; }
     & .fp-guided .fp-stage__tools .fp-btn + .fp-btn { border-left: 0; border-top: 1px solid var(--fp-p-line); }
     & .fp-guided .fp-stage__tools .fp-stage__all { width: var(--fp-control-h); padding: 0; }
     & .fp-guided .fp-stage__all .fp-stage__tool-label { display: none; }
@@ -513,16 +514,76 @@
     & .fp-selbar .fp-summary__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     & .fp-selbar__slots { flex: 1; min-width: 0; }
     & .fp-selbar__go { min-height: 48px; padding-inline: 16px; }
-    /* « Me faire conseiller » flotte juste au-dessus, à gauche : l'autre pouce l'atteint aussi. */
-    & .fp-selbar__help {
-      position: absolute; left: 12px; bottom: calc(100% + 12px); min-height: 44px; padding: 0 16px 0 12px;
-      border: 0; background: var(--fp-navy); color: var(--fp-white);
-      box-shadow: 0 0 0 2px var(--fp-yellow), 0 12px 24px -10px rgb(0 0 0 / 0.6);
-    }
-    & .fp-selbar__help:hover { color: var(--fp-yellow); }
     & .fp-recap__back { width: 48px; padding: 0; }
     & .fp-recap__back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    & .fp-selbar__help-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+}
+/* ---------- Ordinateur et tablette en largeur : le plan et le conseiller côte à côte, rien ne se superpose ---------- */
+@media (min-width: 1024px) {
+  .fp-root[data-route='booking'][data-embedded='false'] {
+    & .fp-guided__split { display: flex; align-items: flex-start; gap: 16px; }
+    & .fp-guided__split > .fp-guided__body { flex: 1; min-width: 0; }
+    /* La colonne : collée sous la barre du haut, aussi haute que le plan et sa barre de sélection ; repliée, une
+       poignée de 72 px. Le plan prend la place restante et suit la largeur en douceur. */
+    & .fp-dock {
+      --fp-dock-fab: 48px;
+      position: sticky; top: calc(var(--fp-nav-h) + 8px); flex: none; width: var(--fp-dock-w); height: var(--fp-dock-h, 620px);
+      overflow: hidden; background: var(--fp-white); box-shadow: var(--fp-p-shadow);
+      transition: width 0.45s var(--fp-ease-out);
+    }
+    & .fp-dock[data-open='false'] { width: var(--fp-dock-rail); }
+    /* Pied marine, à la hauteur de la barre de sélection : le bouton rond y est posé. */
+    & .fp-dock::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--fp-selbar-h); background: var(--fp-navy); }
+    /* Ouverte, la saisie du conseiller occupe ce pied, à gauche du bouton rond. */
+    & .fp-dock__panel {
+      position: absolute; z-index: 1; top: 0; left: 0; bottom: 0; width: var(--fp-dock-w);
+      display: flex; flex-direction: column; border-top: 4px solid var(--fp-yellow);
+      transition: opacity 0.3s 0.1s, visibility 0s;
+      animation: fp-p-rise 0.5s 0.2s var(--fp-ease-out) backwards;
+    }
+    & .fp-dock[data-open='false'] .fp-dock__panel { opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s linear 0.45s; }
+    & .fp-dock .fp-advisor__collapse .fp-icon { transform: rotate(-90deg); }
+    & .fp-dock .fp-advisor__input {
+      height: var(--fp-selbar-h); align-items: center; padding: 0 calc(var(--fp-dock-fab) + 24px) 0 12px;
+      border-top: 0; background: var(--fp-navy);
+    }
+    & .fp-dock .fp-advisor__input .fp-input { min-height: 40px; border-color: transparent; }
+    /* Repliée : la poignée verticale « Conseiller », au bord droit du plan. */
+    & .fp-dock__tab {
+      position: absolute; top: 0; left: 0; right: 0; bottom: var(--fp-selbar-h);
+      display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 0;
+      border: 0; border-top: 4px solid var(--fp-yellow); background: var(--fp-navy); color: var(--fp-white); cursor: pointer;
+      font: inherit; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em;
+      opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0s linear 0.15s, background-color 0.2s;
+    }
+    & .fp-dock__tab span { writing-mode: vertical-rl; }
+    & .fp-dock__tab .fp-icon { width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: var(--fp-yellow); color: var(--fp-navy); }
+    & .fp-dock__tab:hover { background: #1a1f55; }
+    & .fp-dock__tab:hover span { color: var(--fp-yellow); }
+    & .fp-dock__tab:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: -6px; }
+    & .fp-dock[data-open='false'] .fp-dock__tab { opacity: 1; visibility: visible; transition: opacity 0.3s 0.25s, visibility 0s, background-color 0.2s; }
+    & .fp-dock__fab { position: absolute; right: calc((var(--fp-dock-rail) - var(--fp-dock-fab)) / 2); bottom: calc((var(--fp-selbar-h) - var(--fp-dock-fab)) / 2); }
+    & .fp-dock[data-open='true'] .fp-dock__fab .fp-icon { transform: rotate(-90deg); }
+  }
+}
+/* ---------- Téléphone et tablette en hauteur : bouton rond, et le conseiller en grand panneau du bas ---------- */
+@media (max-width: 1023px) {
+  .fp-root[data-route='booking'][data-embedded='false'] {
+    & .fp-dock { display: contents; }
+    & .fp-dock__tab { display: none; }
+    /* Sous le pouce droit, juste au-dessus de la barre de sélection ; les commandes du plan montent d'autant. */
+    & .fp-dock__fab { position: fixed; z-index: 36; right: 12px; bottom: calc(var(--fp-selbar-h) + 12px); }
+    & .fp-dock[data-open='true'] .fp-dock__fab { opacity: 0; visibility: hidden; transform: scale(0.6); }
+    & .fp-guided .fp-stage__tools { bottom: calc(var(--fp-dock-fab) + 20px); }
+    /* Posé sur la barre de sélection (« Continuer » reste visible) ; le haut du plan reste utilisable derrière. */
+    & .fp-dock__panel {
+      position: fixed; z-index: 35; left: 0; right: 0; bottom: var(--fp-selbar-h); height: min(56dvh, 500px);
+      display: flex; flex-direction: column; background: var(--fp-white); border-top: 4px solid var(--fp-yellow);
+      box-shadow: 0 -18px 44px -14px rgb(0 0 0 / 0.5);
+      transform: translateY(calc(100% + var(--fp-selbar-h))); visibility: hidden;
+      transition: transform 0.3s var(--fp-ease-out), visibility 0s linear 0.3s;
+    }
+    & .fp-dock[data-open='true'] .fp-dock__panel { transform: none; visibility: visible; transition: transform 0.5s var(--fp-ease-spring), visibility 0s; }
   }
 }
 /* Entrée du plan : le navire glisse sur la mer, puis les cabines proposées s'allument de la poupe à la proue. */

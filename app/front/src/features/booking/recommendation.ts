@@ -16,7 +16,7 @@ export const PREFERENCES = [
   { id: 'lifts', label: 'Proche des ascenseurs', hint: 'Pas encore pris en compte par le conseiller' },
   { id: 'food', label: 'Proche des restaurants', hint: 'Écart de ponts avec les restaurants (modèle du navire)' },
   { id: 'together', label: 'Cabines proches les unes des autres', hint: 'Distance sur le plan entre cabines' },
-  { id: 'motion', label: 'Sensible au mal de mer', hint: 'Position sur le plan (milieu du navire) et hauteur du pont' },
+  { id: 'motion', label: 'Sensible au mal de mer', hint: 'Position sur le plan (milieu du navire, loin des bords) et hauteur du pont' },
   { id: 'smartlock', label: 'Ouverture avec le téléphone', hint: 'Serrure connectée indiquée par la réservation' },
 ] as const;
 
@@ -47,8 +47,10 @@ export interface RecommendationContext {
   /** Cabines déjà sélectionnées (pour le critère de proximité). */
   selected: Cabin[];
   services: OnboardService[];
-  /** Hauteur du plan (axe proue-poupe) pour le critère mouvements. */
+  /** Hauteur du plan (axe proue-poupe) pour le critère mouvements (tangage). */
   planLength: number;
+  /** Largeur du plan (bâbord-tribord) pour le critère mouvements (roulis) ; sans elle, le roulis n'est pas évalué. */
+  planWidth?: number;
   /** Pont le plus bas parmi les cabines proposées (calculé par `recommend` si absent). */
   lowestDeck?: number;
 }
@@ -115,12 +117,15 @@ function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): C
     case 'motion': {
       if (!plan) return { id, verdict: 'non-evaluable', points: 0, reason: 'Emplacement absent des plans fournis.' };
       const m = motionFacts(cabin, plan, ctx);
-      const points = Number(m.central) + Number(m.low);
+      const points = Number(m.central) + Number(m.axis) + Number(m.low);
+      const max = m.lateral === null ? 2 : 3;
+      const side = m.lateral === null ? null
+        : `${m.axis ? 'près de l’axe, loin des bords' : 'côté bord'} (${Math.round(m.lateral * 100)} % de la demi-largeur)`;
       return {
-        id, verdict: points === 2 ? 'oui' : points === 1 ? 'partiel' : 'non', points,
-        reason: `${m.central ? 'Proche du milieu' : 'Éloignée du milieu'} du navire sur le plan (${Math.round(m.offset * 100)} % de la demi-longueur), `
-          + `${m.low ? `sur le pont le plus bas proposé (${cabin.pont})` : `pont ${cabin.pont}, plus haut que le pont ${m.lowest}`}. `
-          + 'Indicatif : les mouvements se ressentent en général moins au centre et en bas du navire ; aucune mesure du navire n’est disponible.',
+        id, verdict: points === max ? 'oui' : points > 0 ? 'partiel' : 'non', points,
+        reason: [`${m.central ? 'Proche du milieu' : 'Éloignée du milieu'} du navire dans la longueur (${Math.round(m.offset * 100)} % de la demi-longueur)`,
+          side, m.low ? `sur le pont le plus bas proposé (${cabin.pont})` : `pont ${cabin.pont}, plus haut que le pont ${m.lowest}`]
+          .filter(Boolean).join(', ') + '. ' + MOTION_WHY,
       };
     }
     case 'smartlock':
@@ -131,18 +136,28 @@ function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): C
   return { id, verdict: 'non-evaluable', points: 0, reason: 'Critère inconnu.' };
 }
 
+/** Pourquoi ces trois positions : une phrase, sans promesse. */
+export const MOTION_WHY = 'Indication générale, pas une mesure du navire : le tangage se sent moins au milieu de la longueur, '
+  + 'le roulis moins loin des bords, et les deux moins sur les ponts bas.';
+
 /**
- * Faits utilisés pour le mal de mer : position longitudinale (tiers central du plan)
- * et hauteur relative du pont. Indication générale, pas une mesure du navire.
+ * Faits utilisés pour le mal de mer, lus sur le plan (indication générale, pas une mesure du navire) :
+ * - tangage (le navire pique de l'avant et de l'arrière) : distance au milieu dans la longueur, `center[1]` sur
+ *   l'axe proue-poupe ; « au milieu » = dans le tiers central ;
+ * - roulis (le navire penche d'un bord sur l'autre) : distance à l'axe du navire, `center[0]` sur la largeur ;
+ *   « loin des bords » = dans la moitié centrale. Sur le Mega Serena, les cabines le long de la coque sont à
+ *   73-81 % de la demi-largeur, les cabines intérieures en général sous 40 % (relevé du 11/12/2026) ;
+ * - hauteur : le pont le plus bas parmi les cabines proposées.
  */
-export function motionFacts(cabin: Cabin, plan: PlanCabin, ctx: Pick<RecommendationContext, 'planLength' | 'lowestDeck'>) {
+export function motionFacts(cabin: Cabin, plan: PlanCabin, ctx: Pick<RecommendationContext, 'planLength' | 'planWidth' | 'lowestDeck'>) {
   const offset = Math.abs(plan.center[1] - ctx.planLength / 2) / (ctx.planLength / 2);
+  const lateral = ctx.planWidth ? Math.abs(plan.center[0] - ctx.planWidth / 2) / (ctx.planWidth / 2) : null;
   const lowest = ctx.lowestDeck ?? cabin.pont;
-  return { offset, central: offset < 0.33, low: cabin.pont <= lowest, lowest };
+  return { offset, central: offset < 0.33, lateral, axis: lateral !== null && lateral < 0.5, low: cabin.pont <= lowest, lowest };
 }
 
 /** Points maximum par critère (pondération documentée dans docs/architecture.md). */
-export const MAX_POINTS: Record<PreferenceId, number> = { family: 2, pmr: 3, pet: 3, outside: 2, quiet: 2, lifts: 2, food: 2, together: 2, motion: 2, smartlock: 1 };
+export const MAX_POINTS: Record<PreferenceId, number> = { family: 2, pmr: 3, pet: 3, outside: 2, quiet: 2, lifts: 2, food: 2, together: 2, motion: 3, smartlock: 1 };
 
 /** Critères bloquants : une cabine incompatible est exclue (PMR, animal). */
 const HARD: PreferenceId[] = ['pmr', 'pet'];

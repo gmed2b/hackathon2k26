@@ -6,7 +6,6 @@ import { createHostBridge } from '../services/host/bridge';
 import { backendUrl, createCabinApi } from '../services/api';
 import { useShip } from '../stores/shipStore';
 import { configureBooking, useBooking } from '../stores/bookingStore';
-import { useAdvisor } from '../stores/advisorStore';
 import { useHostResize } from '../hooks/useHostResize';
 import { StandaloneHeader } from '../components/StandaloneHeader';
 import { CheckinHeader } from '../components/CheckinHeader';
@@ -30,8 +29,6 @@ export function App() {
   const root = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const bridge = useMemo(() => createHostBridge(runtime.params, runtime.embedded), []); // eslint-disable-line react-hooks/exhaustive-deps
-  // Panneau « Besoin d'aide ? » ouvert : sur grand écran, la page se resserre pour lui laisser la place.
-  const helpOpen = useAdvisor(s => s.helpOpen) && !runtime.embedded && runtime.route === 'booking';
 
   // Dépendances injectées une seule fois (adaptateur API + pont hôte).
   // L'adaptateur ne change que si l'on bascule entre le backend et l'API simulée (`?mock`).
@@ -94,7 +91,7 @@ export function App() {
     : { home: <HomePage />, booking: <BookingPage />, explore: <ExplorePage />, navigation: <NavigationPage /> }[runtime.route];
 
   return <AppContext.Provider value={value}>
-    <div className="fp-root" ref={root} data-embedded={runtime.embedded} data-route={runtime.route} data-help={helpOpen ? 'open' : 'closed'} lang="fr">
+    <div className="fp-root" ref={root} data-embedded={runtime.embedded} data-route={runtime.route} lang="fr">
       <a className="fp-skip" href="#fp-main" onClick={e => { e.preventDefault(); main.current?.focus(); }}>Aller au contenu</a>
       {!runtime.embedded && (runtime.route === 'booking' ? <CheckinHeader /> : <StandaloneHeader />)}
       <main id="fp-main" className="fp-main" ref={main} tabIndex={-1}>

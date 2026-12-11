@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { useBooking } from '../../stores/bookingStore';
 import type { Cabin } from '../../types/api';
 
@@ -6,16 +6,14 @@ interface Props {
   selectedCabins: Cabin[];
   onFocus: (numero: string) => void;
   onContinue: () => void;
-  /** Ouvre le conseiller. Sur téléphone et tablette, ce bouton est ici, sous le pouce ; sur grand écran, il est dans le bandeau de l'étape. */
-  onAdvice?: () => void;
 }
 
 /**
  * Barre du mode « plan » collée en bas, dans la zone du pouce : combien de cabines restent à
  * choisir, lesquelles sont prises, et un seul bouton principal pour passer à la vérification.
- * Sur téléphone, « Continuer » prend toute la largeur ; « Me faire conseiller » est juste au-dessus.
+ * Le conseiller flotte juste au-dessus (AdvisorDock), sans jamais recouvrir « Continuer ».
  */
-export function SelectionBar({ selectedCabins, onFocus, onContinue, onAdvice }: Props) {
+export function SelectionBar({ selectedCabins, onFocus, onContinue }: Props) {
   const { data, selected, submit, toggle } = useBooking();
   if (!data) return null;
   const required = data.nbCabinesAChoisir;
@@ -36,9 +34,6 @@ export function SelectionBar({ selectedCabins, onFocus, onContinue, onAdvice }: 
             : <li key={`slot-${i}`} className="fp-slot" data-filled="false">à choisir</li>;
         })}
       </ul>
-      {onAdvice && <button type="button" className="fp-btn fp-selbar__help" onClick={onAdvice}>
-        <Compass className="fp-icon" aria-hidden /> <span><span className="fp-selbar__help-pre">Me faire </span>conseiller</span>
-      </button>}
       <button type="button" className="fp-btn fp-btn--primary fp-selbar__go" onClick={onContinue} disabled={!ready}>
         Continuer <ArrowRight className="fp-icon" aria-hidden />
       </button>

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  buildQuestions, cabinTypeFrom, interpret, preferencesFrom, reactionTo, type AdvisorContext,
+  buildQuestions, cabinTypeFrom, interpret, pmrNotice, preferencesFrom, reactionTo, type AdvisorContext,
 } from '../../src/features/booking/advisor/questions';
 import { matchCount, recommendCombos, type ComboContext } from '../../src/features/booking/advisor/combos';
 import { MSE, MSE_SERVICES } from './navires';
@@ -25,7 +25,8 @@ describe('conseiller : questions', () => {
   it('ne pose que les questions utiles à la réservation', () => {
     const ids = buildQuestions(advisorCtx(couple, 1, [c('7101', 7), c('7102', 7)])).map(q => q.id);
     // Une seule cabine, pas d'animal, un seul type proposé : ni type, ni proximité, ni animal.
-    expect(ids).toEqual(['pmr', 'seasick', 'priorities']);
+    // Jamais de question sur la mobilité réduite : la réservation le dit.
+    expect(ids).toEqual(['seasick', 'priorities']);
   });
   it('commence par le type de cabine, avec le nombre de cabines de chaque type', () => {
     const cabins = [c('7101', 7), c('7102', 7), c('7305', 7, { type: 'exterieure' }), c('9003', 9, { type: 'suite' })];
@@ -40,11 +41,28 @@ describe('conseiller : questions', () => {
   });
   it('suggère les réponses connues par la réservation, sans les valider à la place du passager', () => {
     const questions = buildQuestions(advisorCtx(family, 2, [c('7101', 7), c('7305', 7, { type: 'exterieure' })]));
-    expect(questions.map(q => q.id)).toEqual(['type', 'together', 'pet', 'pmr', 'seasick', 'priorities']);
+    expect(questions.map(q => q.id)).toEqual(['type', 'together', 'pet', 'seasick', 'priorities']);
     expect(questions.find(q => q.id === 'together')?.suggested).toBe('oui');
     expect(questions.find(q => q.id === 'pet')?.suggested).toBe('oui');
-    expect(questions.find(q => q.id === 'pmr')?.suggested).toBe('non');
     expect(questions.find(q => q.id === 'type')?.suggested).toBeUndefined();
+  });
+  it('mer agitée ou vent fort prévus : le mal de mer passe en premier', () => {
+    const ctx = advisorCtx(family, 2, [c('7101', 7), c('7305', 7, { type: 'exterieure' })]);
+    const questions = buildQuestions(ctx, { seasickFirst: true });
+    expect(questions.map(q => q.id)).toEqual(['seasick', 'type', 'together', 'pet', 'priorities']);
+    expect(questions[0].ask).toBe('Êtes-vous sensible au mal de mer\u00a0?');
+    // « Pour commencer » ne s'écrit que sur la vraie première question.
+    expect(questions[1].ask).toBe('Quel type de cabine préférez-vous\u00a0?');
+    expect(buildQuestions(ctx)[0].ask).toBe('Pour commencer, quel type de cabine préférez-vous\u00a0?');
+  });
+  it('mobilité réduite : le critère vient de la réservation, et l’accueil le dit', () => {
+    const pmr = { ...family, mobiliteReduite: true };
+    expect(preferencesFrom({ seasick: ['non'] }, pmr)).toEqual(['pmr']);
+    expect(preferencesFrom({ seasick: ['non'] }, family)).toEqual([]);
+    expect(pmrNotice(advisorCtx(pmr, 2, [c('7101', 7), c('7305', 7, { accessiblePMR: true })])))
+      .toBe('Votre réservation signale une personne à mobilité réduite : chaque proposition comprend une cabine accessible (1 disponible).');
+    expect(pmrNotice(advisorCtx(pmr, 2, [c('7101', 7)]))).toMatch(/aucune cabine proposée n’est indiquée accessible : signalez-le à Corsica Ferries/);
+    expect(pmrNotice(advisorCtx(family, 2, [c('7305', 7, { accessiblePMR: true })]))).toBeNull();
   });
   it('dit franchement ce qui n’est pas évaluable (bruit, ascenseurs)', () => {
     const text = reactionTo('priorities', ['quiet', 'lifts'], advisorCtx(family, 2, [c('7101', 7)]));
@@ -64,8 +82,9 @@ describe('conseiller : phrases libres', () => {
   it('respecte la négation', () => {
     expect(interpret('Pas de mal de mer, et sans hublot', questions).answers).toMatchObject({ seasick: ['non'], type: ['interieure'] });
     expect(interpret('Pas besoin de hublot', questions).answers.type).toEqual(['egal']);
-    expect(interpret('Pas de fauteuil chez nous', questions).answers.pmr).toEqual(['non']);
-    expect(interpret('Mon père est en fauteuil', questions).answers.pmr).toEqual(['oui']);
+    // L'accessibilité n'est pas une réponse : elle est seulement repérée, pour renvoyer à la réservation.
+    expect(interpret('Pas de fauteuil chez nous', questions).mentionsPmr).toBe(false);
+    expect(interpret('Mon père est en fauteuil', questions)).toMatchObject({ answers: {}, mentionsPmr: true });
   });
   it('ignore un type de cabine qui n’est pas proposé', () => {
     expect(interpret('Une suite, s’il vous plaît', questions).answers.type).toBeUndefined();
@@ -101,6 +120,18 @@ describe('conseiller : combinaisons de cabines', () => {
     const cabins = [c('7101', 7, { capacite: 4 }), c('7102', 7, { capacite: 4 }), c('7305', 7, { capacite: 4, animauxAcceptes: true })];
     const { combos } = recommendCombos(cabins, ['pet'], comboCtx(family, 2));
     for (const combo of combos) expect(combo.cabins.some(x => x.animauxAcceptes)).toBe(true);
+  });
+  it('mal de mer : milieu du navire, loin des bords (roulis), pont bas, expliqué', () => {
+    // 7224 et 7351 : pont 7, au milieu de la longueur ; 7224 près de l'axe (7 % de la demi-largeur), 7351 le long de la coque (73 %).
+    const cabins = [c('7351', 7), c('7224', 7)];
+    const ctx = { ...comboCtx(couple, 1), planWidth: MSE.deckViewBox[2] };
+    const { combos } = recommendCombos(cabins, ['motion'], ctx);
+    expect(numeros(combos[0].cabins)).toEqual(['7224']);
+    const best = combos[0].criteria.find(x => x.id === 'motion');
+    expect(best).toMatchObject({ verdict: 'oui', place: 'au milieu du navire, loin des bords, sur le pont le plus bas proposé (7)' });
+    expect(best?.reason).toMatch(/Indication générale, pas une mesure du navire/);
+    const side = combos.find(x => x.cabins[0].numero === '7351')?.criteria.find(x => x.id === 'motion');
+    expect(side).toMatchObject({ verdict: 'partiel', place: 'au milieu du navire, côté bord, sur le pont le plus bas proposé (7)' });
   });
   it('signale une exigence impossible au lieu de la cacher', () => {
     const { combos, unmet } = recommendCombos([c('7101', 7), c('7102', 7)], ['pmr'], comboCtx(couple, 1));

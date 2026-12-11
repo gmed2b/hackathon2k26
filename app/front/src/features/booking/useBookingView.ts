@@ -55,18 +55,21 @@ export function useBookingView(bundle: ShipBundle | null): BookingView {
     const filtered = applyFilters(cabins, filters);
     const filteredSet = new Set(filtered.map(c => c.numero));
     const selectedCabins = selected.map(n => byNumero.get(n)).filter((c): c is Cabin => !!c);
+    // Plan : largeur (bâbord-tribord, roulis) et longueur (proue-poupe, tangage), pour le critère mal de mer.
+    const planWidth = ship?.deckViewBox[2];
     const planLength = ship?.deckViewBox[3] ?? 1;
 
     // Le conseiller propose dès la première réponse, puis affine à chaque réponse suivante.
     const advising = cabins.length > 0 && (phase === 'done' || Object.keys(answers).length > 0);
-    const prefs = advising ? preferencesFrom(answers) : preferences;
+    // La réservation applique d'office « cabine accessible » (mobilité réduite) : ce n'est pas une question.
+    const prefs = advising ? preferencesFrom(answers, passengers) : preferences;
     const recommendations = recommend(cabins, prefs, {
-      passengers, required, locate, selected: selectedCabins, services, planLength,
+      passengers, required, locate, selected: selectedCabins, services, planLength, planWidth,
     });
     const recommendationFor = new Map(recommendations.map(r => [r.cabin.numero, r]));
 
     const advice = advising ? recommendCombos(cabins, prefs, {
-      passengers, required, locate, services, planLength,
+      passengers, required, locate, services, planLength, planWidth,
       deckTitle: ship ? (deck: number) => deckTitle(ship, deck) : undefined,
       motionWeight: answers.seasick?.includes('oui') ? 2 : 1, cabinType: cabinTypeFrom(answers),
     }) : null;

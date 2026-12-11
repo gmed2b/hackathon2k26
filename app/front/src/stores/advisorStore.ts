@@ -10,8 +10,8 @@ export interface ChatEntry {
 }
 
 /**
- * Écrans du choix de cabine : « choix » (le plan ; le conseiller, à côté ou dans le panneau
- * « Besoin d'aide », fait suivre ses conseils au plan à chaque réponse) puis « recap »
+ * Écrans du choix de cabine : « choix » (le plan ; le conseiller, à côté du plan ou, sur téléphone, dans
+ * son panneau du bas, fait suivre ses conseils au plan à chaque réponse) puis « recap »
  * (récapitulatif, vérification et validation).
  */
 export type BookingScreen = 'choix' | 'recap';
@@ -28,8 +28,11 @@ interface AdvisorState {
   preview: number;
   /** Dernière proposition annoncée dans la conversation (numéros joints par « + »). */
   announced: string;
-  /** Panneau « Besoin d'aide » (le conseiller) ouvert, en page autonome. */
-  helpOpen: boolean;
+  /**
+   * Page autonome : colonne (ou panneau, sur téléphone) du conseiller dépliée. Ouverte d'emblée à l'arrivée sur une réservation ;
+   * la replier garde la conversation.
+   */
+  advisorOpen: boolean;
   bind: (reservationId: string) => void;
   answer: (id: QuestionId, values: string[], entries: Omit<ChatEntry, 'id'>[]) => void;
   /** Applique plusieurs réponses d'un coup (phrase libre comprise par l'agent). */
@@ -42,7 +45,7 @@ interface AdvisorState {
   restart: () => void;
   go: (screen: BookingScreen) => void;
   setPreview: (index: number) => void;
-  setHelp: (open: boolean) => void;
+  setAdvisorOpen: (open: boolean) => void;
 }
 
 let seq = 0;
@@ -53,9 +56,9 @@ const fresh = { phase: 'asking' as const, screen: 'choix' as BookingScreen, answ
 export const useAdvisor = create<AdvisorState>((set, get) => ({
   reservationId: null,
   ...fresh,
-  helpOpen: false,
+  advisorOpen: true,
   bind: reservationId => {
-    if (get().reservationId !== reservationId) set({ reservationId, ...fresh });
+    if (get().reservationId !== reservationId) set({ reservationId, ...fresh, advisorOpen: true });
   },
   // Chaque nouvelle réponse remet en avant la meilleure proposition.
   answer: (id, values, entries) => set(s => ({ answers: { ...s.answers, [id]: values }, log: [...s.log, ...stamp(entries)], preview: 0 })),
@@ -66,5 +69,5 @@ export const useAdvisor = create<AdvisorState>((set, get) => ({
   restart: () => set({ ...fresh, screen: get().screen }),
   go: screen => set({ screen }),
   setPreview: preview => set({ preview }),
-  setHelp: helpOpen => set({ helpOpen }),
+  setAdvisorOpen: advisorOpen => set({ advisorOpen }),
 }));

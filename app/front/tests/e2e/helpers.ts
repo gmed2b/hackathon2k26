@@ -12,7 +12,7 @@ export const advisorRegion = (page: Page | FrameLocator) => page.getByRole('regi
 
 /**
  * Ouvre le choix de cabine. Page autonome : étape 1 « Choisissez votre cabine », le plan en grand,
- * le conseiller dans le panneau « Besoin d'aide ? » (voir openHelp). Intégré : plan et conseiller côte à côte.
+ * le conseiller ouvert d'emblée dans sa colonne à droite (voir openAdvisor). Intégré : plan et conseiller côte à côte.
  */
 export async function openBooking(page: Page, query = '') {
   await page.goto(`/module/booking${query}`);
@@ -20,9 +20,12 @@ export async function openBooking(page: Page, query = '') {
   await expect(page.locator('.fp-plan g.fp-cabin').first()).toBeAttached();
 }
 
-/** Page autonome : « Besoin d'aide ? » (barre du haut) fait monter le conseiller. */
-export async function openHelp(page: Page) {
-  await page.getByRole('button', { name: 'Besoin d’aide ?' }).click();
+/** Page autonome : le bouton rond du conseiller (en bas à droite) le replie et le rouvre. */
+export const advisorFab = (page: Page) => page.getByRole('button', { name: /^(Ouvrir|Replier) votre conseiller cabine$/ });
+
+/** Page autonome : s'assure que la colonne du conseiller est dépliée (elle l'est d'emblée). */
+export async function openAdvisor(page: Page) {
+  if ((await advisorFab(page).getAttribute('aria-expanded')) !== 'true') await advisorFab(page).click();
   await expect(advisorRegion(page)).toBeVisible();
 }
 

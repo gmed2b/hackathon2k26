@@ -9,9 +9,11 @@ import { typeLabel } from '../filters';
  * des questions fermées, une à la fois, comprend quelques formulations libres (mots-clés) et
  * traduit les réponses en critères explicables pour `recommendCombos`. Aucune donnée n'est
  * inventée : quand un souhait ne peut pas être évalué (calme, ascenseurs), l'agent le dit.
+ * Ce que la réservation sait déjà n'est pas redemandé : la mobilité réduite (`passagers.mobiliteReduite`)
+ * applique d'office le critère « cabine accessible ».
  */
 
-export type QuestionId = 'type' | 'together' | 'pet' | 'pmr' | 'seasick' | 'priorities';
+export type QuestionId = 'type' | 'together' | 'pet' | 'seasick' | 'priorities';
 export type Answers = Partial<Record<QuestionId, string[]>>;
 export type IconName = 'users' | 'waves' | 'sun' | 'bed' | 'star' | 'accessibility' | 'paw' | 'utensils' | 'key' | 'check' | 'x' | 'minus';
 
@@ -58,10 +60,31 @@ export function restaurantDecks(services: OnboardService[]): number[] {
   return [...new Set(services.filter(s => s.category === 'restaurant').map(s => s.deck))].sort((a, b) => a - b);
 }
 
+export interface QuestionOrder {
+  /**
+   * La mer prévue pour la traversée justifie de parler d'abord du mal de mer (voir `seasickFirst`
+   * dans seaForecastText.ts) : la question passe en tête. Sinon, elle garde sa place.
+   */
+  seasickFirst?: boolean;
+}
+
 /** Questions utiles pour CETTE réservation (une question sans enjeu n'est pas posée). */
-export function buildQuestions(ctx: AdvisorContext): Question[] {
+export function buildQuestions(ctx: AdvisorContext, order: QuestionOrder = {}): Question[] {
   const { passengers: p, required, cabins } = ctx;
   const questions: Question[] = [];
+  const seasick: Question = {
+    id: 'seasick',
+    ask: 'Êtes-vous sensible au mal de mer ?',
+    why: order.seasickFirst
+      ? 'Si oui, je vous propose une cabine où l’on sent en général moins les mouvements du navire.'
+      : 'Le navire bouge en général moins au milieu, loin des bords et sur les ponts bas.',
+    options: [
+      { value: 'oui', label: 'Oui', icon: 'waves' },
+      { value: 'peu', label: 'Un peu', icon: 'waves' },
+      { value: 'non', label: 'Non', icon: 'check' },
+    ],
+  };
+  if (order.seasickFirst) questions.push(seasick);
 
   const byType = new Map<string, number>();
   for (const c of cabins) byType.set(c.type, (byType.get(c.type) ?? 0) + 1);
@@ -69,7 +92,7 @@ export function buildQuestions(ctx: AdvisorContext): Question[] {
     const types = [...byType.keys()].sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99));
     questions.push({
       id: 'type',
-      ask: 'Pour commencer, quel type de cabine préférez-vous ?',
+      ask: order.seasickFirst ? 'Quel type de cabine préférez-vous ?' : 'Pour commencer, quel type de cabine préférez-vous ?',
       options: [
         ...types.map(t => ({
           value: t, label: TYPE_CHOICE[t]?.label ?? typeLabel(t), icon: TYPE_CHOICE[t]?.icon ?? 'bed',
@@ -82,7 +105,7 @@ export function buildQuestions(ctx: AdvisorContext): Question[] {
 
   if (required > 1) questions.push({
     id: 'together',
-    ask: `Vous avez ${plural(required, 'cabine')} à choisir. Les voulez-vous proches les unes des autres ?`,
+    ask: `Vous avez ${plural(required, 'cabine')} à choisir. Les voulez-vous proches les unes des autres ?`,
     why: p.enfants > 0 ? 'Pratique avec des enfants : vous restez à quelques portes.' : undefined,
     options: [
       { value: 'oui', label: 'Oui, côte à côte si possible', icon: 'users' },
@@ -93,7 +116,7 @@ export function buildQuestions(ctx: AdvisorContext): Question[] {
 
   if (p.animaux > 0) questions.push({
     id: 'pet',
-    ask: p.animaux > 1 ? `Vos ${p.animaux} animaux dorment-ils avec vous en cabine ?` : 'Votre animal dort-il avec vous en cabine ?',
+    ask: p.animaux > 1 ? `Vos ${p.animaux} animaux dorment-ils avec vous en cabine ?` : 'Votre animal dort-il avec vous en cabine ?',
     options: [
       { value: 'oui', label: 'Oui, avec nous', icon: 'paw' },
       { value: 'non', label: 'Non', icon: 'x' },
@@ -101,32 +124,11 @@ export function buildQuestions(ctx: AdvisorContext): Question[] {
     suggested: 'oui',
   });
 
-  questions.push({
-    id: 'pmr',
-    ask: p.mobiliteReduite
-      ? 'Votre réservation signale une personne à mobilité réduite. Faut-il une cabine accessible ?'
-      : 'Quelqu’un a-t-il besoin d’une cabine accessible (fauteuil, mobilité réduite) ?',
-    options: [
-      { value: 'oui', label: 'Oui', icon: 'accessibility' },
-      { value: 'non', label: 'Non', icon: 'x' },
-    ],
-    suggested: p.mobiliteReduite ? 'oui' : 'non',
-  });
-
-  questions.push({
-    id: 'seasick',
-    ask: 'Êtes-vous sensible au mal de mer ?',
-    why: 'Le bateau bouge en général moins au milieu et sur les ponts bas.',
-    options: [
-      { value: 'oui', label: 'Oui', icon: 'waves' },
-      { value: 'peu', label: 'Un peu', icon: 'waves' },
-      { value: 'non', label: 'Non', icon: 'check' },
-    ],
-  });
+  if (!order.seasickFirst) questions.push(seasick);
 
   questions.push({
     id: 'priorities',
-    ask: 'Dernière question : autre chose d’important pour vous ?',
+    ask: 'Dernière question : autre chose d’important pour vous ?',
     options: [
       { value: 'food', label: 'Être près des restaurants', icon: 'utensils' },
       { value: 'smartlock', label: 'Ouvrir la cabine avec mon téléphone', icon: 'key' },
@@ -165,17 +167,10 @@ export function reactionTo(id: QuestionId, values: string[], ctx: AdvisorContext
         ? `Je garde au moins une cabine où les animaux sont acceptés (${plural(n, 'disponible')}).`
         : 'Aucune cabine proposée n’accepte les animaux pour votre réservation.';
     }
-    case 'pmr': {
-      if (!has('oui')) return 'C’est noté.';
-      const n = count(c => c.accessiblePMR);
-      return n
-        ? `Je garde au moins une cabine accessible (${plural(n, 'disponible')}).`
-        : 'Aucune cabine proposée n’est indiquée accessible : signalez-le à Corsica Ferries avant le départ.';
-    }
     case 'seasick':
       return has('non')
         ? 'Parfait, toutes les positions vous conviennent.'
-        : 'Noté : je privilégie le milieu du navire et les ponts bas. C’est une indication générale, pas une garantie.';
+        : 'Noté : je privilégie le milieu du navire, loin des bords, sur un pont bas. C’est une indication générale, pas une garantie.';
     case 'priorities': {
       const parts: string[] = [];
       if (has('food')) {
@@ -195,8 +190,23 @@ export function cabinTypeFrom(answers: Answers): string | undefined {
   return answers.type?.find(v => v !== 'egal');
 }
 
-/** Réponses → critères de l'assistant (les mêmes que pour une cabine seule). */
-export function preferencesFrom(answers: Answers): PreferenceId[] {
+/**
+ * Ce que le conseiller dit de la mobilité réduite, en tête de conversation : une phrase si la réservation
+ * la signale (le critère s'applique d'office), rien sinon.
+ */
+export function pmrNotice(ctx: Pick<AdvisorContext, 'passengers' | 'cabins'>): string | null {
+  if (!ctx.passengers.mobiliteReduite) return null;
+  const n = ctx.cabins.filter(c => c.accessiblePMR).length;
+  return n
+    ? `Votre réservation signale une personne à mobilité réduite : chaque proposition comprend une cabine accessible (${plural(n, 'disponible')}).`
+    : 'Votre réservation signale une personne à mobilité réduite, mais aucune cabine proposée n’est indiquée accessible : signalez-le à Corsica Ferries avant le départ.';
+}
+
+/**
+ * Réponses → critères de l'assistant (les mêmes que pour une cabine seule). `passengers` : la réservation,
+ * qui applique d'office « cabine accessible » quand elle signale une personne à mobilité réduite.
+ */
+export function preferencesFrom(answers: Answers, passengers?: Pick<Passengers, 'mobiliteReduite'>): PreferenceId[] {
   // Pas de critère « famille » cabine par cabine : la capacité se juge sur l'ensemble des cabines
   // (propositions du conseiller, récapitulatif), sinon la fiche contredirait la proposition.
   const prefs = new Set<PreferenceId>();
@@ -204,7 +214,7 @@ export function preferencesFrom(answers: Answers): PreferenceId[] {
   if (cabinTypeFrom(answers) === 'exterieure') prefs.add('outside');
   if (has('together', 'oui')) prefs.add('together');
   if (has('pet', 'oui')) prefs.add('pet');
-  if (has('pmr', 'oui')) prefs.add('pmr');
+  if (passengers?.mobiliteReduite) prefs.add('pmr');
   if (has('seasick', 'oui') || has('seasick', 'peu')) prefs.add('motion');
   for (const p of ['food', 'smartlock', 'quiet', 'lifts'] as const) if (has('priorities', p)) prefs.add(p);
   return [...prefs];
@@ -215,6 +225,7 @@ export function preferencesFrom(answers: Answers): PreferenceId[] {
 const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
 
 const NO_PMR = /(pas|aucun|sans|ni)( de| d un| besoin (de|d un))? (fauteuil|pmr|handicap|mobilite reduite|cabine accessible)/;
+const PMR = /fauteuil|pmr|mobilite|handicap|bequille|deambulateur|accessible|marche difficilement/;
 const NO_WINDOW_NEEDED = /pas (besoin )?(de|d un) hublot|hublot.{0,12}(pas|peu) important/;
 const RULES: { id: QuestionId; value: string; test: RegExp; not?: RegExp; label: string }[] = [
   { id: 'type', value: 'egal', test: NO_WINDOW_NEEDED, label: 'hublot pas nécessaire' },
@@ -223,8 +234,6 @@ const RULES: { id: QuestionId; value: string; test: RegExp; not?: RegExp; label:
   { id: 'type', value: 'exterieure', test: /hublot|fenetre|vue (sur )?(la )?mer|lumiere du jour|exterieure/, not: /sans hublot|pas (besoin )?(de|d un) hublot/, label: 'avec hublot' },
   { id: 'seasick', value: 'non', test: /(pas|jamais|aucun)( le| de)? mal de mer|pas malade/, label: 'pas de mal de mer' },
   { id: 'seasick', value: 'oui', test: /mal de mer|nausee|vomi|barbouill|tangage|roulis|malade en bateau|mouvements? du (bateau|navire)/, not: /(pas|jamais|aucun)( le| de)? mal de mer|pas malade/, label: 'sensible au mal de mer' },
-  { id: 'pmr', value: 'non', test: NO_PMR, label: 'pas de cabine accessible' },
-  { id: 'pmr', value: 'oui', test: /fauteuil|pmr|mobilite|handicap|bequille|deambulateur|accessible|marche difficilement/, not: NO_PMR, label: 'cabine accessible' },
   { id: 'pet', value: 'oui', test: /chien|chat\b|chiot|animal|animaux|toutou/, label: 'animal en cabine' },
   { id: 'together', value: 'oui', test: /ensemble|cote a cote|voisin|les unes? (des autres|a cote|pres)|proches? l(es|a) une?s?|regroup|meme couloir/, label: 'cabines proches' },
   { id: 'priorities', value: 'food', test: /restaurant|manger|repas|\bbars?\b|diner|dejeuner|petit[ -]?dej|self/, label: 'près des restaurants' },
@@ -236,6 +245,8 @@ const RULES: { id: QuestionId; value: string; test: RegExp; not?: RegExp; label:
 export interface Interpretation {
   answers: Answers;
   understood: string[];
+  /** La phrase parle d'un besoin d'accessibilité : ce n'est pas une question, la réservation le dit (voir pmrNotice). */
+  mentionsPmr: boolean;
 }
 
 /**
@@ -259,5 +270,5 @@ export function interpret(text: string, questions: Question[]): Interpretation {
     else continue;
     understood.push(rule.label);
   }
-  return { answers, understood };
+  return { answers, understood, mentionsPmr: PMR.test(t) && !NO_PMR.test(t) };
 }

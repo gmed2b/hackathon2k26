@@ -3,7 +3,9 @@ import {
   DOUGLAS, ROUGH_FROM, crossingPoints, crossingWindow, douglas, fetchSeaForecast, findPort, marineUrl, parseUnlocode, windUrl,
   type SeaForecast, type SeaForecastResult,
 } from '../../src/services/meteoMarine';
-import { chipLabel, chipText, hourLabel, isRough, meters, roughAdvice, sector, NBSP } from '../../src/features/booking/seaForecastText';
+import {
+  chipLabel, chipText, hourLabel, isRough, meters, roughAdvice, sector, seaIntro, seasickFirst, NBSP, SEASICK_FIRST_DOUGLAS, SEASICK_FIRST_WIND_KMH,
+} from '../../src/features/booking/seaForecastText';
 import { preferMidship } from '../../src/features/booking/advisor/seaAdvice';
 import { preferencesFrom } from '../../src/features/booking/advisor/questions';
 import { useAdvisor } from '../../src/stores/advisorStore';
@@ -149,7 +151,25 @@ describe('agrégation sur la traversée (réponse Open-Meteo enregistrée)', () 
     expect(f.sea.label).toBe('agitée');
     expect(isRough(f)).toBe(true);
     expect(roughAdvice(f, TLN_BIA.dateDepart)).toBe(
-      `Mer agitée prévue samedi${NBSP}: si vous êtes sensible au mal de mer, une cabine au milieu du navire, sur un pont bas, bouge en général moins.`);
+      `Mer agitée prévue samedi${NBSP}: si vous êtes sensible au mal de mer, une cabine au milieu du navire, loin des bords et sur un pont bas, bouge en général moins.`);
+  });
+
+  it('mer peu agitée prévue (réponse réelle) : le conseiller commence par la mer et le mal de mer', async () => {
+    const f = ok(await fetchSeaForecast(TLN_BIA, { fetch: replay(), now: RECORDED_AT }));
+    expect(seasickFirst(f)).toBe(true);
+    expect(seaIntro(f)).toBe(`La mer sera peu agitée pendant votre traversée${NBSP}: vagues jusqu’à 1,2${NBSP}m, vent jusqu’à 20${NBSP}km/h.`);
+  });
+
+  it('seuils du mal de mer en premier : Douglas 3 (peu agitée) ou vent moyen de 29 km/h (force 5 Beaufort)', async () => {
+    expect([SEASICK_FIRST_DOUGLAS, SEASICK_FIRST_WIND_KMH]).toEqual([3, 29]);
+    const f = ok(await fetchSeaForecast(TLN_BIA, { fetch: replay(), now: RECORDED_AT }));
+    // Mêmes réponses, valeurs modifiées pour le test : mer belle, puis vent au seuil, puis sans vent.
+    const belle = { ...f, sea: { ...f.sea, code: 2, label: 'belle' } };
+    expect(seasickFirst(belle)).toBe(false);
+    expect(seasickFirst({ ...belle, wind: { ...f.wind!, value: 28.9 } })).toBe(false);
+    expect(seasickFirst({ ...belle, wind: { ...f.wind!, value: 29 } })).toBe(true);
+    expect(seasickFirst({ ...belle, wind: null })).toBe(false);
+    expect(seaIntro({ ...f, wind: null })).toBe(`La mer sera peu agitée pendant votre traversée${NBSP}: vagues jusqu’à 1,2${NBSP}m.`);
   });
 
   it('qualifie la mer sans le vent si seule la requête du vent échoue', async () => {
@@ -256,11 +276,11 @@ describe('lien avec le conseiller', () => {
   beforeEach(() => useAdvisor.getState().bind(`test-${Math.random()}`));
 
   it('« Privilégier le milieu du navire » active le critère mal de mer, sans toucher aux autres réponses', () => {
-    useAdvisor.getState().answer('pmr', ['non'], []);
+    useAdvisor.getState().answer('pet', ['non'], []);
     expect(preferencesFrom(useAdvisor.getState().answers)).not.toContain('motion');
     preferMidship(ctx);
     const { answers, log } = useAdvisor.getState();
-    expect(answers).toEqual({ pmr: ['non'], seasick: ['oui'] });
+    expect(answers).toEqual({ pet: ['non'], seasick: ['oui'] });
     expect(preferencesFrom(answers)).toContain('motion');
     expect(log.map(e => e.from)).toEqual(['user', 'agent']);
   });

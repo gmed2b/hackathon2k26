@@ -1,7 +1,7 @@
 import type { Cabin, Passengers } from '../../../types/api';
 import type { PlanCabin, Zone } from '../../../types/ship';
 import type { OnboardService } from '../../../types/services';
-import { motionFacts, type PreferenceId, type Verdict } from '../recommendation';
+import { MOTION_WHY, motionFacts, type PreferenceId, type Verdict } from '../recommendation';
 import { restaurantDecks, typePhrase } from './questions';
 
 /**
@@ -19,6 +19,8 @@ export interface ComboCriterion {
   reason: string;
   points: number;
   max: number;
+  /** Mal de mer : où sont les cabines (« au milieu du navire, loin des bords, sur le pont le plus bas proposé (7) »). */
+  place?: string;
 }
 
 export interface Combo {
@@ -38,6 +40,8 @@ export interface ComboContext {
   locate: (cabin: Cabin) => PlanCabin | undefined;
   services: OnboardService[];
   planLength: number;
+  /** Largeur du plan (roulis) ; sans elle, la distance aux bords n'est pas évaluée. */
+  planWidth?: number;
   /** 2 si le passager est sujet au mal de mer, 1 s'il l'est un peu. */
   motionWeight?: number;
   /** Type de cabine voulu (« exterieure », « interieure », « suite »), s'il y en a un. */
@@ -154,19 +158,24 @@ function evaluate(cabins: Cabin[], prefs: Set<PreferenceId>, ctx: ComboContext, 
   }
 
   if (prefs.has('motion')) {
+    // Tangage (milieu de la longueur), roulis (loin des bords) et hauteur (pont bas) : voir motionFacts.
     const w = ctx.motionWeight ?? 1;
-    const facts = cabins.map(c => { const p = ctx.locate(c); return p ? motionFacts(c, p, { planLength: ctx.planLength, lowestDeck }) : null; });
+    const facts = cabins.map(c => { const p = ctx.locate(c); return p ? motionFacts(c, p, { planLength: ctx.planLength, planWidth: ctx.planWidth, lowestDeck }) : null; });
     if (facts.some(f => !f)) add('motion', 'non-evaluable', 0, 0, 'Emplacement d’une cabine absent des plans fournis.');
     else {
-      const avg = facts.reduce((s, f) => s + Number(f!.central) + Number(f!.low), 0) / n;
-      const central = facts.filter(f => f!.central).length;
-      const low = facts.filter(f => f!.low).length;
+      const withSides = facts.every(f => f!.lateral !== null);
+      const per = withSides ? 3 : 2;
+      const avg = facts.reduce((s, f) => s + Number(f!.central) + Number(f!.axis) + Number(f!.low), 0) / n;
+      const count = (k: 'central' | 'axis' | 'low') => facts.filter(f => f![k]).length;
+      const [central, axis, low] = [count('central'), count('axis'), count('low')];
       const parts = [
         central === n ? 'au milieu du navire' : central ? `${central} sur ${n} au milieu du navire` : 'loin du milieu du navire',
+        withSides ? (axis === n ? 'loin des bords' : axis ? `${axis} sur ${n} loin des bords` : 'côté bord') : null,
         low === n ? `sur le pont le plus bas proposé (${lowestDeck})` : low ? `${low} sur ${n} sur le pont le plus bas (${lowestDeck})` : `au-dessus du pont ${lowestDeck}`,
-      ];
-      add('motion', avg >= 1.5 ? 'oui' : avg >= 0.5 ? 'partiel' : 'non', avg * w, 2 * w,
-        `${parts.join(', ')[0].toUpperCase()}${parts.join(', ').slice(1)}. Indication générale, aucune mesure du navire.`);
+      ].filter(Boolean).join(', ');
+      add('motion', avg >= per - 0.5 ? 'oui' : avg >= 1 ? 'partiel' : 'non', avg * w, per * w,
+        `${parts[0].toUpperCase()}${parts.slice(1)}. ${MOTION_WHY}`);
+      out[out.length - 1].place = parts;
     }
   }
 

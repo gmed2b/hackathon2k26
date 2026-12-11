@@ -27,7 +27,7 @@ export function SeaForecastChip() {
   const preferMidship = usePreferMidship();
   const { runtime } = useApp();
   const go = useAdvisor(s => s.go);
-  const setHelp = useAdvisor(s => s.setHelp);
+  const setAdvisorOpen = useAdvisor(s => s.setAdvisorOpen);
   const [open, setOpen] = useState(false);
   const [host, setHost] = useState<Element | null>(null);
   const anchor = useRef<HTMLDivElement>(null);
@@ -83,9 +83,9 @@ export function SeaForecastChip() {
     close();
     // Le plan et le conseiller montrent aussitôt la cabine conseillée avec ce critère.
     go('choix');
-    if (!runtime.embedded) setHelp(true);
+    if (!runtime.embedded) setAdvisorOpen(true);
   };
-  // Une Échap dans la boîte ne ferme qu'elle (pas le panneau d'aide ouvert derrière).
+  // Une Échap dans la boîte ne ferme qu'elle (pas le conseiller ouvert derrière).
   const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => { if (e.key === 'Escape') e.stopPropagation(); };
 
   const body = <dialog ref={dialog} className="fp-sea__dialog" aria-labelledby={titleId} onKeyDown={onKeyDown}

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Check, LifeBuoy, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useApp } from '../app/context';
 import { useAdvisor } from '../stores/advisorStore';
 import { useBooking } from '../stores/bookingStore';
@@ -8,17 +8,17 @@ import logo from '../assets/brand/corsica-ferries-logo.png';
 
 /**
  * Barre du haut du choix de cabine en page autonome, sur le modèle de l'en-tête de corsica-ferries.fr :
- * logo sur bloc jaune, liens en capitales marine, bloc marine à droite (ici « Besoin d'aide ? »).
+ * logo sur bloc jaune, liens en capitales marine.
  * Une seule rangée (64 px, 56 px sur téléphone) : l'état de la connexion y tient en une pastille.
  * Elle reste en haut de l'écran pendant tout le parcours :
- * - les étapes (1 votre cabine, 2 récapitulatif, 3 confirmation), cliquables pour revenir en arrière ;
- * - « Besoin d'aide ? » ouvre ou ferme le panneau du conseiller, à tout moment.
+ * les étapes (1 votre cabine, 2 récapitulatif, 3 confirmation), cliquables pour revenir en arrière.
+ * Le conseiller n'est pas ici : il a sa colonne à droite du plan (AdvisorDock).
  * En mode intégré, la page hôte fournit son propre habillage et rien de ceci n'est affiché.
  */
 export function CheckinHeader() {
   const { ship, navigate } = useApp();
   const { data, selected, submit } = useBooking();
-  const { screen, go, helpOpen, setHelp } = useAdvisor();
+  const { screen, go } = useAdvisor();
   const required = data?.nbCabinesAChoisir ?? 1;
   const confirmed = submit.status === 'confirmed';
   const current = screen === 'choix' ? 1 : confirmed ? 3 : 2;
@@ -52,11 +52,6 @@ export function CheckinHeader() {
         </ol>
       </nav>}
       <ConnectionStatus />
-      {data && <button type="button" className="fp-nav__help" aria-expanded={helpOpen} aria-controls="fp-help" data-open={helpOpen}
-        onClick={() => setHelp(!helpOpen)}>
-        {helpOpen ? <X className="fp-icon" aria-hidden /> : <LifeBuoy className="fp-icon" aria-hidden />}
-        <span className="fp-nav__help-label">Besoin d’aide ?</span>
-      </button>}
     </div>
   </header>;
 }

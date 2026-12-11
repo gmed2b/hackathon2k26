@@ -11,7 +11,7 @@ interface Props {
   lead?: ReactNode;
   /** Le billet de la traversée (étape 1). */
   trip?: boolean;
-  /** À droite du bandeau (« Me faire conseiller ») ; sur téléphone, l'action passe dans la barre du bas. */
+  /** À droite du bandeau (sur grand écran seulement). */
   action?: ReactNode;
   /** Photo de mer derrière le bandeau : seulement pour la confirmation. */
   photo?: boolean;

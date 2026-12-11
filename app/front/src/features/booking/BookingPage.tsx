@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Compass, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useApp } from '../../app/context';
 import { Notice } from '../../components/Notice';
 import { ShipLoading } from '../../components/ShipLoading';
@@ -12,13 +12,13 @@ import { useViewer } from '../../stores/viewerStore';
 import { deckPhrase, locateNumber } from '../../data/ships';
 import { describePlace } from '../navigation/positioning';
 import { ShipViewer } from '../viewer/ShipViewer';
+import { AdvisorDock, DOCK_PANEL_ID } from './AdvisorDock';
 import { CabinAdvisor } from './advisor/CabinAdvisor';
 import type { Combo } from './advisor/combos';
 import type { AdvisorContext } from './advisor/questions';
 import { CabinDetails } from './CabinDetails';
 import { CabinList } from './CabinList';
 import { FiltersPanel } from './FiltersPanel';
-import { HelpPanel } from './HelpPanel';
 import { PlanCabinCard } from './PlanCabinCard';
 import { RecapView } from './RecapView';
 import { ReservationBand } from './ReservationBand';
@@ -35,8 +35,8 @@ import { useBookingView } from './useBookingView';
  * plan se déplace vers la cabine conseillée (★), et chaque réponse affine le conseil.
  *
  * Page autonome : un parcours en étapes, annoncé dans la barre du haut.
- *  1. « Choisissez votre cabine » : le plan en grand ; le conseiller monte du bas quand on touche
- *     « Besoin d'aide ? » (barre du haut, à tout moment) ou « Me faire conseiller ».
+ *  1. « Choisissez votre cabine » : le plan et, à sa droite, le conseiller, ouvert d'emblée (AdvisorDock) ;
+ *     sa colonne se replie en une poignée, et le plan s'élargit. Sur téléphone : bouton rond et panneau du bas.
  *  2. « Continuer » : le récapitulatif de la réservation et du choix, puis « Valider ».
  *  3. La confirmation.
  * Intégré dans le moteur de réservation : un seul écran, le plan et le conseiller côte à côte.
@@ -48,9 +48,9 @@ export function BookingPage() {
   const view = useBookingView(ship);
   const setDeck = useViewer(s => s.setDeck);
   const deck = useViewer(s => s.deck);
-  const { bind, screen, go, helpOpen, setHelp } = useAdvisor();
+  const { bind, screen, go, advisorOpen, setAdvisorOpen } = useAdvisor();
   const guided = !runtime.embedded;
-  const closeHelp = useCallback(() => setHelp(false), [setHelp]);
+  const collapseAdvisor = useCallback(() => setAdvisorOpen(false), [setAdvisorOpen]);
   const isMobile = useIsMobile();
   const [sheet, setSheet] = useState(false);
   const [planOnly, setPlanOnly] = useState<{ deck: number; numero: string } | null>(null);
@@ -93,6 +93,8 @@ export function BookingPage() {
   // Page autonome, étape 1 : le plan prend exactement la hauteur que laissent le bandeau, les onglets
   // et la barre du bas, pour que « Continuer » reste visible sans défiler. La hauteur de ce qui est
   // au-dessus du plan dépend du contenu (nom de port long, onglets sur deux lignes) : on la mesure.
+  // La colonne du conseiller est aussi haute que le plan et sa barre de sélection (--fp-dock-h), son pied
+  // aligné sur la barre ; sur téléphone, son panneau se pose sur la barre (--fp-selbar-h).
   const planReady = !!ship && !!data;
   useLayoutEffect(() => {
     const root = top.current;
@@ -101,14 +103,27 @@ export function BookingPage() {
       const stage = root.querySelector<HTMLElement>('.fp-stage');
       const bar = root.querySelector<HTMLElement>('.fp-selbar');
       if (!stage || !bar) return;
-      const above = stage.getBoundingClientRect().top + window.scrollY;
-      root.style.setProperty('--fp-chrome', `${Math.round(above + bar.offsetHeight + 12)}px`);
+      const box = stage.getBoundingClientRect();
+      root.style.setProperty('--fp-chrome', `${Math.round(box.top + window.scrollY + bar.offsetHeight + 12)}px`);
+      root.style.setProperty('--fp-selbar-h', `${bar.offsetHeight}px`);
+      const split = root.querySelector<HTMLElement>('.fp-guided__split');
+      if (split) {
+        // En coordonnées de la page : du haut des colonnes au bas de la barre de sélection (position hors collage).
+        const from = split.getBoundingClientRect().top + window.scrollY + (parseFloat(getComputedStyle(split).paddingTop) || 0);
+        const to = box.bottom + window.scrollY + 12 + bar.offsetHeight;
+        const nav = root.closest('.fp-root')?.querySelector<HTMLElement>('.fp-nav')?.offsetHeight ?? 0;
+        root.style.setProperty('--fp-dock-h', `${Math.round(Math.max(480, Math.min(to - from, window.innerHeight - nav - 8)))}px`);
+      }
     };
     const observer = new ResizeObserver(update);
     root.querySelectorAll('.fp-stepband, .fp-guided__body, .fp-viewer, .fp-selbar').forEach(el => observer.observe(el));
     window.addEventListener('resize', update);
     update();
-    return () => { observer.disconnect(); window.removeEventListener('resize', update); root.style.removeProperty('--fp-chrome'); };
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+      for (const name of ['--fp-chrome', '--fp-selbar-h', '--fp-dock-h']) root.style.removeProperty(name);
+    };
   }, [guided, screen, planReady]);
 
   const ctx = useMemo<AdvisorContext | null>(() => data ? {
@@ -145,11 +160,10 @@ export function BookingPage() {
 
   const choose = (combo: Combo) => {
     booking.setSelection(combo.cabins.map(c => c.numero));
-    setHelp(false);
     go('recap');
   };
 
-  // Depuis le panneau d'aide, « voir sur le plan » ramène au plan si l'on était au récapitulatif.
+  // Depuis le conseiller, « voir sur le plan » ramène au plan si l'on était au récapitulatif.
   const showFromAdvisor = (numero: string) => {
     if (screen !== 'choix') go('choix');
     focusCabin(numero);
@@ -233,7 +247,7 @@ export function BookingPage() {
       decks={offeredDecks} wheelZoom={false} overlay={card} scene3d="maquette" initialView={guided ? 'overview' : 'reading'}
       description={<p>Les cabines proposées sont aussi listées sous le plan, avec leurs caractéristiques et un bouton de sélection.</p>} />
     <SelectionBar selectedCabins={view.selectedCabins} onFocus={n => { focusCabin(n, { openSheet: false }); planRef.current?.scrollIntoView({ block: 'start' }); }}
-      onContinue={() => go('recap')} onAdvice={guided && !helpOpen ? () => setHelp(true) : undefined} />
+      onContinue={() => go('recap')} />
     <details className="fp-more">
       <summary>Rechercher un numéro, filtrer ou voir la liste des cabines</summary>
       <div className="fp-more__body">
@@ -252,13 +266,16 @@ export function BookingPage() {
     return <div className="fp-flow fp-checkin fp-guided" ref={top} data-screen={screen} data-standalone="true">
       {screen === 'choix' ? <>
         <StepBand step={1} title={many ? 'Choisissez vos cabines' : 'Choisissez votre cabine'} trip
-          lead={already ? alreadyText : `Touchez une cabine du plan pour voir sa photo et son emplacement, puis choisissez-la.`}
-          action={!helpOpen && <button type="button" className="fp-btn fp-stepband__advice" onClick={() => setHelp(true)}>
-            <Compass className="fp-icon" aria-hidden /> Me faire conseiller
-          </button>} />
-        <div className="fp-guided__body" data-screen-body key="choix">
-          {notices}
-          {plan}
+          lead={already ? alreadyText : `Touchez une cabine du plan pour voir sa photo et son emplacement, puis choisissez-la.`} />
+        <div className="fp-guided__split" key="choix">
+          <div className="fp-guided__body" data-screen-body>
+            {notices}
+            {plan}
+          </div>
+          <AdvisorDock open={advisorOpen} onToggle={setAdvisorOpen}>
+            <CabinAdvisor ctx={ctx} advice={view.advice} focused={focused} onShow={showFromAdvisor} onChoose={choose}
+              onCollapse={collapseAdvisor} collapseControls={DOCK_PANEL_ID} />
+          </AdvisorDock>
         </div>
       </> : <>
         <StepBand step={confirmed ? 3 : 2} photo={confirmed}
@@ -273,9 +290,6 @@ export function BookingPage() {
           </div>
         </div>
       </>}
-      <HelpPanel open={helpOpen} onClose={closeHelp}>
-        <CabinAdvisor ctx={ctx} advice={view.advice} focused={focused} onShow={showFromAdvisor} onChoose={choose} onClose={closeHelp} />
-      </HelpPanel>
       {sheetView}
     </div>;
   }
