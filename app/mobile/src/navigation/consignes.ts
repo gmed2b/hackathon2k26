@@ -81,6 +81,8 @@ const TOLERANCE_TRACE = { batiment: 0.8, navire: 1.5 };
 const LIEU_COURT = 3;
 /** On ne donne la distance que d'un lieu assez long pour qu'elle aide (longue coursive, garage). */
 const DISTANCE_UTILE = 20;
+/** Au départ, on ne sait pas dans quel sens le passager regarde : un demi-tour avant ces mètres-là ne veut rien dire. */
+const DEPART_SANS_SENS = 15;
 /** Fenêtres de mesure du changement de direction à l'entrée d'un lieu (m) : avant et après la limite. */
 const FENETRE_AVANT = 2.5;
 const FENETRE_APRES = 3;
@@ -495,9 +497,20 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
     // Étapes : un nouveau lieu commence une étape quand on y entre en tournant ; sinon il prolonge l'étape en cours.
     type Bloc = { lieux: Lieu[]; dir: Direction | null };
     const blocs: Bloc[] = [];
+    // Au départ d'un garage (la voiture), on ne connaît pas l'orientation du passager et le garage est ouvert :
+    // ses allées, et les passages entre deux (dont le palier d'un ascenseur qu'on longe sans le prendre), ne font qu'un
+    // lieu jusqu'à ce qu'on en sorte (« Traversez le garage jusqu'à l'escalier vert » ; les panneaux font le reste).
+    // Sinon le graphe des allées donnerait des virages parasites.
+    if (gi === 0 && !sortie && lieux[0]?.famille === 'garage') {
+      const ouvert = (l: Lieu) => l.famille === 'garage' || l.famille === 'autre' || l.famille === 'transport' || l.famille === 'palier';
+      let k = 1;
+      while (k < lieux.length && ouvert(lieux[k])) k++;
+      lieux = [{ ...lieux[0], s1: lieux[k - 1].s1 }, ...lieux.slice(k)];
+    }
     lieux.forEach((l, i) => {
       const angle = i === 0 && !sortie ? null : virageA(j, l.s0);
-      const d = direction(angle);
+      let d = direction(angle);
+      if (d?.demiTour && gi === 0 && !sortie && l.s0 - debutJambe < DEPART_SANS_SENS) d = null;
       if (i > 0 && !d) {
         // Tout droit : même étape. Deux garages ou deux coursives à la suite ne font qu'un lieu (« sur 100 m »).
         const enCours = blocs[blocs.length - 1].lieux;

@@ -246,6 +246,29 @@ describe('consignes qui parlent des lieux, en peu d’étapes', () => {
     }
   });
 
+  test('depuis n’importe quel garage du navire : une seule étape jusqu’à l’escalier, sans demi-tour ni virage dans les allées', () => {
+    const garages = mse.lieux.filter((l) => l.categorie === 'garage');
+    assert.ok(garages.length >= 6);
+    for (const g of garages) {
+      for (const cabine of ['8466', '7243']) {
+        const ctx = { cabine, garageVoiture: g.id };
+        const d = resoudre(mse, 'voiture', ctx)[0];
+        const a = lePlusProche(mse, d.noeud, resoudre(mse, 'cabine', ctx), false)!;
+        const it = calculerItineraire(mse, d.noeud, a.noeud, { pmr: false })!;
+        const c = genererConsignes(mse, it, { nomDestination: a.nom, nomDepart: d.nom });
+        const nom = `${g.id} → ${cabine} : ${c.etapes.map((e) => e.texte).join(' | ')}`;
+        const [premiere, deuxieme] = c.etapes;
+        // Soit la voiture est au pied de l'escalier, soit on traverse le garage jusqu'à lui, en une étape.
+        if (premiere.type === 'marche') {
+          assert.match(premiere.texte, /^Traversez le garage jusqu’à l’(escalier|ascenseur)/, nom);
+          assert.ok(deuxieme.type === 'escalier' || deuxieme.type === 'ascenseur', nom);
+        } else assert.equal(premiere.type, 'escalier', nom);
+        assert.ok(!c.etapes.some((e) => e.picto === 'demi-tour'), nom);
+        assert.ok(!c.etapes.some((e) => /^Tournez/.test(e.texte)), nom);
+      }
+    }
+  });
+
   test('on sort de la cabine et on prend le couloir', () => {
     const { c } = trajet(fac, 'cabine:7213', 'type:toilettes', true, '7213');
     assert.equal(c.etapes[0].texte, 'Sortez de la cabine, puis prenez le couloir à gauche');
