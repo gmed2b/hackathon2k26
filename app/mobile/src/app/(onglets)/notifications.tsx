@@ -39,7 +39,19 @@ export default function Notifications() {
   };
 
   return (
-    <Ecran titre="Notifications">
+    <Ecran
+      titre="Notifications"
+      action={
+        <Bouton
+          titre="Recevoir le rappel"
+          variante="marine"
+          icone="notifications-outline"
+          indication="Démonstration : programme le rappel de débarquement dans 5 secondes"
+          onPress={programmer}
+          style={styles.flex}
+        />
+      }
+    >
       <View style={styles.segments} accessibilityRole="tablist">
         {FILTRES.map((f) => {
           const actif = f.id === filtre;
@@ -90,10 +102,9 @@ export default function Notifications() {
       <View style={styles.demo}>
         <Text style={styles.demoTitre}>Démonstration</Text>
         <Text style={styles.demoTexte}>
-          À bord, l’app vous préviendra avant l’arrivée pour retourner à votre voiture. Déclenchez ce rappel maintenant pour
-          le voir.
+          À bord, l’app vous préviendra avant l’arrivée pour retourner à votre voiture. « Recevoir le rappel », en bas,
+          le déclenche maintenant pour le voir.
         </Text>
-        <Bouton titre="Recevoir le rappel de débarquement" variante="marine" icone="notifications-outline" onPress={programmer} />
       </View>
     </Ecran>
   );

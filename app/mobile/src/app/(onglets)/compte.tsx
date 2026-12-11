@@ -64,7 +64,7 @@ export default function Compte() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  bandeau: { backgroundColor: couleurs.marine, paddingHorizontal: espace.l, paddingVertical: espace.xxl, marginTop: espace.l },
+  bandeau: { backgroundColor: couleurs.marine, paddingHorizontal: espace.l, paddingVertical: espace.xl },
   identite: {
     backgroundColor: 'rgba(255,255,255,0.94)',
     borderRadius: rayons.l,

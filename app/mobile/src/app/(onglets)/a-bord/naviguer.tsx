@@ -1,15 +1,16 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BarreAction } from '../../../composants/BarreAction';
 import { EnTete } from '../../../composants/EnTete';
 import { ecrireDemoFac } from '../../../explorer/reglages';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
 import { Icone } from '../../../composants/Icone';
 import { useDonnees } from '../../../donnees';
-import { CIBLE_MIN, HAUTEUR_BARRE_ONGLETS, couleurs, espace, police, rayons, texte } from '../../../theme';
+import { CIBLE_MIN, HAUTEUR_ACTION, HAUTEUR_BARRE_ONGLETS, basBarreOnglets, couleurs, espace, police, rayons, texte } from '../../../theme';
 import { trouverRepere } from '../../../navigation/adaptateur';
 import { ecouterReperes } from '../../../navigation/bus';
 import { genererConsignes } from '../../../navigation/consignes';
@@ -151,7 +152,13 @@ export default function Naviguer() {
   }, [guidage.arrive, plan, versCle]);
 
   const nomNiveau = (id: string) => (plan ? niveauDe(plan, id).nom : id);
-  const bas = HAUTEUR_BARRE_ONGLETS + espace.xl + insets.bottom + espace.l;
+  // Pendant le guidage, « Précédente » / « Suivante » sont ancrées en bas (zone du pouce) : on avance en marchant,
+  // téléphone dans une main, sans faire défiler. Le contenu garde la place de cette barre.
+  const guidageAffiche = !!(plan && destination && !montrerChoix && itineraire && consignes);
+  const [hauteurAction, setHauteurAction] = useState<number | null>(null);
+  const bas = guidageAffiche
+    ? (hauteurAction ?? basBarreOnglets(insets.bottom) + HAUTEUR_BARRE_ONGLETS + 2 * espace.m + HAUTEUR_ACTION) + espace.l
+    : HAUTEUR_BARRE_ONGLETS + espace.xl + insets.bottom + espace.l;
 
   return (
     <View style={styles.racine}>
@@ -235,8 +242,6 @@ export default function Naviguer() {
                     etape={guidage.etape}
                     suivi={guidage.suivi}
                     nomNiveau={nomNiveau}
-                    onPrecedente={guidage.precedente}
-                    onSuivante={guidage.suivante}
                     onJySuis={guidage.jySuis}
                     onScanner={plan.reperes.length ? () => router.push('/a-bord/scanner') : null}
                     onRepeter={guidage.repeter}
@@ -258,10 +263,6 @@ export default function Naviguer() {
                       simulation={simulation}
                       onGeste={setGeste}
                     />
-                    <View style={styles.rangee}>
-                      <Bouton titre="Précédente" icone="chevron-back" variante="contour" onPress={guidage.precedente} desactive={guidage.etape === 0} style={styles.moitie} />
-                      <Bouton titre="Suivante" icone="chevron-forward" onPress={guidage.suivante} desactive={guidage.arrive} style={styles.moitie} />
-                    </View>
                     {!simulation ? (
                       <Bouton
                         titre="Rejouer le parcours"
@@ -282,13 +283,40 @@ export default function Naviguer() {
                   </View>
                 )}
 
-                {guidage.arrive ? <Bouton titre="Retour à bord" icone="boat-outline" variante="marine" onPress={() => router.back()} /> : null}
                 {plan.avertissement ? <Text style={styles.note}>{plan.avertissement}</Text> : null}
               </>
             )}
           </>
         )}
       </ScrollView>
+      {guidageAffiche ? (
+        <BarreAction onHauteur={setHauteurAction}>
+          {guidage.arrive ? (
+            <Bouton titre="Retour à bord" icone="boat" onPress={() => router.back()} style={styles.flex} />
+          ) : (
+            <>
+              <Pressable
+                onPress={guidage.precedente}
+                disabled={guidage.etape === 0}
+                accessibilityRole="button"
+                accessibilityLabel="Étape précédente"
+                accessibilityState={{ disabled: guidage.etape === 0 }}
+                style={({ pressed }) => [styles.precedente, guidage.etape === 0 && styles.inactif, pressed && styles.appui]}
+              >
+                <Icone nom="chevron-back" taille={28} couleur={couleurs.marine} />
+              </Pressable>
+              <Bouton
+                titre="Étape suivante"
+                icone="chevron-forward"
+                iconeFin
+                indication="Passe à l’étape suivante"
+                onPress={guidage.suivante}
+                style={styles.flex}
+              />
+            </>
+          )}
+        </BarreAction>
+      ) : null}
     </View>
   );
 }
@@ -330,32 +358,33 @@ function EnTeteGuidage({
           </Pressable>
         </View>
       ) : null}
-      <View style={styles.reglage}>
-        <Icone nom="accessibility-outline" taille={26} />
-        <View style={styles.flex}>
-          <Text style={texte.corpsFort}>Sans marches</Text>
-          <Text style={texte.petit}>Ascenseurs seulement</Text>
-        </View>
-        <Switch
-          value={pmr}
-          onValueChange={onPmr}
-          trackColor={{ true: couleurs.marine, false: couleurs.grisBleu }}
+      {/* Deux réglages en pastilles côte à côte : l'étape du guidage remonte d'autant dans l'écran. */}
+      <View style={styles.reglages}>
+        <Pressable
+          onPress={() => onPmr(!pmr)}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: pmr }}
           accessibilityLabel="Itinéraire sans marches, ascenseurs seulement"
-        />
+          style={({ pressed }) => [styles.pastille, pmr && styles.pastilleActive, pressed && styles.appui]}
+        >
+          <Icone nom={pmr ? 'checkmark-circle' : 'accessibility-outline'} taille={20} couleur={pmr ? couleurs.blanc : couleurs.marine} />
+          <Text style={[styles.pastilleTexte, pmr && styles.pastilleTexteActive]} numberOfLines={2}>
+            Sans marches
+          </Text>
+        </Pressable>
+        <Pressable
+          onPress={onVoix}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: voix }}
+          accessibilityLabel="Guidage vocal"
+          style={({ pressed }) => [styles.pastille, voix && styles.pastilleActive, pressed && styles.appui]}
+        >
+          <Icone nom={voix ? 'volume-high' : 'volume-mute-outline'} taille={20} couleur={voix ? couleurs.blanc : couleurs.marine} />
+          <Text style={[styles.pastilleTexte, voix && styles.pastilleTexteActive]} numberOfLines={2}>
+            {voix ? 'Voix activée' : 'Voix coupée'}
+          </Text>
+        </Pressable>
       </View>
-      <Pressable
-        onPress={onVoix}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: voix }}
-        accessibilityLabel="Guidage vocal"
-        style={({ pressed }) => [styles.reglage, pressed && { opacity: 0.7 }]}
-      >
-        <Icone nom={voix ? 'volume-high-outline' : 'volume-mute-outline'} taille={26} />
-        <View style={styles.flex}>
-          <Text style={texte.corpsFort}>{voix ? 'Voix activée' : 'Voix coupée'}</Text>
-          <Text style={texte.petit}>{voix ? 'Touchez pour couper la voix' : 'Touchez pour réactiver la voix'}</Text>
-        </View>
-      </Pressable>
     </Bloc>
   );
 }
@@ -438,15 +467,35 @@ const styles = StyleSheet.create({
   depart: { flexDirection: 'row', alignItems: 'center', gap: espace.s, marginTop: espace.xs },
   lien: { minHeight: CIBLE_MIN, justifyContent: 'center', paddingHorizontal: espace.s },
   lienTexte: { fontFamily: police, fontSize: 16, fontWeight: '700', color: couleurs.marine, textDecorationLine: 'underline' },
-  reglage: {
+  reglages: { flexDirection: 'row', gap: espace.s, marginTop: espace.xs },
+  pastille: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: espace.m,
-    minHeight: CIBLE_MIN + 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: couleurs.bordure,
-    paddingTop: espace.s,
+    gap: espace.s,
+    minHeight: CIBLE_MIN + 4,
+    paddingHorizontal: espace.s + 2,
+    paddingVertical: espace.xs,
+    borderRadius: rayons.pilule,
+    borderWidth: 2,
+    borderColor: couleurs.marine,
+    backgroundColor: couleurs.blanc,
   },
+  pastilleActive: { backgroundColor: couleurs.marine },
+  pastilleTexte: { flexShrink: 1, fontFamily: police, fontSize: 14, fontWeight: '700', color: couleurs.marine },
+  pastilleTexteActive: { color: couleurs.blanc },
+  appui: { opacity: 0.7 },
+  precedente: {
+    width: HAUTEUR_ACTION,
+    minHeight: HAUTEUR_ACTION,
+    borderRadius: rayons.m,
+    borderWidth: 2,
+    borderColor: couleurs.marine,
+    backgroundColor: couleurs.blanc,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  inactif: { opacity: 0.4 },
   onglets: { flexDirection: 'row', gap: espace.s },
   onglet: {
     flex: 1,
@@ -469,7 +518,5 @@ const styles = StyleSheet.create({
   modePlan: { gap: espace.m },
   compacte: { backgroundColor: couleurs.blanc, borderRadius: rayons.l, padding: espace.l, gap: espace.xs, borderWidth: 2, borderColor: couleurs.grisBleu },
   compacteTexte: { fontFamily: police, fontSize: 22, fontWeight: '700', color: couleurs.marine },
-  rangee: { flexDirection: 'row', gap: espace.m },
-  moitie: { flex: 1 },
   note: { ...texte.petit },
 });

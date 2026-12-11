@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { HAUTEUR_BARRE_ONGLETS, couleurs, espace } from '../theme';
+import { HAUTEUR_ACTION, HAUTEUR_BARRE_ONGLETS, basBarreOnglets, couleurs, espace } from '../theme';
+import { BarreAction } from './BarreAction';
 import { EnTete } from './EnTete';
 
 type Props = {
@@ -18,12 +19,21 @@ type Props = {
   sansMarge?: boolean;
   defilement?: boolean;
   refreshControl?: ScrollViewProps['refreshControl'];
+  /** Action principale de l'écran, ancrée en bas dans la zone du pouce (voir BarreAction). */
+  action?: ReactNode;
+  /** Un contenu plus court que l'écran descend vers le bas, près du pouce (un élément `flex: 1` sert de ressort). */
+  versLeBas?: boolean;
 };
 
-/** Gabarit d'écran : en-tête de l'app, contenu qui défile, place réservée sous la barre d'onglets. */
-export function Ecran({ titre, children, retour, menu, sousOnglets = true, fondBlanc, sansMarge, defilement = true, refreshControl }: Props) {
+/** Gabarit d'écran : en-tête de l'app, contenu qui défile, action principale en bas, place réservée sous la barre d'onglets. */
+export function Ecran({ titre, children, retour, menu, sousOnglets = true, fondBlanc, sansMarge, defilement = true, refreshControl, action, versLeBas }: Props) {
   const insets = useSafeAreaInsets();
-  const bas = (sousOnglets ? HAUTEUR_BARRE_ONGLETS + espace.xl : 0) + insets.bottom + espace.l;
+  const [hauteurAction, setHauteurAction] = useState<number | null>(null);
+  // Avant la première mesure de la barre d'action, une estimation suffit (elle est remplacée au rendu suivant).
+  const estimationAction = (sousOnglets ? basBarreOnglets(insets.bottom) + HAUTEUR_BARRE_ONGLETS : insets.bottom) + 2 * espace.m + HAUTEUR_ACTION;
+  const bas = action
+    ? (hauteurAction ?? estimationAction) + espace.l
+    : (sousOnglets ? HAUTEUR_BARRE_ONGLETS + espace.xl : 0) + insets.bottom + espace.l;
   const fond = { backgroundColor: fondBlanc ? couleurs.blanc : couleurs.fond };
   const marge = sansMarge ? null : styles.marge;
 
@@ -33,7 +43,7 @@ export function Ecran({ titre, children, retour, menu, sousOnglets = true, fondB
       {defilement ? (
         <ScrollView
           style={fond}
-          contentContainerStyle={[marge, { paddingBottom: bas }]}
+          contentContainerStyle={[marge, versLeBas && styles.versLeBas, { paddingBottom: bas }]}
           refreshControl={refreshControl}
           keyboardShouldPersistTaps="handled"
         >
@@ -42,6 +52,11 @@ export function Ecran({ titre, children, retour, menu, sousOnglets = true, fondB
       ) : (
         <View style={[styles.racine, marge, { paddingBottom: bas }]}>{children}</View>
       )}
+      {action ? (
+        <BarreAction sousOnglets={sousOnglets} onHauteur={setHauteurAction}>
+          {action}
+        </BarreAction>
+      ) : null}
     </View>
   );
 }
@@ -49,4 +64,5 @@ export function Ecran({ titre, children, retour, menu, sousOnglets = true, fondB
 const styles = StyleSheet.create({
   racine: { flex: 1 },
   marge: { padding: espace.l, gap: espace.l },
+  versLeBas: { flexGrow: 1 },
 });

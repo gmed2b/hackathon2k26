@@ -13,13 +13,17 @@ type Props = {
   menu?: boolean;
 };
 
-/** En-tête commun : titre centré, retour rond à gauche, menu rond à droite, filet gris en bas. */
+/**
+ * En-tête commun : titre centré, retour rond à gauche, menu rond à droite, filet gris en bas.
+ * Volontairement bas (le haut de l'écran est la zone la moins accessible au pouce) : rien d'essentiel
+ * n'y vit seul. Le retour se fait aussi d'un glissement depuis le bord gauche (geste natif d'iOS).
+ */
 export function EnTete({ titre, retour = false, menu = true }: Props) {
   const insets = useSafeAreaInsets();
   const libelleRetour = typeof retour === 'object' ? retour.libelle : null;
 
   return (
-    <View style={[styles.conteneur, { paddingTop: insets.top + espace.s }]}>
+    <View style={[styles.conteneur, { paddingTop: insets.top + espace.xs }]}>
       <View style={styles.ligne}>
         <View style={styles.cote}>
           {retour ? (
@@ -65,10 +69,10 @@ const styles = StyleSheet.create({
     backgroundColor: couleurs.blanc,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#B9BAC0',
-    paddingBottom: espace.s,
+    paddingBottom: espace.xs,
     zIndex: 2,
   },
-  ligne: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: espace.m, minHeight: 56 },
+  ligne: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: espace.m, minHeight: 52 },
   cote: { minWidth: CIBLE_MIN + 8, flexDirection: 'row' },
   droite: { justifyContent: 'flex-end' },
   titre: { ...texte.enTete, flex: 1, textAlign: 'center', marginHorizontal: espace.s },

@@ -21,13 +21,14 @@ import { couleurs, espace, police, rayons, texte } from '../../../theme';
  * prérempli, par exemple depuis un QR code collé dans le garage.
  */
 export default function Voiture() {
-  const { parking } = useDonnees();
+  const { parking, garages } = useDonnees();
   const params = useLocalSearchParams<{ pont?: string; zone?: string }>();
   const prerempli = params.pont ? { pont: Number(params.pont), zone: params.zone?.toUpperCase() ?? null } : null;
   const [edition, setEdition] = useState(!parking || prerempli !== null);
   // Nouveau lien avec pont et zone alors que l'écran est déjà ouvert : on rouvre le formulaire prérempli
   // (mise à jour pendant le rendu, comme le recommande React, plutôt qu'un effet).
   const cle = `${params.pont ?? ''}-${params.zone ?? ''}`;
+  const garageMemo = parking ? garages.find((g) => g.id === parking.garageId) : undefined;
   const [cleVue, setCleVue] = useState(cle);
   if (cle !== cleVue) {
     setCleVue(cle);
@@ -35,7 +36,21 @@ export default function Voiture() {
   }
 
   return (
-    <Ecran titre="Retrouver ma voiture" retour={{ libelle: 'À bord' }}>
+    <Ecran
+      titre="Retrouver ma voiture"
+      retour={{ libelle: 'À bord' }}
+      action={
+        // Le mémo affiché, l'action attendue est le guidage : en bas, sous le pouce, en descendant au garage.
+        parking && !edition && garageMemo ? (
+          <Bouton
+            titre="Me guider vers ma voiture"
+            icone="navigate"
+            onPress={() => router.push(`/a-bord/naviguer?vers=garage:${garageMemo.id}`)}
+            style={styles.flex}
+          />
+        ) : undefined
+      }
+    >
       {parking && !edition ? (
         <Memo memo={parking} onModifier={() => setEdition(true)} />
       ) : (
@@ -88,7 +103,6 @@ function Memo({ memo, onModifier }: { memo: ParkingMemo; onModifier: () => void 
       ) : null}
       <Text style={styles.petit}>Noté le {F.horodatage(memo.enregistreLe)}, sur ce téléphone uniquement.</Text>
 
-      <Bouton titre="Me guider vers ma voiture" icone="navigate-outline" onPress={() => router.push(`/a-bord/naviguer?vers=garage:${garage.id}`)} />
       <Bouton titre="Modifier" variante="secondaire" icone="create-outline" onPress={onModifier} />
       <Bouton
         titre="Effacer"
@@ -148,7 +162,8 @@ function Formulaire({
   };
 
   const enregistrer = async () => {
-    if (!pont || !zone) return;
+    // Le pont 0 (rez-de-chaussée du bâtiment de la fac) est un vrai pont : on teste l'absence, pas la valeur.
+    if (pont === null || !zone) return;
     setEnCours(true);
     try {
       await enregistrerParking({ pont, zone: zone.lettre, garageId: zone.garage.id, photoUri: photo, note: note.trim() || null });
@@ -187,7 +202,7 @@ function Formulaire({
         })}
       </View>
 
-      {pont ? (
+      {pont !== null ? (
         <>
           <Text style={styles.etape} accessibilityRole="header">
             2. Votre zone

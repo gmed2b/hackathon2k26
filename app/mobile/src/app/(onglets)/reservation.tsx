@@ -11,6 +11,7 @@ const SITE = 'https://www.corsica-ferries.fr';
 /**
  * Réservation : le formulaire de recherche, simplifié et NON fonctionnel.
  * L'app ne réserve rien : elle renvoie vers le site de la compagnie.
+ * « Rechercher » est ancré en bas, sous le pouce, comme sur les moteurs de réservation mobiles.
  */
 export default function Reservation() {
   const [sens, setSens] = useState<'aller' | 'retour'>('aller');
@@ -18,7 +19,19 @@ export default function Reservation() {
   const traversee = sens === 'aller' ? 'Continent → Corse' : 'Corse → Continent';
 
   return (
-    <Ecran titre="Réservation" sansMarge>
+    <Ecran
+      titre="Réservation"
+      sansMarge
+      action={
+        <Bouton
+          titre="Rechercher"
+          icone="search"
+          onPress={() => setMessage(true)}
+          indication="La réservation se fait sur le site de la compagnie"
+          style={styles.flex}
+        />
+      }
+    >
       <View style={styles.formulaire}>
         <Text style={styles.libelle}>Traversée</Text>
         <View style={styles.ligne}>
@@ -50,8 +63,6 @@ export default function Reservation() {
           <Prestation icone="car-outline" nombre={1} />
           <Prestation icone="bed-outline" nombre={0} />
         </View>
-
-        <Bouton titre="Rechercher" onPress={() => setMessage(true)} indication="La réservation se fait sur le site de la compagnie" />
       </View>
 
       <View style={styles.bas}>
@@ -95,7 +106,7 @@ function Prestation({ icone, nombre }: { icone: string; nombre: number }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  formulaire: { backgroundColor: couleurs.marine, padding: espace.l, paddingVertical: espace.xl, gap: espace.m, marginTop: espace.xl },
+  formulaire: { backgroundColor: couleurs.marine, padding: espace.l, paddingVertical: espace.xl, gap: espace.m },
   libelle: { color: couleurs.texteSurMarine, fontFamily: police, fontSize: 18, marginBottom: espace.xs },
   ligne: { flexDirection: 'row', gap: espace.m, alignItems: 'center' },
   champ: {
@@ -118,7 +129,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   appui: { opacity: 0.7 },
-  prestations: { flexDirection: 'row', gap: espace.xxl, marginBottom: espace.m },
+  prestations: { flexDirection: 'row', gap: espace.xxl },
   prestation: { flexDirection: 'row', alignItems: 'flex-end' },
   pastille: {
     marginLeft: -6,

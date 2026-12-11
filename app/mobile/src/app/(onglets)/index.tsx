@@ -1,4 +1,6 @@
-import { Alert, Image, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Image, Modal, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CodeQr } from '../../composants/CodeQr';
 import { Ecran } from '../../composants/Ecran';
@@ -8,15 +10,31 @@ import { apiConfiguree, useDonnees } from '../../donnees';
 import * as F from '../../outils/format';
 import { couleurs, espace, police, rayons, texte } from '../../theme';
 
-/** Ma traversée : la prochaine traversée et sa carte d'embarquement, lues dans la base locale (sans réseau). */
+/**
+ * Ma traversée : la prochaine traversée et sa carte d'embarquement, lues dans la base locale (sans réseau).
+ * Le geste du jour J, présenter le QR code à l'embarquement, est l'action du bas (zone du pouce) :
+ * il ouvre le code en grand, sans avoir à faire défiler la carte d'une main, valise dans l'autre.
+ */
 export default function MaTraversee() {
   const d = useDonnees();
   const { reservation, cabine, carte, navire } = d;
+  const [qrOuvert, setQrOuvert] = useState(false);
 
   return (
     <Ecran
       titre="Ma traversée"
       refreshControl={<RefreshControl refreshing={d.synchroEnCours} onRefresh={d.actualiser} tintColor={couleurs.marine} />}
+      action={
+        reservation && carte ? (
+          <Bouton
+            titre="Présenter mon QR code"
+            icone="qr-code-outline"
+            indication="Affiche le QR code d’embarquement en grand"
+            onPress={() => setQrOuvert(true)}
+            style={styles.flex}
+          />
+        ) : undefined
+      }
     >
       <Text style={styles.prochainement} accessibilityRole="header">
         Prochainement
@@ -37,25 +55,24 @@ export default function MaTraversee() {
               />
               <Text style={styles.libelleCarte}>CARTE D’EMBARQUEMENT</Text>
             </View>
-            <View style={styles.trajet}>
-              <View style={styles.flex}>
-                <Text style={styles.port}>{reservation.traversee.depart}</Text>
-                <Text style={styles.heure}>{F.heure(reservation.traversee.dateDepart)}</Text>
-                <Text style={styles.date}>{F.dateCourte(reservation.traversee.dateDepart)}</Text>
-              </View>
-              <View style={styles.fleche} accessible={false}>
-                <Icone nom="boat" taille={26} couleur={couleurs.marine} />
-                <View style={styles.trait} />
-              </View>
-              <View style={[styles.flex, styles.droite]}>
-                <Text style={styles.port}>{reservation.traversee.arrivee}</Text>
-                <Text style={styles.heure}>{F.heure(reservation.traversee.dateArrivee)}</Text>
-                <Text style={styles.date}>{F.dateCourte(reservation.traversee.dateArrivee)}</Text>
-              </View>
+            <View
+              style={styles.trajet}
+              accessible
+              accessibilityLabel={`Départ de ${reservation.traversee.depart} à ${F.heure(reservation.traversee.dateDepart)}, ${F.dateLongue(reservation.traversee.dateDepart)}. Arrivée à ${reservation.traversee.arrivee} à ${F.heure(reservation.traversee.dateArrivee)}, ${F.dateLongue(reservation.traversee.dateArrivee)}.`}
+            >
+              <Escale
+                heure={F.heure(reservation.traversee.dateDepart)}
+                port={reservation.traversee.depart}
+                date={F.dateCourte(reservation.traversee.dateDepart)}
+                suite
+              />
+              <Escale
+                heure={F.heure(reservation.traversee.dateArrivee)}
+                port={reservation.traversee.arrivee}
+                date={F.dateCourte(reservation.traversee.dateArrivee)}
+                arrivee
+              />
             </View>
-            <Text style={styles.dateLongue}>
-              Départ le {F.dateLongue(reservation.traversee.dateDepart)} à {F.heure(reservation.traversee.dateDepart)}
-            </Text>
 
             <View style={styles.separateur} />
 
@@ -116,9 +133,85 @@ export default function MaTraversee() {
 
       <Bouton
         titre="Mes traversées passées"
+        variante="contour"
         onPress={() => Alert.alert('Mes traversées passées', 'Cette rubrique n’est pas encore disponible dans l’app.')}
       />
+
+      <Modal visible={qrOuvert} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setQrOuvert(false)}>
+        <QrPleinEcran onFermer={() => setQrOuvert(false)} />
+      </Modal>
     </Ecran>
+  );
+}
+
+/**
+ * Le trajet en frise verticale (heure, point, port) : un nom de port long, comme « Corte (démonstration) »,
+ * passe à la ligne entre les mots au lieu d'être coupé au milieu.
+ */
+function Escale({ heure, port, date, suite, arrivee }: { heure: string; port: string; date: string; suite?: boolean; arrivee?: boolean }) {
+  return (
+    <View style={styles.escale}>
+      <Text style={styles.heure} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.4}>
+        {heure}
+      </Text>
+      <View style={styles.rail}>
+        <View style={[styles.point, arrivee && styles.pointArrivee]} />
+        {suite ? <View style={styles.trait} /> : null}
+      </View>
+      <View style={styles.flex}>
+        <Text style={styles.port}>{port}</Text>
+        <Text style={styles.date}>{date}</Text>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * Le QR code en plein écran, pour le tendre à l'agent : grand, sur fond blanc, et « Fermer » en bas, sous le pouce.
+ * Les mêmes avertissements que sur la carte : le code est une donnée de démonstration.
+ */
+function QrPleinEcran({ onFermer }: { onFermer: () => void }) {
+  const { reservation, cabine, carte } = useDonnees();
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  if (!reservation || !carte) return null;
+  const taille = Math.min(width - 2 * espace.xxl, 340);
+  const t = reservation.traversee;
+
+  return (
+    <View style={[styles.plein, { paddingTop: insets.top + espace.m, paddingBottom: insets.bottom + espace.m }]}>
+      <ScrollView contentContainerStyle={styles.pleinContenu}>
+        <Image
+          source={require('../../../assets/marque/logotype.png')}
+          style={styles.logotype}
+          resizeMode="contain"
+          accessibilityRole="image"
+          accessibilityLabel="Corsica Ferries"
+        />
+        <Text style={styles.pleinTitre} accessibilityRole="header">
+          Carte d’embarquement
+        </Text>
+        <Text style={styles.pleinTrajet}>
+          {t.depart} → {t.arrivee}
+        </Text>
+        <Text style={styles.pleinDetail}>
+          {F.dateLongue(t.dateDepart)} à {F.heure(t.dateDepart)} · {F.passagers(reservation.passagers)}
+          {cabine ? ` · cabine ${cabine.numero}` : ''}
+        </Text>
+        <View style={styles.pleinQr}>
+          <CodeQr valeur={carte.code} taille={taille} libelle="QR code d’embarquement de démonstration" />
+        </View>
+        <Text style={styles.code} selectable>
+          {carte.code}
+        </Text>
+        <Bandeau icone="alert-circle-outline" ton="demo">
+          Donnée de démonstration : ce QR code n’ouvre aucun embarquement.
+        </Bandeau>
+      </ScrollView>
+      <View style={styles.pleinBas}>
+        <Bouton titre="Fermer" variante="marine" icone="close" onPress={onFermer} />
+      </View>
+    </View>
   );
 }
 
@@ -178,14 +271,16 @@ const styles = StyleSheet.create({
   prochainement: { ...texte.titre, fontFamily: police, fontSize: 26 },
   vide: { ...texte.corps, textAlign: 'center', fontFamily: police, fontSize: 18, marginVertical: espace.xl },
   carte: { gap: espace.m, borderTopWidth: 6, borderTopColor: couleurs.jaune },
-  trajet: { flexDirection: 'row', alignItems: 'center', gap: espace.s },
-  droite: { alignItems: 'flex-end' },
-  port: { fontFamily: police, fontSize: 22, fontWeight: '800', color: couleurs.marine },
-  heure: { fontFamily: police, fontSize: 18, fontWeight: '600', color: couleurs.texte },
+  trajet: { gap: espace.l, paddingVertical: espace.xs },
+  escale: { flexDirection: 'row', alignItems: 'flex-start', gap: espace.m },
+  heure: { width: 92, fontFamily: police, fontSize: 22, lineHeight: 28, fontWeight: '800', color: couleurs.marine, fontVariant: ['tabular-nums'] },
+  rail: { width: 16, alignSelf: 'stretch', alignItems: 'center' },
+  point: { width: 16, height: 16, borderRadius: 8, borderWidth: 3, borderColor: couleurs.marine, backgroundColor: couleurs.blanc, marginTop: 6 },
+  pointArrivee: { backgroundColor: couleurs.marine },
+  // Le trait descend jusqu'au point suivant (écart entre escales + marge du point).
+  trait: { flex: 1, width: 2, backgroundColor: couleurs.grisBleu, marginBottom: -(espace.l + 6) },
+  port: { fontFamily: police, fontSize: 19, lineHeight: 25, fontWeight: '700', color: couleurs.marine },
   date: { ...texte.petit },
-  fleche: { alignItems: 'center', width: 64 },
-  trait: { height: 2, alignSelf: 'stretch', backgroundColor: couleurs.grisBleu, marginTop: 4 },
-  dateLongue: { ...texte.petit, color: couleurs.texte },
   separateur: { height: 1, backgroundColor: couleurs.separateur, marginVertical: espace.xs },
   champ: { flexDirection: 'row', gap: espace.m, alignItems: 'flex-start' },
   champTitre: { ...texte.petit },
@@ -204,4 +299,11 @@ const styles = StyleSheet.create({
   },
   limiteTexte: { ...texte.corpsFort, flex: 1, color: couleurs.marine },
   horsLigne: { gap: espace.m },
+  plein: { flex: 1, backgroundColor: couleurs.blanc },
+  pleinContenu: { alignItems: 'center', gap: espace.m, paddingHorizontal: espace.xl, paddingBottom: espace.l },
+  pleinTitre: { ...texte.titre },
+  pleinTrajet: { fontFamily: police, fontSize: 19, fontWeight: '700', color: couleurs.texte, textAlign: 'center' },
+  pleinDetail: { ...texte.petit, textAlign: 'center' },
+  pleinQr: { padding: espace.m, backgroundColor: couleurs.blanc, borderRadius: rayons.m, borderWidth: 2, borderColor: couleurs.grisBleu, marginTop: espace.s },
+  pleinBas: { paddingHorizontal: espace.l, paddingTop: espace.m, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: couleurs.bordure },
 });

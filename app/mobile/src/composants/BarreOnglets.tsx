@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useDonnees } from '../donnees';
-import { CIBLE_MIN, HAUTEUR_BARRE_ONGLETS, couleurs, espace, ombre, police, rayons } from '../theme';
+import { CIBLE_MIN, HAUTEUR_BARRE_ONGLETS, basBarreOnglets, couleurs, espace, ombre, police, rayons } from '../theme';
 import { Icone } from './Icone';
 
 /** Onglets dans l'ordre de l'app officielle. `nom` = nom de la route dans src/app/(onglets). */
@@ -22,7 +22,7 @@ export function BarreOnglets({ state, emitter, navigateToTab, insets }: BottomTa
 
   return (
     <View
-      style={[styles.position, { bottom: Math.max(insets.bottom - 6, espace.m) }]}
+      style={[styles.position, { bottom: basBarreOnglets(insets.bottom) }]}
       pointerEvents="box-none"
     >
       <View style={styles.pilule} accessibilityRole="tablist">

@@ -34,6 +34,8 @@ export const couleurs = {
   demoFond: '#FFF7B3',
   demoTexte: '#5C4A00',
   ombre: '#0B0F33',
+  /** Voile derrière la barre d'action du bas : le fond des écrans, opaque (le contenu glisse dessous sans transparaître). */
+  voile: '#F1F1F1',
 } as const;
 
 /**
@@ -74,6 +76,12 @@ export const CIBLE_MIN = 44;
 
 /** Hauteur de la barre d'onglets en pilule, hors zone de sécurité. */
 export const HAUTEUR_BARRE_ONGLETS = 68;
+
+/** Écart entre le bas de l'écran et le bas de la barre d'onglets flottante (selon la zone de sécurité du téléphone). */
+export const basBarreOnglets = (insetBas: number) => Math.max(insetBas - 6, espace.m);
+
+/** Hauteur de l'action principale d'un écran (bouton de la barre d'action du bas). */
+export const HAUTEUR_ACTION = 56;
 
 export const ombre = {
   shadowColor: couleurs.ombre,

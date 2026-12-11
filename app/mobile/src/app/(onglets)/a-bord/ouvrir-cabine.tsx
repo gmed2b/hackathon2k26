@@ -11,6 +11,7 @@ import { couleurs, espace, ombre, police, texte } from '../../../theme';
 /**
  * Ouvrir ma cabine : DÉMONSTRATION. L'app officielle ouvre la porte en Bluetooth ;
  * ici, aucune serrure n'est contactée, on montre seulement le geste.
+ * Le cadenas est posé bas, dans la zone du pouce : on l'ouvre d'une main, devant la porte, bagage dans l'autre.
  */
 export default function OuvrirCabine() {
   const { cabine } = useDonnees();
@@ -28,10 +29,11 @@ export default function OuvrirCabine() {
   };
 
   return (
-    <Ecran titre="Ouvrir ma cabine" retour={{ libelle: 'À bord' }}>
+    <Ecran titre="Ouvrir ma cabine" retour={{ libelle: 'À bord' }} versLeBas>
       <Bandeau icone="alert-circle-outline" ton="demo">
         Démonstration : l’app ne contacte aucune serrure.
       </Bandeau>
+      <View style={styles.ressort} />
       <View style={styles.centre}>
         <Text style={styles.cabine}>{cabine ? `Cabine ${cabine.numero}` : 'Aucune cabine'}</Text>
         {cabine ? <Text style={texte.petit}>{cabine.nomPont.charAt(0).toUpperCase() + cabine.nomPont.slice(1)}</Text> : null}
@@ -53,7 +55,8 @@ export default function OuvrirCabine() {
 }
 
 const styles = StyleSheet.create({
-  centre: { alignItems: 'center', gap: espace.m, paddingVertical: espace.xl },
+  ressort: { flex: 1 },
+  centre: { alignItems: 'center', gap: espace.m, paddingTop: espace.l },
   cabine: { ...texte.titre, fontFamily: police, fontSize: 30 },
   bouton: {
     width: 180,
@@ -62,7 +65,7 @@ const styles = StyleSheet.create({
     backgroundColor: couleurs.jaune,
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: espace.l,
+    marginVertical: espace.m,
     ...ombre,
   },
   boutonOuvert: { backgroundColor: couleurs.succes },

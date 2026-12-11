@@ -19,6 +19,7 @@ export function Bouton({
   onPress,
   variante = 'principal',
   icone,
+  iconeFin,
   indication,
   desactive,
   style,
@@ -27,6 +28,8 @@ export function Bouton({
   onPress: () => void;
   variante?: VarianteBouton;
   icone?: string;
+  /** L'icône après le texte (« Étape suivante › ») au lieu d'avant. */
+  iconeFin?: boolean;
   indication?: string;
   desactive?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -48,8 +51,9 @@ export function Bouton({
         style,
       ]}
     >
-      {icone ? <Icone nom={icone} taille={22} couleur={v.texte} /> : null}
+      {icone && !iconeFin ? <Icone nom={icone} taille={22} couleur={v.texte} /> : null}
       <Text style={[styles.boutonTexte, { color: v.texte }]}>{titre.toLocaleUpperCase('fr-FR')}</Text>
+      {icone && iconeFin ? <Icone nom={icone} taille={22} couleur={v.texte} /> : null}
     </Pressable>
   );
 }

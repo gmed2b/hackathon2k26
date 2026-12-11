@@ -14,15 +14,17 @@ type Props = {
   suivi: Suivi | null;
   /** Nom du niveau de l'étape (« R+1 », « pont 7 »). */
   nomNiveau: (id: string) => string;
-  onPrecedente: () => void;
-  onSuivante: () => void;
   onJySuis: () => void;
   onScanner: (() => void) | null;
   onRepeter: () => void;
 };
 
-/** Mode C « Pas à pas » : une étape par écran, grand pictogramme, consigne courte, boutons. */
-export function PasAPas({ consignes, etape, suivi, nomNiveau, onPrecedente, onSuivante, onJySuis, onScanner, onRepeter }: Props) {
+/**
+ * Mode C « Pas à pas » : une étape par écran, grand pictogramme, consigne courte, boutons.
+ * « Précédente » et « Suivante » ne sont pas ici : l'écran de guidage les ancre en bas, sous le pouce,
+ * pour avancer en marchant d'une main sans faire défiler.
+ */
+export function PasAPas({ consignes, etape, suivi, nomNiveau, onJySuis, onScanner, onRepeter }: Props) {
   const e = consignes.etapes[etape];
   const total = consignes.etapes.length;
   const arrive = e.type === 'arrivee';
@@ -78,10 +80,6 @@ export function PasAPas({ consignes, etape, suivi, nomNiveau, onPrecedente, onSu
         </Text>
       ) : null}
 
-      <View style={styles.rangee}>
-        <Bouton titre="Précédente" icone="chevron-back" variante="contour" onPress={onPrecedente} desactive={etape === 0} style={styles.moitie} indication="Revient à l’étape précédente" />
-        <Bouton titre="Suivante" icone="chevron-forward" onPress={onSuivante} desactive={arrive} style={styles.moitie} indication="Passe à l’étape suivante" />
-      </View>
       {!arrive ? <Bouton titre="J’y suis" icone="checkmark-circle-outline" variante="marine" onPress={onJySuis} indication="Termine le guidage : vous êtes arrivé" /> : null}
       {onScanner && (transport || etape === 0) && !arrive ? (
         <Bouton titre="Scanner le QR du palier" icone="qr-code-outline" variante="secondaire" onPress={onScanner} indication="Valide l’étape avec le QR code du panneau" />
