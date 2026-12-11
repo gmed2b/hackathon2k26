@@ -187,6 +187,81 @@ describe('parcours de démo à la fac : Garage 3A → cabine 7213', () => {
   });
 });
 
+describe('consignes qui parlent des lieux, en peu d’étapes', () => {
+  const ENTREE = 'repere:cfnav://fac-demo/repere/QR-RDC-ENTREE';
+  const etapes = (c: Consignes) => c.etapes.map((e) => e.texte);
+
+  test('DEMO-FAC-001 sans marches : entrée → cabine 8014 en 4 étapes et l’arrivée', () => {
+    const { c } = trajet(fac, ENTREE, 'cabine:8014', true, '8014');
+    assert.deepEqual(etapes(c), [
+      'Traversez le hall jusqu’à l’ascenseur',
+      'Prenez l’ascenseur jusqu’au 2e étage',
+      'Sortez de l’ascenseur, puis suivez le couloir',
+      'Cabine 8014 : au bout du couloir, à gauche',
+      'Vous y êtes',
+    ]);
+  });
+
+  test('DEMO-FAC-001 par les escaliers : 6 étapes au lieu de 10, « au bout du couloir, montez l’escalier »', () => {
+    const { c } = trajet(fac, ENTREE, 'cabine:8014', false, '8014');
+    assert.deepEqual(etapes(c), [
+      'Traversez le hall jusqu’à l’escalier B (hélicoïdal)',
+      'Montez l’escalier B (hélicoïdal) jusqu’au 1er étage',
+      'Sortez de l’escalier, puis prenez le couloir à gauche',
+      'Au bout du couloir, montez l’escalier A jusqu’au 2e étage',
+      'Cabine 8014 : la porte devant vous',
+      'Vous y êtes',
+    ]);
+  });
+
+  test('un trajet typique fait peu d’étapes, sans virage parasite ni mètres inutiles', () => {
+    const cas: [Plan, string, string, boolean, string, number][] = [
+      [fac, ENTREE, 'cabine:8014', true, '8014', 5],
+      [fac, ENTREE, 'cabine:8014', false, '8014', 6],
+      [fac, 'voiture', 'cabine:7213', false, '7213', 5],
+      [fac, 'voiture', 'cabine:7213', true, '7213', 5],
+      [fac, 'cabine:8014', 'voiture', false, '8014', 5],
+      [fac, 'cabine:7213', 'type:toilettes', true, '7213', 3],
+      [mse, 'voiture', 'cabine', false, '7243', 6],
+      [mse, 'voiture', 'cabine', true, '7243', 6],
+      [mse, 'voiture', 'cabine', false, '8466', 7],
+      [mse, 'cabine', 'type:restaurant', false, '7243', 4],
+      [mse, 'cabine', 'voiture', false, '7243', 4],
+    ];
+    for (const [plan, de, vers, pmr, cabine, max] of cas) {
+      const { c } = trajet(plan, de, vers, pmr, cabine);
+      const nom = `${plan.id} ${de} → ${vers}${pmr ? ' sans marches' : ''}`;
+      assert.ok(c.etapes.length <= max, `${nom} : ${c.etapes.length} étapes (${etapes(c).join(' | ')})`);
+      for (let i = 1; i < c.etapes.length; i++) {
+        const [a, b] = [c.etapes[i - 1], c.etapes[i]];
+        // Deux étapes à pied de suite sans virage : elles auraient dû n'en faire qu'une.
+        assert.ok(!(a.type === 'marche' && b.type === 'marche' && a.niveau === b.niveau), `${nom} : « ${a.texte} » puis « ${b.texte} »`);
+      }
+      for (const e of c.etapes) {
+        assert.ok(e.texte.length <= 60, `trop long : ${e.texte}`);
+        // Les mètres ne sont donnés que pour un long lieu (20 m et plus).
+        for (const [, d] of `${e.texte} ${e.detail ?? ''}`.matchAll(/[Ss]ur (\d+) m\b/g)) assert.ok(Number(d) >= 20, `${nom} : « ${e.texte} — ${e.detail} »`);
+        assert.doesNotMatch(e.texte, /Avancez sur|Tournez légèrement/);
+      }
+    }
+  });
+
+  test('on sort de la cabine et on prend le couloir', () => {
+    const { c } = trajet(fac, 'cabine:7213', 'type:toilettes', true, '7213');
+    assert.equal(c.etapes[0].texte, 'Sortez de la cabine, puis prenez le couloir à gauche');
+    assert.equal(c.etapes[0].picto, 'gauche');
+    const mer = trajet(mse, 'cabine', 'type:restaurant', false, '7243').c;
+    assert.match(mer.etapes[0].texte, /^Sortez de la cabine, puis allez à (droite|gauche) dans le hall/);
+    assert.match(mer.etapes[0].detail ?? '', /Jusqu’à l’escalier rouge · Suivez les panneaux rouges à l’étoile de mer/);
+  });
+
+  test('la phrase lue dit tout, même ce qui ne tient pas à l’écran', () => {
+    const { c } = trajet(mse, 'cabine', 'voiture', false, '7243');
+    assert.equal(c.etapes[0].texte, 'Sortez de la cabine, puis traversez le hall');
+    assert.equal(c.etapes[0].annonce, 'Sortez de la cabine, traversez le hall, puis suivez la coursive, sur 20 mètres. Suivez les panneaux bleus à l’hippocampe.');
+  });
+});
+
 describe('même chemin que le back (itinéraires du paquet passager)', () => {
   const cas: [Plan, { de: string; a: string; pmr: boolean; longueur_m: number }[]][] = [
     [fac, resaFac.itineraires],
@@ -209,7 +284,9 @@ describe('navire', () => {
   test('garage 3A-3B → cabine 8466 : escalier vert (poisson), panneaux', () => {
     const { it, c } = trajet(mse, 'voiture', 'cabine', false, '8466');
     assert.equal(it.cible.niveau, 'MSE:level:pont-8');
-    assert.match(textes(c), /Montez l’escalier vert \(poisson\) jusqu’au pont 8 — Suivez les panneaux verts au poisson/);
+    assert.match(textes(c), /Montez l’escalier vert jusqu’au pont 8 — Suivez les panneaux verts au poisson/);
+    // Le garage se traverse d'un trait, avec la distance (elle aide sur 100 m) et les panneaux à suivre.
+    assert.match(textes(c), /Traversez le garage jusqu’à l’escalier vert — Sur 100 m · Suivez les panneaux verts au poisson/);
     const esc = c.etapes.find((e) => e.type === 'escalier')!;
     assert.deepEqual([esc.couleur, esc.pictogramme], ['vert', 'poisson']);
     assert.ok(c.etapes.some((e) => e.type === 'porte'));

@@ -70,12 +70,26 @@ export type OptionsConsignes = {
 export const SEUIL_TOUT_DROIT = (30 * Math.PI) / 180;
 export const SEUIL_LEGER = (60 * Math.PI) / 180;
 export const SEUIL_DEMI_TOUR = (150 * Math.PI) / 180;
+/**
+ * En passant d'un lieu à un autre (d'un hall à une coursive), un changement de direction de moins de 40° ne se dit pas :
+ * on « continue ». Les coudes d'un couloir ou les détours dans un hall ne se disent jamais : le lieu guide.
+ */
+export const SEUIL_DECISION = (40 * Math.PI) / 180;
 /** Tolérance de simplification du tracé (m) : absorbe le décalage des nœuds de porte. */
 const TOLERANCE_TRACE = { batiment: 0.8, navire: 1.5 };
-/** Un tronçon plus court est fusionné avec le virage suivant (« Tournez à droite, puis à gauche »). */
-const SEGMENT_COURT = 2;
+/** Un lieu plus court (palier, sas, passage, intérieur d'une cage d'escalier) se fond dans ses voisins. */
+const LIEU_COURT = 3;
+/** On ne donne la distance que d'un lieu assez long pour qu'elle aide (longue coursive, garage). */
+const DISTANCE_UTILE = 20;
+/** Fenêtres de mesure du changement de direction à l'entrée d'un lieu (m) : avant et après la limite. */
+const FENETRE_AVANT = 2.5;
+const FENETRE_APRES = 3;
+/** Dernier tronçon droit qui sert à situer la porte de la destination (m). */
+const TRONCON_REFERENCE = 3;
 /** Distance latérale maximale d'une porte comptée le long d'un couloir (m). */
 const LATERAL_PORTE = 4;
+/** Longueur maximale d'une consigne affichée (caractères) : au-delà, la fin passe dans la précision. */
+const LONGUEUR_TEXTE = 60;
 
 // ——— Textes ———
 
@@ -103,10 +117,18 @@ export function ordinalParle(n: number): string {
 }
 
 const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** « au pont 8 », « au 1er étage », « à l’entresol » : préposition et article devant un nom de niveau. */
 export function aLArticle(nomNiveau: string): string {
   return /^[aeéèêiîoôuûh]/i.test(nomNiveau) ? `à l’${nomNiveau}` : `au ${nomNiveau}`;
+}
+
+/** « jusqu’à l’escalier B », « jusqu’aux ascenseurs avant », « jusqu’au hall » */
+function jusqua(nom: string): string {
+  if (nom.startsWith('les ')) return `jusqu’aux ${nom.slice(4)}`;
+  if (nom.startsWith('le ')) return `jusqu’au ${nom.slice(3)}`;
+  return `jusqu’à ${nom}`;
 }
 
 /** « Suivez les panneaux bleus à l’hippocampe » : la signalétique d'un escalier, quand elle est connue. */
@@ -121,7 +143,22 @@ export function formaterDuree(min: number): string {
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
 }
 
-// ——— Découpage ———
+/**
+ * Nom d'un escalier ou d'un ascenseur sans son pictogramme quand la signalétique est dite à part :
+ * « l’escalier vert (poisson) » → « l’escalier vert » (les panneaux « verts au poisson » sont dans la précision).
+ */
+function nomTransport(t: Troncon): string {
+  const nom = t.nom ?? (t.mode === 'ascenseur' ? 'l’ascenseur' : 'l’escalier');
+  return t.pictogramme ? nom.replace(` (${t.pictogramme})`, '') : nom;
+}
+
+/** Première phrase qui tient dans la barre de consigne. */
+function premiereQuiTient(...candidats: (string | null)[]): string {
+  const ok = candidats.filter((c): c is string => !!c);
+  return ok.find((c) => c.length <= LONGUEUR_TEXTE) ?? ok[ok.length - 1];
+}
+
+// ——— Découpage en jambes (à pied, sur un niveau) et changements d'étage ———
 
 type PointJambe = Point & { s: number; noeud: Noeud; espace: string | null };
 type Jambe = { niveau: string; points: PointJambe[]; troncons: Troncon[] };
@@ -172,6 +209,20 @@ function sommets(j: Jambe, tolerance: number): PointJambe[] {
   return pts;
 }
 
+/** Point de la jambe à une abscisse (bornée aux extrémités de la jambe). */
+function pointA(j: Jambe, s: number): Point {
+  const P = j.points;
+  if (s <= P[0].s) return P[0];
+  for (let i = 0; i + 1 < P.length; i++) {
+    const a = P[i];
+    const b = P[i + 1];
+    if (s > b.s) continue;
+    const u = b.s > a.s ? (s - a.s) / (b.s - a.s) : 0;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+  }
+  return P[P.length - 1];
+}
+
 /** Points de la jambe entre deux abscisses. */
 function portion(j: Jambe, s0: number, s1: number): Point[] {
   const r: Point[] = [];
@@ -189,60 +240,136 @@ function portion(j: Jambe, s0: number, s1: number): Point[] {
   return r;
 }
 
-function virage(angle: number): { picto: Picto; texte: string; parle: string } {
+/**
+ * Changement de direction en passant l'abscisse s : cap des derniers mètres avant, comparé au cap des premiers mètres
+ * après. Les fenêtres lissent les petits zigzags (porte décalée, sas) : seul le vrai virage reste. Null si on ne sait pas.
+ */
+function virageA(j: Jambe, s: number): number | null {
+  const debut = j.points[0].s;
+  const fin = j.points[j.points.length - 1].s;
+  const s0 = Math.max(debut, s - FENETRE_AVANT);
+  const s1 = Math.min(fin, s + FENETRE_APRES);
+  if (s - s0 < 0.4 || s1 - s < 0.4) return null;
+  const a = pointA(j, s0);
+  const b = pointA(j, s);
+  const c = pointA(j, s1);
+  if (distance(a, b) < 0.3 || distance(b, c) < 0.3) return null;
+  return angleNormalise(cap(b, c) - cap(a, b));
+}
+
+type Direction = { picto: Picto; cote: string; demiTour: boolean };
+
+/** Direction à dire pour un virage, ou null s'il est négligeable (on continue). */
+function direction(angle: number | null): Direction | null {
+  if (angle == null || Math.abs(angle) < SEUIL_DECISION) return null;
   const a = Math.abs(angle);
   const cote = angle > 0 ? 'droite' : 'gauche';
-  if (a >= SEUIL_DEMI_TOUR) return { picto: 'demi-tour', texte: 'Faites demi-tour', parle: 'Faites demi-tour' };
-  if (a < SEUIL_LEGER)
-    return { picto: angle > 0 ? 'legerement-droite' : 'legerement-gauche', texte: `Tournez légèrement à ${cote}`, parle: `Tournez légèrement à ${cote}` };
-  return { picto: angle > 0 ? 'droite' : 'gauche', texte: `Tournez à ${cote}`, parle: `Tournez à ${cote}` };
+  if (a >= SEUIL_DEMI_TOUR) return { picto: 'demi-tour', cote: '', demiTour: true };
+  if (a < SEUIL_LEGER) return { picto: angle > 0 ? 'legerement-droite' : 'legerement-gauche', cote: `légèrement à ${cote}`, demiTour: false };
+  return { picto: angle > 0 ? 'droite' : 'gauche', cote: `à ${cote}`, demiTour: false };
 }
 
-/** Verbe du tronçon selon l'espace le plus long à traverser : « Longez la coursive », « Traversez le hall ». */
-function verbe(plan: Plan, j: Jambe, s0: number, s1: number): string {
-  if (plan.niveauxSansPlan.includes(j.niveau)) return 'Avancez';
-  const longueurs = new Map<string, number>();
+// ——— Lieux traversés : couloirs, halls, paliers, escaliers ———
+
+type Famille = 'couloir' | 'hall' | 'palier' | 'garage' | 'exterieur' | 'salle' | 'cabine' | 'transport' | 'autre';
+
+/** Types d'espace du modèle cf-navire regroupés selon ce qu'on y fait à pied. */
+const FAMILLES: Record<string, Famille> = {
+  couloir: 'couloir',
+  coursive: 'couloir',
+  hall: 'hall',
+  palier: 'palier',
+  garage: 'garage',
+  'pont-exterieur': 'exterieur',
+  escalier: 'transport',
+  ascenseur: 'transport',
+  rampe: 'transport',
+  cabine: 'cabine',
+  amphi: 'salle',
+  restaurant: 'salle',
+  self: 'salle',
+  bar: 'salle',
+  salon: 'salle',
+  salle: 'salle',
+  boutique: 'salle',
+  'espace-enfants': 'salle',
+  sanitaires: 'salle',
+};
+
+/** « le restaurant », « du restaurant » : le nom d'un lieu avec ses articles. */
+const NOMS: Record<string, { le: string; du: string }> = {
+  hall: { le: 'le hall', du: 'du hall' },
+  palier: { le: 'le palier', du: 'du palier' },
+  garage: { le: 'le garage', du: 'du garage' },
+  'pont-exterieur': { le: 'le pont extérieur', du: 'du pont extérieur' },
+  cabine: { le: 'la cabine', du: 'de la cabine' },
+  amphi: { le: 'l’amphithéâtre', du: 'de l’amphithéâtre' },
+  restaurant: { le: 'le restaurant', du: 'du restaurant' },
+  self: { le: 'le self', du: 'du self' },
+  bar: { le: 'le bar', du: 'du bar' },
+  salon: { le: 'le salon', du: 'du salon' },
+  salle: { le: 'la salle', du: 'de la salle' },
+  boutique: { le: 'la boutique', du: 'de la boutique' },
+  'espace-enfants': { le: 'l’espace enfants', du: 'de l’espace enfants' },
+  sanitaires: { le: 'les toilettes', du: 'des toilettes' },
+};
+
+/** Un espace du modèle traversé à pied (ou plusieurs, après fusion), entre deux abscisses de l'itinéraire. */
+type Lieu = { espace: string | null; type: string | null; famille: Famille; s0: number; s1: number };
+
+const longueur = (l: Lieu) => l.s1 - l.s0;
+
+function nomLieu(plan: Plan, l: Lieu): { le: string; du: string } {
+  if (l.famille === 'couloir') return plan.type === 'navire' ? { le: 'la coursive', du: 'de la coursive' } : { le: 'le couloir', du: 'du couloir' };
+  return (l.type && NOMS[l.type]) || { le: 'le passage', du: 'du passage' };
+}
+
+/** Les espaces traversés par une jambe, dans l'ordre. */
+function lieuxDe(plan: Plan, j: Jambe): Lieu[] {
+  const r: Lieu[] = [];
   for (const t of j.troncons) {
-    const a = Math.max(s0, t.abscisse);
-    const b = Math.min(s1, t.abscisse + t.longueur);
-    if (b <= a) continue;
-    const e = t.espace ?? '';
-    longueurs.set(e, (longueurs.get(e) ?? 0) + (b - a));
+    const fin = t.abscisse + t.longueur;
+    const der = r[r.length - 1];
+    if (der && der.espace === t.espace) {
+      der.s1 = fin;
+      continue;
+    }
+    const e = t.espace ? plan.espaces.find((x) => x.id === t.espace) : undefined;
+    r.push({ espace: t.espace, type: e?.type ?? null, famille: e ? (FAMILLES[e.type] ?? 'autre') : 'autre', s0: t.abscisse, s1: fin });
   }
-  const id = [...longueurs.entries()].sort((x, y) => y[1] - x[1])[0]?.[0];
-  const type = plan.espaces.find((e) => e.id === id)?.type;
-  switch (type) {
-    case 'coursive':
+  return r;
+}
+
+/** Ce qu'on fait dans un lieu, selon la direction prise en y entrant (minuscule initiale). */
+function actionLieu(plan: Plan, l: Lieu, d: Direction | null, estDestination: boolean): string {
+  const n = nomLieu(plan, l);
+  if (d?.demiTour) return `faites demi-tour, puis ${actionLieu(plan, l, null, estDestination)}`;
+  const c = d?.cote;
+  switch (l.famille) {
     case 'couloir':
-      return plan.type === 'navire' ? 'Longez la coursive' : 'Longez le couloir';
+      return c ? `prenez ${n.le} ${c}` : `suivez ${n.le}`;
     case 'hall':
-      return 'Traversez le hall';
     case 'palier':
-      return 'Traversez le palier';
     case 'garage':
-      return 'Traversez le garage';
-    case 'pont-exterieur':
-      return 'Longez le pont extérieur';
-    case 'amphi':
-      return 'Traversez l’amphithéâtre';
-    case 'restaurant':
-    case 'self':
-    case 'bar':
-    case 'salon':
+      return c ? `allez ${c} dans ${n.le}` : `traversez ${n.le}`;
+    case 'exterieur':
+      return c ? `passez ${c} sur le pont extérieur` : 'passez par le pont extérieur';
     case 'salle':
-      return 'Traversez la salle';
+    case 'cabine':
+      if (estDestination) return c ? `entrez ${c} dans ${n.le}` : `entrez dans ${n.le}`;
+      return c ? `entrez ${c} dans ${n.le} et traversez-le` : `traversez ${n.le}`;
     default:
-      return 'Avancez';
+      return c ? `tournez ${c}` : 'continuez tout droit';
   }
 }
 
-/** Ce qu'on fait sur un tronçon droit : « longez le couloir sur 15 m » ou « rejoignez l’ascenseur, à 5 m ». */
-function action(plan: Plan, j: Jambe, s0: number, s1: number, versTransport: string | null) {
-  const d = s1 - s0;
-  if (versTransport)
-    return { texte: `Rejoignez ${versTransport}, à ${m(d)}`, parle: `rejoignez ${versTransport}, à ${metresParles(d)}` };
-  const v = verbe(plan, j, s0, s1);
-  return { texte: `${v} sur ${m(d)}`, parle: `${v.charAt(0).toLowerCase()}${v.slice(1)} sur ${metresParles(d)}` };
+/** « au bout du couloir », « au fond du hall » : là où l'on arrive en suivant un lieu jusqu'au bout. */
+function auBoutDe(plan: Plan, l: Lieu | null): string {
+  if (!l) return 'au bout';
+  const n = nomLieu(plan, l);
+  if (l.famille === 'couloir') return `au bout ${n.du}`;
+  if (l.famille === 'hall' || l.famille === 'garage' || l.famille === 'salle') return `au fond ${n.du}`;
+  return 'au bout';
 }
 
 /** Rang de la porte cible parmi les portes du même côté le long du dernier tronçon droit. */
@@ -256,10 +383,10 @@ export function compterPortes(
 ): { rang: number; cote: 'gauche' | 'droite' | 'devant'; distance: number } | null {
   const pc = it.porteCible;
   if (!pc) return null;
-  const longueur = distance(A, B);
-  if (longueur < 0.5) return null;
-  const dx = (B.x - A.x) / longueur;
-  const dy = (B.y - A.y) / longueur;
+  const longueurAB = distance(A, B);
+  if (longueurAB < 0.5) return null;
+  const dx = (B.x - A.x) / longueurAB;
+  const dy = (B.y - A.y) / longueurAB;
   const situer = (p: Point) => {
     const s = (p.x - A.x) * dx + (p.y - A.y) * dy;
     const lat = vectoriel(dx, dy, p.x - A.x, p.y - A.y);
@@ -286,11 +413,24 @@ export function compterPortes(
   return { rang: avant + 1, cote, distance: Math.max(0, c.s) };
 }
 
-/** Transforme un itinéraire en étapes lisibles, en français. */
+/**
+ * Transforme un itinéraire en étapes lisibles, en français, qui parlent des lieux du bord :
+ * « Sortez de la cabine, puis prenez la coursive à gauche », « Au bout du couloir, montez l’escalier A… »,
+ * « Traversez le garage jusqu’à l’escalier vert ».
+ *
+ * - Une étape par lieu où l'on entre en changeant de direction (au moins 40°) ; on continue tout droit d'un lieu à
+ *   l'autre sans nouvelle étape. Les coudes d'un couloir et les détours dans un hall ne font pas d'étape : le lieu guide.
+ * - Paliers, sas, intérieur des cages d'escalier et passages de moins de 3 m se fondent dans leurs voisins.
+ * - Les mètres ne sont donnés que pour un lieu d'au moins 20 m (longue coursive, garage).
+ * - Escaliers et ascenseurs : une étape, avec leur signalétique ; la porte de la destination : comptée, ou « au bout ».
+ */
 export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsignes): Consignes {
   const etapes: Omit<Etape, 'index'>[] = [];
   const groupes = grouper(it.troncons);
   const nomDest = opt.nomDestination;
+  const espaceDestination = plan.noeuds.get(it.arrivee)?.espace ?? null;
+  /** Dernier lieu décrit avant un escalier ou un ascenseur : « Au bout du couloir, montez… ». */
+  let lieuAvant: Lieu | null = null;
 
   groupes.forEach((g, gi) => {
     if (g.type === 'transport') {
@@ -299,108 +439,151 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
       const dest = niveauDe(plan, tn.a.niveau);
       const depuis = niveauDe(plan, t0.de.niveau);
       const monte = dest.ordre > depuis.ordre;
-      const nom = t0.nom ?? (t0.mode === 'ascenseur' ? 'l’ascenseur' : 'l’escalier');
+      const nom = nomTransport(t0);
       const signaletique = panneaux(t0.couleur, t0.pictogramme);
-      const base = {
+      const verbe = t0.mode === 'ascenseur' ? 'Prenez' : monte ? 'Montez' : 'Descendez';
+      const base = `${verbe} ${nom} jusqu’${aLArticle(dest.nom)}`;
+      const auBout = lieuAvant?.famille === 'couloir' ? auBoutDe(plan, lieuAvant) : null;
+      const avecBout = auBout ? `${majuscule(auBout)}, ${minuscule(base)}` : null;
+      const texte = premiereQuiTient(avecBout, base);
+      const detail = [texte === base && auBout ? majuscule(auBout) : null, signaletique].filter(Boolean).join(' · ') || null;
+      etapes.push({
+        type: t0.mode === 'ascenseur' ? 'ascenseur' : 'escalier',
+        picto: t0.mode === 'ascenseur' ? 'ascenseur' : monte ? 'monter' : 'descendre',
+        texte,
+        detail,
+        annonce: `${avecBout ?? base}.${signaletique ? ` ${signaletique}.` : ''}`,
+        distance: null,
         niveau: t0.de.niveau,
         versNiveau: tn.a.niveau,
         debut: t0.abscisse,
         fin: tn.abscisse + tn.longueur,
-        distance: null,
         trace: [t0.de],
-        detail: signaletique,
         couleur: t0.couleur ?? null,
         pictogramme: t0.pictogramme ?? null,
-      };
-      const jusqua = `jusqu’${aLArticle(dest.nom)}`;
-      const texte = t0.mode === 'ascenseur' ? `Prenez ${nom} ${jusqua}` : `${monte ? 'Montez' : 'Descendez'} ${nom} ${jusqua}`;
-      const annonce = `${texte}.${signaletique ? ` ${signaletique}.` : ''}`;
-      if (t0.mode === 'ascenseur') etapes.push({ ...base, type: 'ascenseur', picto: 'ascenseur', texte, annonce });
-      else etapes.push({ ...base, type: 'escalier', picto: monte ? 'monter' : 'descendre', texte, annonce });
+      });
+      lieuAvant = null;
       return;
     }
 
     const j = g.jambe;
-    const S = sommets(j, TOLERANCE_TRACE[plan.type]);
-    const suivant = groupes[gi + 1];
-    const versTransport = suivant?.type === 'transport' ? (suivant.troncons[0].nom ?? 'l’escalier') : null;
-    const derniere = gi === groupes.length - 1;
+    const debutJambe = j.points[0].s;
+    const finJambe = j.points[j.points.length - 1].s;
     const precedent = groupes[gi - 1];
+    const suivant = groupes[gi + 1];
+    const transportSuivant = suivant?.type === 'transport' ? suivant.troncons[0] : null;
+    const derniere = gi === groupes.length - 1;
+    let lieux = lieuxDe(plan, j);
 
-    const sortie = precedent?.type === 'transport' ? (precedent.troncons[0].mode === 'ascenseur' ? 'Sortez de l’ascenseur' : 'Quittez l’escalier') : null;
-    // En sortant d'un ascenseur ou d'un escalier, un premier tronçon très court se fond dans le virage qui suit.
-    const sortieFusionnee = !!sortie && S.length > 2 && S[1].s - S[0].s < 3;
+    // Ce qu'on quitte en commençant la jambe : l'escalier, l'ascenseur, la cabine ou la salle du départ.
+    let sortie: string | null = null;
+    if (precedent?.type === 'transport') {
+      sortie = precedent.troncons[0].mode === 'ascenseur' ? 'Sortez de l’ascenseur' : 'Sortez de l’escalier';
+      while (lieux.length && (lieux[0].famille === 'transport' || lieux[0].famille === 'palier' || longueur(lieux[0]) < LIEU_COURT)) lieux.shift();
+    } else if (gi === 0 && lieux.length > 1 && (lieux[0].famille === 'cabine' || lieux[0].famille === 'salle')) {
+      sortie = `Sortez ${nomLieu(plan, lieux[0]).du}`;
+      lieux.shift();
+    }
+    // Avant un escalier ou un ascenseur : son palier et sa cage font partie de l'étape suivante.
+    if (transportSuivant) {
+      while (lieux.length && (lieux[lieux.length - 1].famille === 'transport' || lieux[lieux.length - 1].famille === 'palier' || longueur(lieux[lieux.length - 1]) < LIEU_COURT))
+        lieux.pop();
+    }
+    // Paliers, sas et passages trop courts pour qu'on les nomme.
+    lieux = lieux.filter((l) => longueur(l) >= LIEU_COURT);
 
-    // Première étape de la jambe : le premier tronçon droit.
-    if (!sortieFusionnee) {
-      const fin = S.length > 2 ? S[1] : S[S.length - 1];
-      const a = action(plan, j, S[0].s, fin.s, S.length === 2 ? versTransport : null);
-      let texte = a.texte;
-      let detail: string | null = opt.nomDepart && gi === 0 ? `Départ : ${opt.nomDepart}` : null;
-      let annonce = `${majuscule(a.parle)}.`;
-      if (sortie) {
-        detail = texte;
-        texte = sortie;
-        annonce = `${sortie}, puis ${a.parle}.`;
+    // Étapes : un nouveau lieu commence une étape quand on y entre en tournant ; sinon il prolonge l'étape en cours.
+    type Bloc = { lieux: Lieu[]; dir: Direction | null };
+    const blocs: Bloc[] = [];
+    lieux.forEach((l, i) => {
+      const angle = i === 0 && !sortie ? null : virageA(j, l.s0);
+      const d = direction(angle);
+      if (i > 0 && !d) {
+        // Tout droit : même étape. Deux garages ou deux coursives à la suite ne font qu'un lieu (« sur 100 m »).
+        const enCours = blocs[blocs.length - 1].lieux;
+        const der = enCours[enCours.length - 1];
+        if (der.famille === l.famille) enCours[enCours.length - 1] = { ...der, s1: l.s1 };
+        else enCours.push(l);
+      } else blocs.push({ lieux: [l], dir: d });
+    });
+
+    blocs.forEach((b, bi) => {
+      const premier = b.lieux[0];
+      const dernier = b.lieux[b.lieux.length - 1];
+      const principal = b.lieux.reduce((x, y) => (longueur(y) > longueur(x) ? y : x));
+      const debut = bi === 0 ? debutJambe : premier.s0;
+      const fin = bi === blocs.length - 1 ? (transportSuivant || derniere ? finJambe : dernier.s1) : blocs[bi + 1].lieux[0].s0;
+      const estDest = (l: Lieu) => derniere && !it.porteCible && l.espace === espaceDestination;
+      const prefixe = bi === 0 ? sortie : null;
+
+      // En sortant d'une cabine, la porte donne de face sur la coursive : on tourne franchement, pas « légèrement ».
+      const dir = prefixe && gi === 0 && b.dir && !b.dir.demiTour ? { ...b.dir, picto: b.dir.picto.replace('legerement-', '') as Picto, cote: b.dir.cote.replace('légèrement ', '') } : b.dir;
+      const a1 = actionLieu(plan, premier, dir, estDest(premier));
+      const a2 = principal !== premier && principal.famille !== premier.famille && longueur(principal) >= 6 ? actionLieu(plan, principal, null, estDest(principal)) : null;
+      // Vers un escalier ou un ascenseur, depuis un hall ou un garage : « … jusqu’à l’escalier vert ».
+      const v = bi === blocs.length - 1 && transportSuivant && dernier.famille !== 'couloir' ? jusqua(nomTransport(transportSuivant)) : null;
+      const long = longueur(principal) >= DISTANCE_UTILE ? principal : null;
+      const surLong = long ? `sur ${m(longueur(long))}` : null;
+
+      // La phrase complète est lue ; la consigne affichée garde ce qui tient, dans l'ordre : la sortie, le premier lieu,
+      // le lieu principal, l'escalier visé. Ce qui ne tient pas passe dans la précision.
+      const phrase = (p: boolean, avec2: boolean, avecV: boolean, puis: boolean) => {
+        const actions = `${a1}${avec2 && a2 ? `, puis ${a2}` : ''}${avecV && v ? ` ${v}` : ''}`;
+        return p && prefixe ? `${prefixe}, ${puis && !(avec2 && a2) ? 'puis ' : ''}${actions}` : majuscule(actions);
+      };
+      const essais: [boolean, boolean, boolean][] = prefixe
+        ? [[true, true, true], [true, true, false], [true, false, true], [true, false, false], [false, true, true], [false, false, true], [false, false, false]]
+        : [[false, true, true], [false, true, false], [false, false, true], [false, false, false]];
+      let choix = essais[essais.length - 1];
+      let texte = phrase(...choix, false);
+      for (const e of essais) {
+        const t = [phrase(...e, true), phrase(...e, false)].find((x) => x.length <= LONGUEUR_TEXTE);
+        if (t) {
+          choix = e;
+          texte = t;
+          break;
+        }
       }
+      const [avecP, avec2, avecV] = choix;
+      const complet = phrase(true, true, true, true);
+
+      const signaletique = bi === blocs.length - 1 && transportSuivant ? panneaux(transportSuivant.couleur, transportSuivant.pictogramme) : null;
+      const detail =
+        [
+          prefixe && !avecP ? prefixe : null,
+          a2 && !avec2 ? `Puis ${a2}${long === principal && surLong ? ` ${surLong}` : ''}` : null,
+          v && !avecV ? majuscule(v) : null,
+          surLong && !(a2 && !avec2 && long === principal) ? majuscule(surLong) : null,
+          signaletique,
+        ]
+          .filter(Boolean)
+          .join(' · ') || null;
       etapes.push({
-        type: 'marche',
-        picto: 'tout-droit',
+        type: dir ? 'virage' : 'marche',
+        picto: dir?.picto ?? 'tout-droit',
         texte,
         detail,
-        annonce,
-        distance: arrondirDistance(fin.s - S[0].s),
+        annonce: `${complet}${long ? `, sur ${metresParles(longueur(long))}` : ''}.${signaletique ? ` ${signaletique}.` : ''}`,
+        distance: arrondirDistance(fin - debut),
         niveau: j.niveau,
         versNiveau: null,
-        debut: S[0].s,
-        fin: fin.s,
-        trace: portion(j, S[0].s, fin.s),
+        debut,
+        fin,
+        trace: portion(j, debut, fin),
       });
-    }
-
-    // Un virage par sommet, suivi du tronçon droit qui le suit.
-    for (let k = 1; k < S.length - 1; k++) {
-      const kDebut = k;
-      const v = virage(angleNormalise(cap(S[k], S[k + 1]) - cap(S[k - 1], S[k])));
-      let texte = v.texte;
-      let parle = v.parle;
-      if (k === 1 && sortieFusionnee) {
-        const suite = v.texte.charAt(0).toLowerCase() + v.texte.slice(1);
-        texte = `En sortant, ${suite}`;
-        parle = `${sortie}, puis ${suite}`;
-      }
-      let kFin = k + 1;
-      // Tronçon très court entre deux virages : une seule consigne.
-      if (kFin < S.length - 1 && S[kFin].s - S[k].s < SEGMENT_COURT) {
-        const v2 = virage(angleNormalise(cap(S[kFin], S[kFin + 1]) - cap(S[kFin - 1], S[kFin])));
-        const suite = v2.texte.replace(/^Tournez /, '').replace(/^Faites /, 'faites ');
-        texte = `${v.texte}, puis ${suite}`;
-        parle = `${v.parle}, puis ${suite}`;
-        kFin++;
-        k++;
-      }
-      const dernierTroncon = kFin === S.length - 1;
-      const a = action(plan, j, S[kFin - 1].s, S[kFin].s, dernierTroncon ? versTransport : null);
-      etapes.push({
-        type: 'virage',
-        picto: v.picto,
-        texte,
-        detail: `Puis ${a.texte.charAt(0).toLowerCase()}${a.texte.slice(1)}`,
-        annonce: `${parle}, puis ${a.parle}.`,
-        distance: arrondirDistance(S[kFin].s - S[kFin - 1].s),
-        niveau: j.niveau,
-        versNiveau: null,
-        debut: kDebut === 1 && sortieFusionnee ? S[0].s : S[kDebut].s,
-        fin: S[kFin].s,
-        trace: portion(j, kDebut === 1 && sortieFusionnee ? S[0].s : S[kDebut].s, S[kFin].s),
-      });
-    }
+    });
+    lieuAvant = lieux[lieux.length - 1] ?? null;
 
     if (!derniere) return;
 
-    // La porte de la destination, comptée le long du dernier tronçon droit.
-    const A = S[S.length - 2];
-    const B = S[S.length - 1];
+    // La porte de la destination, située sur le dernier tronçon droit d'au moins 3 m : comptée parmi les portes
+    // du même côté, ou « au bout du couloir, à gauche » quand elle est juste après le dernier coin.
+    const S = sommets(j, TOLERANCE_TRACE[plan.type]);
+    let k = S.length - 1;
+    while (k > 1 && S[k].s - S[k - 1].s < TRONCON_REFERENCE) k--;
+    const A = S[k - 1];
+    const B = S[k];
+    const auBout = k < S.length - 1;
     const sectionNoeuds = new Set<string>();
     const sectionEspaces = new Set<string>();
     for (const p of j.points) {
@@ -410,14 +593,21 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
     }
     const r = compterPortes(plan, it, A, B, sectionNoeuds, sectionEspaces);
     if (r) {
+      const lieuRef = lieuxDe(plan, j).find((l) => l.s0 <= (A.s + B.s) / 2 && l.s1 >= (A.s + B.s) / 2) ?? null;
       let texte: string;
       let annonce: string;
-      if (r.cote === 'devant') {
+      let detail: string | null = null;
+      if (auBout) {
+        const bout = auBoutDe(plan, lieuRef);
+        texte = r.cote === 'devant' ? `${nomDest} : ${bout}` : `${nomDest} : ${bout}, à ${r.cote}`;
+        annonce = r.cote === 'devant' ? `${nomDest} : ${bout}, la porte devant vous.` : `${nomDest} : ${bout}, la porte est à ${r.cote}.`;
+      } else if (r.cote === 'devant') {
         texte = `${nomDest} : la porte devant vous`;
         annonce = `${nomDest} : la porte est devant vous.`;
       } else if (r.rang <= ORDINAUX.length) {
         texte = `${nomDest} : ${ordinal(r.rang)} porte à ${r.cote}`;
         annonce = `${nomDest} : ${ordinalParle(r.rang)} porte à ${r.cote}.`;
+        detail = r.rang > 1 ? `Comptez les portes à ${r.cote}` : null;
       } else {
         texte = `${nomDest} : porte à ${r.cote}`;
         annonce = `${nomDest} : la porte est à ${r.cote}.`;
@@ -426,14 +616,14 @@ export function genererConsignes(plan: Plan, it: Itineraire, opt: OptionsConsign
         type: 'porte',
         picto: r.cote === 'devant' ? 'porte-devant' : r.cote === 'gauche' ? 'porte-gauche' : 'porte-droite',
         texte,
-        detail: r.rang <= ORDINAUX.length && r.cote !== 'devant' ? `Comptez les portes à ${r.cote} depuis le dernier virage` : null,
+        detail,
         annonce,
         distance: null,
         niveau: j.niveau,
         versNiveau: null,
         debut: Math.max(A.s + 0.5, it.longueur - 4),
         fin: it.longueur,
-        trace: portion(j, A.s, B.s),
+        trace: portion(j, A.s, it.longueur),
       });
     }
   });
