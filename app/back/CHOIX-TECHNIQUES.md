@@ -82,7 +82,7 @@ Python 3.11 ou plus, uv pour l'environnement, FastAPI, Pydantic, SQLModel (un m�
 
 ## 4. Ce que contiennent les plans SVG reçus
 
-Fichiers du mentor reçus le 10/12/2026, rangés dans `data/plans/` : le fond du navire (`MSE-Background.svg`) et les ponts 7, 8 et 11 du Mega Serena (code `MSE`).
+Fichiers du mentor reçus le 10/12/2026, rangés depuis le 11/12 dans `navires/MSE/sources/svg-checkin/` (sources du modèle `cf-navire/1`, voir [navires/README.md](../navires/README.md)) : le fond du navire (`MSE-Background.svg`) et les ponts 7, 8 et 11 du Mega Serena (code `MSE`).
 
 - **Une cabine = un groupe** `<g data-name="7101">` qui contient sa forme (`<rect>` ou `<path>`) et son numéro (`<text>`). Les groupes sont rangés par zone (`AV`, `CE1`, `AR`) et par côté (`gauche`, `centre`, `droite`). Les positions passent par des `transform` imbriqués : l'import doit calculer les coordonnées réelles.
 - **Cabines visibles** : pont 7 : 218 (de 7101 à 7466) ; pont 8 : 172 (de 8101 à 8466) ; pont 11 : 42 (de 1151 à 1192). Les cabines du pont 11 commencent par « 11 », pas par « 1 » : le pont se lit dans le nom du fichier, jamais dans le numéro. Sur ce même pont, les numéros se suivent le long de chaque rangée (1151 à 1162 sur la rangée côté coque) : la règle « pair d'un bord, impair de l'autre » relevée sur le Mega Express ne vaut pas ici. Le bord d'une cabine se lit donc dans sa position, pas dans son numéro. En revanche, sur les ponts 7 et 8, la centaine dit où se trouve la cabine le long du navire : les 71xx sont dans le premier quart à l'avant, les 74xx dans le dernier à l'arrière. C'est vérifié sur les SVG et sur le panneau de bord (voir `data/reel/`).

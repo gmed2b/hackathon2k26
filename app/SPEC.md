@@ -65,7 +65,7 @@ L'app officielle (onglet « À bord ») montre aussi le plan du pont après le s
 
 *(à tenir à jour : tout ce qui est factice doit être listé ici et dit au jury)*
 
-- **Le navire est joué par le bâtiment de la fac.** Plan relevé sur les plans d'évacuation (RDC, R+1, R+2), à l'échelle approximative ; les salles jouent les lieux du navire (l'entrée = « Garage 3A », la salle du conseil = « Cabine 7213 », l'amphithéâtre = « Restaurant »). Voir `data/fac/batiment.json`.
+- **Le navire est joué par le bâtiment de la fac.** Plan relevé sur les plans d'évacuation (RDC, R+1, R+2), à l'échelle approximative ; les salles jouent les lieux du navire (l'entrée = « Garage 3A », la salle de cours du R+1, au nord-ouest = « Cabine 7213 », celle du R+2 = « Cabine 8014 » (choix du relevé CAO du 10/12), l'amphithéâtre = « Restaurant »). Voir `navires/FAC/` (modèle cf-navire/1, relevé CAO dans `navires/FAC/sources/`).
 - **L'app mobile hôte** (`mobile/`) remplace l'app de la compagnie : même architecture (React Native, WebView), mais ce n'est pas leur app.
 - **Le bouton « Simuler le parcours »** rejoue des capteurs simulés le long de l'itinéraire. Un bandeau « SIMULATION » l'indique à l'écran. Le vrai repérage ne s'en sert pas.
 - **L'affluence** ne compte que les téléphones où le module est ouvert (ceux de l'équipe pendant la démo).

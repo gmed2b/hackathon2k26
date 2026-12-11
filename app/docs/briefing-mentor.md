@@ -48,7 +48,7 @@ Le projet porte sur deux volets complémentaires :
 
 ## 3. Ressources du mentor et fichiers intégrés
 
-1. **Plan SVG du navire** — reçu le 10/12/2026, intégré dans [app/back/data/plans/](../back/data/plans/) :
+1. **Plan SVG du navire** — reçu le 10/12/2026, intégré dans [app/navires/MSE/sources/svg-checkin/](../navires/MSE/sources/svg-checkin/) :
    - **Annoncé à l'oral** : le fond (*background*) représentant le navire, et les différents étages et zones (avant, milieu, proue et poupe) avec tous les **numéros de cabine et leur type**.
    - **Reçu** : 4 fichiers dessinés sous Inkscape, tous marqués `navire="MSE"` (Mega Serena, ce qui confirme le navire ciblé) :
      - `MSE-Background.svg` : la coque, la proue, la poupe et les canots de sauvetage ;

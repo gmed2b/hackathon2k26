@@ -4,6 +4,8 @@
 
 ## Les fichiers
 
+> **11/12/2026** : les données sur le navire (`navire.json`, `ponts.json`, `garages.json`, `liaisons.json`, `lieux.json`) ont rejoint [navires/MSE/sources/reel/](../../../navires/MSE/sources/reel/) : ce sont des sources du modèle `cf-navire/1` du Mega Serena, qui les cite élément par élément. Ici ne restent que les traversées.
+
 | Fichier | Contenu |
 |---|---|
 | `sources.json` | Les 14 sources consultées, avec lien et fiabilité |

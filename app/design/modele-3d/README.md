@@ -61,7 +61,7 @@ Un seul fichier pour le choix de cabine web, la WebView et le mobile.
   - Lancer le rayon sur la liste des nœuds `Cabine_*` seulement : les cloisons ne masquent alors rien, même en vue de dessus.
   - Avant de colorer une cabine (catégorie, sélection), cloner son matériau : il est partagé.
 - **Vue de dessus d'un pont** : caméra à la verticale du centre du pont, au-dessus de `altitude + ecart_eclate_m`. Masquer les ponts supérieurs et les façades. Les numéros s'ancrent sur la position monde des nœuds `Cabine_*`.
-- **Mobile, AR** : même fichier, même repère que `donnees/cabines-ga.json` et que les lieux de `data/outils/lieux_navire_mse.mjs`. Une position 2D à bord est (x, y) en mètres sur le pont courant.
+- **Mobile, AR** : même fichier, même repère que `donnees/cabines-ga.json` et que le modèle du navire `navires/MSE/` (cf-navire/1 : x vers l'avant, y vers bâbord). Une position 2D à bord est (x, y) en mètres sur le pont courant.
 - **Si les appels de dessin pèsent sur mobile** : fusionner les sols de cabine d'un pont au chargement (`BatchedMesh`), en gardant les nœuds pour la jointure et les étiquettes.
 
 ## Ce qui vient du plan officiel (mesuré)

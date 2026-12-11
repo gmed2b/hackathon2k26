@@ -1,10 +1,10 @@
 # Relevé CAO du bâtiment de la fac
 
-Le bâtiment de la fac joue le navire dans la démo de guidage (SPEC.md, section 8). Ce dossier contient son relevé CAO, refait à partir des photos des plans d'évacuation, ainsi que la chaîne qui produit le plan de navigation `../batiment-v2.json` (format cf-plan/2) et la maquette `../batiment-v2.glb`.
+Le bâtiment de la fac joue le navire dans la démo de guidage (SPEC.md, section 8). Ce dossier contient son relevé CAO, refait à partir des photos des plans d'évacuation, ainsi que la chaîne qui produit le relevé `navires/FAC/sources/batiment-v2.json` (format cf-plan/2, source du modèle cf-navire/1 de la fac) et la maquette `../batiment-v2.glb`.
 
 **Rien n'a été mesuré sur place.** Toutes les longueurs viennent d'une échelle estimée d'après les normes. Les hauteurs d'étage sont estimées elles aussi. Chaque élément du plan porte la source « plan d'évacuation, relevé CAO » et une fiabilité.
 
-`batiment.json`, `batiment.glb` et `blender_fac.py` (v1) restent inchangés.
+La v1 (`batiment.json`, `batiment.glb`, `blender_fac.py`, `releve_fac.py`) est retirée le 11/12 : elle reste dans l'historique git.
 
 ## Fichiers
 
@@ -24,8 +24,9 @@ uv run redresse_fac.py        # photos-plans/*.jpg → cao/fonds/*-redresse.jpg 
 python3 releve_cao_fac.py     # relevé (pixels) → cao/batiment-fac.scr
 # CADCraft : nouveau dessin métrique, style de cote COTES-M (texte 0,2), exécuter batiment-fac.scr,
 #            enregistrer cao/batiment-fac.dxf, puis rendre chaque étage en masquant les calques des autres.
-uv run dxf_vers_plan.py       # DXF → ../fac/batiment-v2.json (échoue si une liaison traverse un mur)
-uv run plan_vers_glb.py       # batiment-v2.json → ../fac/batiment-v2.glb
+uv run dxf_vers_plan.py       # DXF → navires/FAC/sources/batiment-v2.json (échoue si une liaison traverse un mur)
+# puis : réimporter la fac (back/app/navires/importeurs/fac.py), contrôler et publier dans l'atelier
+uv run plan_vers_glb.py       # relevé → ../fac/batiment-v2.glb
 uv run superpose_fac.py       # contrôle visuel → cao/rendus/superposition-*.jpg
 ```
 

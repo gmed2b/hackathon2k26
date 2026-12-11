@@ -46,7 +46,7 @@ def prisme(contour, z0: float, h: float, centre, couleur) -> trimesh.Trimesh:
 
 
 def main() -> None:
-    plan = json.loads((FAC / "batiment-v2.json").read_text())
+    plan = json.loads((FAC.parent.parent / "navires" / "FAC" / "sources" / "batiment-v2.json").read_text())
     alt = {n["id"]: n["altitude"] for n in plan["niveaux"]}
     ordre = sorted(alt, key=alt.get)
     hauteur = {n: (alt[ordre[i + 1]] - alt[n] if i + 1 < len(ordre) else HAUTEUR_DERNIER_ETAGE)

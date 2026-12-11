@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ICI = Path(__file__).resolve().parent
 FAC = ICI.parent / "fac"
-PLAN = json.loads((FAC / "batiment-v2.json").read_text(encoding="utf-8"))
+PLAN = json.loads((FAC.parent.parent / "navires" / "FAC" / "sources" / "batiment-v2.json").read_text(encoding="utf-8"))
 MARINE, JAUNE = (37, 43, 106), (255, 237, 0)
 DPI = 150
 L, H = int(8.27 * DPI), int(11.69 * DPI)  # A4

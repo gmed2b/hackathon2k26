@@ -6,7 +6,7 @@ SwiftPM `../../tests-localisation/`. Le contexte et les choix viennent de la vei
 `docs/recherche/localisation-etat-de-l-art.md` (§3.2, §4.3, liste « Développeur 1 »).
 
 **Tous les chiffres de ce document viennent de trajets simulés** sur le plan de la fac
-(`data/fac/batiment-v2.json`, et `batiment.json` pour comparaison). Aucun n'est encore mesuré
+(`navires/FAC/sources/batiment-v2.json` ; le plan v1 `batiment.json` est retiré le 11/12). Aucun n'est encore mesuré
 avec un téléphone. Tous les réglages sont des **hypothèses** tant qu'ils n'ont pas été mesurés.
 
 ## Principe
@@ -134,8 +134,8 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 ## Résultats des tests (SIMULÉS)
 
 Lancer : `cd ../../tests-localisation && swift test` (debug) ou `swift test -c release`.
-`PLAN_FAC=data/fac/batiment.json` force le plan v1. 23 tests (5 ignorés selon le plan), tous verts
-sur le plan v2 au 10/12 au soir.
+`PLAN_FAC=<chemin depuis app/>` force un autre plan. 23 tests (6 ignorés selon le plan), tous verts
+sur le plan v2 au 11/12.
 
 Bruit simulé : ARKit court de 1,5 %, cap qui dérive (0,04°/m + marche aléatoire), bruit de
 pose 4 mm, QR vu à 1,2 m avec 4 cm et 2° d'erreur. Chiffres en release, plan v2 :

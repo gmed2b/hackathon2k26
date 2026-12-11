@@ -2,6 +2,8 @@
 
 > Plan du 10/12/2026, écrit avant tout code. But : avoir assez de données pour construire et montrer le parcours complet, sans jamais faire passer une donnée inventée pour vraie (règle « Pas de faux » de [CLAUDE.md](../CLAUDE.md)), et pouvoir éteindre ou remplacer chaque donnée inventée sans toucher au code.
 
+> **11/12/2026** : le navire (ponts, cabines, lieux, garages, escaliers) est maintenant un modèle `cf-navire/1` dans [navires/](../navires/README.md), où chaque élément dit d'où il vient (`cf.source`). Les attributs inventés des cabines sont dans le catalogue de chaque navire (`navires/<CODE>/catalogue.json`, `source: fictif`). Le générateur `scripts/generer_fictif.py` est retiré. Ici ne restent que les traversées, les réservations et l'occupation. Les sections ci-dessous gardent le plan d'origine.
+
 ## 1. Pourquoi
 
 Les plans reçus ne donnent que les cabines des ponts 7, 8 et 11 : numéro, forme, position (détail dans [CHOIX-TECHNIQUES.md](CHOIX-TECHNIQUES.md), section 4). Il manquait tout le reste du parcours : types de cabines, escaliers fiables, lieux à bord, garages, QR codes, traversées et réservations. La recherche du 10/12 a comblé une partie de ces manques avec des sources réelles, rangées dans [data/reel/](data/reel/) : ponts, lieux, garages, escaliers. Le fictif ne complète plus que ce qui reste inconnu.

@@ -16,7 +16,7 @@ Source de vérité côté code : [`front-3d/src/pont/messages.ts`](../front-3d/s
 
 - **Temps** (`ts`) : millisecondes depuis le démarrage du téléphone (même horloge pour tous les capteurs).
 - **Repère « capteurs »** : plan horizontal, angles en radians dans le sens trigonométrique vu de dessus. Son orientation est arbitraire, fixée au démarrage des capteurs (pas de boussole : l'acier d'un navire la fausse). Le module web calcule lui-même l'orientation par rapport au plan.
-- **Plan** : mètres, x vers l'est (ou l'avant du navire), y vers le sud (ou tribord), format `cf-plan/1` (voir `data/fac/batiment.json`).
+- **Plan** : mètres, x vers l'est (ou l'avant du navire), y vers le sud (ou tribord), format `cf-plan/2`, que l'app tire du modèle `cf-navire/1` du navire (`mobile/src/navigation/adaptateur.ts`) ; exemple de plan : le relevé de la fac, `navires/FAC/sources/batiment-v2.json`.
 
 ## Messages de l'app vers le web
 

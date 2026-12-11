@@ -6,7 +6,7 @@
       "titre": "Plans SVG du Mega Serena (fond, ponts 7, 8 et 11)",
       "auteur": "Corsica Ferries, via le mentor du hackathon",
       "url": null,
-      "fichiers": ["data/plans/"],
+      "fichiers": ["navires/MSE/sources/svg-checkin/"],
       "fiabilite": "officielle"
     },
     {

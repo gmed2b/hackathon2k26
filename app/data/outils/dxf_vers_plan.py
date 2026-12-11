@@ -5,7 +5,7 @@
 """Dessin CAO du bâtiment de la fac (batiment-fac.dxf) → plan de navigation cf-plan/2.
 
     uv run app/data/outils/dxf_vers_plan.py
-    → app/data/fac/batiment-v2.json
+    → app/navires/FAC/sources/batiment-v2.json (puis : importeur cf-navire, atelier, publication)
 
 cf-plan/2 est un sur-ensemble de cf-plan/1 (niveaux, espaces, noeuds, liaisons, reperes, lieux
 gardent leur forme) : le front peut le lire tel quel. S'y ajoutent murs, portes, escaliers, vides,
@@ -46,7 +46,7 @@ from releve_cao_fac import METRES_PAR_PIXEL, ORIGINE_PX, SOURCE, vers_m  # noqa:
 ICI = Path(__file__).resolve().parent
 FAC = ICI.parent / "fac"
 DXF = FAC / "cao" / "batiment-fac.dxf"
-SORTIE = FAC / "batiment-v2.json"
+SORTIE = ICI.parent.parent / "navires" / "FAC" / "sources" / "batiment-v2.json"
 
 # --- Paramètres (tous ESTIMÉS : aucune cote n'a été mesurée sur place) ---------------------------
 ECHELLE_CORRECTION = 1.0   # multiplie toutes les longueurs : = cote mesurée / cote du dessin

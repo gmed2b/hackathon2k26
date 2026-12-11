@@ -12,13 +12,11 @@ enum Commun {
 
   static let dossierFixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures")
 
-  /// Plan des tests : `PLAN_FAC` (chemin relatif à `app/`) s'il est défini, sinon
-  /// `data/fac/batiment-v2.json` (cf-plan/2) s'il existe, sinon `data/fac/batiment.json`.
+  /// Plan des tests : `PLAN_FAC` (chemin relatif à `app/`) s'il est défini, sinon le relevé CAO
+  /// de la fac (cf-plan/2), source de l'importeur cf-navire : `navires/FAC/sources/batiment-v2.json`.
   static func cheminPlan() -> URL {
     if let p = ProcessInfo.processInfo.environment["PLAN_FAC"] { return racineApp.appendingPathComponent(p) }
-    let v2 = racineApp.appendingPathComponent("data/fac/batiment-v2.json")
-    if FileManager.default.fileExists(atPath: v2.path) { return v2 }
-    return racineApp.appendingPathComponent("data/fac/batiment.json")
+    return racineApp.appendingPathComponent("navires/FAC/sources/batiment-v2.json")
   }
 
   static let json: [String: Any] = {
