@@ -1775,9 +1775,9 @@
     "animauxAcceptes": true,
     "serrureConnectee": false,
     "x": 5.84,
-    "y": -15.74,
+    "y": -20.9,
     "largeur": 11.56,
-    "hauteur": 18.92,
+    "hauteur": 10.98,
     "forme": "polygone",
     "sectionPlan": null
    }
@@ -1801,9 +1801,9 @@
     "animauxAcceptes": true,
     "serrureConnectee": false,
     "x": 5.84,
-    "y": -15.74,
+    "y": -20.9,
     "largeur": 11.56,
-    "hauteur": 18.92,
+    "hauteur": 10.98,
     "forme": "polygone",
     "sectionPlan": null
    }
