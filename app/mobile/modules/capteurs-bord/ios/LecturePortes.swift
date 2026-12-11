@@ -14,8 +14,10 @@ import Vision
 /// - Au plus 2 à 3 lectures par seconde, sur une file à part (Apple conseille au plus environ
 ///   10 requêtes Vision par seconde pendant une session ARKit).
 ///
-/// Si le plan n'a aucun numéro de porte (cas du plan de la fac au 10/12), la lecture est
-/// **désactivée** : `actif` est faux et `lire` ne fait rien.
+/// Les numéros viennent de l'export du plan (`numerosDesPortes`, src/navigation/adaptateur.ts) :
+/// la porte qui relie une cabine à une circulation. À la fac : 7213 et 8014, imprimés et collés
+/// à l'entrée des salles (data/fac/a-imprimer-fac.pdf). Si le plan n'a aucun numéro de porte, la
+/// lecture est **désactivée** : `actif` est faux et `lire` ne fait rien.
 final class LecturePortes {
   /// Numéro lu deux fois, et son point dans le monde ARKit. Appelé sur la file de lecture.
   var surNumero: ((String, simd_float3, TimeInterval) -> Void)?

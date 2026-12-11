@@ -13,7 +13,7 @@ import paquetFac from '../../donnees/embarque/navire-FAC.json';
 import paquetMse from '../../donnees/embarque/navire-MSE.json';
 import resaFac from '../../donnees/embarque/reservation-DEMO-FAC-001.json';
 import resaFamille from '../../donnees/embarque/reservation-FAMILLE-001.json';
-import { adapterPaquetNavire, exporterPlanLocalisation, trouverRepere } from '../adaptateur';
+import { adapterPaquetNavire, exporterPlanLocalisation, numerosDesPortes, trouverRepere } from '../adaptateur';
 import { validerParRepere, ecouterReperes } from '../bus';
 import type { PaquetNavire } from '../cf-navire';
 import { arrondirDistance, genererConsignes, type Consignes } from '../consignes';
@@ -321,7 +321,7 @@ test('plan du localisateur natif : niveaux, espaces, graphe, QR, portes', () => 
     noeuds: { id: string }[];
     liaisons: { de: string; a: string; mode: string; denivele?: number }[];
     reperes: { id: string; contenu: string; orientation_deg?: number }[];
-    portes: { axe: number[][] }[];
+    portes: { id: string; axe: number[][]; numero?: string }[];
   };
   assert.equal(p.niveaux.length, 3);
   assert.ok(p.espaces.length > 30 && p.espaces.every((e) => e.polygone.length >= 3));
@@ -331,6 +331,25 @@ test('plan du localisateur natif : niveaux, espaces, graphe, QR, portes', () => 
   const entree = p.reperes.find((r) => r.contenu === 'cfnav://fac-demo/repere/QR-RDC-ENTREE');
   assert.equal(entree?.orientation_deg, -90);
   assert.ok(p.portes.length >= 30);
+  // Numéros à coller à la fac : l'entrée de chaque salle qui joue une cabine, côté circulation.
+  const numerotees = p.portes.filter((po) => po.numero).map((po) => `${po.id}=${po.numero}`);
+  assert.deepEqual(numerotees.sort(), ['FAC:opening:r1-p-salle-1=7213', 'FAC:opening:r2-o-escalier-a=8014']);
+});
+
+test('numéros des portes : une porte par cabine du navire, côté coursive', () => {
+  const numeros = numerosDesPortes(mse);
+  assert.ok(numeros.size >= 450, `${numeros.size} portes numérotées`);
+  const parCabine = new Map<string, number>();
+  for (const n of numeros.values()) parCabine.set(n, (parCabine.get(n) ?? 0) + 1);
+  assert.ok([...parCabine.values()].every((k) => k === 1));
+  assert.ok([...parCabine.keys()].every((n) => mse.cabines.has(n)));
+});
+
+test('à la fac, le trajet par l’ascenseur entre dans la cabine 8014 par la porte numérotée', () => {
+  const { it } = trajet(fac, 'repere:cfnav://fac-demo/repere/QR-RDC-ENTREE', 'cabine:8014', true, '8014');
+  const porte = fac.portes.find((po) => numerosDesPortes(fac).get(po.id) === '8014');
+  assert.ok(porte?.noeud && it.noeuds.includes(porte.noeud), 'le trajet ne passe pas par la porte numérotée');
+  assert.ok(it.noeuds.some((n) => fac.noeuds.get(n)?.type === 'ascenseur'));
 });
 
 test('arrondi des distances', () => {

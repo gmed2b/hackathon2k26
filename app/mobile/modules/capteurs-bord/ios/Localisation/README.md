@@ -171,8 +171,8 @@ restent `ambigu`, sans flèches) : c'est le comportement voulu quand le plan ne 
    rien.
 4. **Pas** (`Mouvement.surPas`) → `.pas`, cap converti dans le repère ARKit par l'écart
    ARKit ↔ CoreMotion (figé quand le suivi est perdu) ; **baromètre** → `.barometre`.
-5. **Numéros de porte** (`../LecturePortes.swift`) → `.porte` : désactivé tant que le plan n'a
-   pas de `portes[].numero`. **Murs** ARKit → `.mur`, enregistrés mais pas appliqués
+5. **Numéros de porte** (`../LecturePortes.swift`) → `.porte` : actif dès que le plan a des
+   `portes[].numero` (numéro de la cabine sur sa porte côté circulation, `numerosDesPortes`). **Murs** ARKit → `.mur`, enregistrés mais pas appliqués
    (`appliquerMurs = false`). **Point touché** : propriété `depart` de la vue → `.toucher`.
 6. Relocalisation de plus de 3 s → `resetTracking`, puis `.reancrage` (cap ancien = écart
    figé − cap CoreMotion) avant la première pose du nouveau repère.

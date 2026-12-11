@@ -395,6 +395,27 @@ export function trouverRepere(plan: Plan, cle: string): Repere | null {
   );
 }
 
+/** Espaces de circulation : une porte de cabine qui y donne porte le numéro de la cabine. */
+const CIRCULATIONS = new Set(['coursive', 'hall', 'palier', 'escalier', 'ascenseur', 'pont-exterieur']);
+
+/**
+ * Numéro affiché sur chaque porte de cabine, déduit du modèle : la porte qui relie une cabine numérotée à une
+ * circulation (coursive, hall, palier, escalier…) porte le numéro de la cabine. Une porte vers une autre salle ou
+ * vers l'extérieur n'en porte pas. À bord, c'est la porte de la cabine ; à la fac, l'entrée de la salle qui joue
+ * la cabine, où l'on colle le numéro imprimé. Le localisateur natif lit ces numéros à la caméra (LecturePortes.swift).
+ */
+export function numerosDesPortes(plan: Plan): Map<string, string> {
+  const espaces = new Map(plan.espaces.map((e) => [e.id, e]));
+  const numeros = new Map<string, string>();
+  for (const p of plan.portes) {
+    const cabine = p.espaces.map((id) => espaces.get(id)).find((e) => e?.numero);
+    if (!cabine?.numero) continue;
+    const autre = p.espaces.filter((id) => id !== cabine.id).map((id) => espaces.get(id));
+    if (autre.length && autre.every((e) => e && CIRCULATIONS.has(e.type))) numeros.set(p.id, cabine.numero);
+  }
+  return numeros;
+}
+
 /**
  * Plan au format attendu par le localisateur natif (modules/capteurs-bord, PlanLocalisation.swift, lecture tolérante
  * des plans cf-plan) : niveaux, espaces, nœuds et liaisons du graphe, QR codes, portes. Même repère que le guidage
@@ -405,6 +426,7 @@ export function trouverRepere(plan: Plan, cle: string): Repere | null {
  */
 export function exporterPlanLocalisation(plan: Plan, orientations: Record<string, number> = {}): string {
   const r2 = (v: number) => Math.round(v * 1000) / 1000;
+  const numeros = numerosDesPortes(plan);
   const noeuds: Record<string, unknown>[] = [];
   const liaisons: Record<string, unknown>[] = [];
   for (const n of plan.noeuds.values()) noeuds.push({ id: n.id, niveau: n.niveau, x: r2(n.x), y: r2(n.y), type: n.type, espace: n.espace });
@@ -455,16 +477,20 @@ export function exporterPlanLocalisation(plan: Plan, orientations: Record<string
         ...(o != null ? { orientation_deg: o } : {}),
       };
     }),
-    portes: plan.portes.map((p) => ({
-      id: p.id,
-      niveau: p.niveau,
-      axe: [
-        [r2(p.a.x), r2(p.a.y)],
-        [r2(p.b.x), r2(p.b.y)],
-      ],
-      largeur: r2(p.largeur),
-      nature: p.nature,
-    })),
+    portes: plan.portes.map((p) => {
+      const numero = numeros.get(p.id);
+      return {
+        id: p.id,
+        niveau: p.niveau,
+        axe: [
+          [r2(p.a.x), r2(p.a.y)],
+          [r2(p.b.x), r2(p.b.y)],
+        ],
+        largeur: r2(p.largeur),
+        nature: p.nature,
+        ...(numero ? { numero } : {}),
+      };
+    }),
   });
 }
 
