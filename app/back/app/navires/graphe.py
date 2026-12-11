@@ -233,7 +233,10 @@ def controler_graphe(navire: Navire):
     for comp in composantes[1:]:
         refs = sorted({g.nodes[n].get("ref") for n in comp if g.nodes[n].get("ref")})
         nom = next((g.nodes[n].get("nom") for n in comp if g.nodes[n].get("nom")), None)
-        problemes.append(Probleme("alerte", "isole", f"partie isolée du reste ({len(comp)} nœuds{', ' + nom if nom else ''}) : aucune porte ne la relie", refs[0] if refs else None))
+        unites = [navire.get(r) for r in refs if r and r.split(":")[1] == "unit"]
+        reserve = bool(unites) and all(u and (u["properties"].get("restriction") == "employeesonly"
+                                              or u["properties"]["cf"]["type"] in ("zone-equipage", "local")) for u in unites)
+        problemes.append(Probleme("info" if reserve else "alerte", "isole", f"partie isolée du reste ({len(comp)} nœuds{', ' + nom if nom else ''}) : aucune porte ne la relie", refs[0] if refs else None))
     sans_marche = g.edge_subgraph([(a, b) for a, b, d in g.edges(data=True) if d["sans_marche"]])
     # Les cabines PMR (catalogue) doivent rejoindre un garage ou l'entrée sans marche.
     pmr = {n for n, c in navire.catalogue.get("cabines", {}).items() if c.get("accessiblePMR")}
