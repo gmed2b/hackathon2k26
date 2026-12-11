@@ -14,6 +14,6 @@ export function Legend({ kind = 'booking' }: { kind?: LegendKind }) {
     </>}
     {kind === 'booking'
       ? <li><span className="fp-swatch fp-swatch--unavailable" aria-hidden /> Non proposée (attribuée, indisponible ou hors réservation)</li>
-      : <li><span className="fp-swatch fp-swatch--neutral" aria-hidden /> Cabine (plan officiel) — touchez-la pour la sélectionner</li>}
+      : <li><span className="fp-swatch fp-swatch--neutral" aria-hidden /> Cabine du plan — touchez-la pour la sélectionner</li>}
   </ul>;
 }

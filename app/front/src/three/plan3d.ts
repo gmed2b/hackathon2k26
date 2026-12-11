@@ -1,37 +1,41 @@
 /**
- * Construction du modèle 3D à partir des plans SVG officiels (SVGLoader).
+ * Volumes 3D des ponts, construits à partir du modèle du navire (cf-navire/1 compilé, `types/ship.ts`).
  *
- * - Cabines : contours exacts du plan (transformations SVG appliquées), extrudés.
- * - Sol du pont : formes du calque `Layer_9` (démarcations / contour du pont).
- * - Coque : contour `path6378-7` du fond, extrudé — volume ILLUSTRATIF, pas une reproduction.
- * - Ponts sans plan : simple contour translucide, jamais de faux aménagement.
+ * - Cabines : contours du modèle, extrudés.
+ * - Sol du pont : espaces du modèle (coursives, halls, escaliers, restaurants, garages…), teinte par type.
+ * - Coque : contour du navire extrudé de la ligne de base au pont le plus bas — volume ILLUSTRATIF.
+ * - Hauteurs : altitudes des ponts données par le modèle (`cf.altitude_m`).
  *
  * Repère : x = largeur du plan (tribord = +x), z = longueur (proue = -z), y = hauteur.
- * 1 unité SVG = 0,01 unité 3D. L'espacement vertical des ponts est un choix d'affichage
- * (`ship.deckSpacing3d`) : la hauteur réelle entre ponts n'est pas fournie.
+ * 1 unité du plan (0,1 m) = 0,01 unité 3D : 1 unité 3D = 10 m.
  */
-import { BufferGeometry, ExtrudeGeometry, ShapeGeometry, Vector3, type Shape } from 'three';
-import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
-import type { ShapePath } from 'three';
+import { BufferGeometry, ExtrudeGeometry, Path, Shape, ShapeGeometry, Vector2, Vector3 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { ShipConfig } from '../types/ship';
-import { fetchSvg } from '../features/viewer/svgCompose';
+import type { PlanRings, ShipConfig } from '../types/ship';
 
 export const SCALE = 0.01;
 export const CABIN_HEIGHT = 0.07;
-const HULL_OUTLINE_ID = 'path6378-7';
-const FLOOR_LAYER_ID = 'Layer_9';
-/** Les dégradés/motifs ne sont pas interprétés par SVGLoader : remplacés en mémoire par une teinte neutre. */
-const NEUTRAL_FILL = '#c9d6e6';
+/** Écartement des ponts en vue éclatée. */
+const EXPLODE = 2.6;
+
+/** Teinte du sol par type d'espace (`cf.type` du modèle). */
+const FLOOR_COLORS: Record<string, string> = {
+  coursive: '#e8ecf3', hall: '#dde5f1', palier: '#dde5f1', escalier: '#bfcde6', ascenseur: '#aebcd8',
+  'zone-equipage': '#d5d8e0', local: '#d5d8e0', vide: '#eef0f4', garage: '#cfd5de', 'pont-exterieur': '#cfe4ee',
+  restaurant: '#f1e2c4', self: '#f1e2c4', bar: '#f1e2c4', salon: '#f1e2c4', boutique: '#f1e2c4',
+  'espace-enfants': '#f1e2c4', sanitaires: '#d7e7f3', salle: '#e4e1f0', amphi: '#e4e1f0',
+};
+const FLOOR_DEFAULT = '#e4e7ee';
+const DECK_COLOR = '#f6f7fa';
 
 export interface CabinPiece { numero: string; geometry: BufferGeometry; center: Vector3 }
 export interface FloorPiece { color: string; geometry: BufferGeometry }
 export interface DeckModel { deck: number; cabins: Map<string, CabinPiece>; floor: FloorPiece[] }
 export interface ShipModel {
   decks: Map<number, DeckModel>;
-  /** Contour du navire (fond), à plat — utilisé pour les ponts sans plan. */
+  /** Contour du navire, à plat — utilisé pour les ponts sans plan. */
   outline: BufferGeometry;
-  /** Volume de coque extrudé (illustratif). */
+  /** Volume de coque extrudé (illustratif), hauteur 1, mis à l'échelle à l'affichage. */
   hull: BufferGeometry;
   hullDepth: number;
 }
@@ -50,77 +54,81 @@ function projector(ship: ShipConfig) {
   };
 }
 
-async function parse(url: string): Promise<ShapePath[]> {
-  const text = (await fetchSvg(url)).replace(/url\(#[^)]+\)/g, NEUTRAL_FILL);
-  return new SVGLoader().parse(text).paths;
+/** Contour du modèle → formes three.js (anneau extérieur, trous). */
+function shapesOf(rings: PlanRings): Shape[] {
+  return rings.filter(polygon => (polygon[0]?.length ?? 0) >= 3).map(([outer, ...holes]) => {
+    const shape = new Shape(outer.map(([x, y]) => new Vector2(x, y)));
+    for (const hole of holes) shape.holes.push(new Path(hole.map(([x, y]) => new Vector2(x, y))));
+    return shape;
+  });
 }
 
-const nodeOf = (path: ShapePath) => path.userData?.node as Element | undefined;
+const merge = (parts: BufferGeometry[]) => (parts.length === 1 ? parts[0] : mergeGeometries(parts) ?? parts[0]);
 
-async function readDeck(ship: ShipConfig, deck: number, url: string, project: ReturnType<typeof projector>): Promise<DeckModel> {
-  const paths = await parse(url);
-  const indexed = new Set(ship.plan.decks[String(deck)]?.cabins.map(c => c.id) ?? []);
-  const cabinParts = new Map<string, BufferGeometry[]>();
-  const floorParts = new Map<string, BufferGeometry[]>();
-  for (const path of paths) {
-    const node = nodeOf(path);
-    if (!node) continue;
-    const numero = node.closest('g[data-name]')?.getAttribute('data-name') ?? '';
-    if (indexed.has(numero)) {
-      const shapes = path.toShapes();
-      for (const shape of shapes) {
-        const g = new ExtrudeGeometry(shape, { depth: CABIN_HEIGHT / SCALE, bevelEnabled: false, curveSegments: 4 });
-        (cabinParts.get(numero) ?? cabinParts.set(numero, []).get(numero)!).push(project(g));
-      }
-      continue;
-    }
-    if (!node.closest(`[id="${FLOOR_LAYER_ID}"]`)) continue;
-    const fill = (path.userData?.style as { fill?: string } | undefined)?.fill;
-    if (!fill || fill === 'none') continue;
-    const color = `#${path.color.getHexString()}`;
-    for (const shape of path.toShapes()) {
-      (floorParts.get(color) ?? floorParts.set(color, []).get(color)!).push(project(new ShapeGeometry(shape, 6)));
-    }
-  }
+function buildDeck(ship: ShipConfig, deck: number, project: ReturnType<typeof projector>): DeckModel | null {
+  const plan = ship.plan.decks[String(deck)];
+  if (!plan) return null;
   const cabins = new Map<string, CabinPiece>();
-  for (const [numero, parts] of cabinParts) {
-    const geometry = parts.length === 1 ? parts[0] : mergeGeometries(parts) ?? parts[0];
+  for (const cabin of plan.cabins) {
+    const parts = shapesOf(cabin.rings).map(s => project(new ExtrudeGeometry(s, { depth: CABIN_HEIGHT / SCALE, bevelEnabled: false, curveSegments: 4 })));
+    if (!parts.length) continue;
+    const geometry = merge(parts);
     geometry.computeBoundingBox();
-    const center = geometry.boundingBox!.getCenter(new Vector3());
-    cabins.set(numero, { numero, geometry, center });
+    cabins.set(cabin.id, { numero: cabin.id, geometry, center: geometry.boundingBox!.getCenter(new Vector3()) });
   }
-  const floor = [...floorParts].map(([color, parts]) => ({ color, geometry: mergeGeometries(parts) ?? parts[0] }));
+  const floorParts = new Map<string, BufferGeometry[]>();
+  const add = (color: string, rings: PlanRings) => {
+    for (const s of shapesOf(rings)) (floorParts.get(color) ?? floorParts.set(color, []).get(color)!).push(project(new ShapeGeometry(s, 6)));
+  };
+  add(DECK_COLOR, plan.outline);
+  for (const unit of plan.units) add(FLOOR_COLORS[unit.type] ?? FLOOR_DEFAULT, unit.rings);
+  const floor = [...floorParts].map(([color, parts]) => ({ color, geometry: merge(parts) }));
   return { deck, cabins, floor };
 }
 
 const cache = new Map<string, Promise<ShipModel>>();
 
 export function loadShipModel(ship: ShipConfig): Promise<ShipModel> {
-  let pending = cache.get(ship.code);
+  const key = `${ship.code}|${ship.fingerprint}`;
+  let pending = cache.get(key);
   if (pending) return pending;
-  const project = projector(ship);
-  pending = Promise.all([
-    Promise.all(ship.decks.filter(d => d.status === 'plan' && d.planUrl)
-      .map(d => readDeck(ship, d.number, d.planUrl!, project))),
-    parse(ship.backgroundUrl),
-  ]).then(([decks, background]) => {
-    const outlinePath = background.find(p => nodeOf(p)?.getAttribute('id') === HULL_OUTLINE_ID);
-    if (!outlinePath) throw new Error('Contour du navire introuvable dans le fond de plan');
-    const shapes: Shape[] = outlinePath.toShapes();
-    const hullDepth = 1; // unité : mis à l’échelle verticalement à l’affichage
-    const hull = mergeGeometries(shapes.map(s => project(new ExtrudeGeometry(s, { depth: hullDepth / SCALE, bevelEnabled: false, curveSegments: 18 }))));
-    const outline = mergeGeometries(shapes.map(s => project(new ShapeGeometry(s, 18))));
-    if (!hull || !outline) throw new Error('Géométrie de coque invalide');
-    if (decks.some(d => d.cabins.size === 0)) throw new Error('Aucune cabine reconnue dans un plan de pont');
-    return { decks: new Map(decks.map(d => [d.deck, d])), outline, hull, hullDepth };
+  pending = new Promise<ShipModel>((resolve, reject) => {
+    // Construction différée d'une image : l'indicateur de chargement s'affiche d'abord.
+    setTimeout(() => {
+      try {
+        const project = projector(ship);
+        const decks = ship.decks.map(d => buildDeck(ship, d.number, project)).filter((d): d is DeckModel => !!d);
+        const shapes = shapesOf(ship.outline);
+        const hullDepth = 1;
+        const hull = shapes.length ? mergeGeometries(shapes.map(s => project(new ExtrudeGeometry(s, { depth: hullDepth / SCALE, bevelEnabled: false, curveSegments: 18 })))) : null;
+        const outline = shapes.length ? mergeGeometries(shapes.map(s => project(new ShapeGeometry(s, 18)))) : null;
+        if (!hull || !outline) throw new Error('Contour du navire absent du modèle');
+        if (!decks.some(d => d.cabins.size > 0)) throw new Error('Aucune cabine dans le modèle du navire');
+        resolve({ decks: new Map(decks.map(d => [d.deck, d])), outline, hull, hullDepth });
+      } catch (error) {
+        reject(error instanceof Error ? error : new Error('Modèle 3D illisible'));
+      }
+    }, 0);
   });
-  pending.catch(() => cache.delete(ship.code));
-  cache.set(ship.code, pending);
+  pending.catch(() => cache.delete(key));
+  cache.set(key, pending);
   return pending;
 }
 
-/** Altitude d'affichage d'un pont (numérotation réelle conservée : le pont 4 absent laisse un espace). */
+const lowestAltitude = (ship: ShipConfig) => Math.min(...ship.decks.map(d => d.altitude));
+
+/** Hauteur d'affichage d'une altitude du modèle (mètres), le pont le plus bas à 0. */
+export function altitudeElevation(ship: ShipConfig, altitude: number, exploded: boolean): number {
+  return (altitude - lowestAltitude(ship)) * ship.unitsPerMeter * SCALE * (exploded ? EXPLODE : 1);
+}
+
+/** Hauteur d'affichage d'un pont, d'après son altitude dans le modèle. */
 export function deckElevation(ship: ShipConfig, deck: number, exploded: boolean): number {
-  const lowest = Math.min(...ship.decks.map(d => d.number));
-  return (deck - lowest) * ship.deckSpacing3d * (exploded ? 2.6 : 1);
+  const info = ship.decks.find(d => d.number === deck);
+  return info ? altitudeElevation(ship, info.altitude, exploded) : 0;
+}
+
+/** Hauteur de la coque sous le pont le plus bas : de la ligne de base (altitude 0) à ce pont, illustrative. */
+export function hullHeight(ship: ShipConfig): number {
+  return ship.kind === 'navire' ? Math.max(0.2, lowestAltitude(ship) * ship.unitsPerMeter * SCALE) : 0;
 }

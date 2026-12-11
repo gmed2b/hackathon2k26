@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { recommend, suggestedPreferences, unevaluable, type RecommendationContext } from '../../src/features/booking/recommendation';
-import { MSE_SERVICES } from '../../src/data/ships/mse/services';
-import { MSE } from '../../src/data/ships/mse/config';
+import { MSE, MSE_SERVICES } from './navires';
 import { findPlanCabin } from '../../src/data/ships';
 import type { Cabin } from '../../src/types/api';
 
@@ -14,7 +13,7 @@ const ctx = (selected: Cabin[] = []): RecommendationContext => ({
   locate: cabin => findPlanCabin(MSE, cabin.pont, cabin.numero),
   selected,
   services: MSE_SERVICES,
-  planLength: 1750,
+  planLength: MSE.deckViewBox[3],
 });
 
 describe('assistant de recommandation', () => {

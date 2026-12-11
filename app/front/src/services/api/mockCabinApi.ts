@@ -1,9 +1,11 @@
 import type { CabinChoiceConfirmation, ReservationCabins } from '../../types/api';
 import exemple from '../../data/mock/exemple-api-cabines.json';
 import demo from '../../data/mock/demo-plan-001.json';
+import recorded from '../../data/mock/reservations-enregistrees.json';
 import { validate } from '../../features/booking/selection';
 import { CabinApiError } from './errors';
 import type { CabinApi } from './types';
+import { isReservationCabins, normalizeReservation } from './validate';
 
 export type MockScenario = 'normal' | 'conflit' | 'erreur-reseau' | 'lent';
 
@@ -12,9 +14,17 @@ interface Dataset {
   conflicts: string[];
 }
 
-/** Jeux de données du mock : l'exemple officiel tel quel, et la démonstration sur plans réels. */
+/**
+ * Jeux de données du mock : les réservations enregistrées depuis le back de l'équipe (`npm run fixtures`,
+ * FAMILLE-001, PMR-001, CHIEN-001, SUITE-001 sur le Mega Serena, DEMO-FAC-001 sur la fac), l'exemple officiel
+ * du mentor tel quel (EXEMPLE-001) et la démonstration sur plans réels (DEMO-PLAN-001).
+ */
 export function defaultDatasets(): Record<string, Dataset> {
+  const fromBackend = Object.entries(structuredClone(recorded) as Record<string, unknown>)
+    .filter(([id, body]) => !id.startsWith('_') && isReservationCabins(body))
+    .map(([id, body]) => [id, { reservation: normalizeReservation(body as Parameters<typeof normalizeReservation>[0]), conflicts: [] }] as const);
   return {
+    ...Object.fromEntries(fromBackend),
     'EXEMPLE-001': { reservation: structuredClone(exemple['1_consulter_les_cabines'].reponse) as ReservationCabins, conflicts: ['7015'] },
     'DEMO-PLAN-001': { reservation: structuredClone(demo.reponse) as ReservationCabins, conflicts: demo._simulation.conflitsAuPost },
   };

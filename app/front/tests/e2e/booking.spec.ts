@@ -217,6 +217,36 @@ test.describe('Choix de cabine (desktop)', () => {
   });
 });
 
+test.describe('Choix de cabine : le navire vient de la réservation', () => {
+  test('réservation sur la fac de la démonstration (DEMO-FAC-001) : étages, plan 2D seul, validation', async ({ page }) => {
+    await openBooking(page, '?reservationId=DEMO-FAC-001');
+    const tabs = page.getByRole('group', { name: 'Choisir un pont' }).getByRole('button');
+    await expect(tabs).toHaveText([/^2e étage/, /^1er étage/]);
+    await expect(page.locator('.fp-plan__svg')).toHaveAttribute('data-navire', 'FAC');
+    // Pas de maquette 3D pour ce bâtiment : pas de bouton, une phrase le dit.
+    await expect(page.getByRole('button', { name: /Vue 3D/ })).toHaveCount(0);
+    await expect(page.getByText('Pas de maquette 3D pour ce bâtiment : le plan 2D offre toutes les fonctions.')).toBeVisible();
+    await expect(page.locator('.fp-stage__dir')).toContainText('Est');
+    // La cabine 8014 est attribuée par défaut ; on la retire pour prendre la 7213, au 1er étage.
+    await expect(planCabin(page, '8014')).toHaveAttribute('data-state', 'selected');
+    await page.getByRole('button', { name: 'Retirer la cabine 8014' }).click();
+    await tabs.filter({ hasText: '1er étage' }).click();
+    await expect(planCabins(page)).toHaveCount(1);
+    await planCabin(page, '7213').click();
+    await page.getByRole('button', { name: 'Choisir cette cabine' }).click();
+    await expect(planCabin(page, '7213')).toHaveAttribute('data-state', 'selected');
+    await goToRecap(page);
+    await page.getByRole('button', { name: 'Valider mes cabines' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: /^C’est noté/ })).toBeVisible();
+  });
+
+  test('réservation enregistrée du back sur le Mega Serena (FAMILLE-001)', async ({ page }) => {
+    await openBooking(page, '?reservationId=FAMILLE-001');
+    await expect(page.locator('.fp-plan__svg')).toHaveAttribute('data-navire', 'MSE');
+    await expect(planCabin(page, '8466')).toHaveAttribute('data-state', 'selected');
+  });
+});
+
 test.describe('Choix de cabine (mobile 390×844)', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

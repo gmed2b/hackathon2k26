@@ -5,6 +5,8 @@ import type { PlanCabin } from '../../types/ship';
 import { useBooking } from '../../stores/bookingStore';
 import { ChooseCabinButton } from './ChooseCabinButton';
 import { describePlace } from '../navigation/positioning';
+import { useApp } from '../../app/context';
+import { deckPhrase, deckTitle } from '../../data/ships';
 import { typeLabel } from './filters';
 import type { Recommendation } from './recommendation';
 import { VerdictList } from './VerdictList';
@@ -28,6 +30,7 @@ function Spec({ on, icon, children }: { on: boolean; icon: React.ReactNode; chil
 
 export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, onShowOnPlan, compact }: Props) {
   const { selected } = useBooking();
+  const ship = useApp().ship?.config;
   const [touring, setTouring] = useState(false);
 
   if (!numero) {
@@ -44,7 +47,7 @@ export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, on
       <div className="fp-details__info fp-stack">
       <h3>Cabine {numero}</h3>
       <p>{planOnly
-        ? `Présente sur le plan du pont ${planOnly.deck} (${describePlace(planOnly.cabin)}), mais non proposée pour votre réservation (attribuée, indisponible ou d’une autre catégorie).`
+        ? `Présente sur le plan (${deckPhrase(ship, planOnly.deck)}, ${describePlace(planOnly.cabin)}), mais non proposée pour votre réservation (attribuée, indisponible ou d’une autre catégorie).`
         : 'Cette cabine n’est pas proposée pour votre réservation.'}</p>
       </div>
     </section>;
@@ -61,7 +64,7 @@ export function CabinDetails({ numero, cabin, plan, planOnly, recommendation, on
       {isSelected && <span className="fp-badge fp-badge--navy">✓ Sélectionnée</span>}
     </div>
     <p className="fp-row fp-small"><MapPin className="fp-icon" aria-hidden />
-      {plan ? `Pont ${cabin.pont}, ${describePlace(plan)}` : `Pont ${cabin.pont} — emplacement absent des plans fournis`}
+      {plan ? `${deckTitle(ship, cabin.pont)}, ${describePlace(plan)}` : `${deckTitle(ship, cabin.pont)} — emplacement absent des plans fournis`}
     </p>
     {showcase && <button type="button" className="fp-visit" onClick={() => setTouring(true)} aria-label={`Visiter ce type de cabine : ${showcase.title}`}>
       <img src={showcase.photos[0]} alt="" loading="lazy" />

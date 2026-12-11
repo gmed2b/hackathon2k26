@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import type { PlanCabin } from '../../types/ship';
+import type { PlanCabin, PlanRings } from '../../types/ship';
 import type { Box, Orientation, Vec } from './planGeometry';
+import { ringsToPath } from './svgCompose';
 import type { CabinVisual } from './types';
 
 const FILL: Record<CabinVisual, string> = {
@@ -14,7 +15,8 @@ const FILL: Record<CabinVisual, string> = {
 interface Props {
   vb: Box;
   orientation: Orientation;
-  deckViewBox: [number, number, number, number];
+  /** Silhouette du navire (modèle), repère du plan. */
+  outline: PlanRings;
   cabins: PlanCabin[];
   states?: Map<string, CabinVisual>;
   visible: Box | null;
@@ -22,14 +24,13 @@ interface Props {
 }
 
 /**
- * Vue d'ensemble du pont (silhouette schématique + cabines) avec le cadre visible.
+ * Vue d'ensemble du pont (silhouette du navire + cabines) avec le cadre visible.
  * Un appui ou un glissé déplace la vue principale. Décorative pour les lecteurs d'écran :
  * la navigation clavier passe par les cabines elles-mêmes et la liste.
  */
-export function PlanMinimap({ vb, orientation, deckViewBox, cabins, states, visible, onJump }: Props) {
+export function PlanMinimap({ vb, orientation, outline, cabins, states, visible, onJump }: Props) {
   const ref = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
-  const [dx, dy, dw, dh] = deckViewBox;
 
   const jump = (clientX: number, clientY: number) => {
     const svg = ref.current;
@@ -48,11 +49,9 @@ export function PlanMinimap({ vb, orientation, deckViewBox, cabins, states, visi
     onPointerUp={() => { dragging.current = false; }}
     onClick={e => e.stopPropagation()}>
     <g transform={orientation === 'horizontal' ? 'rotate(90)' : undefined}>
-      {/* Silhouette schématique (repère : proue en haut du plan). */}
-      <path d={`M ${dx} ${dy + 260} Q ${dx} ${dy - 40} ${dx + dw / 2} ${dy - 150} Q ${dx + dw} ${dy - 40} ${dx + dw} ${dy + 260} V ${dy + dh} H ${dx} Z`}
-        fill="var(--fp-white)" stroke="var(--fp-navy)" strokeWidth={6} />
-      {cabins.map(c => <rect key={c.id} x={c.bbox[0]} y={c.bbox[1]} width={c.bbox[2]} height={c.bbox[3]}
-        fill={FILL[states?.get(c.id) ?? 'neutral']} />)}
+      {/* Silhouette du navire (repère : proue en haut du plan). */}
+      <path d={ringsToPath(outline)} fillRule="evenodd" fill="var(--fp-white)" stroke="var(--fp-navy)" strokeWidth={6} />
+      {cabins.map(c => <path key={c.id} d={ringsToPath(c.rings)} fill={FILL[states?.get(c.id) ?? 'neutral']} />)}
     </g>
     {visible && <rect className="fp-minimap__view" x={visible.x} y={visible.y} width={visible.w} height={visible.h} />}
   </svg>;

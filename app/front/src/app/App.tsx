@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppContext, type AppContextValue } from './context';
 import { hrefFor, readRuntime, type Route, type Runtime } from './runtime';
-import { getShip } from '../data/ships';
+import { DEFAULT_SHIP } from '../data/ships';
 import { createHostBridge } from '../services/host/bridge';
-import { createCabinApi } from '../services/api';
+import { backendUrl, createCabinApi } from '../services/api';
+import { useShip } from '../stores/shipStore';
 import { configureBooking, useBooking } from '../stores/bookingStore';
 import { useAdvisor } from '../stores/advisorStore';
 import { useHostResize } from '../hooks/useHostResize';
@@ -15,9 +16,10 @@ import { HomePage } from '../pages/HomePage';
 import { BookingPage } from '../features/booking/BookingPage';
 import { ExplorePage } from '../features/exploration/ExplorePage';
 import { NavigationPage } from '../features/navigation/NavigationPage';
+import { ShipLoading } from '../components/ShipLoading';
 
 const TITLES: Record<Route, string> = {
-  home: 'Mega Serena interactif',
+  home: 'Corsica Ferries',
   booking: 'Choix de cabine',
   explore: 'Explorer le navire',
   navigation: 'Me repérer à bord',
@@ -28,7 +30,6 @@ export function App() {
   const root = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const bridge = useMemo(() => createHostBridge(runtime.params, runtime.embedded), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const ship = getShip(runtime.ship);
   // Panneau « Besoin d'aide ? » ouvert : sur grand écran, la page se resserre pour lui laisser la place.
   const helpOpen = useAdvisor(s => s.helpOpen) && !runtime.embedded && runtime.route === 'booking';
 
@@ -41,6 +42,17 @@ export function App() {
     configured.current = mock;
     configureBooking({ api: createCabinApi(runtime.params), emit: e => bridge.emit(e) });
   }
+
+  // Le navire est celui de la réservation (`navireCode`) ; `?ship=` le force (débogage). Hors du choix de cabine,
+  // sans réservation chargée, on montre le navire par défaut.
+  const reservationShip = useBooking(s => (s.data ? s.data.navireCode ?? DEFAULT_SHIP : null));
+  const shipCode = runtime.ship ?? reservationShip ?? (runtime.route === 'booking' ? null : DEFAULT_SHIP);
+  const origin = backendUrl(runtime.params) || 'mock';
+  const shipState = useShip();
+  useEffect(() => {
+    if (shipCode) void useShip.getState().load(shipCode, origin, runtime.params);
+  }, [shipCode, origin]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ship = shipState.status === 'ready' && shipState.code === shipCode && shipState.origin === origin ? shipState.bundle : null;
 
   useEffect(() => {
     const sync = () => setRuntime(readRuntime());
@@ -64,7 +76,7 @@ export function App() {
   }, [runtime.route, runtime.embedded]);
 
   useEffect(() => {
-    bridge.emit({ type: 'module:ready', payload: { route: runtime.route, reservationId: runtime.route === 'booking' ? runtime.reservationId : null, ship: ship.config.code } });
+    bridge.emit({ type: 'module:ready', payload: { route: runtime.route, reservationId: runtime.route === 'booking' ? runtime.reservationId : null, ship: runtime.ship } });
     return bridge.onCommand(command => {
       if (command.type === 'host:set-reservation') navigate('booking', { reservationId: command.payload.reservationId });
       if (command.type === 'host:request-height' && root.current) bridge.emit({ type: 'module:resize', payload: { height: Math.ceil(root.current.getBoundingClientRect().height) } });
@@ -75,7 +87,11 @@ export function App() {
   useHostResize(root, bridge, runtime.embedded);
 
   const value: AppContextValue = { runtime, bridge, ship, navigate };
-  const page = { home: <HomePage />, booking: <BookingPage />, explore: <ExplorePage />, navigation: <NavigationPage /> }[runtime.route];
+  // Le choix de cabine lit d'abord la réservation (qui donne le navire) : il gère lui-même l'attente du plan.
+  const shipPending = !ship && runtime.route !== 'booking';
+  const page = shipPending
+    ? <ShipLoading status={shipState.status} error={shipState.error} code={shipCode} onRetry={() => shipCode && void useShip.getState().load(shipCode, origin, runtime.params)} />
+    : { home: <HomePage />, booking: <BookingPage />, explore: <ExplorePage />, navigation: <NavigationPage /> }[runtime.route];
 
   return <AppContext.Provider value={value}>
     <div className="fp-root" ref={root} data-embedded={runtime.embedded} data-route={runtime.route} data-help={helpOpen ? 'open' : 'closed'} lang="fr">

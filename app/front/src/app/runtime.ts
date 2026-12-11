@@ -15,7 +15,8 @@ export interface Runtime {
   route: Route;
   embedded: boolean;
   reservationId: string;
-  ship: string;
+  /** `?ship=` : force un navire (débogage). Sans lui, le navire est celui de la réservation. */
+  ship: string | null;
   /** ?webgl=off force le repli 2D (tests, appareils faibles). */
   webgl: 'auto' | 'off';
   params: URLSearchParams;
@@ -43,7 +44,7 @@ export function readRuntime(loc: Pick<Location, 'pathname' | 'hash' | 'search'> 
     route: routeFromLocation(loc),
     embedded: params.get('embedded') === 'true' || params.get('embedded') === '1',
     reservationId: /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(id) ? id : fallback,
-    ship: (params.get('ship') ?? 'MSE').toUpperCase(),
+    ship: /^[A-Za-z0-9]{2,6}$/.test(params.get('ship') ?? '') ? params.get('ship')!.toUpperCase() : null,
     webgl: params.get('webgl') === 'off' ? 'off' : 'auto',
     params,
   };

@@ -42,6 +42,7 @@ export function normalizeReservation(raw: RawReservationCabins): ReservationCabi
   return {
     reservationId: raw.reservationId,
     navire: raw.navire,
+    ...(isString(extra.navireCode) && /^[A-Za-z0-9]{2,6}$/.test(extra.navireCode) ? { navireCode: extra.navireCode.toUpperCase() } : {}),
     passagers: raw.passagers,
     nbCabinesAChoisir: raw.nbCabinesAChoisir,
     cabinesDisponibles: [...raw.cabinesDisponibles, ...chosen.filter(c => !known.has(c.numero))],

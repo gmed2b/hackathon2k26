@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { Maximize, Minus, Plus, ScanLine } from 'lucide-react';
-import type { ShipConfig } from '../../types/ship';
-import { composePlan, fetchSvg, relabelCabin, svgEl } from './svgCompose';
+import type { PlanCabin, ShipConfig } from '../../types/ship';
+import { composePlan, svgEl } from './svgCompose';
+import { deckName, directionLabels } from '../../data/ships';
 import { beamFitScale, centerOn, labelScale, outerViewBox, toOuter, visibleBox, type Box, type Orientation, type Vec, type ZoomState } from './planGeometry';
 import { PlanMinimap } from './PlanMinimap';
 import { VISUAL_LABEL, type DeckVisuals, type PlanMarker } from './types';
@@ -31,12 +32,22 @@ interface Props {
 }
 
 const MAX_SCALE = 12;
-/** Taille des numéros de cabine dans les SVG fournis (unités du plan). */
+/** Taille des numéros de cabine sur le plan (unités du plan, 10 par mètre). */
 const LABEL_UNITS = 9.5;
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Étendue (repère du plan) de chaque tranche du navire d'après les cabines du pont : [libellé, début, fin]. */
+function zoneSpans(cabins: PlanCabin[]): [string, number, number][] {
+  const spans: [string, number, number][] = [];
+  for (const [zone, text] of [['avant', 'AVANT'], ['centre', 'MILIEU'], ['arriere', 'ARRIÈRE']] as const) {
+    const ys = cabins.filter(c => c.zone === zone).flatMap(c => [c.bbox[1], c.bbox[1] + c.bbox[3]]);
+    if (ys.length) spans.push([text, Math.min(...ys), Math.max(...ys)]);
+  }
+  return spans;
+}
+
 /**
- * Plan 2D interactif : SVG officiels recomposés et recolorés par classes CSS.
+ * Plan 2D interactif, dessiné à partir du modèle du navire (`svgCompose.ts`) et recoloré par classes CSS.
  * - Horizontal (proue à droite, comme la signalétique) si la zone est plus large que haute.
  * - Cadrage de lecture : la largeur du navire occupe la zone ; mini-carte pour la vue d'ensemble.
  * - Souris, molette, pincement, clavier (Tab entre cabines, Entrée/Espace, flèches pour se déplacer).
@@ -74,34 +85,23 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     return () => observer.disconnect();
   }, []);
 
-  // Chargement et composition du plan (SVG originaux, jamais modifiés sur disque).
+  // Composition du plan à partir du modèle (déjà chargé : pas d'attente réseau par pont).
   useEffect(() => {
-    if (!orientation || !deckInfo?.planUrl || !host.current) return;
-    let cancelled = false;
-    setState({ status: 'loading' });
-    Promise.all([fetchSvg(ship.backgroundUrl), fetchSvg(deckInfo.planUrl)]).then(([bg, svgText]) => {
-      if (cancelled || !host.current) return;
-      const composed = composePlan(bg, svgText, {
-        orientation, backgroundViewBox: ship.backgroundViewBox, deckViewBox: ship.deckViewBox,
-        title: label ?? `Plan du pont ${deck} du ${ship.name}`,
-      });
+    if (!orientation || deckInfo?.status !== 'plan' || !host.current) return;
+    try {
+      const composed = composePlan(ship, deck, { orientation, title: label ?? `Plan : ${deckName(ship, deck)}, ${ship.name}` });
       host.current.replaceChildren(composed.svg);
       overlayRef.current = composed.overlay;
-      const indexed = new Set(plan?.cabins.map(c => c.id) ?? []);
       composed.svg.querySelectorAll<SVGGElement>('g[data-name]').forEach(g => {
-        const numero = g.getAttribute('data-name') ?? '';
-        if (!indexed.has(numero)) return;
         g.classList.add('fp-cabin');
-        g.dataset.numero = numero;
-        relabelCabin(g, orientation);
+        g.dataset.numero = g.getAttribute('data-name') ?? '';
       });
       setState({ status: 'ready' });
       setReady(n => n + 1);
-    }).catch((error: unknown) => {
-      if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : 'Plan inaccessible' });
-    });
-    return () => { cancelled = true; };
-  }, [orientation, deck, deckInfo?.planUrl, ship, label, plan]);
+    } catch (error) {
+      setState({ status: 'error', message: error instanceof Error ? error.message : 'Plan illisible' });
+    }
+  }, [orientation, deck, deckInfo?.status, ship, label]);
 
   const apply = useCallback((z: ZoomState, animate = true, duration = 320) => {
     const api = zoom.current;
@@ -161,20 +161,18 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     const overlay = overlayRef.current;
     if (!root || !overlay || state.status !== 'ready') return;
     overlay.replaceChildren();
-    // Repères Avant / Milieu / Arrière (tiers de la longueur du plan, même convention que les fiches).
-    const [, , dw, dh] = ship.deckViewBox;
+    // Repères Avant / Milieu / Arrière : étendue des tranches du modèle (cf.tranche des cabines), navire seulement.
+    const [, , dw] = ship.deckViewBox;
     const zones = svgEl('g', { class: 'fp-zones', 'aria-hidden': 'true' });
-    for (const y of [dh / 3, (2 * dh) / 3]) {
-      zones.appendChild(svgEl('line', { x1: -40, x2: -4, y1: y, y2: y }));
-      zones.appendChild(svgEl('line', { x1: dw + 4, x2: dw + 40, y1: y, y2: y }));
-    }
-    ([['AVANT', dh / 6], ['MILIEU', dh / 2], ['ARRIÈRE', (5 * dh) / 6]] as const).forEach(([text, y]) => {
-      for (const x of [-22, dw + 22]) {
+    for (const [text, y0, y1] of ship.kind === 'navire' ? zoneSpans(plan?.cabins ?? []) : []) {
+      const y = (y0 + y1) / 2;
+      for (const x of [-25, dw + 25]) {
+        zones.appendChild(svgEl('line', { x1: x, x2: x, y1: y0 + 6, y2: y1 - 6 }));
         const t = svgEl('text', { x, y, transform: `rotate(-90 ${x} ${y})` });
         t.textContent = text;
         zones.appendChild(t);
       }
-    });
+    }
     overlay.appendChild(zones);
     const byId = new Map(plan?.cabins.map(c => [c.id, c]));
     // Ordre d'apparition des cabines proposées, de la poupe à la proue (animation d'entrée du plan).
@@ -194,9 +192,9 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       else g.style.removeProperty('--fp-i');
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', interactive ? '0' : '-1');
-      g.setAttribute('aria-label', `Cabine ${numero}, ${VISUAL_LABEL[visual]}`);
       if (visual === 'selected' || visual === 'available' || visual === 'recommended') g.setAttribute('aria-pressed', String(visual === 'selected'));
       else g.removeAttribute('aria-pressed');
+      g.setAttribute('aria-label', `Cabine ${numero}, ${VISUAL_LABEL[visual]}`);
       const cabin = byId.get(numero);
       if (cabin && visual === 'selected') {
         const [hx, hy, hw, hh] = cabin.bbox;
@@ -225,7 +223,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       g.appendChild(t);
       overlay.appendChild(g);
     }
-  }, [visuals, focused, markers, deck, ready, state.status, interactiveAll, plan, orientation, ship.deckViewBox]);
+  }, [visuals, focused, markers, deck, ready, state.status, interactiveAll, plan, orientation, ship.deckViewBox, ship.kind]);
 
   const centerCabin = useCallback((numero: string, minScale: number) => {
     const cabin = plan?.cabins.find(c => c.id === numero);
@@ -265,6 +263,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
   };
 
   const hasPlan = deckInfo?.status === 'plan';
+  const directions = directionLabels(ship);
   // Côté de l'écran où se trouve la cabine affichée : la fiche se pose de l'autre côté pour ne pas la cacher.
   const focusSide = (() => {
     const cabin = focused && visible && orientation === 'horizontal' ? plan?.cabins.find(c => c.id === focused) : undefined;
@@ -298,12 +297,12 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
     onPointerLeave={() => setHover(null)}>
     {!hasPlan
       ? <div className="fp-stage__empty" role="status">
-        <h3>Pont {deck} · plan non fourni</h3>
-        <p className="fp-muted">Aucun plan n’a été transmis pour ce pont. Il n’est pas reconstitué.</p>
-        {deckInfo && <p><strong>D’après la signalétique :</strong> {deckInfo.summary}</p>}
+        <h3>{deckName(ship, deck)} · plan non fourni</h3>
+        <p className="fp-muted">Le modèle du navire ne décrit aucun espace sur ce niveau. Il n’est pas reconstitué.</p>
+        {deckInfo && <p><strong>D’après le modèle :</strong> {deckInfo.summary}</p>}
       </div>
       : <>
-        {state.status === 'loading' && <p className="fp-stage__caption" role="status">Chargement du plan du pont {deck}…</p>}
+        {state.status === 'loading' && <p className="fp-stage__caption" role="status">Préparation du plan…</p>}
         {state.status === 'error' && <div className="fp-stage__empty" role="alert"><h3>Plan indisponible</h3><p>{state.message}</p></div>}
         {orientation && <TransformWrapper key={`${deck}-${orientation}`} ref={zoom} minScale={1} maxScale={MAX_SCALE}
           doubleClick={{ mode: 'zoomIn', step: 0.7 }} wheel={wheelZoom ? { step: 0.12 } : { step: 0.12, activationKeys: ['Control', 'Meta'] }} panning={{ velocityDisabled: true }}
@@ -322,14 +321,14 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
           </>}
         </TransformWrapper>}
         {minimap && vb && orientation && plan && state.status === 'ready' && <PlanMinimap vb={vb} orientation={orientation}
-          deckViewBox={ship.deckViewBox} cabins={plan.cabins} states={visuals?.states} visible={visible}
+          outline={ship.outline} cabins={plan.cabins} states={visuals?.states} visible={visible}
           onJump={point => {
             const current = zoom.current?.instance.transformState;
             if (current && size) apply(centerOn(vb, size.W, size.H, point, current.scale), false);
           }} />}
         {orientation && state.status === 'ready' && <div className="fp-stage__dir" data-orientation={orientation} aria-hidden>
-          <span>{orientation === 'horizontal' ? '← Arrière' : 'Avant ↑'}</span>
-          <span>{orientation === 'horizontal' ? 'Avant →' : 'Arrière ↓'}</span>
+          <span>{orientation === 'horizontal' ? `← ${directions.back}` : `${directions.front} ↑`}</span>
+          <span>{orientation === 'horizontal' ? `${directions.front} →` : `${directions.back} ↓`}</span>
         </div>}
         {hover && (() => {
           const info = describe?.(hover.numero);
@@ -342,7 +341,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
           </div>;
         })()}
         <p className="fp-stage__caption">
-          Plan officiel · pont {deck} · {orientation === 'horizontal' ? 'proue à droite' : 'proue en haut'} · glisser pour se déplacer, {wheelZoom ? 'pincer ou molette pour zoomer' : 'pincer ou Ctrl + molette pour zoomer'}
+          Plan {ship.name} · {deckName(ship, deck)} · {orientation === 'horizontal' ? directions.right : directions.up} · glisser pour se déplacer, {wheelZoom ? 'pincer ou molette pour zoomer' : 'pincer ou Ctrl + molette pour zoomer'}
         </p>
       </>}
   </div>;

@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Exploration et navigation', () => {
-  test('exploration : annuaire des services sans emplacement inventé', async ({ page }) => {
+  test('exploration : lieux du modèle du navire, emplacement non vérifié signalé approximatif', async ({ page }) => {
     await page.goto('/module/explore');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('button', { name: /Wellness SPA/ }).first().click();
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toContainText('Emplacement précis sur le pont : non fourni');
+    await expect(dialog).toContainText('Emplacement :');
+    await expect(dialog).toContainText('position approximative');
     await expect(dialog).toContainText('Pont 9');
+    await expect(dialog).toContainText('Source : Modèle du navire');
   });
 
   test('repérage : position et destination, aucun tracé fictif', async ({ page }) => {

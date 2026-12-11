@@ -1,8 +1,0 @@
-{
- "ship": "MSE",
- "status": "manquant",
- "source": null,
- "_note": "Les plans fournis ne décrivent ni couloirs, ni escaliers, ni ascenseurs. Ce graphe reste vide tant qu'aucune donnée de circulation validée par l'exploitant n'est fournie. Format : src/types/navigation.ts.",
- "nodes": [],
- "edges": []
-}

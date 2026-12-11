@@ -8,8 +8,8 @@ Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chr
 
 | Fonction | État | Test |
 |---|---|---|
-| Chargement des plans 7, 8, 11 (218 / 172 / 42 cabines), changement de pont, ponts sans plan signalés | ✅ | e2e `booking` « chargement du plan… », unit `planData` |
-| Plan 2D : orientation adaptative, cadrage de lecture, mini-carte, zoom/déplacement | ✅ | e2e « zoom du plan 2D », unit `geometry` |
+| Navire de la réservation (`navireCode`) : plan tiré du modèle cf-navire/1 (`GET /flotte/{code}`, cache IndexedDB + ETag) ; Mega Serena ponts 7, 8, 11 (218 / 172 / 42 cabines), fac de démonstration (étages) | ✅ | e2e `booking` « plan… », « …le navire vient de la réservation », unit `planData` |
+| Plan 2D composé depuis le modèle : orientation adaptative, cadrage de lecture, mini-carte, zoom/déplacement | ✅ | e2e « zoom du plan 2D », unit `geometry` |
 | Recherche par numéro (proposée, présente seulement sur le plan, introuvable) | ✅ | e2e « recherche, sélection sur le plan et détail » |
 | Sélection multiple limitée au nombre de la réservation, message de limite | ✅ | e2e « limite de sélection », unit `selection`, `bookingStore` |
 | Filtres (type, capacité, PMR, animaux, serrure), estompage des non proposées | ✅ | e2e « filtres… », unit `filters` |
@@ -32,22 +32,22 @@ Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chr
 
 | Fonction | État | Test |
 |---|---|---|
-| Ponts extrudés depuis les SVG, empilés / éclatés / pont seul, transparence des ponts supérieurs | ✅ | e2e `viewer3d` |
+| Maquette 3D au choix de cabine, cabines et lieux épinglés depuis le modèle (Mega Serena) ; pas de 3D pour un navire sans maquette (fac : 2D seule) | ✅ | e2e `viewer3d`, « réservation sur la fac… », unit `shipModelPins` |
+| Exploration : ponts du modèle extrudés à leur altitude, empilés / éclatés / pont seul, transparence des ponts supérieurs | ✅ | e2e `viewer3d` |
 | Rotation, zoom, recentrage, caméras perspective / dessus / profil | ✅ (rotation, zoom, recentrage) · 🟡 (dessus / profil) | e2e `viewer3d` |
 | Repli 2D sans WebGL (`?webgl=off`, perte de contexte) | ✅ | e2e « repli 2D forcé » |
-| Coque | 🟡 illustrative (contour du fond de plan), annoncée comme telle | — |
-| Ponts 3, 5, 6, 9, 10 | ⛔ plans non fournis : contour seul, « plan non fourni » | — |
+| Coque | 🟡 illustrative (contour du navire dans le modèle), annoncée comme telle | — |
 
 ## Exploration et repérage
 
 | Fonction | État | Test |
 |---|---|---|
-| Annuaire des services issu des panneaux (ponts 3 à 11) | ✅ | e2e « exploration… » |
-| Emplacement précis des services sur le pont | ⛔ non fourni (affiché comme tel) | unit `planData` (aucune coordonnée) |
+| Lieux du modèle du navire par pont (restaurants, bars, toilettes, garages…) | ✅ | e2e « exploration… », unit `planData` |
+| Emplacement des lieux sur le pont | 🟡 tiré du modèle, non vérifié : affiché « position approximative » | e2e « exploration… », unit `planData` |
 | Position par QR (format court ou URL), saisie, appui sur le plan | ✅ lecture du code · 🟡 caméra (`BarcodeDetector`, non testée) | unit `positioning` |
 | Indications factuelles (pont, zone, côté, plage de numéros) | ✅ | e2e « repérage… », unit `positioning` |
-| Itinéraire pas à pas (A*) | ⛔ graphe de circulation non fourni ; algorithme ✅ sur un graphe de test fictif | unit `graph` |
-| Mode PMR : aucun trajet présenté comme accessible | ✅ | e2e « mode PMR… », unit `graph` |
+| Itinéraire pas à pas | ➖ calculé par le back (`/flotte/{code}/itineraire`), pas encore affiché par le front | — |
+| Mode PMR : aucun trajet présenté comme accessible | ✅ | e2e « mode PMR… » |
 | Serrure connectée (Salto) | 🟡 information affichée ; **aucune ouverture tentée** | — |
 
 ## Intégration, hors connexion, sécurité

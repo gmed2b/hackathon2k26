@@ -7,7 +7,7 @@ import { Minus, Plus, RotateCcw, RotateCw } from 'lucide-react';
 import type { ShipConfig } from '../types/ship';
 import type { CabinVisual, PlanMarker, VisualsByDeck } from '../features/viewer/types';
 import type { CameraView, DeckLayout } from '../stores/viewerStore';
-import { CABIN_HEIGHT, SCALE, deckElevation, loadShipModel, type ShipModel } from './plan3d';
+import { CABIN_HEIGHT, SCALE, deckElevation, hullHeight, loadShipModel, type ShipModel } from './plan3d';
 
 export interface Ship3DProps {
   ship: ShipConfig;
@@ -84,7 +84,7 @@ function CameraRig({ ship, deck, focused, camera: view, layout, cameraRevision, 
     const top = Math.max(...ship.decks.map(d => deckElevation(ship, d.number, exploded)));
     const cabin = focused ? model.decks.get(deck)?.cabins.get(focused) : undefined;
     // Centre vertical : milieu entre le bas de la coque illustrative et le pont le plus haut.
-    const bottom = deckElevation(ship, Math.min(...ship.decks.map(d => d.number)), exploded) - 0.35;
+    const bottom = deckElevation(ship, Math.min(...ship.decks.map(d => d.number)), exploded) - Math.max(0.05, hullHeight(ship));
     // Repère 3D centré sur le plan de pont (cf. plan3d.ts) ; le fond de plan déborde à la proue.
     const [bx, by, bw, bh] = ship.backgroundViewBox;
     const [dx, dy, dw, dh] = ship.deckViewBox;
@@ -99,7 +99,7 @@ function CameraRig({ ship, deck, focused, camera: view, layout, cameraRevision, 
     else dir = landscape ? new Vector3(0.72, 0.55, 0.42) : new Vector3(0.5, 0.62, 0.6);
     dir.normalize();
     const tanHalf = Math.tan((38 / 2) * Math.PI / 180);
-    // Cadrage exact : la boîte englobante (fond de plan ≈ 4,2 × 20,2 u, hauteur de la coque aux ponts)
+    // Cadrage exact : la boîte englobante (cadre du plan, de la coque au pont le plus haut)
     // est projetée en perspective ; chaque coin doit rester dans le champ horizontal et vertical.
     const ys = layout === 'isolate' ? [y - 0.15, y + 0.15] : [bottom, top + CABIN_HEIGHT];
     const forward = dir.clone().negate();
@@ -168,8 +168,12 @@ function Scene(props: Ship3DProps & { model: ShipModel }) {
   const outlineEdges = useMemo(() => new EdgesGeometry(model.outline, 20), [model.outline]);
   const lowest = Math.min(...ship.decks.map(d => d.number));
   const firstPlanDeck = Math.min(...ship.decks.filter(d => d.status === 'plan').map(d => d.number));
-  const hullTop = deckElevation(ship, firstPlanDeck, exploded) - 0.02;
-  const hullBottom = deckElevation(ship, lowest, exploded) - 0.35;
+  // Coque illustrative sous le pont le plus bas (navire seulement ; la fac de la démonstration n'en a pas).
+  const hullTop = deckElevation(ship, lowest, exploded) - 0.02;
+  const hullBottom = hullTop - hullHeight(ship);
+  // Étiquettes des ponts : à tribord, vers l'arrière (repère 3D centré sur le plan).
+  const [, , dw, dh] = ship.deckViewBox;
+  const labelAt: [number, number, number] = [(dw / 2 + 30) * SCALE, 0.05, dh * 0.36 * SCALE];
 
   const click = (handler: () => void) => (event: ThreeEvent<MouseEvent>) => {
     if (event.delta > 6) return;
@@ -181,7 +185,7 @@ function Scene(props: Ship3DProps & { model: ShipModel }) {
     <hemisphereLight args={['#ffffff', '#c7cbe0', 1.6]} />
     <directionalLight position={[8, 14, -6]} intensity={1.6} />
 
-    {layout !== 'isolate' && <mesh geometry={model.hull} position={[0, hullTop, 0]} scale={[1, hullTop - hullBottom, 1]}
+    {layout !== 'isolate' && hullTop > hullBottom && <mesh geometry={model.hull} position={[0, hullTop, 0]} scale={[1, hullTop - hullBottom, 1]}
       material={material('#f2cd2e', deck < firstPlanDeck ? 0.28 : 1)} raycast={noRaycast} />}
 
     {ship.decks.map(info => {
@@ -195,12 +199,12 @@ function Scene(props: Ship3DProps & { model: ShipModel }) {
 
       // Étiquette toujours montée (masquée par l’attribut hidden) : évite de recréer des racines React.
       // Position relative au groupe du pont (déjà placé à la hauteur y).
-      const label = <Html position={[2.05, 0.05, 6.4]} zIndexRange={[30, 0]} wrapperClass="fp-3d-label-wrap">
+      const label = <Html position={labelAt} zIndexRange={[30, 0]} wrapperClass="fp-3d-label-wrap">
         {/* Ponts empilés : trop proches pour lire toutes les étiquettes ; seul le pont actif est nommé. */}
         <button type="button" tabIndex={-1} hidden={!active && (ghost || layout === 'stack')}
           className={`fp-3d-label${active ? ' fp-3d-label--active' : ''}${info.status !== 'plan' ? ' fp-3d-label--missing' : ''}${highlighted ? ' fp-3d-label--highlight' : ''}`}
           onClick={() => props.onDeck(info.number)}>
-          Pont {info.number}{info.status !== 'plan' ? ' · plan non fourni' : ''}
+          {info.name}{info.status !== 'plan' ? ' · plan non fourni' : ''}
         </button>
       </Html>;
 
@@ -266,7 +270,7 @@ export default function Ship3D(props: Ship3DProps) {
     return () => { active = false; };
   }, [props.ship, onFailure]);
 
-  if (!model) return <p className="fp-stage__caption" role="status">Construction du modèle 3D à partir des plans…</p>;
+  if (!model) return <p className="fp-stage__caption" role="status">Construction de la vue 3D à partir du modèle du navire…</p>;
   const send = (kind: 'zoom' | 'orbit', value: number) => setCommand(c => ({ kind, value, n: c.n + 1 }));
 
   return <div className="fp-3d">

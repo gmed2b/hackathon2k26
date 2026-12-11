@@ -13,8 +13,8 @@ export const PREFERENCES = [
   { id: 'pet', label: 'Voyage avec un animal', hint: 'Cabines acceptant les animaux' },
   { id: 'outside', label: 'Cabine extérieure', hint: 'Type « extérieure » fourni par la réservation' },
   { id: 'quiet', label: 'Cabine calme', hint: 'Nécessite des données acoustiques' },
-  { id: 'lifts', label: 'Proche des ascenseurs', hint: 'Nécessite l’emplacement des ascenseurs' },
-  { id: 'food', label: 'Proche des restaurants', hint: 'Écart de ponts avec les restaurants (signalétique)' },
+  { id: 'lifts', label: 'Proche des ascenseurs', hint: 'Pas encore pris en compte par le conseiller' },
+  { id: 'food', label: 'Proche des restaurants', hint: 'Écart de ponts avec les restaurants (modèle du navire)' },
   { id: 'together', label: 'Cabines proches les unes des autres', hint: 'Distance sur le plan entre cabines' },
   { id: 'motion', label: 'Sensible au mal de mer', hint: 'Position sur le plan (milieu du navire) et hauteur du pont' },
   { id: 'smartlock', label: 'Ouverture avec le téléphone', hint: 'Serrure connectée indiquée par la réservation' },
@@ -55,7 +55,7 @@ export interface RecommendationContext {
 
 const NOT_EVALUABLE: Partial<Record<PreferenceId, string>> = {
   quiet: 'Non évaluable : aucune donnée acoustique ni d’emplacement des sources de bruit (bars, machines).',
-  lifts: 'Non évaluable : l’emplacement des ascenseurs n’est pas fourni dans les plans.',
+  lifts: 'Non évaluable : le conseiller ne mesure pas encore la distance aux ascenseurs (ils figurent sur le plan).',
 };
 
 function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): CriterionResult {
@@ -89,7 +89,7 @@ function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): C
       const verdict: Verdict = gap <= 1 ? 'partiel' : 'non';
       return {
         id, verdict, points: gap === 0 ? 2 : gap === 1 ? 1 : 0,
-        reason: `Restaurants au pont ${decks.join(', ')} (signalétique) : ${gap === 0 ? 'même pont' : `${gap} pont(s) d’écart`}. Distance horizontale non évaluable (positions non fournies).`,
+        reason: `Restaurants au pont ${decks.join(', ')} : ${gap === 0 ? 'même pont' : `${gap} pont(s) d’écart`}. Distance sur le pont non évaluée (positions des restaurants approximatives).`,
       };
     }
     case 'together': {
@@ -105,8 +105,8 @@ function evaluate(id: PreferenceId, cabin: Cabin, ctx: RecommendationContext): C
         return { id, verdict: 'non', points: 0, reason: 'Pas sur le même pont que votre sélection (ou emplacement inconnu).' };
       }
       const nearest = Math.min(...distances.filter((d): d is number => d !== null));
-      // 40 unités ≈ largeur d'une cabine sur le plan.
-      const cabinsAway = Math.round(nearest / 40);
+      // 25 unités du plan (2,5 m) ≈ largeur d'une cabine le long de la coursive (médiane du Mega Serena : 2,4 m).
+      const cabinsAway = Math.round(nearest / 25);
       return {
         id, verdict: cabinsAway <= 3 ? 'oui' : 'partiel', points: cabinsAway <= 3 ? 2 : 1,
         reason: `Même pont que votre sélection, à environ ${cabinsAway} largeur(s) de cabine sur le plan.`,

@@ -1,6 +1,6 @@
 {
  "_description": "Données 100 % FICTIVES de démonstration. Numéros de cabine réels issus des plans SVG du Mega Serena ; type déduit du pictogramme hublot du plan ; capacité, accessibilité PMR, animaux, serrure connectée et disponibilités tirés au hasard (graine fixe). Ne représente aucune disponibilité réelle.",
- "_genere_par": "scripts/generate-demo-reservation.ts",
+ "_genere_par": "scripts/generate-demo-reservation.ts (retiré le 11/12/2026 avec l'import SVG : le fichier est figé ; ses numéros figurent tous dans le modèle du Mega Serena, voir tests/unit/planData.test.ts)",
  "_simulation": {
   "_explication": "Avec ?mock=conflit, le mock renvoie 409 CABINE_INDISPONIBLE au premier POST contenant ces cabines, puis les retire des disponibilités.",
   "conflitsAuPost": [
@@ -10,6 +10,7 @@
  "reponse": {
   "reservationId": "DEMO-PLAN-001",
   "navire": "Mega Serena (démonstration)",
+  "navireCode": "MSE",
   "passagers": {
    "adultes": 4,
    "enfants": 2,

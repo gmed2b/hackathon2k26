@@ -42,6 +42,8 @@ export interface ComboContext {
   motionWeight?: number;
   /** Type de cabine voulu (« exterieure », « interieure », « suite »), s'il y en a un. */
   cabinType?: string;
+  /** Nom des niveaux du modèle (« Pont 7 », « 1er étage ») ; « Pont N » par défaut. */
+  deckTitle?: (deck: number) => string;
 }
 
 export interface ComboResult {
@@ -88,10 +90,13 @@ function binomial(n: number, k: number): number {
   return r;
 }
 
-export function describeWhere(cabins: Cabin[], locate: ComboContext['locate']): { decks: number[]; where: string } {
+export function describeWhere(cabins: Cabin[], locate: ComboContext['locate'], deckTitle?: ComboContext['deckTitle']): { decks: number[]; where: string } {
   const decks = [...new Set(cabins.map(c => c.pont))].sort((a, b) => a - b);
   const zones = [...new Set(cabins.map(c => locate(c)?.zone ?? 'inconnue'))];
-  const deckText = decks.length === 1 ? `Pont ${decks[0]}` : `Ponts ${decks.slice(0, -1).join(', ')} et ${decks[decks.length - 1]}`;
+  const names = decks.map(d => deckTitle?.(d) ?? `Pont ${d}`);
+  const deckText = names.length === 1 ? names[0]
+    : names.every((n, i) => n === `Pont ${decks[i]}`) ? `Ponts ${decks.slice(0, -1).join(', ')} et ${decks[decks.length - 1]}`
+    : `${names.slice(0, -1).join(', ')} et ${names[names.length - 1]}`;
   const zoneText = zones.length === 1 && zones[0] !== 'inconnue' ? ` · ${ZONE_SHORT[zones[0]]}` : '';
   return { decks, where: deckText + zoneText };
 }
@@ -180,7 +185,7 @@ function evaluate(cabins: Cabin[], prefs: Set<PreferenceId>, ctx: ComboContext, 
       const avg = gaps.reduce((s, g) => s + (g === 0 ? 2 : g === 1 ? 1 : 0), 0) / n;
       const worst = Math.max(...gaps);
       add('food', avg >= 2 ? 'oui' : avg >= 1 ? 'partiel' : 'non', avg, 2,
-        `Restaurants au pont ${decks.join(', ')} (signalétique) : ${worst === 0 ? 'même pont' : worst === 1 ? 'un pont d’écart' : `jusqu’à ${worst} ponts d’écart`}. Distance sur le pont non évaluable.`);
+        `Restaurants au pont ${decks.join(', ')} : ${worst === 0 ? 'même pont' : worst === 1 ? 'un pont d’écart' : `jusqu’à ${worst} ponts d’écart`}. Distance sur le pont non évaluable.`);
     }
   }
 
@@ -192,7 +197,7 @@ function evaluate(cabins: Cabin[], prefs: Set<PreferenceId>, ctx: ComboContext, 
   }
 
   if (prefs.has('quiet')) add('quiet', 'non-evaluable', 0, 0, 'Aucune donnée sur le bruit à bord : impossible à garantir.');
-  if (prefs.has('lifts')) add('lifts', 'non-evaluable', 0, 0, 'Emplacement des ascenseurs non fourni dans les plans.');
+  if (prefs.has('lifts')) add('lifts', 'non-evaluable', 0, 0, 'Distance aux ascenseurs pas encore prise en compte (ils figurent sur le plan).');
   return out;
 }
 
@@ -223,7 +228,7 @@ export function recommendCombos(cabins: Cabin[], preferences: PreferenceId[], ct
 
   let scored: Combo[] = unique.map(set => {
     const criteria = evaluate(set, prefs, ctx, lowestDeck);
-    const { decks, where } = describeWhere(set, ctx.locate);
+    const { decks, where } = describeWhere(set, ctx.locate, ctx.deckTitle);
     return {
       cabins: [...set].sort((a, b) => a.numero.localeCompare(b.numero, 'fr', { numeric: true })),
       criteria,

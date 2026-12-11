@@ -1,23 +1,29 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Accessibility, BedDouble, Crosshair, Flag, QrCode, ShieldAlert } from 'lucide-react';
-import { useApp } from '../../app/context';
+import { useApp, useShipReady } from '../../app/context';
 import { Notice } from '../../components/Notice';
-import { locateNumber } from '../../data/ships';
+import { deckName, locateNumber } from '../../data/ships';
 import { loadTrip, type SavedTrip } from '../../services/offline/snapshots';
 import { useBooking } from '../../stores/bookingStore';
 import { useViewer } from '../../stores/viewerStore';
 import { ShipViewer } from '../viewer/ShipViewer';
 import type { VisualsByDeck } from '../viewer/types';
-import { findRoute } from './graph';
 import { factualGuidance, parseLocationCode, type Destination, type Position } from './positioning';
 import { canScan, QrScanner } from './QrScanner';
 
-/** Exemple de contenu de QR code proposé pour les panneaux (format documenté, non déployé à bord). */
-const DEMO_CODE = 'FP1:MSE:D7:C7141';
+/** Cabine repère du QR code de démonstration (format documenté, non déployé à bord). */
+const DEMO_CABIN = '7141';
 
 export function NavigationPage() {
-  const { ship, runtime } = useApp();
+  const { runtime } = useApp();
+  const ship = useShipReady();
   const config = ship.config;
+  // Exemple de contenu de QR code : la cabine repère de la démonstration si le navire l'a, sinon sa première cabine.
+  const demoCode = useMemo(() => {
+    const found = locateNumber(config, DEMO_CABIN)[0]
+      ?? Object.values(config.plan.decks).flatMap(d => d.cabins.slice(0, 1).map(cabin => ({ deck: d.deck, cabin })))[0];
+    return found ? `FP1:${config.code}:D${found.deck}:C${found.cabin.id}` : null;
+  }, [config]);
   const setDeck = useViewer(s => s.setDeck);
   const booking = useBooking();
   const [position, setPosition] = useState<Position | null>(null);
@@ -61,11 +67,8 @@ export function NavigationPage() {
   }, [trip, booking.data, booking.selected]);
 
   const guidance = factualGuidance(config, position, destination);
-  const route = findRoute(ship.graph,
-    position?.cabin ? `cabine:${position.cabin}` : `pont:${position?.deck ?? ''}`,
-    destination?.kind === 'cabine' ? `cabine:${destination.numero}` : `service:${destination?.kind === 'service' ? destination.service.id : ''}`,
-    { stepFreeOnly: pmr });
-  const accessibleToilets = ship.services.filter(s => s.accessible).map(s => s.deck);
+  const accessibleToilets = ship.services.filter(s => s.category === 'toilettes' && s.accessible).map(s => s.deck);
+  const reception = ship.services.find(s => s.category === 'accueil');
   const visuals: VisualsByDeck = useMemo(() => new Map(), []);
 
   const applyCode = (text: string) => {
@@ -73,7 +76,7 @@ export function NavigationPage() {
     setScanning(false);
     if (result.ok) {
       setPosition(result.position);
-      setMessage(`Position enregistrée : pont ${result.position.deck}${result.position.cabin ? `, près de la cabine ${result.position.cabin}` : ''}.`);
+      setMessage(`Position enregistrée : ${deckName(config, result.position.deck).toLowerCase()}${result.position.cabin ? `, près de la cabine ${result.position.cabin}` : ''}.`);
     } else setMessage(result.message);
   };
 
@@ -83,15 +86,15 @@ export function NavigationPage() {
     const found = locateNumber(config, n)[0];
     if (found) {
       setPosition({ deck: found.deck, cabin: n, source: 'saisie' });
-      setMessage(`Position : près de la cabine ${n}, pont ${found.deck}.`);
-    } else setMessage(`Cabine ${n} absente des plans fournis (ponts ${Object.keys(config.plan.decks).join(', ')}).`);
+      setMessage(`Position : près de la cabine ${n}, ${deckName(config, found.deck).toLowerCase()}.`);
+    } else setMessage(`Cabine ${n} absente du plan du navire.`);
   };
   const submitDestination = (e: FormEvent) => {
     e.preventDefault();
     const n = destinationInput.trim();
     const found = locateNumber(config, n)[0];
     if (found) setDestination({ kind: 'cabine', deck: found.deck, numero: n });
-    else setMessage(`Cabine ${n} absente des plans fournis.`);
+    else setMessage(`Cabine ${n} absente du plan du navire.`);
   };
 
   const onCabin = (numero: string) => {
@@ -113,7 +116,7 @@ export function NavigationPage() {
     <div className="fp-page-head">
       <div>
         <h1 className="fp-title fp-title--accent">Me repérer à bord</h1>
-        <p>Indiquez où vous êtes et où vous allez. Le module affiche uniquement ce que les plans et la signalétique permettent d’affirmer.</p>
+        <p>Indiquez où vous êtes et où vous allez. Le module affiche uniquement ce que le plan du navire permet d’affirmer.</p>
       </div>
     </div>
     <Notice tone="warning" title="Sécurité">
@@ -125,7 +128,7 @@ export function NavigationPage() {
         <section className="fp-panel fp-stack" aria-labelledby="fp-where">
           <h2 id="fp-where" className="fp-subtitle fp-row"><Crosshair className="fp-icon" aria-hidden /> 1. Où êtes-vous ?</h2>
           {position
-            ? <p><strong>Pont {position.deck}</strong>{position.cabin ? `, près de la cabine ${position.cabin}` : ''} <span className="fp-badge">{position.source === 'qr' ? 'QR code' : 'saisie'}</span></p>
+            ? <p><strong>{deckName(config, position.deck)}</strong>{position.cabin ? `, près de la cabine ${position.cabin}` : ''} <span className="fp-badge">{position.source === 'qr' ? 'QR code' : 'saisie'}</span></p>
             : <p className="fp-muted">Position non définie.</p>}
           {scanning
             ? <QrScanner onCode={applyCode} onClose={() => setScanning(false)} />
@@ -133,7 +136,7 @@ export function NavigationPage() {
               <button type="button" className="fp-btn fp-btn--primary" onClick={() => setScanning(true)} disabled={!canScan()}>
                 <QrCode className="fp-icon" aria-hidden /> Scanner le QR d’un panneau
               </button>
-              <button type="button" className="fp-btn fp-btn--secondary fp-btn--sm" onClick={() => applyCode(DEMO_CODE)}>Simuler un scan (démo)</button>
+              {demoCode && <button type="button" className="fp-btn fp-btn--secondary fp-btn--sm" onClick={() => applyCode(demoCode)}>Simuler un scan (démo)</button>}
             </div>}
           {!canScan() && <p className="fp-small fp-muted">Lecture QR indisponible sur ce navigateur : saisissez le numéro de la cabine la plus proche, ou touchez-la sur le plan.</p>}
           <form className="fp-input-group" onSubmit={submitPosition}>
@@ -167,7 +170,7 @@ export function NavigationPage() {
                 setDestination(s ? { kind: 'service', service: s } : null);
               }}>
               <option value="">Choisir un service…</option>
-              {decksByService.map(d => <optgroup key={d} label={`Pont ${d}`}>
+              {decksByService.map(d => <optgroup key={d} label={deckName(config, d)}>
                 {ship.services.filter(s => s.deck === d && s.category !== 'cabines').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
               </optgroup>)}
             </select>
@@ -179,21 +182,22 @@ export function NavigationPage() {
         <section className="fp-panel fp-stack" aria-labelledby="fp-guide" aria-live="polite">
           <h2 id="fp-guide" className="fp-subtitle">3. Indications</h2>
           {message && <p className="fp-small" role="status">{message}</p>}
-          {!route.ok && (position || destination) && <Notice tone="info" title="Itinéraire pas à pas indisponible">
-            {route.message} Aucun tracé n’est dessiné : un trait ne traverserait pas les murs et cabines de manière fiable.
+          {(position || destination) && <Notice tone="info" title="Itinéraire pas à pas indisponible">
+            Cette page ne calcule pas encore de trajet à partir du modèle du navire. Aucun tracé n’est dessiné : un trait ne traverserait pas les murs et cabines de manière fiable.
           </Notice>}
           {pmr && <Notice tone="warning" title="Accessibilité non garantie">
-            L’emplacement des ascenseurs et l’accessibilité des passages ne sont pas fournis : aucun trajet ne peut être présenté comme accessible.
-            Toilettes accessibles signalées aux ponts {[...new Set(accessibleToilets)].sort((a, b) => b - a).join(', ')}. Demandez l’assistance de l’équipage à la réception (pont 7).
+            Sans calcul de trajet, aucun chemin ne peut être présenté comme accessible.
+            {accessibleToilets.length > 0 && ` Toilettes accessibles signalées aux ponts ${[...new Set(accessibleToilets)].sort((a, b) => b - a).join(', ')}.`}
+            {reception ? ` Demandez l’assistance de l’équipage à la réception (${deckName(config, reception.deck).toLowerCase()}).` : ' Demandez l’assistance de l’équipage.'}
           </Notice>}
           {guidance.facts.length > 0
             ? <ol className="fp-facts">{guidance.facts.map(f => <li key={f}>{f}</li>)}</ol>
             : <p className="fp-muted">Indiquez votre position et une destination.</p>}
           <div className="fp-row">
-            {position && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={() => setDeck(position.deck)}>Voir le départ (pont {position.deck})</button>}
+            {position && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={() => setDeck(position.deck)}>Voir le départ ({deckName(config, position.deck).toLowerCase()})</button>}
             {destination && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm"
               onClick={() => setDeck(destination.kind === 'cabine' ? destination.deck : destination.service.deck)}>
-              Voir la destination (pont {destination.kind === 'cabine' ? destination.deck : destination.service.deck})
+              Voir la destination ({deckName(config, destination.kind === 'cabine' ? destination.deck : destination.service.deck).toLowerCase()})
             </button>}
           </div>
         </section>

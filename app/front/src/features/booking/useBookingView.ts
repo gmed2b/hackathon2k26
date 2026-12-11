@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import type { ShipBundle } from '../../data/ships';
-import { findPlanCabin } from '../../data/ships';
+import { deckTitle, findPlanCabin } from '../../data/ships';
 import { useBooking } from '../../stores/bookingStore';
 import { useAdvisor } from '../../stores/advisorStore';
 import { applyFilters } from './filters';
@@ -29,11 +29,17 @@ export interface BookingView {
   selectedCabins: Cabin[];
 }
 
-/** Données dérivées de l'écran de réservation (mémoïsées, sans effet de bord). */
-export function useBookingView(bundle: ShipBundle): BookingView {
+const NO_SERVICES: ShipBundle['services'] = [];
+
+/**
+ * Données dérivées de l'écran de réservation (mémoïsées, sans effet de bord). `bundle` : le navire de la réservation,
+ * null tant que son modèle se charge (aucune cabine n'est alors placée).
+ */
+export function useBookingView(bundle: ShipBundle | null): BookingView {
   const { data, filters, preferences, selected } = useBooking();
   const { phase, answers, preview } = useAdvisor();
-  const ship = bundle.config;
+  const ship = bundle?.config ?? null;
+  const services = bundle?.services ?? NO_SERVICES;
 
   return useMemo(() => {
     const cabins = data?.cabinesDisponibles ?? [];
@@ -43,24 +49,25 @@ export function useBookingView(bundle: ShipBundle): BookingView {
     const planCache = new Map<string, PlanCabin | undefined>();
     const locate = (cabin: Cabin) => {
       const key = `${cabin.pont}:${cabin.numero}`;
-      if (!planCache.has(key)) planCache.set(key, findPlanCabin(ship, cabin.pont, cabin.numero));
+      if (!planCache.has(key)) planCache.set(key, ship ? findPlanCabin(ship, cabin.pont, cabin.numero) : undefined);
       return planCache.get(key);
     };
     const filtered = applyFilters(cabins, filters);
     const filteredSet = new Set(filtered.map(c => c.numero));
     const selectedCabins = selected.map(n => byNumero.get(n)).filter((c): c is Cabin => !!c);
-    const planLength = ship.deckViewBox[3];
+    const planLength = ship?.deckViewBox[3] ?? 1;
 
     // Le conseiller propose dès la première réponse, puis affine à chaque réponse suivante.
     const advising = cabins.length > 0 && (phase === 'done' || Object.keys(answers).length > 0);
     const prefs = advising ? preferencesFrom(answers) : preferences;
     const recommendations = recommend(cabins, prefs, {
-      passengers, required, locate, selected: selectedCabins, services: bundle.services, planLength,
+      passengers, required, locate, selected: selectedCabins, services, planLength,
     });
     const recommendationFor = new Map(recommendations.map(r => [r.cabin.numero, r]));
 
     const advice = advising ? recommendCombos(cabins, prefs, {
-      passengers, required, locate, services: bundle.services, planLength,
+      passengers, required, locate, services, planLength,
+      deckTitle: ship ? (deck: number) => deckTitle(ship, deck) : undefined,
       motionWeight: answers.seasick?.includes('oui') ? 2 : 1, cabinType: cabinTypeFrom(answers),
     }) : null;
 
@@ -70,8 +77,8 @@ export function useBookingView(bundle: ShipBundle): BookingView {
 
     const visuals: VisualsByDeck = new Map();
     const countByDeck = new Map<number, number>();
-    for (const deck of ship.decks) {
-      const plan = ship.plan.decks[String(deck.number)];
+    for (const deck of ship?.decks ?? []) {
+      const plan = ship!.plan.decks[String(deck.number)];
       if (!plan) continue;
       const states = new Map<string, CabinVisual>();
       const dimmed = new Set<string>();
@@ -90,5 +97,5 @@ export function useBookingView(bundle: ShipBundle): BookingView {
     }
     const unlocated = cabins.filter(c => !locate(c));
     return { cabins, byNumero, filtered, locate, recommendations, recommendationFor, recommended, advice, shownCombo, visuals, countByDeck, unlocated, selectedCabins };
-  }, [data, filters, preferences, selected, ship, bundle.services, phase, answers, preview]);
+  }, [data, filters, preferences, selected, ship, services, phase, answers, preview]);
 }

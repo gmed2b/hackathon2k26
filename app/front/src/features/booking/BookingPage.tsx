@@ -2,12 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Compass, RefreshCw } from 'lucide-react';
 import { useApp } from '../../app/context';
 import { Notice } from '../../components/Notice';
+import { ShipLoading } from '../../components/ShipLoading';
+import { useShip } from '../../stores/shipStore';
 import { BottomSheet } from '../../components/BottomSheet';
 import { useIsMobile } from '../../hooks/useMediaQuery';
 import { getApi, useBooking } from '../../stores/bookingStore';
 import { useAdvisor } from '../../stores/advisorStore';
 import { useViewer } from '../../stores/viewerStore';
-import { locateNumber } from '../../data/ships';
+import { deckPhrase, locateNumber } from '../../data/ships';
 import { describePlace } from '../navigation/positioning';
 import { ShipViewer } from '../viewer/ShipViewer';
 import { CabinAdvisor } from './advisor/CabinAdvisor';
@@ -55,7 +57,8 @@ export function BookingPage() {
   const top = useRef<HTMLDivElement>(null);
   const planRef = useRef<HTMLDivElement>(null);
   const shown = useRef(screen);
-  const config = ship.config;
+  const shipState = useShip();
+  const config = ship?.config ?? null;
   const api = getApi();
 
   useEffect(() => {
@@ -68,13 +71,13 @@ export function BookingPage() {
 
   // À l'arrivée des données : le pont de la cabine déjà choisie, sinon celui qui contient le plus de cabines proposées.
   useEffect(() => {
-    if (!data || initialDeckFor.current === data.reservationId) return;
+    if (!data || !ship || initialDeckFor.current === data.reservationId) return;
     initialDeckFor.current = data.reservationId;
     const chosen = view.selectedCabins.find(c => view.locate(c));
     if (chosen) { setDeck(chosen.pont); return; }
     const best = [...view.countByDeck].sort((a, b) => b[1] - a[1])[0];
     if (best && !view.countByDeck.get(deck)) setDeck(best[0]);
-  }, [data, view, deck, setDeck]);
+  }, [data, ship, view, deck, setDeck]);
 
   // Nouvel écran : on repart du haut de la page et le focus va sur son titre
   // (le bouton qui vient d'être activé a disparu avec l'écran précédent).
@@ -87,8 +90,8 @@ export function BookingPage() {
   }, [screen]);
 
   const ctx = useMemo<AdvisorContext | null>(() => data ? {
-    passengers: data.passagers, required: data.nbCabinesAChoisir, cabins: data.cabinesDisponibles, services: ship.services,
-  } : null, [data, ship.services]);
+    passengers: data.passagers, required: data.nbCabinesAChoisir, cabins: data.cabinesDisponibles, services: ship?.services ?? [],
+  } : null, [data, ship]);
 
   const focusCabin = useCallback((numero: string, opts: { openSheet?: boolean } = {}) => {
     setPlanOnly(null);
@@ -136,15 +139,15 @@ export function BookingPage() {
     if (cabin) {
       focusCabin(q, { openSheet: false });
       toPlan();
-      return view.locate(cabin) ? `Cabine ${q} : pont ${cabin.pont}, affichée sur le plan.` : `Cabine ${q} : proposée, pont ${cabin.pont} (emplacement absent des plans fournis).`;
+      return view.locate(cabin) ? `Cabine ${q} : ${deckPhrase(config, cabin.pont)}, affichée sur le plan.` : `Cabine ${q} : proposée, ${deckPhrase(config, cabin.pont)} (emplacement absent des plans fournis).`;
     }
-    const found = locateNumber(config, q);
+    const found = config ? locateNumber(config, q) : [];
     if (found.length) {
       setDeck(found[0].deck);
       booking.focus(q);
       setPlanOnly({ deck: found[0].deck, numero: q });
       toPlan();
-      return `Cabine ${q} : présente sur le plan du pont ${found[0].deck}, mais non proposée pour votre réservation.`;
+      return `Cabine ${q} : présente sur le plan (${deckPhrase(config, found[0].deck)}), mais non proposée pour votre réservation.`;
     }
     return `Cabine ${q} introuvable sur les plans fournis et dans votre réservation.`;
   };
@@ -164,6 +167,12 @@ export function BookingPage() {
         <RefreshCw className="fp-icon" aria-hidden /> Réessayer
       </button>
     </div>;
+  }
+
+  // Le plan vient du modèle du navire de la réservation (`navireCode`) : on l'attend.
+  if (!ship || !config) {
+    return <ShipLoading status={shipState.status} error={shipState.error} code={shipState.code}
+      onRetry={() => shipState.code && void useShip.getState().load(shipState.code, shipState.origin, runtime.params)} />;
   }
 
   const p = data.passagers;
@@ -193,7 +202,7 @@ export function BookingPage() {
   const notices = <>
     {notice && <Notice tone={notice.tone} live action={<button type="button" className="fp-btn fp-btn--sm fp-btn--ghost" onClick={booking.dismissNotice}>Fermer</button>}>{notice.text}</Notice>}
     {screen === 'choix' && view.unlocated.length > 0 && <Notice tone="info" title={`${view.unlocated.length} cabine${view.unlocated.length > 1 ? 's' : ''} hors des plans fournis`}>
-      Cabine{view.unlocated.length > 1 ? 's' : ''} {view.unlocated.map(c => `${c.numero} (pont ${c.pont})`).join(', ')} : emplacement absent des plans transmis. Elle{view.unlocated.length > 1 ? 's restent' : ' reste'} choisissable{view.unlocated.length > 1 ? 's' : ''}.
+      Cabine{view.unlocated.length > 1 ? 's' : ''} {view.unlocated.map(c => `${c.numero} (${deckPhrase(config, c.pont)})`).join(', ')} : emplacement absent des plans transmis. Elle{view.unlocated.length > 1 ? 's restent' : ' reste'} choisissable{view.unlocated.length > 1 ? 's' : ''}.
     </Notice>}
   </>;
 

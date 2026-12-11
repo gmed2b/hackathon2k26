@@ -2,6 +2,8 @@ import { Accessibility, Check, KeyRound, PawPrint, Plus } from 'lucide-react';
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import { useBooking } from '../../stores/bookingStore';
+import { useApp } from '../../app/context';
+import { deckPhrase, deckTitle } from '../../data/ships';
 import { describePlace } from '../navigation/positioning';
 import { typeLabel } from './filters';
 
@@ -16,6 +18,7 @@ interface Props {
 /** Liste accessible des cabines proposées : alternative complète au plan et à la 3D. */
 export function CabinList({ cabins, total, locate, recommended, onFocus }: Props) {
   const { selected, focused, toggle, data, submit } = useBooking();
+  const ship = useApp().ship?.config;
   const full = !!data && selected.length >= data.nbCabinesAChoisir;
   const sorted = [...cabins].sort((a, b) => Number(selected.includes(b.numero)) - Number(selected.includes(a.numero))
     || Number(recommended.has(b.numero)) - Number(recommended.has(a.numero))
@@ -33,10 +36,10 @@ export function CabinList({ cabins, total, locate, recommended, onFocus }: Props
         const isSelected = selected.includes(cabin.numero);
         return <li key={cabin.numero} className="fp-cabin-card" data-selected={isSelected} data-focused={focused === cabin.numero}>
           <button type="button" className="fp-cabin-card__main" onClick={() => onFocus(cabin.numero)}
-            aria-label={`Cabine ${cabin.numero}, pont ${cabin.pont}, ${typeLabel(cabin.type)}, ${cabin.capacite} places. Afficher le détail`}>
+            aria-label={`Cabine ${cabin.numero}, ${deckPhrase(ship, cabin.pont)}, ${typeLabel(cabin.type)}, ${cabin.capacite} places. Afficher le détail`}>
             <strong>{recommended.has(cabin.numero) && <span aria-hidden>★ </span>}Cabine {cabin.numero}</strong>
             <span className="fp-cabin-card__meta">
-              <span>Pont {cabin.pont}</span>·<span>{typeLabel(cabin.type)}</span>·<span>{cabin.capacite} pl.</span>
+              <span>{deckTitle(ship, cabin.pont)}</span>·<span>{typeLabel(cabin.type)}</span>·<span>{cabin.capacite} pl.</span>
             </span>
             <span className="fp-cabin-card__meta">{plan ? describePlace(plan) : 'Emplacement absent des plans fournis'}</span>
           </button>

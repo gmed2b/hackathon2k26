@@ -1,15 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { apply, bboxOf, parseTransform, pathPoints } from '../../src/utils/svgGeometry';
 import { beamFitScale, centerOn, labelScale, meet, outerViewBox, toOuter, toPixels, visibleBox } from '../../src/features/viewer/planGeometry';
+import { ringsToPath } from '../../src/features/viewer/svgCompose';
 
-describe('géométrie SVG', () => {
-  it('compose translate et matrix comme le navigateur', () => {
-    expect(apply(parseTransform('translate(4,-20)'), [10, 10])).toEqual([14, -10]);
-    const m = parseTransform('matrix(0.99553259,0,0,0.78950316,-140.24574,-16.434233)');
-    expect(apply(m, [0, 0])).toEqual([-140.24574, -16.434233]);
-  });
-  it('boîte englobante d’un chemin relatif', () => {
-    expect(bboxOf(pathPoints('m 10,10 h 40 v 50 h -40 z'))).toEqual({ x: 10, y: 10, width: 40, height: 50 });
+describe('tracé des contours du modèle', () => {
+  it('un polygone avec un trou donne deux sous-chemins fermés', () => {
+    expect(ringsToPath([[[[0, 0], [10, 0], [10, 10]], [[2, 2], [3, 2], [3, 3]]]])).toBe('M0,0L10,0L10,10ZM2,2L3,2L3,3Z');
   });
 });
 

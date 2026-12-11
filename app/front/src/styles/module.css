@@ -267,6 +267,22 @@
 .fp-minimap--horizontal { top: var(--fp-space-2); left: var(--fp-space-2); height: 56px; width: auto; max-width: calc(100% - 72px); }
 .fp-minimap--vertical { right: var(--fp-space-2); top: 200px; width: 44px; height: auto; max-height: calc(100% - 250px); }
 .fp-minimap__view { fill: rgb(0 32 110 / 0.12); stroke: var(--fp-navy-deep); stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* Plan dessiné à partir du modèle du navire (svgCompose.ts) : coque, sol du pont, espaces par type, portes. */
+.fp-plan .fp-hull { fill: #ffffff; stroke: var(--fp-yellow); stroke-width: 6; }
+.fp-plan .fp-deck__floor { fill: var(--fp-deck-fill); stroke: #8f94ab; stroke-width: 1.2; }
+.fp-plan .fp-u path { fill: #eceef3; stroke: #b9bdcc; stroke-width: 0.6; }
+.fp-plan .fp-u[data-type='coursive'] path, .fp-plan .fp-u[data-type='hall'] path, .fp-plan .fp-u[data-type='palier'] path { fill: #ffffff; stroke: none; }
+.fp-plan .fp-u[data-type='escalier'] path { fill: #d7dff0; stroke: #7f8bb0; }
+.fp-plan .fp-u[data-type='ascenseur'] path { fill: #c3cde6; stroke: #66729a; }
+.fp-plan .fp-u[data-color='bleu'] path { stroke: #1c7cc4; stroke-width: 1.6; }
+.fp-plan .fp-u[data-color='rouge'] path { stroke: #e0452b; stroke-width: 1.6; }
+.fp-plan .fp-u[data-color='vert'] path { stroke: #2e9e5b; stroke-width: 1.6; }
+.fp-plan .fp-u:is([data-type='restaurant'], [data-type='self'], [data-type='bar'], [data-type='salon'], [data-type='boutique'], [data-type='espace-enfants']) path { fill: #f6ecd6; stroke: #c9b48a; }
+.fp-plan .fp-u[data-type='pont-exterieur'] path { fill: #ddeef5; stroke: #9ec3d3; }
+.fp-plan .fp-u[data-type='garage'] path { fill: #e4e7ec; stroke: #a9afbd; }
+.fp-plan .fp-u:is([data-type='zone-equipage'], [data-type='local'], [data-type='vide']) path { fill: #e1e3e9; stroke: #c3c6d2; }
+.fp-plan .fp-u__label { font: 600 7.5px var(--fp-font); fill: #5b6080; pointer-events: none; }
+.fp-plan .fp-doors { fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
 .fp-plan .cls-1 { fill: var(--fp-cabin-unavailable); stroke: #9fa3b5; stroke-width: 0.8; }
 .fp-plan .cls-txt { font: 600 9.5px var(--fp-font); fill: var(--fp-cabin-unavailable-ink); pointer-events: none; }
 .fp-plan g.fp-cabin { cursor: default; }

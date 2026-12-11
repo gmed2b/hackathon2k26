@@ -1,16 +1,17 @@
 /*
  * Service worker du module (périmètre /module/ uniquement).
- * - Précache : page du module, scripts/styles, plans SVG, photos de signalétique.
+ * - Précache : page du module, scripts/styles (dont les données du mode ?mock), photos de signalétique.
  * - Pages : réseau d'abord, repli sur la page en cache (fonctionne hors connexion).
- * - Plans : cache puis mise à jour en arrière-plan.
+ * - Modèle du navire (GET /flotte/{code}, servi par le back) : gardé en IndexedDB par l'application avec son
+ *   ETag (src/services/flotte), pas par le service worker.
+ * - Photos : cache puis mise à jour en arrière-plan.
  * - API /reservation/ : JAMAIS mise en cache par le service worker (données de réservation).
  *   Les disponibilités consultées sont gardées en IndexedDB par l'application, marquées
  *   « potentiellement obsolètes », et aucune confirmation n'est possible hors connexion.
  */
-const VERSION = 'cf-module-v1';
+const VERSION = 'cf-module-v2';
 const scope = new URL('./', self.registration.scope).href;
 const SHIP_FILES = [
-  'ships/mse/background.svg', 'ships/mse/deck-7.svg', 'ships/mse/deck-8.svg', 'ships/mse/deck-11.svg',
   'ships/mse/signage/panneau-pont-9.webp', 'ships/mse/signage/panneau-pont-10.webp',
 ].map(file => new URL(file, scope).href);
 

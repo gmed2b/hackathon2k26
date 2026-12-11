@@ -20,7 +20,7 @@ import { LIBELLES_CATEGORIES, pictoLieu, PRIORITE_CATEGORIES } from './pictos-li
  * Utilisation :
  *   const accueil = new Accueil3D(element, urlOuArrayBufferDuGlb)
  *   await accueil.pret
- *   accueil.definirLieux(LIEUX_MSE)
+ *   accueil.definirLieux(lieux)           // LieuAccueil[] : en front, placePins() et cabinPins() (shipModelPins.ts)
  *   accueil.definirVous({ pont: 9, x: 80, y: 0, rayon: 15 })
  *   accueil.surSelection((s) => …)        // { type: 'pont', pont } ou { type: 'lieu', id }
  *   accueil.liberer()                      // à la fermeture de l'écran

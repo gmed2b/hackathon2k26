@@ -13,7 +13,7 @@ export const PROTOCOL = 'corsicaferries';
 export const VERSION = 1;
 
 export type OutgoingEvent =
-  | { type: 'module:ready'; payload: { route: string; reservationId: string | null; ship: string } }
+  | { type: 'module:ready'; payload: { route: string; reservationId: string | null; ship: string | null } }
   | { type: 'selection:changed'; payload: { reservationId: string; cabins: string[]; required: number } }
   | { type: 'selection:confirmed'; payload: { reservationId: string; cabins: string[]; statut: string; simulation: boolean } }
   | { type: 'selection:cancelled'; payload: { reservationId: string | null } }

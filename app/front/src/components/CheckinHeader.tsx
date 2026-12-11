@@ -35,7 +35,7 @@ export function CheckinHeader() {
     <div className="fp-nav__bar">
       <a className="fp-topbar__brand" href="#/" onClick={e => { e.preventDefault(); navigate('home'); }} aria-label="Accueil">
         <span className="fp-logo"><img src={logo} alt="Corsica Ferries" width={114} height={40} /></span>
-        <span className="fp-nav__name"><strong>Corsica Ferries</strong><small>{ship.config.name}</small></span>
+        <span className="fp-nav__name"><strong>Corsica Ferries</strong><small>{ship?.config.name ?? data?.navire ?? ""}</small></span>
       </a>
       {data && <nav className="fp-nav__steps" aria-label="Étapes du choix de cabine">
         <ol className="fp-stepper" style={{ '--fp-step': current } as CSSProperties}>

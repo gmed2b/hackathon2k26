@@ -3,8 +3,7 @@ import {
   buildQuestions, cabinTypeFrom, interpret, preferencesFrom, reactionTo, type AdvisorContext,
 } from '../../src/features/booking/advisor/questions';
 import { matchCount, recommendCombos, type ComboContext } from '../../src/features/booking/advisor/combos';
-import { MSE_SERVICES } from '../../src/data/ships/mse/services';
-import { MSE } from '../../src/data/ships/mse/config';
+import { MSE, MSE_SERVICES } from './navires';
 import { findPlanCabin } from '../../src/data/ships';
 import { configureBooking, useBooking } from '../../src/stores/bookingStore';
 import { useAdvisor } from '../../src/stores/advisorStore';
@@ -18,7 +17,7 @@ const family: Passengers = { adultes: 4, enfants: 2, animaux: 1, mobiliteReduite
 const couple: Passengers = { adultes: 2, enfants: 0, animaux: 0, mobiliteReduite: false };
 const advisorCtx = (passengers: Passengers, required: number, cabins: Cabin[]): AdvisorContext => ({ passengers, required, cabins, services: MSE_SERVICES });
 const comboCtx = (passengers: Passengers, required: number): ComboContext => ({
-  passengers, required, locate: cabin => findPlanCabin(MSE, cabin.pont, cabin.numero), services: MSE_SERVICES, planLength: 1750,
+  passengers, required, locate: cabin => findPlanCabin(MSE, cabin.pont, cabin.numero), services: MSE_SERVICES, planLength: MSE.deckViewBox[3],
 });
 const numeros = (cabins: Cabin[]) => cabins.map(x => x.numero);
 
@@ -50,7 +49,7 @@ describe('conseiller : questions', () => {
   it('dit franchement ce qui n’est pas évaluable (bruit, ascenseurs)', () => {
     const text = reactionTo('priorities', ['quiet', 'lifts'], advisorCtx(family, 2, [c('7101', 7)]));
     expect(text).toMatch(/aucune donnée sur le bruit/i);
-    expect(text).toMatch(/ascenseurs n’est pas fourni/);
+    expect(text).toMatch(/distance aux ascenseurs/);
   });
 });
 

@@ -6,14 +6,14 @@ Préparation : `npm run build && npm run preview`, ouvrir http://localhost:4173/
 
 > « Aujourd'hui, au check-in, on choisit sa cabine sur un tiers de pont, en couleur seulement, sans savoir où l'on est dans le navire. Puis, à bord, on cherche son chemin. »
 
-Montrer l'accueil : la vue 3D éclatée du Mega Serena (ponts 7, 8 et 11 issus des plans officiels, autres ponts signalés « plan non fourni »).
+Montrer l'accueil : la vue 3D éclatée du Mega Serena (ponts tirés du modèle du navire).
 
 ## 2. Choisir ses cabines en connaissance de cause (2 min 30)
 
 Un parcours en trois étapes, annoncé dans la barre du haut (allure de corsica-ferries.fr : logo sur bloc jaune, étapes en capitales, bloc marine à droite) :
 **1 Votre cabine** → **2 Récapitulatif** → **3 Confirmation**. On peut revenir en arrière en touchant une étape terminée.
 
-- **Étape 1, « Choisissez votre cabine »** : en-tête photo (photo d'illustration créditée) avec la traversée en pastilles, puis le **plan officiel** : le navire entier posé sur la mer, sur le pont de la cabine déjà choisie (anneau qui pulse). Les cabines proposées s'allument de la poupe à la proue ; un clic sur l'une d'elles zoome en douceur dessus et ouvre sa fiche, posée du côté opposé. « Tout le pont » revient à la vue d'ensemble. Si la sélection est complète, la fiche propose « Choisir celle-ci à la place de … ». Barre de sélection marine (« Continuer » brille quand le compte est bon).
+- **Étape 1, « Choisissez votre cabine »** : en-tête photo (photo d'illustration créditée) avec la traversée en pastilles, puis le **plan du navire** (tiré de son modèle) : le navire entier posé sur la mer, sur le pont de la cabine déjà choisie (anneau qui pulse). Les cabines proposées s'allument de la poupe à la proue ; un clic sur l'une d'elles zoome en douceur dessus et ouvre sa fiche, posée du côté opposé. « Tout le pont » revient à la vue d'ensemble. Si la sélection est complète, la fiche propose « Choisir celle-ci à la place de … ». Barre de sélection marine (« Continuer » brille quand le compte est bon).
 - **« Besoin d'aide ? »** (bloc marine en haut à droite, disponible à toutes les étapes) ou **« Me faire conseiller »** : le **conseiller** monte du bas de l'écran. Sur grand écran, il se place à droite et le plan se resserre sans disparaître : il suit toujours les conseils. Sur téléphone, il monte en panneau du bas. Échap ou la croix le referment.
 - **Étape 2, « Votre récapitulatif »** : le choix relu en clair à gauche, la réservation en carte d'embarquement à droite (17:00 Toulon ┄ 16 h ┄ 9:00 Bastia), puis **Valider mes cabines**.
 - **Étape 3, « Bon voyage ! »** : la coche se dessine ; le choix est marqué « simulation » tant que le backend n'est pas déclaré réel.
@@ -41,19 +41,19 @@ Un parcours en trois étapes, annoncé dans la barre du haut (allure de corsica-
 ## 5. À bord (1 min)
 
 - « Me repérer à bord » (mobile) : « Simuler un scan (démo) » positionne le passager près de la cabine 7141 ; destination « Ma cabine … » (cabines validées à l'étape précédente), un numéro, ou un service (ex. Wellness SPA, pont 9).
-- Indications factuelles : pont à rejoindre, zone, plage « Cabins » des panneaux. **Pas de tracé** : le graphe de circulation n'est pas fourni ; l'algorithme A* est prêt et testé.
+- Indications factuelles : pont à rejoindre, zone, plage « Cabins » des panneaux. **Pas de tracé** pour l'instant : le back calcule l'itinéraire sur le modèle, le front ne l'affiche pas encore.
 - Cocher « Itinéraire sans marche (PMR) » : le module refuse de présenter un trajet comme accessible et indique les toilettes accessibles signalées.
 
 ## 6. Conclusion (30 s)
 
-> « Le module réutilise les plans officiels, respecte la charte Corsica Ferries, s'intègre sans toucher au moteur de réservation, et ne montre jamais une information qu'il n'a pas. Pour aller plus loin : les plans des autres ponts et le relevé des circulations. »
+> « Le module lit le modèle de chaque navire de la flotte, respecte la charte Corsica Ferries, s'intègre sans toucher au moteur de réservation, et ne montre jamais une information qu'il n'a pas. Pour aller plus loin : afficher l'itinéraire pas à pas calculé par le back. »
 
 ## Questions probables
 
 | Question | Réponse courte |
 |---|---|
 | Pourquoi pas d'itinéraire ? | Aucune donnée de circulation : un trait à travers les cabines serait faux et dangereux. |
-| La 3D est-elle réaliste ? | Les ponts oui (extrudés des plans officiels) ; la coque est illustrative et annoncée comme telle. |
-| Extension à la flotte ? | Un manifeste + `npm run import:ship` ; aucun code de rendu à écrire (`docs/data-pipeline.md`). |
+| La 3D est-elle réaliste ? | Les ponts oui (extrudés du modèle du navire) ; la coque est illustrative et annoncée comme telle. |
+| Extension à la flotte ? | Le navire est publié par l'atelier ; le front suit le `navireCode` de la réservation, sans code à écrire (`docs/data-pipeline.md`). La fac de démonstration (`DEMO-FAC-001`) le montre. |
 | Sécurité de l'intégration ? | Origines en liste blanche, messages validés, jamais `'*'`, confirmation revérifiée côté serveur. |
 | Accessibilité ? | Clavier, lecteur d'écran, contrastes AA, états jamais portés par la seule couleur, alternative textuelle à la 3D. |

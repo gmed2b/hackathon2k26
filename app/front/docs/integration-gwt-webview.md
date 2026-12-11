@@ -19,7 +19,7 @@ Page GWT (étape Installations)                 Module /module/ (iframe ou WebVi
 
 ## 2. Déploiement
 
-- `npm run build` produit `dist/module/index.html`, `dist/assets/*` (fichiers versionnés par empreinte), `dist/module/ships/<code>/*`, `dist/module/sw.js`, `dist/module/host-demo.html`.
+- `npm run build` produit `dist/module/index.html`, `dist/assets/*` (fichiers versionnés par empreinte), `dist/module/ships/<code>/signage/*` (photos de panneaux), `dist/module/sw.js`, `dist/module/host-demo.html`.
 - Servir `dist/` derrière le serveur Java (ou un CDN) **sous le même domaine que le check-in** est recommandé : cookies de session sans CORS, pas de cookies tiers, service worker de même origine. Exemple : `https://www.corsica-ferries.fr/module/`.
 - Le serveur doit renvoyer `module/index.html` pour `/module/booking`, `/module/explore` et `/module/navigation` (les routes en hash `#/booking` fonctionnent sans réécriture).
 - Ressources du navire sur un autre emplacement : `VITE_MODULE_ASSETS_URL`.
@@ -121,6 +121,6 @@ Format court `FP1:<navire>:D<pont>[:C<cabine repère>]` (ex. `FP1:MSE:D7:C7141`)
 1. Origines exactes du check-in, de l'application et du module (liste blanche, CSP `frame-ancestors`).
 2. Mode d'authentification de l'API (cookie de session de même domaine recommandé) et format de l'identifiant transmis.
 3. Noms d'événements et comportement attendu de l'étape GWT après `selection:confirmed`.
-4. Version à jour des plans (ponts 3, 5, 6, 9, 10 manquants) et du **graphe de circulation** (escaliers, ascenseurs, accessibilité) pour activer les itinéraires.
+4. Vérification sur place des positions marquées approximatives dans le modèle des navires (cabines, lieux), et de l'accessibilité des circulations.
 5. Convention bâbord / tribord des plans (le module dit « à gauche en regardant vers la proue » en attendant).
 6. Droits d'usage des photos de signalétique et des plans dans l'application publique.

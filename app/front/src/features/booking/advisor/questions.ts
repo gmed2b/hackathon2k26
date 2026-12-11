@@ -184,7 +184,7 @@ export function reactionTo(id: QuestionId, values: string[], ctx: AdvisorContext
       }
       if (has('smartlock')) parts.push('Je privilégie les cabines qui s’ouvrent avec le téléphone.');
       if (has('quiet')) parts.push('Je n’ai aucune donnée sur le bruit à bord : je ne peux pas vous garantir le calme.');
-      if (has('lifts')) parts.push('L’emplacement des ascenseurs n’est pas fourni dans les plans : je ne peux pas en tenir compte.');
+      if (has('lifts')) parts.push('Je ne mesure pas encore la distance aux ascenseurs : regardez-les sur le plan.');
       return parts.length ? parts.join(' ') : 'Très bien.';
     }
   }

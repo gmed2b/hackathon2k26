@@ -5,6 +5,8 @@ import { useBooking } from '../../stores/bookingStore';
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import { describePlace } from '../navigation/positioning';
+import { useApp } from '../../app/context';
+import { deckPhrase } from '../../data/ships';
 import { typeLabel } from './filters';
 import { selectionCheck } from './selection';
 import { CabinPhotos } from './CabinPhotos';
@@ -24,6 +26,7 @@ interface Props {
  */
 export function RecapView({ selectedCabins, locate, onBack }: Props) {
   const { data, selected, submit, staleSince, confirm, notice } = useBooking();
+  const ship = useApp().ship?.config;
   const online = useOnlineStatus();
   if (!data) return null;
   const required = data.nbCabinesAChoisir;
@@ -36,7 +39,7 @@ export function RecapView({ selectedCabins, locate, onBack }: Props) {
     <div className="fp-row fp-row--between">
       <h2 id="fp-recap-title" className="fp-recap__title" tabIndex={-1}>
         {confirmed && <span className="fp-recap__done" aria-hidden><Check /></span>}
-        {confirmed ? `C’est noté : ${selectedCabins.map(c => `cabine ${c.numero}, pont ${c.pont}`).join(' et ')}` : 'Vérifiez votre choix'}
+        {confirmed ? `C’est noté : ${selectedCabins.map(c => `cabine ${c.numero}, ${deckPhrase(ship, c.pont)}`).join(' et ')}` : 'Vérifiez votre choix'}
       </h2>
       <span className="fp-summary__count" aria-live="polite">{selected.length} / {required} cabine{required > 1 ? 's' : ''}</span>
     </div>
@@ -57,7 +60,7 @@ export function RecapView({ selectedCabins, locate, onBack }: Props) {
         return <li key={c.numero} className="fp-recap__cabin">
           <span className="fp-offer__num">{c.numero}</span>
           <div>
-            <strong>Cabine {c.numero} · pont {c.pont}</strong>
+            <strong>Cabine {c.numero} · {deckPhrase(ship, c.pont)}</strong>
             <p><MapPin className="fp-icon" aria-hidden /> {plan ? capitalize(describePlace(plan)) : 'Emplacement absent des plans fournis'}</p>
             <p>{typeLabel(c.type)} · {c.capacite} place{c.capacite > 1 ? 's' : ''}</p>
             {(c.animauxAcceptes || c.accessiblePMR || c.serrureConnectee) && <p className="fp-offer__extras">

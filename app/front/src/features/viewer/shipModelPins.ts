@@ -1,22 +1,19 @@
 /**
- * Épingles de la maquette 3D de Mehdi (`src/three/maquette/accueil3d.ts`, reprise de l'ancien front-3d) pour le choix de cabine.
+ * Épingles de la maquette 3D de Mehdi (`src/three/maquette/accueil3d.ts`) pour le choix de cabine, tirées du modèle
+ * du navire (cf-navire/1, `GET /flotte/{code}`).
  *
- * - Lieux du navire : `LIEUX_MSE` (services et garages), repris tels quels de l'appli 3D.
- * - Cabines : positions relevées sur le plan général du navire (`app/design/modele-3d/donnees/cabines-ga.json`,
- *   en mètres dans le repère du modèle). Rapprochement strict : même pont ET même numéro, jamais d'approximation
- *   sur le numéro. Une cabine absente de ce relevé n'est pas épinglée : elle est signalée comme absente.
+ * - Lieux : occupants, équipements et zones de garage du modèle, en mètres. Le repère du modèle du Mega Serena est
+ *   celui de la maquette (plan général : x vers l'avant depuis la perpendiculaire arrière, y vers bâbord).
+ * - Cabines : point d'affichage de la cabine dans le modèle. Rapprochement strict : même pont ET même numéro.
+ *   Position présentée comme approximative quand le modèle l'a estimée (interpolée, convertie, saisie).
  *
- * Aucun fichier de l'appli 3D n'est modifié : on importe ses données et son composant.
+ * Aucun fichier de la maquette n'est modifié : on lui passe des épingles.
  */
-import cabinesGa from '../../../../design/modele-3d/donnees/cabines-ga.json';
-import { LIEUX_MSE } from '../../three/maquette/navire-mse';
 import type { LieuAccueil } from '../../three/maquette/accueil3d';
+import type { ShipConfig } from '../../types/ship';
+import type { OnboardService } from '../../types/services';
+import { findPlanCabin } from '../../data/ships';
 import type { VisualsByDeck } from './types';
-
-/** Cabine du relevé du plan général. `source` : `ocr` (numéro et position lus sur le plan), sinon position estimée. */
-interface ModelCabin { numero: string; pont: number; source: string; x: number; y: number }
-
-const MODEL_CABINS = new Map((cabinesGa as ModelCabin[]).map(c => [`${c.pont}:${c.numero}`, c]));
 
 export type CabinPinRole = 'selected' | 'recommended' | 'shown';
 /** `focused` : la cabine affichée dans la fiche (mise en avant sur la maquette). */
@@ -26,18 +23,33 @@ const PREFIX = 'cabine-';
 export const cabinPinId = (numero: string) => `${PREFIX}${numero}`;
 export const cabinFromPinId = (id: string): string | null => (id.startsWith(PREFIX) ? id.slice(PREFIX.length) : null);
 
-/** Couleurs des zones de garage, celles de la maquette (relevées sur l'app officielle par Mehdi). */
-const GARAGE_COLORS: Record<string, string> = { poisson: '#2E9E5B', etoile: '#E0452B', hippocampe: '#1C7CC4' };
+/** Couleurs des zones de garage (signalétique du modèle : bleu, rouge, vert), celles de l'app officielle. */
+const GARAGE_COLORS: Record<string, string> = { vert: '#2E9E5B', rouge: '#E0452B', bleu: '#1C7CC4' };
 /** Même bleu que les cabines conseillées sur le plan 2D. */
 const RECOMMENDED_COLOR = '#1f5fbf';
 /** Au-delà, les épingles se gênent : le conseiller n'en propose de toute façon que quelques-unes. */
 const MAX_RECOMMENDED = 8;
 
-/** Services et garages du navire, comme dans l'appli 3D. */
-export function placePins(): LieuAccueil[] {
-  return LIEUX_MSE.map(l => ({
-    id: l.id, nom: l.nom, categorie: l.categorie, pont: l.pont, x: l.x, y: l.y, approximatif: l.approximatif,
-    couleur: l.categorie === 'garage' ? GARAGE_COLORS[l.id.split('-').pop() ?? ''] : undefined,
+/** Catégorie du lieu → pictogramme de la maquette (`three/maquette/pictos-lieux.ts`). */
+function pictogram(s: OnboardService): string {
+  switch (s.category) {
+    case 'restaurant': return s.imdfCategory === 'cafeteria' ? 'self-service' : 'restaurant';
+    case 'accueil': return 'info';
+    case 'loisirs': return 'jeux';
+    case 'bien-etre': return 'spa';
+    case 'fauteuils': return 'fauteuil';
+    case 'animaux': return 'chiens';
+    case 'autre': return 'lieu';
+    default: return s.category;
+  }
+}
+
+/** Lieux du navire (services, équipements, garages) qui ont une position dans le modèle. */
+export function placePins(services: OnboardService[]): LieuAccueil[] {
+  return services.filter(s => s.meters).map(s => ({
+    id: s.id, nom: s.name, categorie: pictogram(s), pont: s.deck, x: s.meters![0], y: s.meters![1],
+    approximatif: !s.verified,
+    couleur: s.category === 'garage' && s.color ? GARAGE_COLORS[s.color] : undefined,
   }));
 }
 
@@ -64,16 +76,16 @@ const LABELS: Record<CabinPinRole, (n: string) => string> = {
   shown: n => `Cabine ${n}`,
 };
 
-/** Épingles des cabines trouvées dans le relevé, et numéros absents du relevé. */
-export function cabinPins(cabins: CabinToPin[]): { pins: LieuAccueil[]; missing: string[] } {
+/** Épingles des cabines présentes dans le modèle (même pont, même numéro), et numéros absents du modèle. */
+export function cabinPins(ship: ShipConfig, cabins: CabinToPin[]): { pins: LieuAccueil[]; missing: string[] } {
   const pins: LieuAccueil[] = [];
   const missing: string[] = [];
   for (const c of cabins) {
-    const m = MODEL_CABINS.get(`${c.deck}:${c.numero}`);
+    const m = findPlanCabin(ship, c.deck, c.numero);
     if (!m) { missing.push(c.numero); continue; }
     pins.push({
-      id: cabinPinId(c.numero), nom: LABELS[c.role](c.numero), categorie: 'cabine', pont: c.deck, x: m.x, y: m.y,
-      approximatif: m.source !== 'ocr',
+      id: cabinPinId(c.numero), nom: LABELS[c.role](c.numero), categorie: 'cabine', pont: c.deck,
+      x: m.meters[0], y: m.meters[1], approximatif: m.approximate,
       couleur: c.role === 'recommended' ? RECOMMENDED_COLOR : undefined,
     });
   }

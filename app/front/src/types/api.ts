@@ -41,6 +41,11 @@ export interface Crossing {
 export interface ReservationCabins {
   reservationId: string;
   navire: string;
+  /**
+   * Code du navire (MSE, FAC…) : le plan, les ponts et les lieux viennent de son modèle publié (`GET /flotte/{code}`).
+   * Ajout du backend de l'équipe ; absent de l'exemple du mentor (le Mega Serena est alors affiché).
+   */
+  navireCode?: string;
   passagers: Passengers;
   nbCabinesAChoisir: number;
   cabinesDisponibles: Cabin[];

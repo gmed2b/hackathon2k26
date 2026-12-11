@@ -4,14 +4,20 @@ import { Accueil3D } from './maquette/accueil3d';
 import { appliquerLivreeReelle } from './livreeReelle';
 import { cabinFromPinId, cabinPinId, cabinPins, cabinsToPin, placePins } from '../features/viewer/shipModelPins';
 import type { VisualsByDeck } from '../features/viewer/types';
+import type { ShipConfig } from '../types/ship';
+import type { OnboardService } from '../types/services';
 
 /**
  * Vue 3D du choix de cabine : la maquette du Mega Serena de Mehdi (`maquette/accueil3d.ts`, reprise de l'ancien front-3d),
  * ponts éclatés, lieux du navire épinglés, et les cabines utiles au choix (affichée, choisies, conseillées).
+ * Épingles tirées du modèle du navire (`shipModelPins.ts`) : même repère que la maquette (plan général).
+ * Seuls les navires qui ont une maquette (`maquettes.ts`) passent par ici ; les autres restent en 2D.
  * Le composant de Mehdi est utilisé tel quel ; ce fichier le relie au choix de cabine et lui donne,
  * une fois chargé, la livrée réelle du navire (`livreeReelle.ts`).
  */
 interface Props {
+  ship: ShipConfig;
+  services: OnboardService[];
   /** Pont actif des onglets : la maquette se place dessus quand il change. */
   deck: number;
   visuals: VisualsByDeck;
@@ -31,7 +37,7 @@ interface Props {
 /** En dessous, la fiche passe en panneau du bas : rien ne couvre la vue. */
 const WIDE = 760;
 
-export default function ShipModel3D({ deck, visuals, focused, offeredDecks, exploded, overviewRevision, insetLeft = 0, onCabin, onDeck, onFailure }: Props) {
+export default function ShipModel3D({ ship, services, deck, visuals, focused, offeredDecks, exploded, overviewRevision, insetLeft = 0, onCabin, onDeck, onFailure }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<Accueil3D | null>(null);
   /** Pont sur lequel la maquette est placée (null : vue d'ensemble). */
@@ -39,9 +45,9 @@ export default function ShipModel3D({ deck, visuals, focused, offeredDecks, expl
   const latest = useRef({ offeredDecks, onCabin, onDeck, onFailure });
   latest.current = { offeredDecks, onCabin, onDeck, onFailure };
 
-  const places = useMemo(placePins, []);
+  const places = useMemo(() => placePins(services), [services]);
   const targets = useMemo(() => cabinsToPin(visuals, focused), [visuals, focused]);
-  const { pins, missing } = useMemo(() => cabinPins(targets), [targets]);
+  const { pins, missing } = useMemo(() => cabinPins(ship, targets), [ship, targets]);
   // Épingle mise en avant (jaune, nom toujours affiché) : la cabine affichée, sinon la première cabine choisie.
   const pinned = new Set(pins.map(p => p.id));
   const highlight = targets.find(t => t.focused && pinned.has(cabinPinId(t.numero)))
@@ -117,10 +123,10 @@ export default function ShipModel3D({ deck, visuals, focused, offeredDecks, expl
 
   return <>
     <div ref={host} className="fp-ship-model" role="group"
-      aria-label="Maquette 3D du Mega Serena : touchez un pont pour vous y placer, ou une cabine épinglée pour l’afficher" />
+      aria-label={`Maquette 3D du ${ship.name} : touchez un pont pour vous y placer, ou une cabine épinglée pour l’afficher`} />
     <p className="fp-stage__caption">
       Maquette 3D non officielle, reconstituée d’après le plan général · emplacements des cabines et des lieux <strong>approximatifs</strong>
-      {missing.length > 0 && ` · cabine${missing.length > 1 ? 's' : ''} ${missing.join(', ')} absente${missing.length > 1 ? 's' : ''} de la maquette`}
+      {missing.length > 0 && ` · cabine${missing.length > 1 ? 's' : ''} ${missing.join(', ')} absente${missing.length > 1 ? 's' : ''} du modèle du navire`}
     </p>
   </>;
 }

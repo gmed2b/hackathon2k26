@@ -1,6 +1,6 @@
 import type { ShipConfig, PlanCabin, Zone, Side } from '../../types/ship';
 import type { OnboardService } from '../../types/services';
-import { findPlanCabin } from '../../data/ships';
+import { deckName, findPlanCabin } from '../../data/ships';
 
 /** Position du passager : un pont, et si possible une cabine repère présente sur le plan. */
 export interface Position {
@@ -52,15 +52,17 @@ export function parseLocationCode(text: string, ship: ShipConfig): { ok: true; p
 }
 
 /*
- * Libellés indépendants de l'orientation d'affichage. Convention : les plans de pont sont des vues
- * de dessus, proue en haut ; « gauche » = à gauche en regardant vers la proue. Les termes bâbord /
- * tribord ne sont pas employés tant que cette convention n'est pas confirmée par Corsica Ferries.
+ * Libellés indépendants de l'orientation d'affichage, tirés de la tranche et du côté que donne le modèle
+ * (cf.tranche, cf.cote). « Gauche » = bâbord, à gauche en regardant vers la proue : on garde les mots
+ * du passager plutôt que bâbord / tribord.
  */
-const ZONE_LABEL: Record<Zone, string> = { avant: 'vers l’avant du navire', centre: 'au milieu du navire', arriere: 'vers l’arrière du navire', inconnue: 'zone inconnue' };
+const ZONE_LABEL: Record<Zone, string> = { avant: 'vers l’avant du navire', centre: 'au milieu du navire', arriere: 'vers l’arrière du navire', inconnue: '' };
 const SIDE_LABEL: Record<Side, string> = { gauche: 'côté gauche en regardant vers la proue', droite: 'côté droit en regardant vers la proue', centre: 'dans l’axe du navire', inconnu: '' };
 
+/** Emplacement en mots ; sans tranche ni côté dans le modèle (la fac de la démonstration), le nom de l'espace. */
 export function describePlace(cabin: PlanCabin): string {
-  return [ZONE_LABEL[cabin.zone], SIDE_LABEL[cabin.side]].filter(Boolean).join(', ');
+  const parts = [ZONE_LABEL[cabin.zone], SIDE_LABEL[cabin.side]].filter(Boolean);
+  return parts.length ? parts.join(', ') : cabin.name.charAt(0).toLowerCase() + cabin.name.slice(1);
 }
 
 export interface Guidance {
@@ -72,40 +74,48 @@ export interface Guidance {
 }
 
 /**
- * Indications factuelles quand le graphe de circulation manque : uniquement ce que
- * les plans et la signalétique permettent d'affirmer. Aucun trajet n'est dessiné.
+ * Indications factuelles sans calcul de trajet : uniquement ce que le modèle du navire permet d'affirmer.
+ * Aucun trajet n'est dessiné.
  */
 export function factualGuidance(ship: ShipConfig, from: Position | null, to: Destination | null): Guidance {
   const facts: string[] = [];
+  const deck = (n: number) => deckName(ship, n).toLowerCase();
   const markers: Guidance['markers'] = [];
   const toDeck = to ? (to.kind === 'cabine' ? to.deck : to.service.deck) : null;
 
   const start = from?.cabin ? findPlanCabin(ship, from.deck, from.cabin) : undefined;
   if (from) {
     facts.push(start
-      ? `Vous êtes près de la cabine ${from.cabin}, pont ${from.deck}, ${describePlace(start)}.`
-      : `Vous êtes au pont ${from.deck}.`);
+      ? `Vous êtes près de la cabine ${from.cabin}, ${deck(from.deck)}, ${describePlace(start)}.`
+      : `Vous êtes : ${deck(from.deck)}.`);
     if (start) markers.push({ deck: from.deck, cabin: start.id, role: 'depart' });
   }
 
   if (to?.kind === 'cabine') {
     const target = findPlanCabin(ship, to.deck, to.numero);
     if (target) {
-      facts.push(`Destination : cabine ${to.numero}, pont ${to.deck}, ${describePlace(target)}.`);
+      facts.push(`Destination : cabine ${to.numero}, ${deck(to.deck)}, ${describePlace(target)}.`);
       markers.push({ deck: to.deck, cabin: target.id, role: 'arrivee' });
     } else {
-      facts.push(`Destination : cabine ${to.numero}, pont ${to.deck}. Son emplacement ne figure pas sur les plans fournis.`);
+      facts.push(`Destination : cabine ${to.numero}, ${deck(to.deck)}. Son emplacement ne figure pas sur le plan du navire.`);
     }
-    const range = ship.signageCabinRanges[to.deck];
-    if (range) facts.push(`À bord, suivez la signalétique « Cabins ${range[0]} – ${range[1]} » (pont ${to.deck}).`);
+    const range = ship.cabinRanges[to.deck];
+    if (range && range[0] !== range[1]) facts.push(`Cabines ${range[0]} à ${range[1]} sur ce niveau (${deck(to.deck)}) : suivez la signalétique des cabines.`);
   } else if (to?.kind === 'service') {
-    facts.push(`Destination : ${to.service.name}, pont ${to.service.deck} (d’après la signalétique). Emplacement précis sur le pont non fourni.`);
+    const s = to.service;
+    facts.push(s.place
+      ? `Destination : ${s.name}, ${deck(s.deck)}, ${s.place.charAt(0).toLowerCase()}${s.place.slice(1)}${s.verified ? '' : ' (emplacement approximatif)'}.`
+      : `Destination : ${s.name}, ${deck(s.deck)}. Emplacement précis sur le niveau non fourni.`);
   }
 
   if (from && toDeck !== null) {
     const diff = toDeck - from.deck;
     if (diff === 0) facts.push('Vous êtes déjà sur le bon pont.');
-    else facts.push(`${diff > 0 ? 'Montez' : 'Descendez'} de ${Math.abs(diff)} pont${Math.abs(diff) > 1 ? 's' : ''} (pont ${from.deck} → pont ${toDeck}). L’emplacement des escaliers et ascenseurs n’est pas fourni : repérez-les sur les panneaux « Vous êtes ici ».`);
+    else {
+      const levels = Math.abs(diff);
+      const unit = ship.kind === 'batiment' ? 'étage' : 'pont';
+      facts.push(`${diff > 0 ? 'Montez' : 'Descendez'} de ${levels} ${unit}${levels > 1 ? 's' : ''} (${deck(from.deck)} → ${deck(toDeck)}). Escaliers et ascenseurs figurent sur le plan.`);
+    }
   }
 
   if (start && to?.kind === 'cabine' && to.deck === from?.deck) {
@@ -113,9 +123,13 @@ export function factualGuidance(ship: ShipConfig, from: Position | null, to: Des
     if (target) {
       const dy = target.center[1] - start.center[1];
       const dx = target.center[0] - start.center[0];
-      const along = Math.abs(dy) < 40 ? 'à la même hauteur du navire' : dy < 0 ? 'vers l’avant' : 'vers l’arrière';
-      const across = Math.abs(dx) < 60 ? '' : dx < 0 ? ', sur le côté gauche en regardant vers la proue' : ', sur le côté droit en regardant vers la proue';
-      facts.push(`Repère à vol d’oiseau (pas un itinéraire) : la destination est ${along}${across}, à environ ${Math.round(Math.hypot(dx, dy) / 40)} largeurs de cabine.`);
+      // Repère du plan : 10 unités par mètre, proue en haut, gauche = bâbord.
+      const navire = ship.kind === 'navire';
+      const along = Math.abs(dy) < 40 ? (navire ? 'à la même hauteur du navire' : 'à la même hauteur') : dy < 0 ? (navire ? 'vers l’avant' : 'vers l’est') : (navire ? 'vers l’arrière' : 'vers l’ouest');
+      const across = Math.abs(dx) < 60 ? '' : navire
+        ? (dx < 0 ? ', sur le côté gauche en regardant vers la proue' : ', sur le côté droit en regardant vers la proue')
+        : (dx < 0 ? ', côté nord' : ', côté sud');
+      facts.push(`Repère à vol d’oiseau (pas un itinéraire) : la destination est ${along}${across}, à environ ${Math.round(Math.hypot(dx, dy) / ship.unitsPerMeter)} m.`);
     }
   }
   return { routeAvailable: false, facts, markers };

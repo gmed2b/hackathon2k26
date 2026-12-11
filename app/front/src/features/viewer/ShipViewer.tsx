@@ -3,6 +3,7 @@ import { Box, Layers, Map as MapIcon, RotateCcw, Ship } from 'lucide-react';
 import type { ShipConfig } from '../../types/ship';
 import { useViewer, type CameraView, type DeckLayout } from '../../stores/viewerStore';
 import { hasWebGL } from '../../three/webgl';
+import { hasMaquette } from '../../three/maquettes';
 import { useApp } from '../../app/context';
 import { DeckPlan2D } from './DeckPlan2D';
 import { Legend, type LegendKind } from './Legend';
@@ -37,8 +38,8 @@ interface Props {
   /** Molette = zoom du plan 2D (par défaut) ; à false, elle fait défiler la page. */
   wheelZoom?: boolean;
   /**
-   * Contenu de la vue 3D : `plans` (volumes extrudés depuis les plans SVG, par défaut) ou `maquette`
-   * (maquette du navire de l'appli 3D de Mehdi, lieux et cabines épinglés).
+   * Contenu de la vue 3D : `plans` (volumes extrudés depuis le modèle du navire, par défaut) ou `maquette`
+   * (maquette du navire de l'appli 3D de Mehdi, lieux et cabines épinglés ; navires qui en ont une seulement).
    */
   scene3d?: 'plans' | 'maquette';
   /** Cadrage du plan 2D à l'ouverture d'un pont (voir DeckPlan2D). */
@@ -54,6 +55,7 @@ const LAYOUTS: { id: DeckLayout; label: string }[] = [
 
 export function ShipViewer({ ship, visuals, focused, markers = [], highlightDecks = [], onCabin, deckBadge, legend = 'booking', interactiveAll, description, forceWebglOff, headingId, decks: onlyDecks, below, overlay, describe, wheelZoom, scene3d = 'plans', initialView }: Props) {
   const v = useViewer();
+  const services = useApp().ship?.services;
   // Maquette 3D : ponts écartés ou navire assemblé, et retour à la vue d'ensemble.
   const [exploded, setExploded] = useState(true);
   const [overview, setOverview] = useState(0);
@@ -74,7 +76,9 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
     useViewer.getState().setWebgl('indisponible');
   }, []);
 
-  const is3d = v.mode === '3d' && v.webgl === 'ok';
+  // Sans maquette (la fac de la démonstration), le choix de cabine reste en plan 2D.
+  const can3d = scene3d === 'plans' || hasMaquette(ship.code);
+  const is3d = can3d && v.mode === '3d' && v.webgl === 'ok';
 
   // Onglet du pont actif toujours visible quand la rangée défile (mobile).
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -95,19 +99,19 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
           const badge = deckBadge?.(d.number);
           return <button key={d.number} type="button" className="fp-deck-tab" data-status={d.status}
             aria-pressed={d.number === v.deck} onClick={() => v.setDeck(d.number)}
-            aria-label={`Pont ${d.number}${d.status === 'plan' ? '' : ', plan non fourni'}${badge ? `, ${badge}` : ''}`}>
-            <span>Pont {d.number}</span>
+            aria-label={`${d.name}${d.status === 'plan' ? '' : ', plan non fourni'}${badge ? `, ${badge}` : ''}`}>
+            <span>{d.name}</span>
             <small>{d.status === 'plan' ? (badge ?? 'plan') : 'sans plan'}</small>
           </button>;
         })}
       </div>
-      <div className="fp-segmented" role="group" aria-label="Type de vue">
+      {can3d && <div className="fp-segmented" role="group" aria-label="Type de vue">
         <button type="button" aria-pressed={!is3d} onClick={() => v.setMode('2d')}><MapIcon className="fp-icon" aria-hidden /> Plan 2D</button>
         <button type="button" aria-pressed={is3d} disabled={v.webgl === 'indisponible'} onClick={() => v.setMode('3d')}
           title={v.webgl === 'indisponible' ? 'Vue 3D indisponible sur cet appareil' : undefined}>
           <Box className="fp-icon" aria-hidden /> Vue 3D
         </button>
-      </div>
+      </div>}
     </div>
 
     {is3d && scene3d === 'maquette' && <div className="fp-viewer__bar fp-viewer__bar--3d" role="toolbar" aria-label="Réglages de la vue 3D">
@@ -137,7 +141,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
     <div className="fp-stage" data-mode={is3d ? '3d' : '2d'}>
       {is3d && scene3d === 'maquette'
         ? <Suspense fallback={<p className="fp-stage__caption" role="status">Chargement de la maquette 3D…</p>}>
-          <ShipModel3D deck={v.deck} visuals={visuals} focused={focused} exploded={exploded} overviewRevision={overview}
+          <ShipModel3D ship={ship} services={services ?? []} deck={v.deck} visuals={visuals} focused={focused} exploded={exploded} overviewRevision={overview}
             offeredDecks={decks.filter(d => d.status === 'plan').map(d => d.number)} insetLeft={overlay ? 372 : 0}
             onCabin={onCabin} onDeck={v.setDeck} onFailure={onFailure} />
         </Suspense>
@@ -147,7 +151,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
             highlightDecks={highlightDecks} interactiveAll={interactiveAll} camera={v.camera} layout={v.layout} ghostUpper={v.ghostUpper}
             cameraRevision={v.cameraRevision} onCabin={onCabin} onDeck={v.setDeck} onFailure={onFailure} />
           <p className="fp-stage__caption">
-            Coque et volumes <strong>illustratifs</strong> · cabines et contours issus des plans officiels · {info?.status === 'plan' ? `pont ${v.deck} actif` : `pont ${v.deck} : plan non fourni`}
+            Coque et hauteurs <strong>illustratives</strong> · cabines et contours issus du modèle du navire · {info?.status === 'plan' ? `${info.name} actif` : `${info?.name ?? `pont ${v.deck}`} : plan non fourni`}
           </p>
         </Suspense>
         : <DeckPlan2D ship={ship} deck={v.deck} visuals={visuals.get(v.deck)} focused={focused} markers={markers}
@@ -159,7 +163,8 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
     {failure && <p className="fp-notice fp-notice--warning" role="status">
       La vue 3D a été désactivée ({failure}). Le plan 2D reste entièrement utilisable.
     </p>}
-    {v.webgl === 'indisponible' && !failure && <p className="fp-muted fp-small">Vue 3D indisponible sur cet appareil : le plan 2D offre toutes les fonctions.</p>}
+    {can3d && v.webgl === 'indisponible' && !failure && <p className="fp-muted fp-small">Vue 3D indisponible sur cet appareil : le plan 2D offre toutes les fonctions.</p>}
+    {!can3d && <p className="fp-muted fp-small">Pas de maquette 3D pour {ship.kind === 'batiment' ? 'ce bâtiment' : 'ce navire'} : le plan 2D offre toutes les fonctions.</p>}
 
     <Legend kind={legend} />
 
@@ -167,7 +172,7 @@ export function ShipViewer({ ship, visuals, focused, markers = [], highlightDeck
       <summary>Description textuelle du navire</summary>
       <ul>
         {allDecks.map(d => <li key={d.number}>
-          <strong>Pont {d.number}</strong> — {d.summary}{d.status === 'plan' ? '' : ' (plan non fourni)'}
+          <strong>{d.name}</strong> — {d.summary}{d.status === 'plan' ? '' : ' (plan non fourni)'}
           {deckBadge?.(d.number) ? ` · ${deckBadge(d.number)}` : ''}
         </li>)}
       </ul>

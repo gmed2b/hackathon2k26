@@ -1,114 +1,152 @@
 /**
- * Recomposition fond + pont, à l'identique de l'écran actuel de choix de cabine :
- * le plan de pont (viewBox 0 0 330 1750) est posé dans le repère du fond
- * (viewBox -45 -200 420 2018). Les SVG originaux ne sont jamais modifiés sur disque ;
- * seuls leurs identifiants sont préfixés en mémoire pour éviter les collisions (« plan »).
+ * Plan SVG d'un pont, dessiné dans le navigateur à partir du modèle du navire (cf-navire/1 compilé, `types/ship.ts`).
+ *
+ * Même structure que le SVG que le back génère pour le moteur GWT (`GET /flotte/{code}/plans/{pont}`) : chaque
+ * cabine est un groupe `<g data-name="7457" data-id="MSE:unit:cabine-7457">`, son contour porte la classe
+ * `cls-1` et son numéro `cls-txt` (les classes des SVG du check-in, que reprend la feuille de style du plan).
+ * Le plan est dessiné ici plutôt que téléchargé : un seul fichier (le modèle) suffit pour tous les ponts, en ligne,
+ * hors connexion et en mode `?mock`, et la vue 3D lit les mêmes contours.
+ *
+ * Repère : celui du plan (proue en haut, 10 unités par mètre) ; en horizontal, le tout pivote de 90°.
  */
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const cache = new Map<string, Promise<string>>();
-
-export function fetchSvg(url: string): Promise<string> {
-  let p = cache.get(url);
-  if (!p) {
-    p = fetch(url).then(r => {
-      if (!r.ok) throw new Error(`Plan inaccessible (${r.status})`);
-      return r.text();
-    });
-    p.catch(() => cache.delete(url));
-    cache.set(url, p);
-  }
-  return p;
-}
-
-export function prefixIds(svg: string, prefix: string): string {
-  return svg
-    .replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`)
-    .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`)
-    .replace(/(xlink:href|href)="#([^"]+)"/g, `$1="#${prefix}$2"`);
-}
-
-function importChildren(text: string, prefix: string, target: SVGSVGElement) {
-  const doc = new DOMParser().parseFromString(prefixIds(text, prefix), 'image/svg+xml');
-  const root = doc.documentElement;
-  if (root.nodeName !== 'svg') throw new Error('SVG illisible');
-  for (const child of Array.from(root.childNodes)) {
-    const name = child.nodeName.toLowerCase();
-    if (name === 'metadata' || name.startsWith('sodipodi') || name === 'title') continue;
-    target.appendChild(document.importNode(child, true));
-  }
-}
-
+import type { PlanCabin, PlanRings, PlanUnit, ShipConfig } from '../../types/ship';
 import type { Orientation } from './planGeometry';
 export type { Orientation } from './planGeometry';
 
-export interface ComposedPlan {
-  svg: SVGSVGElement;
-  /** Calque dans le repère du pont, pour les marqueurs et badges. */
-  overlay: SVGGElement;
-  deckLayer: SVGSVGElement;
-}
-
-export function composePlan(background: string, deck: string, opts: {
-  orientation: Orientation;
-  backgroundViewBox: [number, number, number, number];
-  deckViewBox: [number, number, number, number];
-  title: string;
-}): ComposedPlan {
-  const [bx, by, bw, bh] = opts.backgroundViewBox;
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', 'fp-plan__svg');
-  svg.setAttribute('role', 'group');
-  svg.setAttribute('aria-label', opts.title);
-  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  svg.setAttribute('viewBox', opts.orientation === 'vertical'
-    ? `${bx} ${by} ${bw} ${bh}`
-    : `${-(by + bh)} ${bx} ${bh} ${bw}`);
-
-  const defs = document.createElementNS(SVG_NS, 'defs');
-  defs.innerHTML = `<pattern id="fp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <rect width="6" height="6" style="fill:#eef0f4"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d7e1" stroke-width="2"/></pattern>`;
-  svg.appendChild(defs);
-
-  const rotate = document.createElementNS(SVG_NS, 'g');
-  if (opts.orientation === 'horizontal') rotate.setAttribute('transform', 'rotate(90)');
-  svg.appendChild(rotate);
-
-  const bg = document.createElementNS(SVG_NS, 'svg');
-  for (const [k, v] of Object.entries({ x: bx, y: by, width: bw, height: bh, viewBox: `${bx} ${by} ${bw} ${bh}`, overflow: 'visible' })) bg.setAttribute(k, String(v));
-  bg.setAttribute('aria-hidden', 'true');
-  importChildren(background, 'bg-', bg);
-  rotate.appendChild(bg);
-
-  const [dx, dy, dw, dh] = opts.deckViewBox;
-  const deckLayer = document.createElementNS(SVG_NS, 'svg');
-  for (const [k, v] of Object.entries({ x: dx, y: dy, width: dw, height: dh, viewBox: `${dx} ${dy} ${dw} ${dh}`, overflow: 'visible' })) deckLayer.setAttribute(k, String(v));
-  importChildren(deck, 'dk-', deckLayer);
-  rotate.appendChild(deckLayer);
-
-  const overlay = document.createElementNS(SVG_NS, 'g');
-  overlay.setAttribute('class', 'fp-overlay');
-  deckLayer.appendChild(overlay);
-  return { svg, overlay, deckLayer };
-}
-
-/** Recentre le numéro dans la cabine et le garde lisible quand le plan est pivoté. */
-export function relabelCabin(group: SVGGElement, orientation: Orientation) {
-  const shape = group.querySelector<SVGGraphicsElement>('path, rect, polygon');
-  const text = group.querySelector<SVGTextElement>('text');
-  if (!shape || !text) return;
-  const box = shape.getBBox();
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  text.removeAttribute('transform');
-  text.setAttribute('x', String(cx));
-  text.setAttribute('y', String(cy));
-  text.setAttribute('text-anchor', 'middle');
-  text.setAttribute('dominant-baseline', 'central');
-  if (orientation === 'horizontal') text.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
-}
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 export function svgEl<K extends keyof SVGElementTagNameMap>(name: K, attrs: Record<string, string | number>): SVGElementTagNameMap[K] {
   const el = document.createElementNS(SVG_NS, name);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
   return el;
+}
+
+/** Contour → attribut `d` (règle de remplissage evenodd pour les trous). */
+export function ringsToPath(rings: PlanRings): string {
+  return rings.flatMap(polygon => polygon.map(ring => `M${ring.map(([x, y]) => `${x},${y}`).join('L')}Z`)).join('');
+}
+
+/** Espaces dont le nom n'est pas écrit sur le plan (circulations, locaux techniques, équipage). */
+const UNLABELED = new Set(['coursive', 'zone-equipage', 'vide', 'local', 'palier']);
+const LABEL_SIZE = 7.5;
+/** Largeur moyenne d'un caractère, en fraction de la taille de police. */
+const CHAR = 0.56;
+
+/** Nom de l'espace s'il tient dans son contour, dans le sens de lecture de l'écran ; sinon sa forme courte, sinon rien. */
+function fittingLabel(unit: PlanUnit, orientation: Orientation): string | null {
+  if (!unit.name || UNLABELED.has(unit.type)) return null;
+  const [, , w, h] = unit.bbox;
+  const along = orientation === 'horizontal' ? h : w;
+  const across = orientation === 'horizontal' ? w : h;
+  if (across < LABEL_SIZE * 1.3) return null;
+  const short = unit.name.replace(/\s*\(.*\)$/, '');
+  return [unit.name, short].find(text => text.length * CHAR * LABEL_SIZE <= along * 0.92) ?? null;
+}
+
+/** Texte centré ; `across` : écrit dans l'autre sens de l'écran (cabine plus profonde que large). */
+function label(text: string, [x, y]: [number, number], className: string, orientation: Orientation, across = false, size?: number): SVGTextElement {
+  const turned = (orientation === 'horizontal') !== across;
+  const t = svgEl('text', {
+    class: className, x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+    ...(turned ? { transform: `rotate(-90 ${x} ${y})` } : {}),
+    ...(size ? { style: `font-size:${size}px` } : {}),
+  });
+  t.textContent = text;
+  return t;
+}
+
+/** Taille des numéros de cabine (feuille de style : 9,5 unités) et largeur moyenne d'un chiffre. */
+const CABIN_LABEL = 9.5;
+const DIGIT = 0.62;
+const CABIN_LABEL_MIN = 6.5;
+
+/** Numéro dans le sens de lecture de l'écran, réduit s'il le faut ; dans l'autre sens si la cabine est trop étroite. */
+function cabinLabel(cabin: PlanCabin, orientation: Orientation): SVGTextElement {
+  const [, , w, h] = cabin.bbox;
+  const wide = orientation === 'horizontal' ? h : w;
+  const deep = orientation === 'horizontal' ? w : h;
+  const need = cabin.id.length * DIGIT;
+  const fit = (extent: number) => Math.min(CABIN_LABEL, (extent * 0.9) / need);
+  const across = fit(wide) < CABIN_LABEL_MIN && deep > wide;
+  const size = Math.max(5, fit(across ? deep : wide));
+  return label(cabin.id, cabin.center, 'cls-txt', orientation, across, size < CABIN_LABEL ? Math.round(size * 10) / 10 : undefined);
+}
+
+export interface ComposedPlan {
+  svg: SVGSVGElement;
+  /** Calque dans le repère du plan, pour les marqueurs et badges. */
+  overlay: SVGGElement;
+  deckLayer: SVGGElement;
+}
+
+export function composePlan(ship: ShipConfig, deck: number, opts: { orientation: Orientation; title: string }): ComposedPlan {
+  const [bx, by, bw, bh] = ship.backgroundViewBox;
+  const plan = ship.plan.decks[String(deck)];
+  const svg = svgEl('svg', {
+    class: 'fp-plan__svg', role: 'group', 'aria-label': opts.title, preserveAspectRatio: 'xMidYMid meet',
+    viewBox: opts.orientation === 'vertical' ? `${bx} ${by} ${bw} ${bh}` : `${-(by + bh)} ${bx} ${bh} ${bw}`,
+    'data-navire': ship.code, 'data-pont': plan?.levelId ?? '',
+  });
+
+  const defs = svgEl('defs', {});
+  defs.innerHTML = `<pattern id="fp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" style="fill:#eef0f4"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d7e1" stroke-width="2"/></pattern>`;
+  svg.appendChild(defs);
+
+  const rotate = svgEl('g', opts.orientation === 'horizontal' ? { transform: 'rotate(90)' } : {});
+  svg.appendChild(rotate);
+  rotate.appendChild(svgEl('path', { class: 'fp-hull', d: ringsToPath(ship.outline), 'fill-rule': 'evenodd', 'aria-hidden': 'true' }));
+
+  const deckLayer = svgEl('g', { class: 'fp-deck' });
+  rotate.appendChild(deckLayer);
+  if (plan) {
+    deckLayer.appendChild(svgEl('path', { class: 'fp-deck__floor', d: ringsToPath(plan.outline), 'fill-rule': 'evenodd' }));
+    // Circulations d'abord (dessous), puis les autres espaces.
+    const units = [...plan.units].sort((a, b) => Number(b.type === 'coursive') - Number(a.type === 'coursive'));
+    for (const unit of units) {
+      const g = svgEl('g', { class: 'fp-u', 'data-id': unit.id, 'data-type': unit.type, ...(unit.color ? { 'data-color': unit.color } : {}) });
+      if (unit.name) {
+        const title = svgEl('title', {});
+        title.textContent = unit.name;
+        g.appendChild(title);
+      }
+      g.appendChild(svgEl('path', { d: ringsToPath(unit.rings), 'fill-rule': 'evenodd' }));
+      const text = fittingLabel(unit, opts.orientation);
+      if (text) g.appendChild(label(text, unit.labelAt, 'fp-u__label', opts.orientation));
+      deckLayer.appendChild(g);
+    }
+    if (plan.openings.length) {
+      deckLayer.appendChild(svgEl('path', { class: 'fp-doors', 'aria-hidden': 'true',
+        d: plan.openings.map(line => `M${line.map(([x, y]) => `${x},${y}`).join('L')}`).join('') }));
+    }
+    for (const cabin of plan.cabins) {
+      const g = svgEl('g', { 'data-name': cabin.id, 'data-id': cabin.unitId });
+      g.appendChild(svgEl('path', { class: 'cls-1', d: ringsToPath(cabin.rings), 'fill-rule': 'evenodd' }));
+      g.appendChild(cabinLabel(cabin, opts.orientation));
+      deckLayer.appendChild(g);
+    }
+  }
+
+  const overlay = svgEl('g', { class: 'fp-overlay' });
+  deckLayer.appendChild(overlay);
+  return { svg, overlay, deckLayer };
+}
+
+/**
+ * Silhouette du navire vue de dessus (proue en haut), en image SVG : contour du modèle et pont le plus haut.
+ * Sert d'illustration (page d'accueil) à la place de l'ancien fond de plan du check-in.
+ */
+export function shipSilhouetteUrl(ship: ShipConfig): string {
+  const [bx, by, bw, bh] = ship.backgroundViewBox;
+  const top = [...ship.decks].reverse().map(d => ship.plan.decks[String(d.number)]).find(d => d && d.units.length + d.cabins.length > 0);
+  const fill = (type: string) => (type === 'pont-exterieur' ? '#c9e7f2' : type === 'coursive' || type === 'hall' ? '#ffffff' : '#e3e6ec');
+  const parts = [
+    `<path d="${ringsToPath(ship.outline)}" fill="#ffffff" stroke="#fcd333" stroke-width="10" fill-rule="evenodd"/>`,
+    ...(top ? [
+      ...top.units.map(u => `<path d="${ringsToPath(u.rings)}" fill="${fill(u.type)}" fill-rule="evenodd"/>`),
+      ...top.cabins.map(c => `<path d="${ringsToPath(c.rings)}" fill="#f4f5f8" stroke="#bcbcbc" stroke-width="1"/>`),
+    ] : []),
+  ];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}">${parts.join('')}</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

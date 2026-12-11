@@ -1,6 +1,6 @@
 # Web app d'enregistrement : consignes pour les agents et les développeurs
 
-Hackathon Corsica Ferries Corsica Ferries (Mega Serena). **Une seule application** : le choix de cabine à l'enregistrement en ligne (J-7), sur le modèle du site corsica-ferries.fr. Parcours : le mail « Choisissez votre cabine » → le détail de la réservation (bandeau) → le plan 2D / la maquette 3D et le conseiller → la validation.
+Hackathon Corsica Ferries Corsica Ferries. Le navire affiché est celui de la réservation (`navireCode`), lu dans son modèle cf-navire/1 (`GET /flotte/{code}`). **Une seule application** : le choix de cabine à l'enregistrement en ligne (J-7), sur le modèle du site corsica-ferries.fr. Parcours : le mail « Choisissez votre cabine » → le détail de la réservation (bandeau) → le plan 2D / la maquette 3D et le conseiller → la validation.
 
 | Entrée | Fichiers |
 |---|---|
@@ -19,16 +19,16 @@ npm run test              # tests unitaires (Vitest)
 npm run test:e2e          # Playwright Chromium sur le build de production (port 4180)
 npm run screenshots       # captures 375×812 → 1920×1080 dans artifacts/screenshots/ (non versionné)
 npm run email -- FAMILLE-001   # mail « Choisissez votre cabine » dans artifacts/emails/
-npm run import:ship -- MSE     # régénère plan.generated.json, public/module/ships/mse, rapport de correspondances
+npm run fixtures               # enregistre les réponses du back (/flotte/MSE, /flotte/FAC, réservations de démo) pour ?mock
 ```
 
 `E2E_SKIP_BUILD=1 npm run test:e2e` réutilise le dernier build.
 
 ## Règles métier (non négociables)
 
-- **Aucune donnée inventée.** Pas de coordonnées de service, pas d'ascenseur, pas d'itinéraire, pas d'accessibilité PMR supposée. Ce qui manque est affiché comme « non fourni » / « non évaluable ».
+- **Aucune donnée inventée.** Aucune position hors du modèle du navire, pas d'itinéraire tracé au jugé, pas d'accessibilité PMR supposée. Ce qui manque est affiché comme « non fourni » / « non évaluable ».
 - **Rapprochement API ↔ plan strict** : même pont ET même numéro (`src/utils/correspondence.ts`). Jamais d'approximation.
-- **Les SVG originaux ne sont jamais modifiés** : copies à l'identique dans `data-sources/` (sources) et `public/module/ships/` (servies) ; toute adaptation se fait en mémoire (`svgCompose.ts`, `plan3d.ts`).
+- **Les plans viennent du modèle du navire** (`/flotte/{code}`, dossier `app/navires/` de Mehdi) : le front ne les modifie jamais ; il les compile en mémoire (`src/data/ships/compile.ts`, `svgCompose.ts`, `plan3d.ts`). Une position non vérifiée dans le modèle est affichée « approximative ».
 - **Une confirmation du mock ou d'un backend non déclaré réel est une simulation** (`confirmsRealReservation`), affichée comme telle et transmise avec `simulation: true` à l'hôte.
 - **Hors connexion : jamais de confirmation**, disponibilités marquées comme potentiellement obsolètes.
 - Le module **ne remplace ni le moteur de réservation ni les consignes de sécurité** du navire.
@@ -41,9 +41,9 @@ npm run import:ship -- MSE     # régénère plan.generated.json, public/module/
 - **Design system** : `src/styles/tokens.css` (valeurs mesurées sur corsica-ferries.fr, voir `docs/design-audit.md`) ; composants dans `src/styles/module.css`. Mélissa (design) peut modifier ces deux fichiers et `src/components/` sans toucher à la logique.
 - États de cabine jamais signalés par la seule couleur : motif (hachures), pictogramme (✓ ★) et libellé `aria-label`.
 - Textes en français, typographie française (espaces insécables, apostrophes ’).
-- Nouveau navire : `data-sources/ships/<CODE>/manifest.json` → `npm run import:ship -- <CODE>` → `src/data/ships/<code>/config.ts` → enregistrement dans `src/data/ships/index.ts`.
+- Nouveau navire : publié par l'atelier, rien à coder ; `npm run fixtures` pour le mode simulé, `src/three/maquettes.ts` s'il a une maquette 3D (voir `docs/data-pipeline.md`).
 - Ne déclarez jamais un test réussi sans l'avoir exécuté.
 
 ## Documentation
 
-`docs/README.md` (point d'entrée du module), `docs/architecture.md`, `docs/integration-gwt-webview.md`, `docs/design-audit.md`, `docs/technical-choices.md`, `docs/data-pipeline.md`, `docs/user-needs.md`, `docs/demo-scenario.md`, `docs/features-status.md`, `docs/rapport-correspondances-mse.md`.
+`docs/README.md` (point d'entrée du module), `docs/architecture.md`, `docs/integration-gwt-webview.md`, `docs/design-audit.md`, `docs/technical-choices.md`, `docs/data-pipeline.md`, `docs/user-needs.md`, `docs/demo-scenario.md`, `docs/features-status.md`.

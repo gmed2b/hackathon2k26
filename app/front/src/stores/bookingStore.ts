@@ -149,7 +149,7 @@ export const useBooking = create<BookingState>((set, get) => ({
       const confirmation = await api.chooseCabins(reservationId, selected);
       const simulation = !api.confirmsRealReservation;
       set({ submit: { status: 'confirmed', confirmation, simulation } });
-      void saveTrip({ ship: 'MSE', reservationId, savedAt: Date.now(), cabins: confirmation.cabinesChoisies.map(c => ({ numero: c.numero, pont: c.pont })) });
+      void saveTrip({ ship: get().data?.navireCode ?? 'MSE', reservationId, savedAt: Date.now(), cabins: confirmation.cabinesChoisies.map(c => ({ numero: c.numero, pont: c.pont })) });
       emit({ type: 'selection:confirmed', payload: { reservationId, cabins: selected, statut: confirmation.statut, simulation } });
     } catch (error) {
       const message = userMessage(error);

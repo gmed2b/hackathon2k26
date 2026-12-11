@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { factualGuidance, parseLocationCode } from '../../src/features/navigation/positioning';
-import { MSE, MSE_SERVICES_DIRECTORY } from '../../src/data/ships/mse/config';
+import { FAC, MSE, MSE_SERVICES } from './navires';
 
 describe('repérage à bord', () => {
   it('lit le format court des QR codes de repère', () => {
@@ -22,12 +22,22 @@ describe('repérage à bord', () => {
     expect(g.routeAvailable).toBe(false);
     expect(g.markers.map(m => m.role)).toEqual(['depart', 'arrivee']);
     expect(g.facts.join(' ')).toMatch(/Montez de 1 pont/);
-    expect(g.facts.join(' ')).toMatch(/Cabins 8101 – 8466/);
+    expect(g.facts.join(' ')).toMatch(/Cabines 8101 à 8466/);
   });
-  it('pour un service : pont uniquement, emplacement précis signalé comme non fourni', () => {
-    const spa = MSE_SERVICES_DIRECTORY.find(s => s.id === 'wellness-spa')!;
+  it('pour un service : l’espace du modèle, signalé approximatif tant qu’il n’est pas vérifié', () => {
+    const spa = MSE_SERVICES.find(s => s.id === 'wellness-spa')!;
+    expect(spa.verified).toBe(false);
     const g = factualGuidance(MSE, { deck: 7, source: 'saisie' }, { kind: 'service', service: spa });
-    expect(g.facts.join(' ')).toMatch(/non fourni/);
+    expect(g.facts.join(' ')).toMatch(/Wellness/i);
+    expect(g.facts.join(' ')).toMatch(/emplacement approximatif/);
+    expect(g.facts.join(' ')).toMatch(/Montez de 2 ponts/);
     expect(g.markers).toEqual([]);
+  });
+  it('bâtiment de la démonstration : étages et nom de la salle, sans avant ni arrière', () => {
+    const g = factualGuidance(FAC, { deck: 1, cabin: '7213', source: 'saisie' }, { kind: 'cabine', deck: 2, numero: '8014' });
+    const text = g.facts.join(' ');
+    expect(text).toMatch(/cabine 7213, 1er étage, salle de cours R\+1/);
+    expect(text).toMatch(/Montez de 1 étage/);
+    expect(text).not.toMatch(/proue|avant du navire/);
   });
 });

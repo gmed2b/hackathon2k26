@@ -1,52 +1,40 @@
-# Pipeline de données des plans
+# Données des navires
 
-## Sources
+Le front ne contient plus de plan à lui : chaque navire est **un modèle cf-navire/1** (profil IMDF, GeoJSON en mètres), publié par l'atelier et servi par le back. Format et workflow : `app/navires/README.md` (dossier de Mehdi). Le front ne fait que **lire** ces modèles.
 
-`data-sources/ships/<CODE>/` contient des **copies à l'identique** des fichiers du hackathon (jamais modifiées) et un `manifest.json` :
+## D'où vient le navire affiché
 
-```json
-{
-  "code": "MSE",
-  "name": "Mega Serena",
-  "background": "plans/MSE-Background.svg",
-  "decks": [{ "number": 7, "file": "plans/MSE-DECK-7.svg" }, …],
-  "signage": { "knownDecks": [3, 5, 6, 7, 8, 9, 10, 11], "cabinRanges": { "7": [7101, 7466], … } },
-  "apiExample": "../../api/exemple-api-cabines (1).json"
-}
-```
+1. La réservation (`GET /reservation/{id}/cabines`) porte `navireCode` (`MSE`, `FAC`…). Sans réservation (exploration, repérage), le navire par défaut est `MSE`. `?ship=<CODE>` force un navire, pour le débogage seulement.
+2. `src/services/flotte/index.ts` charge `GET /flotte/{code}` (modèle + catalogue). La réponse est gardée dans IndexedDB avec son `ETag` : requête conditionnelle (`If-None-Match`, 304), et repli sur la copie gardée hors connexion. En `?mock` (sans back), elle vient des fixtures enregistrées (voir plus bas).
+3. `src/data/ships/compile.ts` compile le modèle pour l'interface : repère du plan (proue en haut, 10 unités par mètre), contours des espaces, portes, cabines (numéro, zone avant / milieu / arrière, côté bâbord / tribord, centre en mètres), ponts (nom, altitude, résumé), lieux (restaurants, bars, toilettes, garages…) avec leur provenance.
 
-Le cahier des charges annonçait des plans « au format CSV » ; l'archive fournie contient des **SVG**. Le pipeline travaille donc sur les SVG.
+Rien n'est inventé : une cabine dont la position n'est ni relevée ni vérifiée dans le modèle (`cf.source.methode` hors `ocr` / `releve`, `verifie: false`) est marquée **approximative** ; les lieux non vérifiés aussi.
 
-## `npm run import:ship -- <CODE>`
+## Rapprochement API ↔ plan
 
-`scripts/import-ship.ts` :
+Strict : même pont **et** même numéro (`src/utils/correspondence.ts`). Une cabine de la réservation absente du modèle est signalée « hors des plans fournis », jamais placée au jugé. Les tests `tests/unit/planData.test.ts` vérifient le rapprochement des réservations enregistrées (FAMILLE-001, PMR-001, CHIEN-001, SUITE-001, DEMO-FAC-001) et de `DEMO-PLAN-001`.
 
-1. Lit chaque plan avec un parseur XML, compose les transformations (`translate`, `matrix`) jusqu'à chaque cabine (`src/utils/svgGeometry.ts`, partagé avec l'application).
-2. **Indexe une cabine** quand un groupe `g[data-name]` numérique contient une forme et un texte identique au numéro ; relève boîte englobante, centre, calque d'origine, présence du pictogramme hublot.
-3. Calcule la **zone** (avant / centre / arrière, par tiers de la longueur) et le **côté** (gauche / axe / droite en regardant vers la proue) — conventions documentées, jamais présentées comme des données Corsica Ferries.
-4. Vérifie la cohérence avec la signalétique (plages de numéros affichées à bord).
-5. Recense les tracés `escaliers` / `lift` : présents **uniquement en commentaires XML**, donc non exploités.
-6. Rapproche l'exemple d'API des plans de façon **stricte** (même pont et même numéro, `src/utils/correspondence.ts`).
-7. Écrit :
-   - `src/data/ships/<code>/plan.generated.json` (index utilisé par l'application) ;
-   - `public/module/ships/<code>/*.svg` (copies servies, renommées `deck-<n>.svg`, `background.svg`) ;
-   - `docs/rapport-correspondances-<code>.md` et `artifacts/reports/correspondances-<code>.json` (avec empreintes SHA-256 des sources).
+## Plan 2D et 3D
 
-Résultat pour le Mega Serena : 218 cabines (pont 7), 172 (pont 8), 42 (pont 11) ; **0 / 5** cabine de l'exemple d'API ne correspond aux plans (deux sont sur le pont 9, sans plan). Voir `rapport-correspondances-mse.md`.
+- 2D (`svgCompose.ts`) : le SVG est composé à partir du modèle (coque, espaces, portes, cabines, numéros ajustés à la taille de la cabine). Plus aucun fichier SVG n'est embarqué.
+- 3D « plans » (`plan3d.ts`) : les mêmes contours extrudés, à l'altitude de chaque pont.
+- Maquette 3D (`ShipModel3D.tsx`, navires listés dans `src/three/maquettes.ts`, aujourd'hui le seul Mega Serena) : épingles des cabines et des lieux placées avec les mètres du modèle, même repère que la maquette. Un navire ou bâtiment sans maquette (la fac, `FAC`) reste en 2D, sans bouton 3D.
 
-## Données de démonstration
+## Fixtures du mode simulé
 
-`npm run generate:demo` produit `src/data/mock/demo-plan-001.json` : 42 cabines **réelles** des plans (numéros et ponts), type déduit du pictogramme hublot, autres attributs et disponibilités **tirés au hasard avec une graine fixe** et déclarés fictifs dans `_description`. Le scénario de conflit 409 (`_simulation.conflitsAuPost`) y est documenté.
+`npm run fixtures` (back lancé sur `:8000`, ou `-- --api URL`) enregistre **telles quelles** les réponses du back :
 
-## Ajouter un navire de la flotte
+- `src/data/mock/flotte-mse.json`, `src/data/mock/flotte-fac.json` : `GET /flotte/{code}` ;
+- `src/data/mock/reservations-enregistrees.json` : `GET /reservation/{id}/cabines` des réservations de démonstration (fictives, signalées par `_description`).
 
-1. Copier les SVG dans `data-sources/ships/<CODE>/plans/` et écrire le `manifest.json`.
-2. `npm run import:ship -- <CODE>` et relire le rapport (anomalies, correspondances).
-3. Créer `src/data/ships/<code>/config.ts` (sur le modèle de `mse/config.ts`) : ponts connus et résumés de la signalétique, `services.ts` (sans coordonnées si elles ne sont pas fournies), `navigation-graph.json` (statut `manquant` tant qu'aucun relevé n'existe).
-4. Enregistrer le navire dans `src/data/ships/index.ts`. Le module l'affiche avec `?ship=<CODE>`.
+À relancer après chaque publication d'un navire, sur une base fraîchement importée (`cd app/back && uv run python -m app.importation`).
 
-Aucun code de rendu n'est à écrire : le plan 2D, la 3D, la recherche et l'assistant fonctionnent à partir de ces données.
+`src/data/mock/demo-plan-001.json` est figé : son générateur, qui lisait les anciens SVG, a été retiré ; ses numéros figurent tous dans le modèle du Mega Serena (vérifié par les tests).
 
-## Graphe de circulation (pour activer les itinéraires)
+## Ajouter un navire
 
-`navigation-graph.json` : nœuds (couloir, porte de cabine, escalier, ascenseur, service, repère QR) en coordonnées du plan, arêtes avec longueur et `stepFree` (praticable sans marche ; inconnu = non accessible). Il doit être relevé sur place ou fourni par Corsica Ferries ; les tracés commentés des SVG pourraient servir de point de départ **après validation**.
+Côté front, rien à coder : publier le navire avec l'atelier, puis `npm run fixtures` pour le mode simulé (et ajouter son code à la liste des fixtures dans `scripts/enregistrer-fixtures.ts` et `src/services/flotte/index.ts`). S'il a une maquette 3D, l'ajouter à `src/three/maquettes.ts`.
+
+## Itinéraires
+
+Le back sait calculer un itinéraire (`GET /flotte/{code}/itineraire`) ; le front ne l'affiche pas encore. La page de repérage donne des indications factuelles (pont, zone, côté, écart de ponts) et le dit.

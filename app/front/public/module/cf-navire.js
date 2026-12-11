@@ -3,14 +3,16 @@
  * sans rien reconstruire. Un fichier JavaScript, aucune dépendance, aucun style global :
  *
  *   <script type="module" src="/module/cf-navire.js"></script>
- *   <cf-navire reservation="FAMILLE-001" navire="MSE"></cf-navire>
+ *   <cf-navire reservation="FAMILLE-001"></cf-navire>
+ *
+ * Le navire (plan, ponts, lieux) est celui de la réservation (`navireCode` de l'API) : rien à préciser.
  *
  *   // Côté GWT (JsInterop) ou JavaScript de la page :
  *   navire.addEventListener('cabines-choisies', e => moteur.validerCabines(e.detail.numeros));
  *
  * L'élément ouvre le module dans une iframe (isolation des styles et des scripts) et traduit ses
  * messages postMessage (enveloppe « corsicaferries », version 1) en événements DOM :
- *   navire-pret        { reservation, navire }
+ *   navire-pret        { reservation, navire }   (navire : null, sauf forçage de débogage ?ship=)
  *   selection-modifiee { reservation, numeros, aChoisir }
  *   cabines-choisies   { reservation, numeros, statut, simulation }
  *   choix-annule       { reservation }
@@ -45,8 +47,6 @@ class CfNavire extends HTMLElement {
     url.searchParams.set('hostOrigin', location.origin);
     const reservation = this.getAttribute('reservation');
     if (reservation && SAFE_ID.test(reservation)) url.searchParams.set('reservationId', reservation);
-    const ship = this.getAttribute('navire');
-    if (ship && /^[A-Za-z]{2,5}$/.test(ship)) url.searchParams.set('ship', ship.toUpperCase());
     url.hash = '#/booking';
     const frame = document.createElement('iframe');
     frame.title = this.getAttribute('titre') || 'Choix de cabine';

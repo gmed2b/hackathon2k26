@@ -7,6 +7,8 @@ import { ChooseCabinButton } from './ChooseCabinButton';
 import type { Cabin } from '../../types/api';
 import type { PlanCabin } from '../../types/ship';
 import { describePlace } from '../navigation/positioning';
+import { useApp } from '../../app/context';
+import { deckTitle } from '../../data/ships';
 import { typeLabel } from './filters';
 
 interface Props {
@@ -28,6 +30,7 @@ interface Props {
  */
 export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onShow, onClose }: Props) {
   const { selected } = useBooking();
+  const ship = useApp().ship?.config;
   const [touring, setTouring] = useState(false);
   const close = <button type="button" className="fp-pcard__close" onClick={onClose} aria-label="Fermer la fiche"><X className="fp-icon" aria-hidden /></button>;
 
@@ -35,7 +38,7 @@ export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onSh
     return <section className="fp-pcard" aria-live="polite" aria-label={`Cabine ${numero}`}>
       <div className="fp-pcard__head"><h3>Cabine {numero}</h3>{close}</div>
       <p className="fp-small">{planOnly
-        ? `Pont ${planOnly.deck}, ${describePlace(planOnly.cabin)}. Elle n’est pas proposée pour votre réservation (attribuée, indisponible ou d’une autre catégorie).`
+        ? `${deckTitle(ship, planOnly.deck)}, ${describePlace(planOnly.cabin)}. Elle n’est pas proposée pour votre réservation (attribuée, indisponible ou d’une autre catégorie).`
         : 'Cette cabine n’est pas proposée pour votre réservation.'}</p>
     </section>;
   }
@@ -59,7 +62,7 @@ export function PlanCabinCard({ numero, cabin, plan, planOnly, advisedWith, onSh
       <div className="fp-pcard__info">
         <p><strong>{typeLabel(cabin.type)}</strong> · {cabin.capacite} place{cabin.capacite > 1 ? 's' : ''}</p>
         <p className="fp-pcard__where"><MapPin className="fp-icon" aria-hidden />
-          {plan ? `Pont ${cabin.pont}, ${describePlace(plan)}` : `Pont ${cabin.pont} — emplacement absent des plans fournis`}</p>
+          {plan ? `${deckTitle(ship, cabin.pont)}, ${describePlace(plan)}` : `${deckTitle(ship, cabin.pont)} — emplacement absent des plans fournis`}</p>
         {(cabin.animauxAcceptes || cabin.accessiblePMR || cabin.serrureConnectee) && <p className="fp-pcard__extras">
           {cabin.animauxAcceptes && <span><PawPrint className="fp-icon" aria-hidden /> Animaux acceptés</span>}
           {cabin.accessiblePMR && <span><Accessibility className="fp-icon" aria-hidden /> Accessible</span>}

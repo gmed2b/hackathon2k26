@@ -17,15 +17,16 @@ const LINKS: { route: Route; label: string; Icon: typeof Ship; mobile?: boolean 
 
 /**
  * En-tête du mode autonome uniquement (jamais en mode intégré).
- * Logo Corsica Ferries sur le bloc jaune, comme sur le site, avec la mention « prototype ».
+ * Logo Corsica Ferries sur le bloc jaune, comme sur le site, et le nom du navire affiché.
  */
 export function StandaloneHeader() {
-  const { runtime, navigate } = useApp();
+  const { runtime, navigate, ship } = useApp();
+  const name = ship?.config.name ?? 'Corsica Ferries';
   const go = (route: Route) => (e: React.MouseEvent) => { e.preventDefault(); navigate(route); };
   return <header className="fp-header">
-    <a className="fp-header__brand" href="#/" onClick={go('home')} aria-label="Accueil du module Mega Serena">
+    <a className="fp-header__brand" href="#/" onClick={go('home')} aria-label={`Accueil du module ${name}`}>
       <img className="fp-header__logo" src={logo} alt="Corsica Ferries" width={126} height={44} />
-      <span>Mega Serena · prototype</span>
+      <span>{name}</span>
     </a>
     <nav className="fp-header__nav" aria-label="Sections du module">
       {LINKS.map(({ route, label, Icon, mobile }) =>
