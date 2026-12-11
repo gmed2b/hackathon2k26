@@ -19,7 +19,7 @@
     "cf": {
      "description": "Produits du terroir corse, parfums et cosmétiques.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -45,7 +45,7 @@
     "cf": {
      "description": "Restaurant brasserie de cuisine italienne.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -71,7 +71,7 @@
     "cf": {
      "description": "Bar en plein air : boissons fraîches, snacks, sandwichs.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.5 m dans son espace (Lido Beach Bar)"
@@ -97,7 +97,7 @@
     "cf": {
      "description": "Burgers maison.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -123,7 +123,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -149,7 +149,7 @@
     "cf": {
      "description": "Bar à cocktails, avec en-cas salés ou sucrés et planches à partager.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -175,7 +175,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -201,7 +201,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.2 m dans son espace (Salle de jeux vidéo)"
@@ -227,7 +227,7 @@
     "cf": {
      "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 35.9 m dans son espace (Sweet Café)"
@@ -253,7 +253,7 @@
     "cf": {
      "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 4.1 m dans son espace (Sweet Café)"
@@ -279,7 +279,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -305,7 +305,7 @@
     "cf": {
      "description": "Self-service : entrées, plats, desserts, petit-déjeuner, plats sans gluten.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"

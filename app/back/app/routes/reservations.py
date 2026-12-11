@@ -43,6 +43,7 @@ def lire_cabines(reservation_id: str, s: SessionDep):
     return CabinesDeLaReservation(
         reservation_id=reservation.id,
         navire=s.get(Navire, traversee.navire_code).nom,
+        navire_code=traversee.navire_code,
         passagers=Passagers(
             adultes=reservation.adultes,
             enfants=reservation.enfants,
@@ -85,7 +86,7 @@ def choisir_cabines(reservation_id: str, choix: ChoixDeCabines, s: SessionDep):
         404: ERREURS[404],
         409: {"description": "CABINES_NON_CHOISIES : aucune cabine attribuée à la réservation, ni par défaut ni choisie"},
     },
-    summary="Paquet hors ligne du passager : ses cabines et ses itinéraires calculés d'avance, plus le paquet du navire",
+    summary="Paquet hors ligne du passager : ses cabines et ses trajets calculés d'avance (le navire : GET /flotte/{code}/paquet)",
 )
 def lire_paquet(reservation_id: str, requete: Request, s: SessionDep):
-    return paquet.reponse(requete, paquet.paquet_passager(requete.app.state, s, reservation_id))
+    return paquet.reponse(requete, paquet.paquet_passager(s, reservation_id))

@@ -39,23 +39,9 @@ class Domaine:
 DOMAINES: dict[str, Domaine] = {
     d.nom: d
     for d in [
-        Domaine("navire", "Identité et chiffres du navire", "reel/navire.json", None),
-        Domaine("ponts", "Les ponts et leur usage", "reel/ponts.json", "fictif/ponts.json", cle="numero"),
-        Domaine(
-            "cabines",
-            "Cabines : position (plans SVG) et attributs (type, capacité, PMR, animaux, serrure)",
-            "plans/*-DECK-*.svg",
-            "fictif/cabines-attributs.json",
-            cle="numero",
-        ),
-        Domaine("lieux", "Lieux à bord et fiches identité", "reel/lieux.json", "fictif/lieux.json"),
-        Domaine("garages", "Zones de garage", "reel/garages.json", "fictif/garages.json"),
-        Domaine("liaisons", "Escaliers, ascenseurs et parcours", "reel/liaisons.json", "fictif/liaisons.json"),
-        Domaine("qr-codes", "QR codes à bord", None, "fictif/qr-codes.json"),
         Domaine("traversees", "Traversées : vrais départs, navire affecté", "reel/traversees.json", "fictif/traversees.json"),
         Domaine("reservations", "Réservations à enregistrer (API simulée)", None, "fictif/reservations.json"),
         Domaine("occupation", "Cabines déjà prises par d'autres passagers", None, "fictif/occupation.json", cle="traversee"),
-        Domaine("affluence", "Fréquentation des zones", None, "fictif/affluence.json"),
     ]
 }
 

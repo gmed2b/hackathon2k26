@@ -129,7 +129,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "vectorisation",
       "verifie": false,
-      "note": "enveloppe convexe des contours des ponts 6 à 11 vectorisés ; longueur et largeur hors tout du cartouche (back/data/reel/navire.json)"
+      "note": "enveloppe convexe des contours des ponts 6 à 11 vectorisés ; longueur et largeur hors tout du cartouche (navires/MSE/sources/reel/navire.json)"
      }
     },
     "uuid": "73bb81ee-819c-4719-9a4f-f0f937d6e277"

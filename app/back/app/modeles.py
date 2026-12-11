@@ -1,7 +1,8 @@
 """Tables SQLite. Chaque élément porte son étiquette d'origine : `source`, `a_verifier`, `champs_fictifs`.
 
-Les coordonnées (x, y, largeur, hauteur) sont en unités des plans SVG : environ 10 unités par
-mètre, la proue en haut (y croît de la proue vers la poupe).
+La base ne garde que l'état de l'enregistrement (traversées, réservations, cabines attribuées) et une copie
+des cabines de la dernière version publiée de chaque navire (app/navires/, format cf-navire/1). Les
+coordonnées des cabines sont en mètres dans le repère du navire (x vers l'avant, y vers bâbord).
 """
 
 from __future__ import annotations
@@ -30,11 +31,7 @@ class Pont(SQLModel, table=True):
     navire_code: str = Field(primary_key=True, foreign_key="navire.code")
     numero: int = Field(primary_key=True)
     usage: str | None = None
-    plan_svg: str | None = None  # fichier servi sous /plans/
-    largeur_plan: float | None = None
-    hauteur_plan: float | None = None
     altitude_m: float | None = None  # hauteur du pont au-dessus de la ligne de base
-    recalage: dict = _objet()  # correction du plan SVG, déjà appliquée aux coordonnées servies (pont 11)
     source: str = "reel"
     sources: list = _liste()
     a_verifier: list = _liste()
@@ -60,24 +57,6 @@ class Cabine(SQLModel, table=True):
     source: str = "reel"
     a_verifier: list = _liste()
     champs_fictifs: list = _liste()
-
-
-class Lieu(SQLModel, table=True):
-    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
-    id: str = Field(primary_key=True)
-    nom: str
-    type: str | None = None
-    pont: int = Field(index=True)
-    zone: str | None = None  # avant, milieu ou arrière
-    description: str | None = None
-    x: float | None = None
-    y: float | None = None
-    horaires: str | None = None
-    source: str = "reel"
-    sources: list = _liste()
-    a_verifier: list = _liste()
-    champs_fictifs: list = _liste()
-    details: dict = _objet()  # nom sur le panneau, remarques…
 
 
 class Traversee(SQLModel, table=True):
@@ -122,47 +101,3 @@ class Affectation(SQLModel, table=True):
     numero: str = Field(primary_key=True)
     reservation_id: str | None = Field(default=None, index=True, foreign_key="reservation.id")
     par_defaut: bool = False
-
-
-class Garage(SQLModel, table=True):
-    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
-    id: str = Field(primary_key=True)  # par exemple « 5C-5D »
-    pont: int
-    couleur: str
-    pictogramme: str
-    zone: str
-    escalier: str
-    x: float | None = None
-    y: float | None = None
-    y_min: float | None = None  # étendue de la zone le long du navire
-    y_max: float | None = None
-    source: str = "reel"
-    sources: list = _liste()
-    a_verifier: list = _liste()
-    champs_fictifs: list = _liste()
-
-
-class GrapheCirculation(SQLModel, table=True):
-    """Graphe de circulation compact, au format du front, calculé à l'import (une dizaine de secondes)."""
-
-    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
-    graphe: dict = _objet()
-
-
-class Liaison(SQLModel, table=True):
-    """Un escalier ou un ascenseur, avec les ponts qu'il dessert."""
-
-    navire_code: str = Field(primary_key=True, foreign_key="navire.code")
-    id: str = Field(primary_key=True)  # par exemple « escalier-rouge »
-    type: str  # escalier, ascenseur ou parcours
-    nom: str
-    couleur: str | None = None
-    zone: str | None = None
-    x: float | None = None
-    y: float | None = None
-    ponts: list = _liste()
-    source: str = "reel"
-    sources: list = _liste()
-    a_verifier: list = _liste()
-    champs_fictifs: list = _liste()
-    details: dict = _objet()

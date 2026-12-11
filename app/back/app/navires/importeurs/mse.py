@@ -8,11 +8,11 @@ Le modèle réunit, dans le repère du plan général du chantier, ce qui était
   On en reprend le travail déjà fait par `design/modele-3d/` : cabines lues par OCR (`cabines-ga.json`),
   contours de pont et régions vectorisées (`plan-pont-N.json`). Les coursives, espaces publics et noyaux
   d'escalier sont saisis à la main sur ce plan (`mse_geometrie.py`, chaque valeur commentée) ;
-- **SVG du check-in** (`back/data/plans/MSE-DECK-*.svg`) : numérotation officielle des cabines vendues.
+- **SVG du check-in** (`navires/MSE/sources/svg-checkin/MSE-DECK-*.svg`) : numérotation officielle des cabines vendues.
   Toute cabine des SVG est dans le modèle sous ce numéro ;
-- **données réelles sourcées** (`back/data/reel/`) : ponts, lieux, garages, liaisons, en unités SVG,
+- **données réelles sourcées** (`navires/MSE/sources/reel/`) : ponts, lieux, garages, liaisons, en unités SVG,
   convertis en mètres par une transformation affine ajustée sur les cabines communes ;
-- **attributs fictifs des cabines** (`back/data/fictif/cabines-attributs.json`) → `catalogue.json`.
+- **attributs fictifs des cabines** (`navires/MSE/sources/cabines-attributs-fictifs.json`) → `catalogue.json`.
 
 Repère retenu (celui du plan général et du modèle 3D) : x vers l'avant depuis le couple 0, y vers bâbord,
 z vers le haut. Les données d'origine ont déjà y vers bâbord (haut du plan, proue à droite) : rien à inverser.
@@ -37,7 +37,7 @@ import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring, unary_union
 
-from ...importation.svg import lire_plan
+from .svg_gwt import lire_plan
 from ..depot import dossier_navire
 from ..modele import CATEGORIE_IMDF, COLLECTIONS, TRAVERSABLES, Navire, ecrire_dossier, ident, libelle, uuid_stable
 from . import mse_geometrie as G
@@ -47,9 +47,9 @@ APP = Path(__file__).resolve().parents[4]           # …/hackathon2k26/app
 DEPOT = APP.parent
 DONNEES_3D = APP / "design" / "modele-3d" / "donnees"
 TEXTURES_3D = APP / "design" / "modele-3d" / "textures"
-REEL = APP / "back" / "data" / "reel"
-FICTIF = APP / "back" / "data" / "fictif"
-PLANS_SVG = APP / "back" / "data" / "plans"
+SOURCES = APP / "navires" / "MSE" / "sources"
+REEL = SOURCES / "reel"
+PLANS_SVG = SOURCES / "svg-checkin"
 # Le plan général (PDF propriétaire) n'est pas versionné : on le dépose dans navires/MSE/sources/, ou on donne son
 # chemin dans MSE_PLAN_PDF pour qu'il y soit copié. Sans lui, l'import tourne quand même (empreinte absente).
 PDF_ORIGINE = Path(os.environ["MSE_PLAN_PDF"]) if os.environ.get("MSE_PLAN_PDF") else None
@@ -58,7 +58,7 @@ ECHELLE_GA = 18.93          # px/m des découpes du plan général (design/model
 CADRE_GA = (-14.0, 166.0, -16.0, 16.0)
 
 DOC_GA = "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200"
-DOC_SVG = "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)"
+DOC_SVG = "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)"
 TRAVERSABLE_PAR_DEFAUT = TRAVERSABLES - {"escalier", "ascenseur"}  # on ne traverse pas une cage
 
 
@@ -236,7 +236,7 @@ class Importeur:
         self.lieux = lire(REEL / "lieux.json")["donnees"]
         self.garages = lire(REEL / "garages.json")
         self.liaisons = {l["id"]: l for l in lire(REEL / "liaisons.json")["donnees"]}
-        self.fictif = lire(FICTIF / "cabines-attributs.json")
+        self.fictif = lire(SOURCES / "cabines-attributs-fictifs.json")
         self.svg = {p: lire_plan(PLANS_SVG / f"MSE-DECK-{p}.svg") for p in (7, 8, 11)}
         self.unites: list[Unite] = []
         self._murs: dict[int, list[LineString]] = {}
@@ -389,7 +389,7 @@ class Importeur:
         coupes = [x0] + [(a[1] + b[0]) / 2 for a, b in zip(zones, zones[1:])] + [x1]
         for (xa, xb), (_, _, zid) in zip(zip(coupes, coupes[1:]), zones):
             self.poser(f"p{p}-garage-{zid}", p, "garage", rect((xa, xb, y0, y1)), f"Garage {zid}",
-                       src("estimee", note + " ; découpé par zone de garage (back/data/reel/garages.json)"), aire_min=10.0,
+                       src("estimee", note + " ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"), aire_min=10.0,
                        coupe="horizontale")
 
     # ------------------------------------------------------------------ paliers des cages isolées
@@ -533,7 +533,7 @@ class Importeur:
                 type_ = "zone-equipage" if equipage else "cabine"
                 nom = f"Cabine {n} (hors check-in)"
                 if equipage:
-                    f["source"]["note"] += " ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+                    f["source"]["note"] += " ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
                 else:
                     numero = None  # pas de numéro vendu : n° du chantier gardé dans le nom
                     f["source"]["note"] += " ; cabine passagers probable (écart entre le tableau du plan général et le SVG)"
@@ -690,7 +690,7 @@ class Importeur:
                             nom=f"Porte {u.nom.lower()}" if u.nom else None)
 
 
-# Quart du navire de chaque centaine de numéro (back/data/reel/ponts.json, zoneSelonCentaine : 71xx à l'avant,
+# Quart du navire de chaque centaine de numéro (navires/MSE/sources/reel/ponts.json, zoneSelonCentaine : 71xx à l'avant,
 # 74xx à l'arrière ; bornes en x arrondies d'après le plan général). Sert à écarter les numéros mal lus.
 QUARTS = {"71": (100, 150), "72": (68, 110), "73": (20, 68), "74": (-12, 28),
           "81": (100, 150), "82": (60, 110), "84": (-12, 32), "11": (60, 140)}
@@ -747,7 +747,7 @@ def assembler(imp: Importeur) -> Navire:
                  "display_point": point_geo(coque.centroid.x, coque.centroid.y),
                  "cf": {"imo": nav["imo"], "longueur_m": nav["longueurM"], "largeur_m": nav["largeurM"],
                         "source": src("vectorisation", "enveloppe convexe des contours des ponts 6 à 11 vectorisés ; longueur et "
-                                      "largeur hors tout du cartouche (back/data/reel/navire.json)")}}})
+                                      "largeur hors tout du cartouche (navires/MSE/sources/reel/navire.json)")}}})
 
     # --- ponts
     for p in G.PONTS:
@@ -828,8 +828,8 @@ def assembler(imp: Importeur) -> Navire:
                          "name": libelle(nom),
                          "cf": {"couleur": couleur, "pictogramme": picto, "sans_marche": genre == "ascenseur", "longueur_m": None,
                                 "source": src("conversion", f"couleur, pictogramme et ponts desservis ({', '.join(map(str, l['ponts']))}) : "
-                                              f"back/data/reel/liaisons.json, à vérifier ; {l.get('remarque', '')}".strip(),
-                                              document="back/data/reel/liaisons.json (panneau de bord, application, plan général)")}}})
+                                              f"navires/MSE/sources/reel/liaisons.json, à vérifier ; {l.get('remarque', '')}".strip(),
+                                              document="navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)")}}})
 
     # --- zones de garage
     for z in imp.garages["donnees"]:
@@ -853,9 +853,9 @@ def assembler(imp: Importeur) -> Navire:
                      "display_point": point_geo(pt.x, pt.y),
                      "cf": {"type": "zone-garage", "couleur": z["couleur"], "pictogramme": z["pictogramme"], "liaisons": liaisons,
                             "source": src("estimee", "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire "
-                                          "relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; "
+                                          "relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; "
                                           "toute la largeur du garage supposée",
-                                          document="back/data/reel/garages.json")}}})
+                                          document="navires/MSE/sources/reel/garages.json")}}})
 
     _lieux(imp, n)
     _reperes(imp, n)
@@ -900,7 +900,7 @@ def _lieux(imp: Importeur, n: Navire) -> None:
         u, pt, ecart = _placer(imp, p, x, y, cle)
         note = ("position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
                 + (f", ramenée de {ecart:.1f} m dans son espace ({u.nom or u.cle})" if ecart > 0.05 else ""))
-        source = src("conversion", note, document="back/data/reel/lieux.json (panneau de bord, application officielle)")
+        source = src("conversion", note, document="navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)")
         if l["id"] == "salle-jeux-video":
             categorie = "entertainment"
         else:
@@ -935,7 +935,7 @@ def _reperes(imp: Importeur, n: Navire) -> None:
             q = nearest_points(interieur, pt)[0]
             ecart, pt = pt.distance(q), q
         note = (f"emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général "
-                f"({r['emplacement']}), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+                f"({r['emplacement']}), mesuré à 0,5 m près (navires/MSE/sources/reel/qr-codes.json, commit 8309d23)"
                 + (f" ; ramené de {ecart:.1f} m dans la circulation" if ecart > 0.05 else ""))
         n.poser({"type": "Feature", "id": ident(CODE, "repere", r["id"]), "feature_type": "repere",
                  "geometry": point_geo(pt.x, pt.y), "properties": {
@@ -960,7 +960,7 @@ def _sources() -> list[dict]:
         ("liaisons", "Escaliers et ascenseurs", REEL / "liaisons.json", ""),
         ("qr-codes", "Repères manuscrits 7A à 11F du plan général", d / "qr-codes-8309d23.json",
          "copie du fichier retiré au commit suivant 8309d23 ; QR Scan & Go supposés, non confirmés"),
-        ("cabines-attributs", "Attributs commerciaux des cabines (FICTIFS)", FICTIF / "cabines-attributs.json", "données inventées pour la démo"),
+        ("cabines-attributs", "Attributs commerciaux des cabines (FICTIFS)", SOURCES / "cabines-attributs-fictifs.json", "données inventées pour la démo"),
     ]
     entrees += [(f"plan-pont-{p}", f"Plan général vectorisé, pont {p}", DONNEES_3D / f"plan-pont-{p}.json", "contour, régions")
                 for p in G.PONTS_GA]

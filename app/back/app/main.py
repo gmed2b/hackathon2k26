@@ -11,16 +11,18 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.staticfiles import StaticFiles
 from sqlmodel import create_engine
 
 from app import config
 from app.erreurs import ErreurApi, gerer_erreur_api, gerer_requete_invalide
-from app.routes import atelier, etat, flotte, navires, reservations
+from app.routes import atelier, etat, flotte, reservations
 
 DESCRIPTION = """
-API du prototype Corsica Ferries (hackathon Université de Corse, défi Corsica Ferries).
-Projet étudiant : ce n'est pas une application officielle de Corsica Ferries.
+API Corsica Ferries (hackathon Université de Corse, défi Corsica Ferries).
+
+- **/flotte** : les navires publiés, au format cf-navire/1 (profil IMDF) : modèle, plans SVG, itinéraires, paquet hors ligne.
+- **/atelier** : l'outil de gestion des navires (brouillon, contrôles, publication, fermetures).
+- **/reservation** : l'enregistrement en ligne simulé (choix de cabine).
 
 Chaque élément indique d'où il vient : `source` (reel, a_verifier, fictif), `aVerifier`
 (champs douteux) et `champsFictifs` (champs inventés pour la démo). Voir `/sources`.
@@ -34,8 +36,6 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         if not chemin.exists():
             raise RuntimeError(f"Base introuvable : {chemin}. Lancez d'abord : uv run python -m app.importation")
         app.state.moteur = create_engine(f"sqlite:///{chemin}", connect_args={"check_same_thread": False})
-        app.state.reseaux = {}  # graphes d'itinéraire, un par navire, construits au premier appel
-        app.state.paquets = {}  # paquets hors ligne des navires, préparés au premier appel
         yield
         app.state.moteur.dispose()
 
@@ -51,11 +51,9 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
     app.add_exception_handler(ErreurApi, gerer_erreur_api)
     app.add_exception_handler(RequestValidationError, gerer_requete_invalide)
     app.include_router(etat.routeur)
-    app.include_router(navires.routeur)
     app.include_router(reservations.routeur)
     app.include_router(flotte.routeur)
     app.include_router(atelier.routeur)
-    app.mount("/plans", StaticFiles(directory=config.DOSSIER_DATA / "plans"), name="plans")
     return app
 
 

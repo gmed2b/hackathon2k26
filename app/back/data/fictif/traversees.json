@@ -1,7 +1,8 @@
 {
   "_avertissement": "DONNÉES FICTIVES inventées pour la démo du hackathon. Elles ne décrivent pas le vrai Mega Serena.",
   "_regles": [
-    "Les départs sont réels (data/reel/traversees.json) ; seul le navire affecté est inventé."
+    "Les départs sont réels (data/reel/traversees.json) ; seul le navire affecté est inventé.",
+    "DEMO-FAC-2026-12-12 : traversée inventée pour la démonstration à la fac, où le bâtiment joue le rôle du navire (code FAC)."
   ],
   "donnees": [
     {
@@ -19,6 +20,14 @@
     {
       "id": "BIA-TLN-2026-12-13",
       "navire": "MSE"
+    },
+    {
+      "id": "DEMO-FAC-2026-12-12",
+      "navire": "FAC",
+      "depart": "Corte (démonstration)",
+      "arrivee": "Corte (démonstration)",
+      "dateDepart": "2026-12-12T09:00",
+      "dateArrivee": "2026-12-12T18:00"
     }
   ]
 }

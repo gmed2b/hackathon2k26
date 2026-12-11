@@ -4,7 +4,8 @@
     "Une réservation par persona, toutes sur la traversée TLN-BIA-2026-12-12.",
     "La catégorie de cabine est celle payée à la réservation : le passager ne choisit que parmi elle (briefing du mentor).",
     "Cabines attribuées par défaut (cabines.parDefaut) : le site réel en attribue une que le passager peut changer (vidéo d'enregistrement). Sa règle n'est pas connue : tirées au hasard parmi les cabines compatibles et libres, graine 2026.",
-    "Identifiants lisibles pour la démo ; en production, l'accès passerait par la session du site de réservation."
+    "Identifiants lisibles pour la démo ; en production, l'accès passerait par la session du site de réservation.",
+    "DEMO-FAC-001 : réservation de la démonstration à la fac (navire FAC), une cabine à choisir entre 7213 et 8014, arrivée en voiture par le « garage 3A » (l'entrée)."
   ],
   "donnees": [
     {
@@ -107,6 +108,26 @@
         ]
       },
       "vehicule": null
+    },
+    {
+      "id": "DEMO-FAC-001",
+      "persona": "Démonstration à la fac : le bâtiment joue le rôle du navire",
+      "traversee": "DEMO-FAC-2026-12-12",
+      "passagers": {
+        "adultes": 2,
+        "enfants": 0,
+        "animaux": 0,
+        "mobiliteReduite": false
+      },
+      "cabines": {
+        "categorie": "interieure",
+        "placesParCabine": 2,
+        "nombre": 1,
+        "parDefaut": [
+          "8014"
+        ]
+      },
+      "vehicule": "voiture"
     }
   ]
 }

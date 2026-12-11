@@ -3053,7 +3053,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 349)"
@@ -3297,7 +3297,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -3984,7 +3984,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -4045,7 +4045,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -4106,7 +4106,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -4167,7 +4167,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -5635,7 +5635,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 87)"
@@ -7660,7 +7660,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -9075,7 +9075,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 299)"
@@ -12506,7 +12506,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -15442,7 +15442,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 26)"
@@ -17564,7 +17564,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -17625,7 +17625,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : gabarit de la cabine voisine (aucune chambre vectorisée libre autour)"
@@ -18674,7 +18674,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 83)"
@@ -21915,7 +21915,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 151)"
@@ -24127,7 +24127,7 @@
     "cf": {
      "type": "cabine",
      "source": {
-      "document": "SVG du check-in GWT (back/data/plans/MSE-DECK-*.svg)",
+      "document": "SVG du check-in GWT (navires/MSE/sources/svg-checkin/MSE-DECK-*.svg)",
       "methode": "conversion",
       "verifie": false,
       "note": "position convertie depuis le SVG du check-in (correction locale sur les cabines voisines lues sur le plan général) ; contour : chambre vectorisée du plan général (région 187)"
@@ -27957,7 +27957,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 69) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 69) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "1111",
      "cote": "babord",
@@ -28018,7 +28018,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 70) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 70) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "1112",
      "cote": "babord",
@@ -28079,7 +28079,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 71) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 71) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "1113",
      "cote": "babord",
@@ -28140,7 +28140,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 72) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 72) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "1114",
      "cote": "babord",
@@ -29722,7 +29722,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -29928,7 +29928,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30006,7 +30006,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30084,7 +30084,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30158,7 +30158,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30232,7 +30232,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30322,7 +30322,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -30884,7 +30884,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31090,7 +31090,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31168,7 +31168,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31246,7 +31246,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31320,7 +31320,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31394,7 +31394,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -31484,7 +31484,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise estimée : les ponts 1 à 5 ne figurent pas sur le plan général ; on reprend celle du garage du pont 6 ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32038,7 +32038,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32224,7 +32224,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32302,7 +32302,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32388,7 +32388,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32462,7 +32462,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32536,7 +32536,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32626,7 +32626,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "estimee",
       "verifie": false,
-      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (back/data/reel/garages.json)"
+      "note": "emprise du garage lue sur le plan général du pont 6 (semantique-pont-6.json), arrondie ; découpé par zone de garage (navires/MSE/sources/reel/garages.json)"
      }
     },
     "name": {
@@ -32871,7 +32871,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 320) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 320) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7201",
      "cote": "tribord",
@@ -32936,7 +32936,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 321) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 321) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7202",
      "cote": "tribord",
@@ -32997,7 +32997,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 322) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 322) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7203",
      "cote": "tribord",
@@ -33058,7 +33058,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 323) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 323) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7204",
      "cote": "tribord",
@@ -33119,7 +33119,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 324) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 324) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7205",
      "cote": "tribord",
@@ -33180,7 +33180,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 325) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 325) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7207",
      "cote": "tribord",
@@ -33241,7 +33241,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 326) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 326) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7208",
      "cote": "tribord",
@@ -33302,7 +33302,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 327) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 327) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7209",
      "cote": "tribord",
@@ -33363,7 +33363,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 328) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 328) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7210",
      "cote": "tribord",
@@ -33424,7 +33424,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 329) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 329) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7211",
      "cote": "tribord",
@@ -33485,7 +33485,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 346) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 346) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7212",
      "cote": "tribord",
@@ -33546,7 +33546,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : boîte de l'étiquette (aucune chambre vectorisée libre autour) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : boîte de l'étiquette (aucune chambre vectorisée libre autour) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7324",
      "cote": "tribord",
@@ -33607,7 +33607,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 46) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 46) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "7343",
      "cote": "babord",
@@ -36681,7 +36681,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 285) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 285) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8402",
      "cote": "tribord",
@@ -36742,7 +36742,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 284) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 284) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8403",
      "cote": "tribord",
@@ -36803,7 +36803,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 283) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 283) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8404",
      "cote": "tribord",
@@ -36864,7 +36864,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 282) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 282) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8406",
      "cote": "tribord",
@@ -36925,7 +36925,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 281) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 281) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8407",
      "cote": "tribord",
@@ -36986,7 +36986,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 308) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 308) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8408",
      "cote": "tribord",
@@ -37047,7 +37047,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 226) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 226) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8411",
      "cote": "tribord",
@@ -37108,7 +37108,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 225) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 225) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8412",
      "cote": "tribord",
@@ -37169,7 +37169,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 224) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 224) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8413",
      "cote": "tribord",
@@ -37230,7 +37230,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 222) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 222) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8415",
      "cote": "tribord",
@@ -37291,7 +37291,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 221) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 221) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8416",
      "cote": "tribord",
@@ -37352,7 +37352,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 220) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 220) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8417",
      "cote": "tribord",
@@ -37413,7 +37413,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 219) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 219) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8418",
      "cote": "tribord",
@@ -37474,7 +37474,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 217) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 217) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8420",
      "cote": "tribord",
@@ -37535,7 +37535,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 216) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 216) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8421",
      "cote": "tribord",
@@ -37596,7 +37596,7 @@
       "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
       "methode": "ocr",
       "verifie": false,
-      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 215) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, back/data/reel/ponts.json)"
+      "note": "cellule numérotée sur le plan général (numéro lu par OCR), absente des SVG du check-in ; contour : chambre vectorisée du plan général (région 215) ; comptée parmi les cabines d'équipage ou d'officiers du tableau des capacités (hypothèse, navires/MSE/sources/reel/ponts.json)"
      },
      "numero": "8422",
      "cote": "tribord",

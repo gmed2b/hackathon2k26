@@ -15,9 +15,9 @@ def test_interrupteur():
     assert domaines_fictifs_actifs("toutes") == set(DOMAINES)
     assert domaines_fictifs_actifs("") == set(DOMAINES)
     assert domaines_fictifs_actifs("aucune") == set()
-    assert domaines_fictifs_actifs(" Lieux , garages ") == {"lieux", "garages"}
+    assert domaines_fictifs_actifs(" Reservations , occupation ") == {"reservations", "occupation"}
     with pytest.raises(ValueError, match="chenil"):
-        domaines_fictifs_actifs("lieux,chenil")
+        domaines_fictifs_actifs("reservations,chenil")
 
 
 def test_le_reel_l_emporte_et_le_fictif_complete_l_inconnu():
@@ -47,45 +47,3 @@ def test_element_seulement_fictif():
     resultats = fusionner_listes([], [{"id": "qr-1", "pont": 7}], "id")
     assert resultats[0]["source"] == "fictif"
     assert fusionner_listes([], [{"id": "qr-1"}], "id", garder_fictifs_seuls=False) == []
-
-
-@pytest.fixture
-def donnees_avec_fictif(tmp_path):
-    """Copie de data/ avec un fichier fictif d'attributs de cabines."""
-    dossier = tmp_path / "data"
-    shutil.copytree(DOSSIER_DATA / "plans", dossier / "plans")
-    shutil.copytree(DOSSIER_DATA / "reel", dossier / "reel")
-    (dossier / "fictif").mkdir()
-    (dossier / "fictif" / "cabines-attributs.json").write_text(
-        json.dumps(
-            {
-                "_avertissement": "DONNÉES FICTIVES (test)",
-                "donnees": [
-                    {"numero": "7101", "capacite": 4, "accessiblePMR": True},
-                    {"numero": "9999", "capacite": 2},  # absente des plans : ignorée
-                ],
-            }
-        ),
-        encoding="utf-8",
-    )
-    return dossier
-
-
-def _cabine(chemin, numero):
-    with sqlite3.connect(chemin) as base:
-        return base.execute(
-            "select capacite, accessible_pmr, source, champs_fictifs from cabine where numero = ?", (numero,)
-        ).fetchone()
-
-
-def test_import_avec_et_sans_fictif(tmp_path, donnees_avec_fictif):
-    avec = tmp_path / "avec.db"
-    rapport = importer(avec, {"cabines"}, donnees_avec_fictif)
-    assert rapport.domaines_fictifs_utilises == ["cabines"]
-    assert _cabine(avec, "7101") == (4, 1, "reel", '["capacite", "accessiblePMR"]')
-    assert _cabine(avec, "9999") is None
-
-    sans = tmp_path / "sans.db"
-    rapport = importer(sans, set(), donnees_avec_fictif)
-    assert rapport.domaines_fictifs_utilises == []
-    assert _cabine(sans, "7101") == (None, None, "reel", "[]")

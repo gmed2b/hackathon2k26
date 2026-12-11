@@ -115,10 +115,10 @@
       "MSE:relationship:ascenseur-avant"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "b1e0abbd-1b8b-40a9-8668-0e76b632b0fe"
@@ -215,10 +215,10 @@
       "MSE:relationship:ascenseur-milieu"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "c55318ab-376f-4cb6-bac6-c82ae8e310f2"
@@ -337,10 +337,10 @@
       "MSE:relationship:ascenseur-arriere"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "63b6b2dd-dd32-4499-92c3-17cebf66dcd3"
@@ -459,10 +459,10 @@
       "MSE:relationship:ascenseur-avant"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "374feead-6307-4fba-b699-8b5408cd99e3"
@@ -559,10 +559,10 @@
       "MSE:relationship:ascenseur-milieu"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "039c2daf-1b0c-4a25-86d2-504c3590d551"
@@ -681,10 +681,10 @@
       "MSE:relationship:ascenseur-arriere"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "48207384-ead9-4b3f-9d83-ffc253db39f6"
@@ -803,10 +803,10 @@
       "MSE:relationship:ascenseur-avant"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "0ac7a020-a296-4666-b3de-5c0304de9a94"
@@ -903,10 +903,10 @@
       "MSE:relationship:ascenseur-milieu"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "68e20bcf-4ecc-4301-ab1f-7cd86a73422f"
@@ -1025,10 +1025,10 @@
       "MSE:relationship:ascenseur-arriere"
      ],
      "source": {
-      "document": "back/data/reel/garages.json",
+      "document": "navires/MSE/sources/reel/garages.json",
       "methode": "estimee",
       "verifie": false,
-      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (navires/MSE/sources/reel/garages.json) ; toute la largeur du garage supposée"
      }
     },
     "uuid": "1ec92e7f-668f-4840-9020-071666cf5195"

@@ -26,7 +26,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.3 m dans son espace (Fauteuils Pullman)"
@@ -59,7 +59,7 @@
     "cf": {
      "description": "À côté de l'ascenseur du milieu.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.6 m dans son espace (Hall milieu (escalier rouge))"
@@ -94,7 +94,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.5 m dans son espace (Hall arrière (escalier vert))"
@@ -129,7 +129,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.5 m dans son espace (Hall milieu (escalier rouge))"
@@ -162,7 +162,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 1.3 m dans son espace (Hall milieu (escalier rouge))"
@@ -197,7 +197,7 @@
     "cf": {
      "description": "Bloc de quatre pictogrammes, dont un fauteuil roulant, près du Yellow's.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 2.0 m dans son espace (Hall arrière (escalier vert))"
@@ -230,7 +230,7 @@
     "cf": {
      "description": null,
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.1 m dans son espace (Sweet Café)"
@@ -263,7 +263,7 @@
     "cf": {
      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
@@ -296,7 +296,7 @@
     "cf": {
      "description": "Espace où votre chien peut faire ses besoins ; pensez à ramasser.",
      "source": {
-      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "document": "navires/MSE/sources/reel/lieux.json (panneau de bord, application officielle)",
       "methode": "conversion",
       "verifie": false,
       "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.1 m dans son espace (Pont extérieur arrière)"

@@ -33,54 +33,54 @@
   {
    "id": "svg-pont-7",
    "titre": "SVG du check-in, pont 7",
-   "fichier": "app/back/data/plans/MSE-DECK-7.svg",
+   "fichier": "app/navires/MSE/sources/svg-checkin/MSE-DECK-7.svg",
    "sha256": "5863875596534eb50f3e725e94b490d402e693d1fda8db872bf78f8e9f53f5dc",
    "note": "numérotation officielle"
   },
   {
    "id": "svg-pont-8",
    "titre": "SVG du check-in, pont 8",
-   "fichier": "app/back/data/plans/MSE-DECK-8.svg",
+   "fichier": "app/navires/MSE/sources/svg-checkin/MSE-DECK-8.svg",
    "sha256": "720a50514d0ae2ea459039d12d7af55b7a13c2e2d7e7d068e5fb69b603f28b0f",
    "note": "numérotation officielle"
   },
   {
    "id": "svg-pont-11",
    "titre": "SVG du check-in, pont 11",
-   "fichier": "app/back/data/plans/MSE-DECK-11.svg",
+   "fichier": "app/navires/MSE/sources/svg-checkin/MSE-DECK-11.svg",
    "sha256": "f05a04cb3df5475b5662f5cadd843c761ded7eb1889597f443cd0a613feea33f",
    "note": "numérotation officielle"
   },
   {
    "id": "ponts",
    "titre": "Ponts du Mega Serena (données réelles)",
-   "fichier": "app/back/data/reel/ponts.json",
+   "fichier": "app/navires/MSE/sources/reel/ponts.json",
    "sha256": "95a85bc0db0f8376da0db8803346c976bad73d0ae663d9658436069c7de6825e",
    "note": "altitudes des ponts 6 à 12"
   },
   {
    "id": "navire",
    "titre": "Identité et dimensions",
-   "fichier": "app/back/data/reel/navire.json",
+   "fichier": "app/navires/MSE/sources/reel/navire.json",
    "sha256": "30050f5d3264e74776d6f4d8d65f3e358869af94f4c0f463e0739190e7f1cb78"
   },
   {
    "id": "lieux",
    "titre": "Lieux à bord",
-   "fichier": "app/back/data/reel/lieux.json",
+   "fichier": "app/navires/MSE/sources/reel/lieux.json",
    "sha256": "81751d51120e2dc334c5f56f78d51a0a4650e1dc15f50daa9c992ad086b03e38",
    "note": "positions en unités SVG, converties"
   },
   {
    "id": "garages",
    "titre": "Zones de garage",
-   "fichier": "app/back/data/reel/garages.json",
+   "fichier": "app/navires/MSE/sources/reel/garages.json",
    "sha256": "3c316af8ea70847dfdcd0a684a7678a5c8ccc9029272afad59dd40d25773340d"
   },
   {
    "id": "liaisons",
    "titre": "Escaliers et ascenseurs",
-   "fichier": "app/back/data/reel/liaisons.json",
+   "fichier": "app/navires/MSE/sources/reel/liaisons.json",
    "sha256": "3d731bf6c05dfc387e3991e0e9128b9e1e38fa8af95cfaf73c3ea8af329d2eb0"
   },
   {
@@ -93,7 +93,7 @@
   {
    "id": "cabines-attributs",
    "titre": "Attributs commerciaux des cabines (FICTIFS)",
-   "fichier": "app/back/data/fictif/cabines-attributs.json",
+   "fichier": "app/navires/MSE/sources/cabines-attributs-fictifs.json",
    "sha256": "87f742b26b6d22239abceb601d0e7991ce8a0b86594396cde8c4e7ceae9728cd",
    "note": "données inventées pour la démo"
   },

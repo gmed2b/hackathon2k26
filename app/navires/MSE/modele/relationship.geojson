@@ -43,10 +43,10 @@
      "sans_marche": true,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8) : back/data/reel/liaisons.json, à vérifier ; Gaine d'ascenseur au même endroit sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Gaine d'ascenseur au même endroit sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
      }
     },
     "uuid": "e60cebc1-5674-4c2f-8436-93ba715f35c9"
@@ -101,10 +101,10 @@
      "sans_marche": true,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Deux cabines d'ascenseur côte à côte dans le hall avant (plan du chantier) ; pictogramme sur les ponts 7 à 10 de l'application."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Deux cabines d'ascenseur côte à côte dans le hall avant (plan du chantier) ; pictogramme sur les ponts 7 à 10 de l'application."
      }
     },
     "uuid": "a2e91cbd-2e86-4bee-ba2c-bde9d67b701e"
@@ -163,10 +163,10 @@
      "sans_marche": true,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : back/data/reel/liaisons.json, à vérifier ; Même position aux ponts 7 et 11 sur le plan du chantier : la gaine est bien verticale. Seul ascenseur du pont 11."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Même position aux ponts 7 et 11 sur le plan du chantier : la gaine est bien verticale. Seul ascenseur du pont 11."
      }
     },
     "uuid": "b4cc1e49-a38e-4ab9-aff0-925ae25bc57f"
@@ -221,10 +221,10 @@
      "sans_marche": false,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Hall de l'escalier avant : une volée qui monte, une qui descend, de part et d'autre du hall (plan du chantier, ponts 7 à 10). Position : centre du hall au pont 7. Déjà bleu et à l'avant à l'époque Stena Line."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Hall de l'escalier avant : une volée qui monte, une qui descend, de part et d'autre du hall (plan du chantier, ponts 7 à 10). Position : centre du hall au pont 7. Déjà bleu et à l'avant à l'époque Stena Line."
      }
     },
     "uuid": "aa5afe24-f65f-409f-b216-f8df9183b0b3"
@@ -283,10 +283,10 @@
      "sans_marche": false,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : back/data/reel/liaisons.json, à vérifier ; Grand hall du milieu, avec la réception au pont 7 : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Grand hall du milieu, avec la réception au pont 7 : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
      }
     },
     "uuid": "943d2167-24fe-4273-9db2-7b4b10f200ca"
@@ -341,10 +341,10 @@
      "sans_marche": false,
      "longueur_m": null,
      "source": {
-      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "document": "navires/MSE/sources/reel/liaisons.json (panneau de bord, application, plan général)",
       "methode": "conversion",
       "verifie": false,
-      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Hall arrière : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : navires/MSE/sources/reel/liaisons.json, à vérifier ; Hall arrière : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
      }
     },
     "uuid": "8aabdea0-6a69-4ca6-a784-bbb3c209267d"
