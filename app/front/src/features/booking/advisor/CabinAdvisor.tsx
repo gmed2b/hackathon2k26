@@ -8,6 +8,9 @@ import {
 } from './questions';
 import type { Combo, ComboResult } from './combos';
 import { AdvicePin } from './AdvicePin';
+import { PREFER_MIDSHIP_LABEL, preferMidship, useMidshipPreferred } from './seaAdvice';
+import { useCrossingForecast } from '../useSeaForecast';
+import { calmNote, fetchedLabel, isRough, roughAdvice } from '../seaForecastText';
 
 const ICONS: Record<IconName, typeof Users> = {
   users: Users, waves: Waves, sun: Sun, bed: BedDouble, star: Star, accessibility: Accessibility, paw: PawPrint,
@@ -55,6 +58,11 @@ export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose, onClose }
   const [typing, setTyping] = useState<QuestionId | null>(null);
   const [draft, setDraft] = useState('');
   const chat = useRef<HTMLOListElement>(null);
+  // Prévision de mer de la traversée (Open-Meteo) : le conseiller la signale, il ne décide rien à la place du passager.
+  const crossing = useCrossingForecast();
+  const sea = crossing?.entry.status === 'ok' ? crossing.entry.forecast : null;
+  const rough = !!sea && isRough(sea);
+  const midship = useMidshipPreferred();
 
   // Petite pause « en train d'écrire » avant chaque question : la conversation se lit mieux.
   useEffect(() => {
@@ -138,10 +146,20 @@ export function CabinAdvisor({ ctx, advice, focused, onShow, onChoose, onClose }
         Bonjour ! Je vais vous aider à choisir {ctx.required > 1 ? `vos ${ctx.required} cabines` : 'votre cabine'}.
         À chaque réponse, je vous montre sur le plan {ctx.required > 1 ? 'celles' : 'celle'} que je vous conseille.
       </Bubble>
+      {sea && rough && crossing && <Bubble from="agent" note={<>
+        Prévision <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> récupérée le {fetchedLabel(sea.fetchedAt)}. Indicatif.
+      </>}>
+        {roughAdvice(sea, crossing.crossing.dateDepart)}
+        {!midship && <button type="button" className="fp-btn fp-btn--sm fp-btn--primary fp-msg__action" onClick={() => preferMidship(ctx)}>
+          <Waves className="fp-icon" aria-hidden /> {PREFER_MIDSHIP_LABEL}
+        </button>}
+      </Bubble>}
       {log.map(entry => <Bubble key={entry.id} from={entry.from} note={entry.note}>{entry.text}</Bubble>)}
       {current && (typing === current.id
         ? <li className="fp-msg" data-from="agent" aria-hidden><span className="fp-msg__avatar"><Compass className="fp-icon" /></span><div className="fp-msg__bubble fp-typing"><i /><i /><i /></div></li>
-        : <Bubble from="agent" note={current.why}><strong className="fp-msg__ask">{current.ask}</strong></Bubble>)}
+        : <Bubble from="agent" note={current.id === 'seasick' && sea ? [current.why, calmNote(sea)].filter(Boolean).join(' ') : current.why}>
+          <strong className="fp-msg__ask">{current.ask}</strong>
+        </Bubble>)}
       {!current && <Bubble from="agent">C’est tout pour mes questions. Choisissez ma proposition, regardez les autres, ou cliquez sur une autre cabine du plan.</Bubble>}
     </ol>
 

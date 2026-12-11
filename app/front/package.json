@@ -12,6 +12,7 @@
     "screenshots": "playwright test tests/e2e/screenshots.spec.ts",
     "fixtures": "node --experimental-strip-types scripts/enregistrer-fixtures.ts",
     "email": "node --experimental-strip-types scripts/email-enregistrement.ts",
+    "meteo": "node --experimental-strip-types scripts/meteo-traversee.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

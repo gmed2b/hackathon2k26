@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { BedDouble, CalendarDays, ChevronDown, Ship, Ticket, Users } from 'lucide-react';
 import { getApi, useBooking } from '../../stores/bookingStore';
 import { bookedCabinsLabel, crossingInfo, passengerParts } from './reservationInfo';
+import { SeaForecastChip } from './SeaForecastChip';
 import photoSrc from '../../assets/photos/bastia-mega-express.jpg';
 
 interface Props {
@@ -45,6 +46,7 @@ export function StepBand({ step, title, lead, trip, action, photo }: Props) {
 /**
  * Le billet : départ, arrivée, date, passagers, cabine payée, référence. Uniquement ce que l'API
  * fournit. Sur téléphone, il se replie sur une ligne (heures, date) et se déplie d'un geste.
+ * Dessous, la pastille de l'état de la mer prévu pour la traversée (Open-Meteo, source citée).
  */
 function TripTicket() {
   const data = useBooking(s => s.data);
@@ -91,5 +93,7 @@ function TripTicket() {
         {sim && <li className="fp-trip__sim">{sim}</li>}
       </ul>
     </div>
+    {/* Hors du détail repliable : sur téléphone aussi, l'état de la mer prévu reste visible. */}
+    <SeaForecastChip />
   </div>;
 }

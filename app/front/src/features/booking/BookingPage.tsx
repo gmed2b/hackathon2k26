@@ -22,6 +22,7 @@ import { HelpPanel } from './HelpPanel';
 import { PlanCabinCard } from './PlanCabinCard';
 import { RecapView } from './RecapView';
 import { ReservationBand } from './ReservationBand';
+import { SeaForecastChip } from './SeaForecastChip';
 import { SelectionBar } from './SelectionBar';
 import { StepBand } from './StepBand';
 import { typeLabel } from './filters';
@@ -294,6 +295,7 @@ export function BookingPage() {
           {p.animaux ? ` et ${p.animaux > 1 ? `${p.animaux} animaux` : '1 animal'}` : ''} · <strong>{required} cabine{many ? 's' : ''} à choisir</strong>
           {api?.mode === 'mock' && <span className="fp-badge fp-badge--sim">API simulée · données fictives</span>}
         </p>
+        <SeaForecastChip />
       </div>
       {submit.status !== 'confirmed' && <button type="button" className="fp-btn fp-btn--ghost fp-btn--sm" onClick={booking.cancel}>Annuler et revenir</button>}
     </div>

@@ -160,6 +160,19 @@
   & .fp-trip__facts .fp-icon { width: 14px; height: 14px; color: var(--fp-yellow); }
   & .fp-trip__sim { padding: 3px 8px; background: var(--fp-yellow); color: var(--fp-navy); font-size: 0.6875rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
 
+  /* Prévision de mer sur le bloc marine : billet de l'étape 1 et carte de la réservation au récapitulatif. */
+  & .fp-trip > .fp-sea { margin-top: 10px; }
+  & .fp-sea__chip { border-radius: 0; }
+  & :is(.fp-stepband, .fp-recap-layout .fp-band__trip) {
+    & .fp-sea__chip { border-color: rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.08); color: var(--fp-white); }
+    & .fp-sea__chip:hover { background: rgb(255 255 255 / 0.16); }
+    & .fp-sea__chip:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: 2px; }
+    & .fp-sea[data-state='rough'] .fp-sea__chip { border-color: var(--fp-yellow); background: var(--fp-yellow); color: var(--fp-navy); }
+    & .fp-sea__credit, & .fp-sea__note { color: rgb(255 255 255 / 0.78); }
+    & .fp-sea__credit:focus-visible { outline: 3px solid var(--fp-yellow); outline-offset: 2px; }
+  }
+  & .fp-sea__dialog { border-radius: 0; border-top: 4px solid var(--fp-yellow); }
+
   /* « Me faire conseiller » : secondaire (contour jaune), le seul bouton jaune plein reste « Continuer ». */
   & .fp-stepband__action { grid-area: action; }
   & .fp-stepband__advice { gap: 10px; min-height: 48px; padding-inline: 18px; border: 2px solid var(--fp-yellow); background: transparent; color: var(--fp-yellow); }

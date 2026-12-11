@@ -1,13 +1,15 @@
 import { Accessibility, BedDouble, CalendarDays, Car, Check, CheckCircle2, PawPrint, Ship, Users } from 'lucide-react';
 import { useBooking } from '../../stores/bookingStore';
 import { bookedCabinsLabel, crossingInfo, passengerParts, vehicleLabel } from './reservationInfo';
+import { SeaForecastChip } from './SeaForecastChip';
 
 const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every(n => b.includes(n));
 
 /**
  * Bandeau « Votre réservation », en haut de page : tout ce que le site sait déjà, sans rien ressaisir.
  * Tout vient de GET /reservation/:id/cabines. Les prix, le modèle du véhicule et les noms des
- * passagers ne sont pas dans l'API : ils ne sont pas affichés (aucune donnée inventée).
+ * passagers ne sont pas dans l'API : ils ne sont pas affichés (aucune donnée inventée). Sous la date, la
+ * pastille de l'état de la mer prévu (Open-Meteo), seule donnée qui ne vient pas de la réservation.
  * En mode intégré, la page hôte a déjà son récapitulatif : le module ne l'affiche pas.
  */
 export function ReservationBand() {
@@ -44,6 +46,7 @@ export function ReservationBand() {
             </>
             : <strong>{trip ? trip.route : data.navire}</strong>}
           <small className="fp-band__date"><CalendarDays className="fp-icon" aria-hidden /> {trip?.date ?? 'Date non fournie par le service de réservation'}</small>
+          <SeaForecastChip />
         </dd>
       </div>
       <div>

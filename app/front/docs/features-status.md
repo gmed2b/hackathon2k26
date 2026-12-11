@@ -27,6 +27,7 @@ Tests : `tests/unit/*.test.ts` (Vitest) et `tests/e2e/*.spec.ts` (Playwright Chr
 | Mobile : panneau du bas, barre « Continuer » | ✅ | e2e « fiche en panneau… » (390 × 844, écrit, à exécuter) · vérifié dans le navigateur |
 | Clavier : lien d'évitement, cabines du plan, boutons | ✅ | e2e « navigation au clavier… » |
 | Sélection d'une cabine en cliquant dans la 3D | 🟡 | vérifiée manuellement, pas de test automatique |
+| Prévision de mer de la traversée (Open-Meteo, sans clé) : pastille « Mer peu agitée · vagues 1,2 m · vent 20 km/h » dans le billet et le bandeau, détail par point et par heure, source et heure de récupération ; échelle de Douglas (OMM) ; « hors horizon » et « non disponible » sans aucune valeur ; mer agitée ou pire → le conseiller le dit et propose « Privilégier le milieu du navire » (critère `motion`) | ✅ | unit `meteoMarine` (réponse Open-Meteo enregistrée) · `npm run meteo` (appel réel) · vérifié dans le navigateur (1440 × 900, 768 × 1024, 375 × 812) |
 
 ## Visualisation 3D
 

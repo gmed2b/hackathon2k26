@@ -665,6 +665,49 @@
 }
 .fp-hovercard strong { font-size: var(--fp-fs-sm); }
 
+/* ============ Prévision de mer (pastille et détail) ============ */
+/* L'état se lit dans le texte (« Mer agitée ») et le pictogramme (vague ou triangle), pas seulement dans la couleur. */
+.fp-sea { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.fp-sea__chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 10px 6px 12px;
+  border: 1px solid var(--fp-border-strong); border-radius: var(--fp-radius-pill); background: var(--fp-white); color: var(--fp-navy);
+  font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-bold); line-height: 1.3; text-align: left;
+}
+.fp-sea__chip:hover { background: var(--fp-bg-soft); }
+.fp-sea__chip .fp-icon { width: 18px; height: 18px; }
+.fp-sea__text { min-width: 0; }
+.fp-sea__more { opacity: 0.7; }
+.fp-sea[data-state='rough'] .fp-sea__chip { background: var(--fp-yellow); border-color: var(--fp-navy); color: var(--fp-navy); }
+.fp-sea[data-state='unavailable'] .fp-sea__chip { border-style: dashed; font-weight: var(--fp-fw-semibold); }
+.fp-sea__credit { font-size: 0.6875rem; font-weight: var(--fp-fw-semibold); color: var(--fp-text-muted); }
+.fp-sea__note { display: flex; align-items: center; gap: 6px; font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); color: var(--fp-text-muted); }
+.fp-sea__note .fp-icon { width: 16px; height: 16px; }
+
+.fp-sea__dialog {
+  width: min(600px, calc(100vw - 24px)); max-width: none; max-height: min(88dvh, 820px); margin: auto; padding: 0; overflow: auto;
+  border: 0; border-radius: var(--fp-radius-lg); background: var(--fp-white); color: var(--fp-navy); box-shadow: var(--fp-shadow-lg);
+  font-size: var(--fp-fs-sm); font-weight: var(--fp-fw-regular); line-height: 1.45; text-align: left; text-transform: none; letter-spacing: normal;
+}
+.fp-sea__dialog::backdrop { background: rgb(0 18 64 / 0.55); }
+.fp-sea__panel { display: grid; gap: 12px; padding: 16px 20px 20px; }
+.fp-sea__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fp-sea__trip { font-size: var(--fp-fs-xs); font-weight: var(--fp-fw-semibold); color: var(--fp-text-muted); }
+.fp-sea__verdict { font-size: var(--fp-fs-md); }
+.fp-sea__facts { display: grid; gap: 4px; }
+.fp-sea__advice { display: grid; gap: 8px; justify-items: start; padding: 12px 14px; border-left: 4px solid var(--fp-navy); background: var(--fp-warning-bg); }
+.fp-sea__advice small { font-size: var(--fp-fs-xs); color: var(--fp-text-muted); }
+.fp-sea__done { display: flex; align-items: center; gap: 6px; font-weight: var(--fp-fw-semibold); color: var(--fp-success); }
+.fp-sea__scroll { overflow-x: auto; }
+.fp-sea__table { width: 100%; border-collapse: collapse; font-size: var(--fp-fs-xs); font-variant-numeric: tabular-nums; }
+.fp-sea__table caption { padding-bottom: 6px; font-weight: var(--fp-fw-bold); text-align: left; }
+.fp-sea__table :is(th, td) { padding: 6px 0 6px 10px; border-bottom: 1px solid var(--fp-border); text-align: right; white-space: nowrap; }
+.fp-sea__table :is(th, td):first-child { padding-left: 0; text-align: left; white-space: normal; }
+.fp-sea__table thead th { color: var(--fp-text-muted); font-weight: var(--fp-fw-bold); }
+.fp-sea__table tbody th { font-weight: var(--fp-fw-semibold); }
+.fp-sea__hours summary { display: flex; align-items: center; min-height: 44px; font-weight: var(--fp-fw-bold); cursor: pointer; }
+.fp-sea__method, .fp-sea__source { font-size: var(--fp-fs-xs); color: var(--fp-text-muted); }
+.fp-msg__action { justify-self: start; margin-top: 4px; }
+
 @media (max-width: 960px) {
   .fp-offer { grid-template-columns: minmax(0, 1fr); gap: var(--fp-space-4); }
   .fp-more__body { grid-template-columns: minmax(0, 1fr); }
@@ -699,4 +742,7 @@
   .fp-root[data-embedded='true'] .fp-selbar { margin-inline: calc(-1 * var(--fp-space-2)); }
   .fp-selbar__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--fp-space-2); }
   .fp-selbar__slots { grid-column: 1 / -1; grid-row: 2; }
+  /* Détail de la prévision : panneau du bas, sous le pouce. */
+  .fp-sea__dialog { width: 100%; max-height: 90dvh; margin: auto 0 0; border-radius: 14px 14px 0 0; }
+  .fp-sea__panel { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
 }
