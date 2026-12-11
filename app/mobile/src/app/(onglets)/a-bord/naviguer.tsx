@@ -73,7 +73,7 @@ export default function Naviguer() {
   const [pmr, setPmr] = useState(!!donnees.reservation?.passagers.mobiliteReduite);
 
   // ——— Départ ———
-  // Dans le bâtiment de démonstration, la voiture est au Garage 3A (le hall d'entrée).
+  // Dans le bâtiment de démonstration, la voiture est au Garage 3A (la sortie de l'ascenseur du R+1).
   const voitureConnue = !!plan?.demo || !!donnees.parking;
   const departParDefaut = useMemo(() => {
     if (params.depuis) return params.depuis;

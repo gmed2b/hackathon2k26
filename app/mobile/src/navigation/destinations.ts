@@ -67,7 +67,7 @@ export function resoudre(plan: Plan, cle: string, ctx: ContexteDestinations = {}
     case 'garage': {
       const garages = plan.lieux.filter((l) => l.categorie === 'garage');
       const zone = id || ctx.garageVoiture;
-      // Dans le bâtiment de démonstration, la voiture est toujours au garage de la démo (le hall d'entrée).
+      // Dans le bâtiment de démonstration, la voiture est toujours au garage de la démo (la sortie de l'ascenseur du R+1).
       const g = garages.find((x) => x.id === zone || x.ref === zone) ?? (plan.demo && genre === 'voiture' ? garages[0] : undefined);
       if (!g) return [];
       const estLaVoiture = genre === 'voiture' || g.id === ctx.garageVoiture || plan.demo;

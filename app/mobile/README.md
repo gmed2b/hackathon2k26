@@ -94,7 +94,7 @@ Le navire suit la réservation (`traversee.navireCode`) : `MSE` (Mega Serena) po
 
 Base locale expo-sqlite (`navire.db`, schéma 2) : `reservation`, `reservation_cabine`, `carte_embarquement`, `paquet_navire` (paquet reçu du serveur, tel quel), `parking_memo`, `notifications`, `meta` (réservation active, ETag, dates de vérification).
 
-1. **Paquets embarqués** (`src/donnees/embarque/`) : navires `FAC` (version publiée 3) et `MSE` (version publiée 2) et réservations `FAMILLE-001` et `DEMO-FAC-001`, copiés tels que le back les sert, avec leur ETag (`embarque/index.ts`). Au premier lancement, les réservations entrent dans la base ; le navire est lu dans l'app tant que le serveur n'en a pas envoyé de copie. Tout s'affiche sans jamais avoir eu de réseau.
+1. **Paquets embarqués** (`src/donnees/embarque/`) : navires `FAC` (version publiée 5) et `MSE` (version publiée 2) et réservations `FAMILLE-001` et `DEMO-FAC-001`, copiés tels que le back les sert, avec leur ETag (`embarque/index.ts`). Au premier lancement, les réservations entrent dans la base ; le navire est lu dans l'app tant que le serveur n'en a pas envoyé de copie. Tout s'affiche sans jamais avoir eu de réseau.
 2. **Ensuite** : en arrière-plan, et en tirant l'écran Ma traversée vers le bas, l'app appelle `GET {EXPO_PUBLIC_API_URL}/reservation/{id}/paquet` (`paquet-passager/2`) puis `GET /flotte/{code}/paquet`, chacun avec `If-None-Match`. `304` : rien ne change. `200` : la réservation est remplacée en une transaction, le paquet navire gardé dans `paquet_navire`. Pas de réseau : on garde les données locales.
 3. **Réglage « Démo dans le bâtiment de la fac »** (Menu) : l'app affiche la réservation `DEMO-FAC-001` ; plan, guidage, QR et explorateur passent sur le bâtiment de la fac.
 4. Le parking mémo, sa photo (copiée dans le dossier de l'app) et les notifications ne quittent jamais le téléphone.
@@ -120,7 +120,7 @@ puis reporter les ETag, empreintes et versions dans `src/donnees/embarque/index.
 | Ouvrir ma cabine | Aucune serrure n'est contactée |
 | Notification « Débarquement dans 30 min » | Déclenchée à la demande (5 s) depuis l'écran Notifications |
 | Positions des escaliers, ascenseurs et zones de garage, distances | Modèle reconstitué d'après les plans (avertissement du paquet navire, affiché sous le plan) ; distances dites indicatives |
-| Réservation `DEMO-FAC-001`, bâtiment de la fac | Le bâtiment joue le navire : entrée = Garage 3A, salle de cours R+1 = cabine 7213, salle de cours R+2 = cabine 8014 (cabine de la réservation par défaut) ; toujours marqué « démonstration » |
+| Réservation `DEMO-FAC-001`, bâtiment de la fac | Le bâtiment joue le navire, et la démo se fait au R+1 seul : la sortie de l'ascenseur = Garage 3A (départ), la porte de l'escalier A sur le couloir = cabine 8014 (cabine de la réservation par défaut), la salle de cours voisine = cabine 7213 ; toujours marqué « démonstration » |
 
 Les couleurs des zones de garage suivent les données du back : bleu (hippocampe) pour A-B, rouge (étoile de mer) pour C-D, vert (poisson) pour E-F. Les zones C-D sont orange sur le plan de l'app officielle et rouges sur le panneau du bord.
 

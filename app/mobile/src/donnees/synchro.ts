@@ -27,13 +27,17 @@ export type ResultatSynchro =
 /**
  * Premier lancement : les réservations de démonstration embarquées dans l'app sont rangées dans la base.
  * Ainsi la carte d'embarquement et le navire s'affichent même si le téléphone n'a jamais eu de réseau.
- * Renvoie vrai si quelque chose a été ajouté.
+ * Après une mise à jour de l'app, une copie embarquée plus récente (autre ETag) remplace l'ancienne copie
+ * embarquée ; une copie reçue du serveur n'est jamais remplacée. Renvoie vrai si quelque chose a changé.
  */
 export async function chargerEmbarqueSiVide(db: SQLiteDatabase): Promise<boolean> {
   let ajoute = false;
   for (const [id, e] of Object.entries(RESERVATIONS_EMBARQUEES)) {
     const existe = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM reservation WHERE id = ?', id);
-    if ((existe?.n ?? 0) > 0) continue;
+    if ((existe?.n ?? 0) > 0) {
+      const [origine, etag] = await Promise.all([lireMeta(db, `origine:${id}`), lireMeta(db, `etag:${id}`)]);
+      if (origine !== 'embarque' || etag === e.etag) continue;
+    }
     await importerReservation(db, e.charger(), 'embarque', e.etag);
     ajoute = true;
   }

@@ -2,8 +2,9 @@
  * Tests du guidage : `npx --yes tsx --test src/navigation/tests/*.test.ts` (depuis app/mobile).
  *
  * Données : les paquets embarqués dans l'app (src/donnees/embarque), tels que le back les publie
- * (`GET /flotte/{code}/paquet`, `GET /reservation/{id}/paquet`). Parcours de démo dans le bâtiment de la fac :
- * Garage 3A (hall d'entrée) → cabine 7213 (salle de cours du R+1), à pied puis en PMR.
+ * (`GET /flotte/{code}/paquet`, `GET /reservation/{id}/paquet`). Démo dans le bâtiment de la fac, au R+1 seul :
+ * Garage 3A (sortie de l'ascenseur) → cabine 8014 (porte de l'escalier A) et cabine 7213 (salle de cours, juste à
+ * côté). Les trajets entre étages partent du hall du rez-de-chaussée (QR de l'entrée), à pied puis en PMR.
  * `CONSIGNES=1` affiche les consignes générées.
  */
 import assert from 'node:assert/strict';
@@ -44,6 +45,9 @@ function trajet(plan: Plan, depuis: string, vers: string, pmr = false, cabine = 
   return { it, c, nom: a.nom };
 }
 
+/** Hall du rez-de-chaussée (QR de l'entrée) : départ des trajets entre étages de la fac. */
+const HALL = 'repere:cfnav://fac-demo/repere/QR-RDC-ENTREE';
+
 const modes = (it: Itineraire) => it.troncons.map((t) => t.mode);
 const liaisons = (it: Itineraire) => [...new Set(it.troncons.flatMap((t) => (t.liaison ? [t.liaison] : [])))];
 const textes = (c: Consignes) => c.etapes.map((e) => `${e.texte}${e.detail ? ` — ${e.detail}` : ''}`).join(' | ');
@@ -62,7 +66,8 @@ describe('adaptateur cf-navire → guidage', () => {
     );
     assert.equal(fac.cabines.get('7213')?.niveau, 'FAC:level:R1');
     assert.equal(fac.cabines.get('7213')?.noeud, 'FAC:unit:r1-salle-1#centre');
-    assert.equal(fac.cabines.get('8014')?.niveau, 'FAC:level:R2');
+    assert.equal(fac.cabines.get('8014')?.niveau, 'FAC:level:R1');
+    assert.equal(fac.cabines.get('8014')?.noeud, 'FAC:unit:r1-escalier-a#centre');
     assert.equal(fac.reperes.length, 8);
     assert.ok(fac.portes.length >= 30);
     assert.ok(fac.portes.every((p) => p.noeud === null || fac.noeuds.has(p.noeud)));
@@ -81,8 +86,9 @@ describe('adaptateur cf-navire → guidage', () => {
     // QR de l'entrée : (28,016 ; −31,552) dans le modèle (y vers le nord) → (28,016 ; 31,552) dans le guidage.
     const r = fac.reperes.find((x) => x.id === 'FAC:repere:QR-RDC-ENTREE')!;
     assert.deepEqual([r.x, r.y], [28.016, 31.552]);
+    // Départ de la démo (Garage 3A) : devant l'ascenseur du R+1, (26,83 ; −17,5) dans le modèle.
     const n = fac.noeuds.get('FAC:section:garage-3A#point')!;
-    assert.deepEqual([n.x, n.y, n.passage], [28.016, 31.552, false]);
+    assert.deepEqual([n.x, n.y, n.niveau, n.passage], [26.83, 17.5, 'FAC:level:R1', false]);
     // Les traces de marche partent du nœud `de`.
     for (const a of fac.aretes.filter((x) => x.trace.length)) {
       const de = fac.noeuds.get(a.de)!;
@@ -133,10 +139,40 @@ describe('QR code → position et pont', () => {
   });
 });
 
-describe('parcours de démo à la fac : Garage 3A → cabine 7213', () => {
+describe('démo au R+1 : sortie de l’ascenseur → cabines 8014 et 7213, côte à côte', () => {
+  const etapes = (c: Consignes) => c.etapes.map((e) => e.texte);
+
+  test('voiture (Garage 3A) → cabine 8014 : le couloir, une porte, sans escalier ni ascenseur', () => {
+    for (const pmr of [false, true]) {
+      const { it, c } = trajet(fac, 'voiture', 'cabine:8014', pmr, '8014');
+      assert.equal(it.depart, 'FAC:section:garage-3A#point');
+      assert.ok(Math.abs(it.longueurTotale - 17.6) < 0.5, `longueur ${it.longueurTotale}`);
+      assert.ok(modes(it).every((m) => m === 'marche'));
+      assert.ok(it.noeuds.every((n) => fac.noeuds.get(n)!.niveau === 'FAC:level:R1'));
+      assert.equal(it.porteCible?.porte.id, 'FAC:opening:r1-p-escalier-a');
+      assert.deepEqual(etapes(c), ['Suivez le couloir', 'Cabine 8014 : la porte devant vous', 'Vous y êtes']);
+    }
+  });
+
+  test('la cabine 7213 est la porte juste avant, à droite', () => {
+    const { it, c } = trajet(fac, 'voiture', 'cabine:7213', false, '7213');
+    assert.equal(it.porteCible?.porte.id, 'FAC:opening:r1-p-salle-1');
+    assert.deepEqual(etapes(c), ['Suivez le couloir', 'Cabine 7213 : 1re porte à droite', 'Vous y êtes']);
+    const numeros = numerosDesPortes(fac);
+    const [a, b] = ['8014', '7213'].map((n) => fac.portes.find((p) => numeros.get(p.id) === n)!.milieu);
+    assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 3, 'les deux portes numérotées sont voisines');
+  });
+
+  test('le QR de l’ascenseur (R1-ASC) donne le même trajet', () => {
+    const { c } = trajet(fac, 'repere:cfnav://fac-demo/repere/QR-R1-ASC', 'cabine:8014', false, '8014');
+    assert.deepEqual(etapes(c), ['Suivez le couloir', 'Cabine 8014 : la porte devant vous', 'Vous y êtes']);
+  });
+});
+
+describe('trajets entre étages à la fac : hall du rez-de-chaussée → cabine 7213', () => {
   test('à pied : escalier B, environ 56 m, porte comptée', () => {
-    const { it, c } = trajet(fac, 'voiture', 'cabine:7213');
-    assert.equal(it.depart, 'FAC:section:garage-3A#point');
+    const { it, c } = trajet(fac, HALL, 'cabine:7213');
+    assert.equal(it.depart, 'FAC:repere:QR-RDC-ENTREE#point');
     assert.ok(Math.abs(it.longueurTotale - 55.8) < 0.3, `longueur ${it.longueurTotale}`);
     assert.deepEqual(liaisons(it), ['FAC:relationship:escalier-b']);
     assert.ok(!modes(it).includes('ascenseur'));
@@ -149,7 +185,7 @@ describe('parcours de démo à la fac : Garage 3A → cabine 7213', () => {
   });
 
   test('sans marches : l’ascenseur, aucune arête avec marche', () => {
-    const { it, c } = trajet(fac, 'voiture', 'cabine:7213', true);
+    const { it, c } = trajet(fac, HALL, 'cabine:7213', true);
     assert.ok(Math.abs(it.longueurTotale - 40.9) < 0.3, `longueur ${it.longueurTotale}`);
     assert.deepEqual(liaisons(it), ['FAC:relationship:ascenseur']);
     assert.ok(!modes(it).includes('escalier'));
@@ -162,7 +198,7 @@ describe('parcours de démo à la fac : Garage 3A → cabine 7213', () => {
 
   test('un point d’arrivée (cabine, lieu, QR) n’est jamais traversé', () => {
     for (const pmr of [false, true]) {
-      const { it } = trajet(fac, 'voiture', 'cabine:7213', pmr);
+      const { it } = trajet(fac, HALL, 'cabine:7213', pmr);
       for (const id of it.noeuds.slice(1, -1)) assert.equal(fac.noeuds.get(id)!.passage, true, id);
     }
   });
@@ -173,13 +209,14 @@ describe('parcours de démo à la fac : Garage 3A → cabine 7213', () => {
     assert.ok(c.etapes.some((e) => e.versNiveau === 'FAC:level:RDC'));
     assert.equal(c.etapes[c.etapes.length - 1].detail, 'Dolce Vita');
     const retour = trajet(fac, 'lieu:lieu-rdc-amphi', 'voiture');
-    assert.ok(modes(retour.it).every((m) => m === 'marche'));
-    assert.equal(retour.it.porteCible, null, 'le hall est traversable : on arrive au point, pas à une porte');
+    assert.equal(retour.it.cible.niveau, 'FAC:level:R1', 'la voiture de la démo est à la sortie de l’ascenseur du R+1');
+    assert.ok(modes(retour.it).some((m) => m === 'ascenseur' || m === 'escalier'));
+    assert.equal(retour.it.porteCible, null, 'le couloir est traversable : on arrive au point, pas à une porte');
     assert.equal(retour.c.etapes[retour.c.etapes.length - 1].detail, 'Votre voiture');
   });
 
   test('les étapes avancent et chaque texte reste court', () => {
-    for (const [a, b, pmr] of [['voiture', 'cabine:7213', false], ['cabine:7213', 'type:toilettes', true]] as const) {
+    for (const [a, b, pmr] of [[HALL, 'cabine:7213', false], ['cabine:7213', 'type:toilettes', true]] as const) {
       const { c } = trajet(fac, a, b, pmr);
       for (let i = 1; i < c.etapes.length; i++) assert.ok(c.etapes[i].debut >= c.etapes[i - 1].debut);
       for (const e of c.etapes) assert.ok(e.texte.length <= 60, `trop long : ${e.texte}`);
@@ -191,24 +228,23 @@ describe('consignes qui parlent des lieux, en peu d’étapes', () => {
   const ENTREE = 'repere:cfnav://fac-demo/repere/QR-RDC-ENTREE';
   const etapes = (c: Consignes) => c.etapes.map((e) => e.texte);
 
-  test('DEMO-FAC-001 sans marches : entrée → cabine 8014 en 4 étapes et l’arrivée', () => {
+  test('du hall du rez-de-chaussée à la cabine 8014 sans marches : 4 étapes et l’arrivée', () => {
     const { c } = trajet(fac, ENTREE, 'cabine:8014', true, '8014');
     assert.deepEqual(etapes(c), [
       'Traversez le hall jusqu’à l’ascenseur',
-      'Prenez l’ascenseur jusqu’au 2e étage',
-      'Sortez de l’ascenseur, puis suivez le couloir',
-      'Cabine 8014 : au bout du couloir, à gauche',
+      'Prenez l’ascenseur jusqu’au 1er étage',
+      'Sortez de l’ascenseur, puis prenez le couloir à droite',
+      'Cabine 8014 : la porte devant vous',
       'Vous y êtes',
     ]);
   });
 
-  test('DEMO-FAC-001 par les escaliers : 6 étapes au lieu de 10, « au bout du couloir, montez l’escalier »', () => {
+  test('du hall du rez-de-chaussée à la cabine 8014 par les escaliers : 4 étapes et l’arrivée', () => {
     const { c } = trajet(fac, ENTREE, 'cabine:8014', false, '8014');
     assert.deepEqual(etapes(c), [
       'Traversez le hall jusqu’à l’escalier B (hélicoïdal)',
       'Montez l’escalier B (hélicoïdal) jusqu’au 1er étage',
       'Sortez de l’escalier, puis prenez le couloir à gauche',
-      'Au bout du couloir, montez l’escalier A jusqu’au 2e étage',
       'Cabine 8014 : la porte devant vous',
       'Vous y êtes',
     ]);
@@ -217,7 +253,8 @@ describe('consignes qui parlent des lieux, en peu d’étapes', () => {
   test('un trajet typique fait peu d’étapes, sans virage parasite ni mètres inutiles', () => {
     const cas: [Plan, string, string, boolean, string, number][] = [
       [fac, ENTREE, 'cabine:8014', true, '8014', 5],
-      [fac, ENTREE, 'cabine:8014', false, '8014', 6],
+      [fac, ENTREE, 'cabine:8014', false, '8014', 5],
+      [fac, 'voiture', 'cabine:8014', false, '8014', 3],
       [fac, 'voiture', 'cabine:7213', false, '7213', 5],
       [fac, 'voiture', 'cabine:7213', true, '7213', 5],
       [fac, 'cabine:8014', 'voiture', false, '8014', 5],
@@ -355,7 +392,7 @@ describe('temps et distance restants (panneau du guidage)', () => {
 });
 
 describe('progression', () => {
-  const { it, c, nom } = trajet(fac, 'voiture', 'cabine:7213');
+  const { it, c, nom } = trajet(fac, HALL, 'cabine:7213');
   const pc = it.porteCible!;
 
   test('au départ : première étape', () => {
@@ -457,7 +494,7 @@ test('plan du localisateur natif : niveaux, espaces, graphe, QR, portes', () => 
   assert.ok(p.portes.length >= 30);
   // Numéros à coller à la fac : l'entrée de chaque salle qui joue une cabine, côté circulation.
   const numerotees = p.portes.filter((po) => po.numero).map((po) => `${po.id}=${po.numero}`);
-  assert.deepEqual(numerotees.sort(), ['FAC:opening:r1-p-salle-1=7213', 'FAC:opening:r2-o-palier-salle=8014']);
+  assert.deepEqual(numerotees.sort(), ['FAC:opening:r1-p-escalier-a=8014', 'FAC:opening:r1-p-salle-1=7213']);
 });
 
 test('numéros des portes : une porte par cabine du navire, côté coursive', () => {

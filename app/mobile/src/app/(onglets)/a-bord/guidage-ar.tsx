@@ -66,7 +66,7 @@ function pointsDe(it: Itineraire): PointGuidage[] {
  *
  * - `vers`   : destination (`cabine`, `cabine:7213`, `lieu:…`, `type:toilettes`, `repere:…`…),
  *              résolue par `resoudre()` de src/navigation ;
- * - `depuis` : départ facultatif au même format (par défaut votre voiture : le Garage 3A, hall d'entrée de la fac) ;
+ * - `depuis` : départ facultatif au même format (par défaut votre voiture : le Garage 3A, sortie de l'ascenseur du R+1 de la fac) ;
  * - `pmr=1`  : itinéraire sans marches.
  *
  * Plan : le navire de la réservation (paquet-navire/2), exporté pour le localisateur natif
