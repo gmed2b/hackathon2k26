@@ -100,15 +100,16 @@ export function RecapView({ selectedCabins, locate, onBack }: Props) {
       <button type="button" className="fp-btn fp-btn--ghost" onClick={onBack}><ArrowLeft className="fp-icon" aria-hidden /> Changer de cabine</button>
     </div>}
 
+    {/* Sur téléphone et tablette, les deux boutons restent collés en bas, sous le pouce ; « Valider » à droite, en grand. */}
+    {!confirmed && <p id="fp-confirm-help" className="fp-small fp-muted fp-recap__help">
+      {!ready ? `Sélectionnez exactement ${required} cabine${required > 1 ? 's' : ''} pour valider.` : 'Les disponibilités sont vérifiées à nouveau à l’envoi.'}
+    </p>}
     {!confirmed && <div className="fp-recap__actions">
-      <button type="button" className="fp-btn fp-btn--primary fp-btn--lg" onClick={() => void confirm()}
+      <button type="button" className="fp-btn fp-btn--ghost fp-recap__back" onClick={onBack}><ArrowLeft className="fp-icon" aria-hidden /> <span className="fp-recap__back-label">{ready ? 'Modifier mon choix' : 'Compléter ma sélection'}</span></button>
+      <button type="button" className="fp-btn fp-btn--primary fp-btn--lg fp-recap__go" onClick={() => void confirm()}
         disabled={!ready || offline || submit.status === 'sending'} aria-describedby="fp-confirm-help">
         {submit.status === 'sending' ? <><Loader2 className="fp-icon fp-spin" aria-hidden /> Envoi…</> : 'Valider mes cabines'}
       </button>
-      <button type="button" className="fp-btn fp-btn--ghost" onClick={onBack}><ArrowLeft className="fp-icon" aria-hidden /> {ready ? 'Modifier mon choix' : 'Compléter ma sélection'}</button>
-      <p id="fp-confirm-help" className="fp-small fp-muted">
-        {!ready ? `Sélectionnez exactement ${required} cabine${required > 1 ? 's' : ''} pour valider.` : 'Les disponibilités sont vérifiées à nouveau à l’envoi.'}
-      </p>
     </div>}
   </section>;
 }

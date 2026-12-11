@@ -20,6 +20,8 @@ export interface CrossingInfo {
   route: string;
   /** « Samedi 12 décembre 2026 », ou null si la date est illisible. */
   date: string | null;
+  /** « Sam. 12 déc. » : la même date en court, pour les petits écrans. */
+  shortDate: string | null;
   departure: string | null;
   arrival: string | null;
   /** « le lendemain », « 2 jours plus tard », ou '' le même jour. */
@@ -41,6 +43,7 @@ export function crossingInfo(t: Crossing): CrossingInfo {
   return {
     route: `${t.depart} → ${t.arrivee}`,
     date: from ? capitalize(from.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) : null,
+    shortDate: from ? capitalize(from.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })) : null,
     departure: from ? time(from) : null,
     arrival: to ? time(to) : null,
     arrivalDay: days === 1 ? 'le lendemain' : days > 1 ? `${days} jours plus tard` : '',

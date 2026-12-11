@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Compass, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Compass, RefreshCw } from 'lucide-react';
 import { useApp } from '../../app/context';
 import { Notice } from '../../components/Notice';
 import { ShipLoading } from '../../components/ShipLoading';
@@ -23,7 +23,7 @@ import { PlanCabinCard } from './PlanCabinCard';
 import { RecapView } from './RecapView';
 import { ReservationBand } from './ReservationBand';
 import { SelectionBar } from './SelectionBar';
-import { StepHero, TripChips } from './StepHero';
+import { StepBand } from './StepBand';
 import { typeLabel } from './filters';
 import { useBookingView } from './useBookingView';
 
@@ -86,8 +86,29 @@ export function BookingPage() {
     shown.current = screen;
     top.current?.scrollIntoView({ block: 'start' });
     requestAnimationFrame(() => (top.current?.querySelector<HTMLElement>('[data-screen-body] h2[tabindex="-1"]')
-      ?? top.current?.querySelector<HTMLElement>('.fp-stephero h1'))?.focus({ preventScroll: true }));
+      ?? top.current?.querySelector<HTMLElement>('.fp-stepband h1'))?.focus({ preventScroll: true }));
   }, [screen]);
+
+  // Page autonome, étape 1 : le plan prend exactement la hauteur que laissent le bandeau, les onglets
+  // et la barre du bas, pour que « Continuer » reste visible sans défiler. La hauteur de ce qui est
+  // au-dessus du plan dépend du contenu (nom de port long, onglets sur deux lignes) : on la mesure.
+  const planReady = !!ship && !!data;
+  useLayoutEffect(() => {
+    const root = top.current;
+    if (!guided || screen !== 'choix' || !planReady || !root) return;
+    const update = () => {
+      const stage = root.querySelector<HTMLElement>('.fp-stage');
+      const bar = root.querySelector<HTMLElement>('.fp-selbar');
+      if (!stage || !bar) return;
+      const above = stage.getBoundingClientRect().top + window.scrollY;
+      root.style.setProperty('--fp-chrome', `${Math.round(above + bar.offsetHeight + 12)}px`);
+    };
+    const observer = new ResizeObserver(update);
+    root.querySelectorAll('.fp-stepband, .fp-guided__body, .fp-viewer, .fp-selbar').forEach(el => observer.observe(el));
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); root.style.removeProperty('--fp-chrome'); };
+  }, [guided, screen, planReady]);
 
   const ctx = useMemo<AdvisorContext | null>(() => data ? {
     passengers: data.passagers, required: data.nbCabinesAChoisir, cabins: data.cabinesDisponibles, services: ship?.services ?? [],
@@ -211,7 +232,7 @@ export function BookingPage() {
       decks={offeredDecks} wheelZoom={false} overlay={card} scene3d="maquette" initialView={guided ? 'overview' : 'reading'}
       description={<p>Les cabines proposées sont aussi listées sous le plan, avec leurs caractéristiques et un bouton de sélection.</p>} />
     <SelectionBar selectedCabins={view.selectedCabins} onFocus={n => { focusCabin(n, { openSheet: false }); planRef.current?.scrollIntoView({ block: 'start' }); }}
-      onContinue={() => go('recap')} />
+      onContinue={() => go('recap')} onAdvice={guided && !helpOpen ? () => setHelp(true) : undefined} />
     <details className="fp-more">
       <summary>Rechercher un numéro, filtrer ou voir la liste des cabines</summary>
       <div className="fp-more__body">
@@ -229,23 +250,18 @@ export function BookingPage() {
     const confirmed = submit.status === 'confirmed';
     return <div className="fp-flow fp-checkin fp-guided" ref={top} data-screen={screen} data-standalone="true">
       {screen === 'choix' ? <>
-        <StepHero step={1} title={many ? <>Choisissez <em>vos cabines</em></> : <>Choisissez <em>votre cabine</em></>}
+        <StepBand step={1} title={many ? 'Choisissez vos cabines' : 'Choisissez votre cabine'} trip
           lead={already ? alreadyText : `Touchez une cabine du plan pour voir sa photo et son emplacement, puis choisissez-la.`}
-          aside={!helpOpen && <div className="fp-stephero__help">
-            <span className="fp-stephero__help-icon" aria-hidden><Compass className="fp-icon" /></span>
-            <strong>Besoin d’un conseil ?</strong>
-            <p>Répondez à quelques questions : le plan se place sur {many ? 'les cabines qui vous conviennent' : 'la cabine qui vous convient'}.</p>
-            <button type="button" className="fp-btn fp-btn--primary" onClick={() => setHelp(true)}>Me faire conseiller <ArrowRight className="fp-icon" aria-hidden /></button>
-          </div>}>
-          <TripChips />
-        </StepHero>
+          action={!helpOpen && <button type="button" className="fp-btn fp-stepband__advice" onClick={() => setHelp(true)}>
+            <Compass className="fp-icon" aria-hidden /> Me faire conseiller
+          </button>} />
         <div className="fp-guided__body" data-screen-body key="choix">
           {notices}
           {plan}
         </div>
       </> : <>
-        <StepHero step={confirmed ? 3 : 2}
-          title={confirmed ? <>Bon <em>voyage</em> !</> : <>Votre <em>récapitulatif</em></>}
+        <StepBand step={confirmed ? 3 : 2} photo={confirmed}
+          title={confirmed ? 'Bon voyage !' : 'Votre récapitulatif'}
           lead={confirmed ? 'Votre choix est noté. Voici ce qui vous attend ensuite.'
             : `Vérifiez votre réservation et ${many ? 'vos cabines' : 'votre cabine'}, puis validez : rien n’est enregistré avant.`} />
         <div className="fp-guided__body" data-screen-body key="recap">
