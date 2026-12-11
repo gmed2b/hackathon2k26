@@ -1,9 +1,11 @@
 """Génère ce qu'on colle dans le bâtiment de la fac pour le test du guidage (A4, une feuille par page).
 
 - Les affiches QR « Vous êtes ici » des paliers : ../fac/qr-codes-a-imprimer.pdf, un PNG par repère dans ../fac/qr/.
-- Les plaques des deux cabines de démonstration (7213, 8014), à coller à l'entrée des salles qui les jouent :
-  l'app lit ces numéros à la caméra pour recaler la position (LecturePortes.swift). PNG dans ../fac/portes/.
-- Tout en un, dans l'ordre du test RDC → ascenseur → R+2 → cabine 8014 : ../fac/a-imprimer-fac.pdf (10 pages).
+- Les plaques des deux cabines de démonstration (7213, 8014), à coller à côté des portes qui les jouent, d'après la
+  dernière version publiée du modèle (navires/FAC/versions) : l'app lit ces numéros à la caméra pour recaler la
+  position (LecturePortes.swift). PNG dans ../fac/portes/.
+- La démo au R+1 seul (sortie de l'ascenseur → couloir → cabines 8014 et 7213, côte à côte) : ../fac/a-imprimer-r1.pdf.
+- Tout en un, en commençant par la démo du R+1 : ../fac/a-imprimer-fac.pdf (10 pages).
 
 Imprimer à 100 % (taille réelle) : le localisateur déduit la distance de la taille du QR (12,5 cm, `taille` du repère).
 Lancer : .venv/bin/python qr_fac.py
@@ -97,23 +99,30 @@ def cote_code_cm(qr: qrcode.QRCode, cote_px: int) -> float:
     return cote_px * modules / (modules + 2 * qr.border) / DPI * 2.54
 
 
-def cabines() -> list[tuple[str, dict, dict]]:
-    """(numéro, salle qui joue la cabine, porte côté circulation) pour chaque cabine de démonstration."""
+def modele_publie() -> dict:
+    """Dernière version publiée du modèle de la fac (ce que servent le back et l'app)."""
+    versions = sorted((FAC.parent.parent / "navires" / "FAC" / "versions").glob("v*.json"))
+    return json.loads(versions[-1].read_text(encoding="utf-8"))["modele"]
+
+
+def cabines() -> list[tuple[str, str, str, str]]:
+    """(numéro, espace qui joue la cabine, étage, espace de circulation devant sa porte), d'après le modèle publié."""
+    m = modele_publie()
+    unites = {u["id"]: u for u in m["unit"]["features"]}
+    niveaux = {n["id"]: n["properties"]["name"]["fr"] for n in m["level"]["features"]}
     r = []
-    for lieu in PLAN["lieux"]:
-        role = lieu.get("role_demo") or ""
-        if not role.startswith("Cabine ") or lieu["noeud"] not in ESPACES:
+    for u in unites.values():
+        cf = u["properties"]["cf"]
+        if cf.get("type") != "cabine" or not cf.get("numero"):
             continue
-        numero = role.removeprefix("Cabine ").strip()
-        e = ESPACES[lieu["noeud"]]
-        for p in PLAN["portes"]:
-            autres = [ESPACES.get(x) for x in p["espaces"] if x != e["id"]]
-            if e["id"] in p["espaces"] and autres and all(a and a["type"] in CIRCULATIONS for a in autres):
-                r.append((numero, e, p))
-    return r
+        for o in m["opening"]["features"]:
+            autres = [unites.get(x) for x in o["properties"]["cf"]["unites"] if x != u["id"]]
+            if u["id"] in o["properties"]["cf"]["unites"] and autres and all(a and a["properties"]["cf"]["type"] in CIRCULATIONS for a in autres):
+                r.append((cf["numero"], u["properties"]["name"]["fr"], niveaux[u["properties"]["level_id"]], autres[0]["properties"]["name"]["fr"]))
+    return sorted(r)
 
 
-def plaque(numero: str, salle: dict, porte: dict) -> Image.Image:
+def plaque(numero: str, nom_espace: str, niveau: str, autre: str) -> Image.Image:
     """Plaque de porte de cabine, A4 paysage : un grand numéro, seul sur sa ligne, pour la lecture à la caméra."""
     lp, hp = H, L
     page = Image.new("RGB", (lp, hp), "white")
@@ -126,12 +135,10 @@ def plaque(numero: str, salle: dict, porte: dict) -> Image.Image:
     x0, y0, x1, y1 = d.textbbox((0, 0), numero, font=f)
     d.text(((lp - (x1 - x0)) / 2 - x0, 250 - y0), numero, font=f, fill=MARINE)
     haut_cm = (y1 - y0) / DPI * 2.54
-    autre = next(ESPACES[x]["nom"] for x in porte["espaces"] if x != salle["id"])
-    niveau = NIVEAUX[salle["niveau"]]["nom"]
     f = police(30, gras=False)
     for k, ligne in enumerate([
-        f"À coller à hauteur des yeux, à côté de l’entrée de « {salle['nom']} » ({niveau}), côté « {autre} ».",
-        f"Démonstration : cette salle joue la cabine du passager. Chiffres de {haut_cm:.0f} cm, lus par la caméra.",
+        f"À coller à hauteur des yeux, à côté de la porte « {nom_espace} » ({niveau}), côté « {autre} ».",
+        f"Démonstration : cette porte joue celle de la cabine {numero}. Chiffres de {haut_cm:.0f} cm, lus par la caméra.",
     ]):
         d.text(((lp - d.textlength(ligne, font=f)) / 2, hp - 190 + k * 48), ligne, font=f, fill=MARINE if k == 0 else GRIS)
     ligne = "Démonstration du guidage à bord, hackathon de l’Université de Corse."
@@ -140,8 +147,11 @@ def plaque(numero: str, salle: dict, porte: dict) -> Image.Image:
     return page
 
 
-# Ordre du tout-en-un : d'abord le test RDC → ascenseur → R+2 → cabine 8014, puis le reste du bâtiment.
-ORDRE_TEST = ["QR-RDC-ENTREE", "QR-RDC-ASC", "QR-R2-ASC", "CABINE 8014"]
+# La démo au R+1, dans l'ordre de la marche : on sort de l'ascenseur (QR R1-ASC), on suit le couloir jusqu'au bout,
+# la porte de l'escalier A joue la cabine 8014 (QR R1-ESC-A juste à côté), la salle de cours voisine la cabine 7213.
+ORDRE_R1 = ["QR-R1-ASC", "CABINE 8014", "QR-R1-ESC-A", "CABINE 7213", "QR-R1-ESC-B"]
+# Ordre du tout-en-un : d'abord la démo du R+1, puis le reste du bâtiment.
+ORDRE_TEST = ORDRE_R1
 
 
 if __name__ == "__main__":
@@ -158,10 +168,16 @@ if __name__ == "__main__":
     dossier = FAC / "portes"
     dossier.mkdir(exist_ok=True)
     feuilles = {r["id"]: p for r, p in zip(PLAN["reperes"], pages)}
-    for numero, salle, porte in cabines():
-        p = plaque(numero, salle, porte)
+    for numero, espace, niveau, autre in cabines():
+        p = plaque(numero, espace, niveau, autre)
         p.save(dossier / f"cabine-{numero}.png")
         feuilles[f"CABINE {numero}"] = p
+        print(f"  plaque {numero} : porte « {espace} » ({niveau}), côté « {autre} »")
+    r1 = [feuilles[k] for k in ORDRE_R1]
+    r1[0].save(FAC / "a-imprimer-r1.pdf", save_all=True, append_images=r1[1:], resolution=DPI)
+    print(f"{len(r1)} feuilles pour la démo au R+1 : {FAC / 'a-imprimer-r1.pdf'}")
+    for i, k in enumerate(ORDRE_R1, 1):
+        print(f"  {i:2}. {k}")
     ordre = ORDRE_TEST + [k for k in feuilles if k not in ORDRE_TEST]
     tout = [feuilles[k] for k in ordre]
     tout[0].save(FAC / "a-imprimer-fac.pdf", save_all=True, append_images=tout[1:], resolution=DPI)
