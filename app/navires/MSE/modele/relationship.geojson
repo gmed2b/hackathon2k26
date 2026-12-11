@@ -1,0 +1,354 @@
+{
+ "type": "FeatureCollection",
+ "name": "relationship",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:ascenseur-arriere",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "elevator",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-ascenseur-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-ascenseur-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-ascenseur-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-ascenseur-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-ascenseur-vert",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Ascenseur arrière"
+    },
+    "cf": {
+     "couleur": "vert",
+     "pictogramme": "poisson",
+     "sans_marche": true,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8) : back/data/reel/liaisons.json, à vérifier ; Gaine d'ascenseur au même endroit sur le plan du chantier ; pictogramme d'ascenseur au pont 8 de l'application. Sur le profil, sa gaine ne monte pas au-dessus du pont 8."
+     }
+    },
+    "uuid": "e60cebc1-5674-4c2f-8436-93ba715f35c9"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:ascenseur-avant",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "elevator",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p9-ascenseur-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p10-ascenseur-bleu",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Ascenseurs avant"
+    },
+    "cf": {
+     "couleur": "bleu",
+     "pictogramme": "hippocampe",
+     "sans_marche": true,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Deux cabines d'ascenseur côte à côte dans le hall avant (plan du chantier) ; pictogramme sur les ponts 7 à 10 de l'application."
+     }
+    },
+    "uuid": "a2e91cbd-2e86-4bee-ba2c-bde9d67b701e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:ascenseur-milieu",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "elevator",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p9-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p10-ascenseur-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p11-ascenseur-rouge",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Ascenseur milieu"
+    },
+    "cf": {
+     "couleur": "rouge",
+     "pictogramme": "étoile de mer",
+     "sans_marche": true,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : back/data/reel/liaisons.json, à vérifier ; Même position aux ponts 7 et 11 sur le plan du chantier : la gaine est bien verticale. Seul ascenseur du pont 11."
+     }
+    },
+    "uuid": "b4cc1e49-a38e-4ab9-aff0-925ae25bc57f"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:escalier-bleu",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "stairs",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p9-escalier-bleu",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p10-escalier-bleu",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Escalier bleu (hippocampe)"
+    },
+    "cf": {
+     "couleur": "bleu",
+     "pictogramme": "hippocampe",
+     "sans_marche": false,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Hall de l'escalier avant : une volée qui monte, une qui descend, de part et d'autre du hall (plan du chantier, ponts 7 à 10). Position : centre du hall au pont 7. Déjà bleu et à l'avant à l'époque Stena Line."
+     }
+    },
+    "uuid": "aa5afe24-f65f-409f-b216-f8df9183b0b3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:escalier-rouge",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "stairs",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p9-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p10-escalier-rouge",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p11-escalier-rouge",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Escalier rouge (étoile de mer)"
+    },
+    "cf": {
+     "couleur": "rouge",
+     "pictogramme": "étoile de mer",
+     "sans_marche": false,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10, 11) : back/data/reel/liaisons.json, à vérifier ; Grand hall du milieu, avec la réception au pont 7 : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+     }
+    },
+    "uuid": "943d2167-24fe-4273-9db2-7b4b10f200ca"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:relationship:escalier-vert",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "stairs",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "MSE:unit:p3-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p5-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p6-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p7-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p8-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p9-escalier-vert",
+      "feature_type": "unit"
+     },
+     {
+      "id": "MSE:unit:p10-escalier-vert",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Escalier vert (poisson)"
+    },
+    "cf": {
+     "couleur": "vert",
+     "pictogramme": "poisson",
+     "sans_marche": false,
+     "longueur_m": null,
+     "source": {
+      "document": "back/data/reel/liaisons.json (panneau de bord, application, plan général)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "couleur, pictogramme et ponts desservis (3, 5, 6, 7, 8, 9, 10) : back/data/reel/liaisons.json, à vérifier ; Hall arrière : une volée qui monte, une qui descend (plan du chantier). Position : centre du hall au pont 7."
+     }
+    },
+    "uuid": "8aabdea0-6a69-4ca6-a784-bbb3c209267d"
+   }
+  }
+ ]
+}

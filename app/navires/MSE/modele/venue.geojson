@@ -1,0 +1,139 @@
+{
+ "type": "FeatureCollection",
+ "name": "venue",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:venue:mega-serena",
+   "feature_type": "venue",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -7.607,
+       -15.954
+      ],
+      [
+       144.163,
+       -15.954
+      ],
+      [
+       148.97,
+       -14.58
+      ],
+      [
+       150.185,
+       -13.999
+      ],
+      [
+       151.083,
+       -13.154
+      ],
+      [
+       158.848,
+       -4.437
+      ],
+      [
+       159.588,
+       -3.17
+      ],
+      [
+       160.116,
+       -1.955
+      ],
+      [
+       160.328,
+       -1.109
+      ],
+      [
+       160.644,
+       0.317
+      ],
+      [
+       160.697,
+       0.634
+      ],
+      [
+       160.222,
+       2.483
+      ],
+      [
+       159.641,
+       4.332
+      ],
+      [
+       158.796,
+       5.124
+      ],
+      [
+       144.163,
+       16.006
+      ],
+      [
+       -8.716,
+       16.006
+      ],
+      [
+       -10.988,
+       14.263
+      ],
+      [
+       -11.675,
+       13.735
+      ],
+      [
+       -11.992,
+       13.048
+      ],
+      [
+       -12.89,
+       -0.634
+      ],
+      [
+       -11.992,
+       -13.207
+      ],
+      [
+       -11.78,
+       -13.682
+      ],
+      [
+       -11.146,
+       -14.263
+      ],
+      [
+       -7.607,
+       -15.954
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "ferry",
+    "name": {
+     "fr": "Mega Serena"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      71.383,
+      -0.012
+     ]
+    },
+    "cf": {
+     "imo": "7907659",
+     "longueur_m": 175.48,
+     "largeur_m": 30.82,
+     "source": {
+      "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+      "methode": "vectorisation",
+      "verifie": false,
+      "note": "enveloppe convexe des contours des ponts 6 à 11 vectorisés ; longueur et largeur hors tout du cartouche (back/data/reel/navire.json)"
+     }
+    },
+    "uuid": "73bb81ee-819c-4719-9a4f-f0f937d6e277"
+   }
+  }
+ ]
+}

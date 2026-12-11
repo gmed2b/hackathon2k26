@@ -1,0 +1,40 @@
+{
+ "type": "FeatureCollection",
+ "name": "anchor",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:anchor:lieu-r2-grande-salle",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.844,
+     -28.983
+    ]
+   },
+   "properties": {
+    "unit_id": "FAC:unit:r2-salle-sud",
+    "address_id": null,
+    "uuid": "80f68ca1-0a99-4078-8002-a0d1d3ededb8"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:anchor:lieu-rdc-amphi",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.61,
+     -25.139
+    ]
+   },
+   "properties": {
+    "unit_id": "FAC:unit:rdc-amphi",
+    "address_id": null,
+    "uuid": "586ec623-ae3a-47d0-801e-63216136820f"
+   }
+  }
+ ]
+}

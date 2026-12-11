@@ -1,0 +1,3468 @@
+{
+ "_avertissement": "DONNÉES FICTIVES inventées pour la démo du hackathon. Elles ne décrivent pas le vrai Mega Serena. La catégorie est une hypothèse tirée du dessin des SVG du check-in (encoche le long de la coque = extérieure, double surface = suite), à vérifier.",
+ "_regles": [
+  "Graine 2026. Le type n'est pas ici : il reste l'hypothèse tirée du dessin (statut à vérifier).",
+  "Capacité : 3 pour les suites, 2 pour les cabines PMR, sinon 4 (7 fois sur 10) ou 2. La page officielle Cabines annonce 2 ou 4 lits, 2 ou 3 couchages en luxe.",
+  "PMR : sur chaque pont, les 3 cabines intérieures les plus proches du milieu du navire (2 sur le pont 11).",
+  "Animaux acceptés : les 12 derniers numéros du bloc arrière du pont 7 (74xx), pont qui a une zone hygiène animaux.",
+  "Serrure connectée : tout le pont 11 et les suites."
+ ],
+ "cabines": {
+  "1151": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1152": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1153": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1154": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1155": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1156": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1157": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1158": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1159": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1160": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1161": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1162": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1163": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1164": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1165": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1166": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1167": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1168": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1169": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1170": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1171": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1172": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1173": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1174": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1175": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1176": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1177": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1178": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1179": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1180": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1181": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1182": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1183": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1184": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1185": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1186": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1187": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1188": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1189": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1190": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1191": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "1192": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "7101": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7102": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7103": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7104": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7105": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7106": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7107": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7108": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7109": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7110": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7111": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7112": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7113": {
+   "categorie": "suite",
+   "capacite": 3,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "7115": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7116": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7117": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7118": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7119": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7120": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7121": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7122": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7123": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7124": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7125": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7126": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7127": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7129": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7130": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7131": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7132": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7133": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7134": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7135": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7136": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7137": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7138": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7139": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7140": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7141": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7142": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7143": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7144": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7145": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7146": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7147": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7148": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7149": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7150": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7151": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7152": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7154": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7155": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7156": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7157": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7158": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7159": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7160": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7161": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7162": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7163": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7164": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7165": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7166": {
+   "categorie": "suite",
+   "capacite": 3,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "7213": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7214": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7215": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7216": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7217": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7218": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7219": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7220": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7221": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7222": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7223": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7224": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7225": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7226": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7227": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7228": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7229": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7230": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7231": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7232": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7233": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7234": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7235": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7236": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7237": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7238": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7239": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7240": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7241": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7242": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7243": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7244": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7245": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7246": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7247": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7248": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7249": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7250": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7251": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7252": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7253": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7254": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7301": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7302": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7303": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7304": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7305": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7306": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7307": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7308": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7309": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7310": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7311": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7312": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7313": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7314": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7315": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7316": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7317": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7318": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7319": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7320": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7321": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7322": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7323": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7327": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7328": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7329": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7330": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7331": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7332": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7333": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7334": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7335": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7336": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7337": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7338": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7339": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7340": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7341": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7342": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7344": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7345": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7346": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7347": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7348": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7349": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7350": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7351": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7401": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7402": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7403": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7404": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7405": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7406": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7407": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7408": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7409": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7410": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7411": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7412": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7413": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7414": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7415": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7416": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7417": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7418": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7419": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7420": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7421": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7422": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7423": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7424": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7425": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7426": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7427": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7428": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7429": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7430": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7431": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7432": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7433": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7434": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7435": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7436": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7437": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7438": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7439": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7440": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7441": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7442": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7443": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7444": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7445": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7446": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7447": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7448": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7449": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7450": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7451": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7452": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7453": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7454": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7455": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7456": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7457": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7458": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7459": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7460": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7461": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7462": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7463": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7464": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7465": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "7466": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": true,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8101": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8102": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8103": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8104": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8105": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8106": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8107": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8108": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8109": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8110": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8111": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8112": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8113": {
+   "categorie": "suite",
+   "capacite": 3,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "8115": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8116": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8117": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8118": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8119": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8120": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8121": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8122": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8123": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8124": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8125": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8126": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8127": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8129": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8130": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8131": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8132": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8133": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8134": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8135": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8136": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8137": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8138": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8139": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8140": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8141": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8142": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8143": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8144": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8145": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8146": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8147": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8148": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8149": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8150": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8151": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8152": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8153": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8155": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8156": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8157": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8158": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8159": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8160": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8161": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8162": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8163": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8164": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8165": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8166": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8167": {
+   "categorie": "suite",
+   "capacite": 3,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": true,
+   "source": "fictif"
+  },
+  "8206": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8207": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8208": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8209": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8210": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8211": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8212": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8213": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8214": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8215": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8216": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8220": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8221": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8222": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8223": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8224": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8225": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8226": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8227": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8228": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8229": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8230": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8231": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8232": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8233": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8234": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8235": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8236": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8237": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8238": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8239": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8240": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8241": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8242": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8243": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8244": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8245": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8246": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": true,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8247": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8248": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8249": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8250": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8251": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8252": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8253": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8254": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8255": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8256": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8257": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8258": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8259": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8260": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8261": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8262": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8263": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8264": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8265": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8266": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8267": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8268": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8269": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8270": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8271": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8272": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8423": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8424": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8425": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8426": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8427": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8428": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8429": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8430": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8431": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8432": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8433": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8434": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8435": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8436": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8437": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8438": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8439": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8440": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8441": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8442": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8443": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8444": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8445": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8446": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8447": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8448": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8449": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8450": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8451": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8452": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8453": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8454": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8455": {
+   "categorie": "interieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8456": {
+   "categorie": "interieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8457": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8458": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8459": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8460": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8461": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8462": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8463": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8464": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8465": {
+   "categorie": "exterieure",
+   "capacite": 2,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  },
+  "8466": {
+   "categorie": "exterieure",
+   "capacite": 4,
+   "accessiblePMR": false,
+   "animauxAcceptes": false,
+   "serrureConnectee": false,
+   "source": "fictif"
+  }
+ }
+}

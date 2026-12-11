@@ -16,7 +16,7 @@ from sqlmodel import create_engine
 
 from app import config
 from app.erreurs import ErreurApi, gerer_erreur_api, gerer_requete_invalide
-from app.routes import etat, navires, reservations
+from app.routes import atelier, etat, flotte, navires, reservations
 
 DESCRIPTION = """
 API du prototype Corsica Ferries (hackathon Université de Corse, défi Corsica Ferries).
@@ -43,8 +43,8 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origin_regex=config.regex_origines(),
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "If-None-Match"],
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type", "If-None-Match", "Authorization", "X-Auteur"],
         expose_headers=["ETag"],
     )
     app.add_middleware(GZipMiddleware, minimum_size=1000)  # un paquet hors ligne pèse environ 5 fois moins
@@ -53,6 +53,8 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
     app.include_router(etat.routeur)
     app.include_router(navires.routeur)
     app.include_router(reservations.routeur)
+    app.include_router(flotte.routeur)
+    app.include_router(atelier.routeur)
     app.mount("/plans", StaticFiles(directory=config.DOSSIER_DATA / "plans"), name="plans")
     return app
 

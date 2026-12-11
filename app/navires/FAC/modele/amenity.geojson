@@ -1,0 +1,70 @@
+{
+ "type": "FeatureCollection",
+ "name": "amenity",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:amenity:lieu-r1-sanitaires",
+   "feature_type": "amenity",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.793,
+     -18.102
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "unit_ids": [
+     "FAC:unit:r1-wc-ne"
+    ],
+    "name": {
+     "fr": "Toilettes R+1"
+    },
+    "accessibility": null,
+    "hours": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "uuid": "a1164b8d-ee26-4abc-ad0f-5fbe63906063"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:amenity:lieu-rdc-sanitaires",
+   "feature_type": "amenity",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.409,
+     -21.924
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "unit_ids": [
+     "FAC:unit:rdc-sanitaires"
+    ],
+    "name": {
+     "fr": "Toilettes RDC"
+    },
+    "accessibility": null,
+    "hours": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "uuid": "750833dc-3f6f-4ee2-bf78-0ee41509da85"
+   }
+  }
+ ]
+}

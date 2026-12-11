@@ -1,0 +1,318 @@
+{
+ "type": "FeatureCollection",
+ "name": "occupant",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:boutique",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "shopping",
+    "name": {
+     "fr": "Boutique"
+    },
+    "anchor_id": "MSE:anchor:boutique",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Produits du terroir corse, parfums et cosmétiques.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "2d677ea6-80db-45fb-837b-b8bd2c75732e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:dolce-vita",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "restaurant",
+    "name": {
+     "fr": "Dolce Vita"
+    },
+    "anchor_id": "MSE:anchor:dolce-vita",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Restaurant brasserie de cuisine italienne.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "e21caf91-4ff0-4b5a-88c4-6dbd86bd055c"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:lido-beach-bar",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "bar",
+    "name": {
+     "fr": "Lido Beach Bar"
+    },
+    "anchor_id": "MSE:anchor:lido-beach-bar",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Bar en plein air : boissons fraîches, snacks, sandwichs.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.5 m dans son espace (Lido Beach Bar)"
+     }
+    },
+    "uuid": "435aff4a-f138-46ed-bd5d-b7e03c12b83e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:main-street-burger",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "restaurant",
+    "name": {
+     "fr": "Main Street Burger"
+    },
+    "anchor_id": "MSE:anchor:main-street-burger",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Burgers maison.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "c91d9f49-8402-47e5-b0e4-77b2fce07a62"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:palace-dancing-bar",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "bar",
+    "name": {
+     "fr": "Palace Dancing Bar"
+    },
+    "anchor_id": "MSE:anchor:palace-dancing-bar",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "cd95241e-a3ee-46fa-82a1-c5b4623f5373"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:riviera-lounge",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "bar",
+    "name": {
+     "fr": "Riviera Lounge"
+    },
+    "anchor_id": "MSE:anchor:riviera-lounge",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Bar à cocktails, avec en-cas salés ou sucrés et planches à partager.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "9627a3d2-5d72-46a7-9e79-3fd5cd4f4acf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:salle-jeux-enfants",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "kidsplay",
+    "name": {
+     "fr": "Salle de jeux enfants"
+    },
+    "anchor_id": "MSE:anchor:salle-jeux-enfants",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "82d962ff-9a10-4f06-b9fd-751d5b0a1492"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:salle-jeux-video",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "entertainment",
+    "name": {
+     "fr": "Salle de jeux vidéo"
+    },
+    "anchor_id": "MSE:anchor:salle-jeux-video",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 0.2 m dans son espace (Salle de jeux vidéo)"
+     }
+    },
+    "uuid": "96467127-c215-4995-bf11-bb2b86f35ac6"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:sweet-cafe",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "cafe",
+    "name": {
+     "fr": "Sweet Café"
+    },
+    "anchor_id": "MSE:anchor:sweet-cafe",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 35.9 m dans son espace (Sweet Café)"
+     }
+    },
+    "uuid": "8c26c064-0b0f-4883-9e09-d6e65e8a428e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:sweet-cafe-avant",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "cafe",
+    "name": {
+     "fr": "Sweet Café (avant)"
+    },
+    "anchor_id": "MSE:anchor:sweet-cafe-avant",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Coffee shop : boissons chaudes ou fraîches et douceurs.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres, ramenée de 4.1 m dans son espace (Sweet Café)"
+     }
+    },
+    "uuid": "e37ec05b-2587-489e-921f-661b9775688d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:wellness-spa",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "unspecified",
+    "name": {
+     "fr": "Wellness SPA"
+    },
+    "anchor_id": "MSE:anchor:wellness-spa",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": null,
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "b529a9ba-a22a-46f8-8259-17fe65b8f5d8"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:occupant:yellows",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "cafeteria",
+    "name": {
+     "fr": "Yellow's"
+    },
+    "anchor_id": "MSE:anchor:yellows",
+    "hours": null,
+    "phone": null,
+    "website": null,
+    "cf": {
+     "description": "Self-service : entrées, plats, desserts, petit-déjeuner, plats sans gluten.",
+     "source": {
+      "document": "back/data/reel/lieux.json (panneau de bord, application officielle)",
+      "methode": "conversion",
+      "verifie": false,
+      "note": "position du pictogramme sur le plan de l'application officielle (lieux.json, à vérifier), convertie en mètres"
+     }
+    },
+    "uuid": "dd62c90b-64a2-4a6a-bd92-8fc5785a6ba1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1038 @@
+{
+ "type": "FeatureCollection",
+ "name": "section",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-3A-3B",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       138.121,
+       -13.5
+      ],
+      [
+       138.121,
+       13.5
+      ],
+      [
+       94.258,
+       13.5
+      ],
+      [
+       94.258,
+       -13.5
+      ],
+      [
+       138.121,
+       -13.5
+      ]
+     ],
+     [
+      [
+       114.6,
+       -1.52
+      ],
+      [
+       110.1,
+       -1.52
+      ],
+      [
+       110.1,
+       0.03
+      ],
+      [
+       110.1,
+       1.58
+      ],
+      [
+       114.6,
+       1.58
+      ],
+      [
+       114.6,
+       0.03
+      ],
+      [
+       114.6,
+       -1.52
+      ]
+     ],
+     [
+      [
+       107.3,
+       -1.5
+      ],
+      [
+       104.3,
+       -1.5
+      ],
+      [
+       104.3,
+       0.03
+      ],
+      [
+       104.3,
+       1.6
+      ],
+      [
+       107.3,
+       1.6
+      ],
+      [
+       107.3,
+       0.03
+      ],
+      [
+       107.3,
+       -1.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-3",
+    "name": {
+     "fr": "Garage 3A-3B"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      116.144,
+      -0.098
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "bleu",
+     "pictogramme": "hippocampe",
+     "liaisons": [
+      "MSE:relationship:escalier-bleu",
+      "MSE:relationship:ascenseur-avant"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "b1e0abbd-1b8b-40a9-8668-0e76b632b0fe"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-3C-3D",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       93.437,
+       -13.5
+      ],
+      [
+       93.437,
+       13.5
+      ],
+      [
+       37.173,
+       13.5
+      ],
+      [
+       37.173,
+       -13.5
+      ],
+      [
+       93.437,
+       -13.5
+      ]
+     ],
+     [
+      [
+       72.6,
+       -1.55
+      ],
+      [
+       70.0,
+       -1.55
+      ],
+      [
+       70.0,
+       0.025
+      ],
+      [
+       70.0,
+       1.6
+      ],
+      [
+       72.6,
+       1.6
+      ],
+      [
+       75.6,
+       1.6
+      ],
+      [
+       75.6,
+       0.025
+      ],
+      [
+       75.6,
+       -1.55
+      ],
+      [
+       72.6,
+       -1.55
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-3",
+    "name": {
+     "fr": "Garage 3C-3D"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      65.259,
+      -0.143
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "rouge",
+     "pictogramme": "étoile de mer",
+     "liaisons": [
+      "MSE:relationship:escalier-rouge",
+      "MSE:relationship:ascenseur-milieu"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "c55318ab-376f-4cb6-bac6-c82ae8e310f2"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-3E-3F",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       36.626,
+       -13.5
+      ],
+      [
+       36.626,
+       13.5
+      ],
+      [
+       -4.228,
+       13.5
+      ],
+      [
+       -4.228,
+       -13.5
+      ],
+      [
+       36.626,
+       -13.5
+      ]
+     ],
+     [
+      [
+       30.05,
+       -1.55
+      ],
+      [
+       27.35,
+       -1.55
+      ],
+      [
+       27.35,
+       0.05
+      ],
+      [
+       27.35,
+       1.65
+      ],
+      [
+       30.05,
+       1.65
+      ],
+      [
+       30.05,
+       0.05
+      ],
+      [
+       30.05,
+       -1.55
+      ]
+     ],
+     [
+      [
+       24.1,
+       6.425
+      ],
+      [
+       24.1,
+       4.65
+      ],
+      [
+       21.0,
+       4.65
+      ],
+      [
+       21.0,
+       6.425
+      ],
+      [
+       21.0,
+       8.2
+      ],
+      [
+       24.1,
+       8.2
+      ],
+      [
+       24.1,
+       6.425
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-3",
+    "name": {
+     "fr": "Garage 3E-3F"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      16.199,
+      -0.187
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "vert",
+     "pictogramme": "poisson",
+     "liaisons": [
+      "MSE:relationship:escalier-vert",
+      "MSE:relationship:ascenseur-arriere"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "63b6b2dd-dd32-4499-92c3-17cebf66dcd3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-5A-5B",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       141.039,
+       -13.5
+      ],
+      [
+       141.039,
+       13.5
+      ],
+      [
+       93.985,
+       13.5
+      ],
+      [
+       93.985,
+       -13.5
+      ],
+      [
+       141.039,
+       -13.5
+      ]
+     ],
+     [
+      [
+       114.6,
+       -1.52
+      ],
+      [
+       110.1,
+       -1.52
+      ],
+      [
+       110.1,
+       0.03
+      ],
+      [
+       110.1,
+       1.58
+      ],
+      [
+       114.6,
+       1.58
+      ],
+      [
+       114.6,
+       0.03
+      ],
+      [
+       114.6,
+       -1.52
+      ]
+     ],
+     [
+      [
+       107.3,
+       -1.5
+      ],
+      [
+       104.3,
+       -1.5
+      ],
+      [
+       104.3,
+       0.03
+      ],
+      [
+       104.3,
+       1.6
+      ],
+      [
+       107.3,
+       1.6
+      ],
+      [
+       107.3,
+       0.03
+      ],
+      [
+       107.3,
+       -1.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-5",
+    "name": {
+     "fr": "Garage 5A-5B"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      117.512,
+      -0.096
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "bleu",
+     "pictogramme": "hippocampe",
+     "liaisons": [
+      "MSE:relationship:escalier-bleu",
+      "MSE:relationship:ascenseur-avant"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "374feead-6307-4fba-b699-8b5408cd99e3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-5C-5D",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       93.437,
+       -13.5
+      ],
+      [
+       93.437,
+       13.5
+      ],
+      [
+       53.405,
+       13.5
+      ],
+      [
+       53.405,
+       -13.5
+      ],
+      [
+       93.437,
+       -13.5
+      ]
+     ],
+     [
+      [
+       72.6,
+       -1.55
+      ],
+      [
+       70.0,
+       -1.55
+      ],
+      [
+       70.0,
+       0.025
+      ],
+      [
+       70.0,
+       1.6
+      ],
+      [
+       72.6,
+       1.6
+      ],
+      [
+       75.6,
+       1.6
+      ],
+      [
+       75.6,
+       0.025
+      ],
+      [
+       75.6,
+       -1.55
+      ],
+      [
+       72.6,
+       -1.55
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-5",
+    "name": {
+     "fr": "Garage 5C-5D"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      73.467,
+      -2.55
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "rouge",
+     "pictogramme": "étoile de mer",
+     "liaisons": [
+      "MSE:relationship:escalier-rouge",
+      "MSE:relationship:ascenseur-milieu"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "039c2daf-1b0c-4a25-86d2-504c3590d551"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-5E-5F",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       52.858,
+       -13.5
+      ],
+      [
+       52.858,
+       13.5
+      ],
+      [
+       -0.945,
+       13.5
+      ],
+      [
+       -0.945,
+       -13.5
+      ],
+      [
+       52.858,
+       -13.5
+      ]
+     ],
+     [
+      [
+       30.05,
+       -1.55
+      ],
+      [
+       27.35,
+       -1.55
+      ],
+      [
+       27.35,
+       0.05
+      ],
+      [
+       27.35,
+       1.65
+      ],
+      [
+       30.05,
+       1.65
+      ],
+      [
+       30.05,
+       0.05
+      ],
+      [
+       30.05,
+       -1.55
+      ]
+     ],
+     [
+      [
+       24.1,
+       6.425
+      ],
+      [
+       24.1,
+       4.65
+      ],
+      [
+       21.0,
+       4.65
+      ],
+      [
+       21.0,
+       6.425
+      ],
+      [
+       21.0,
+       8.2
+      ],
+      [
+       24.1,
+       8.2
+      ],
+      [
+       24.1,
+       6.425
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-5",
+    "name": {
+     "fr": "Garage 5E-5F"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.956,
+      -0.179
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "vert",
+     "pictogramme": "poisson",
+     "liaisons": [
+      "MSE:relationship:escalier-vert",
+      "MSE:relationship:ascenseur-arriere"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "48207384-ead9-4b3f-9d83-ffc253db39f6"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-6A-6B",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       123.713,
+       -13.5
+      ],
+      [
+       123.713,
+       13.5
+      ],
+      [
+       98.362,
+       13.5
+      ],
+      [
+       98.362,
+       -13.5
+      ],
+      [
+       123.713,
+       -13.5
+      ]
+     ],
+     [
+      [
+       114.6,
+       -1.52
+      ],
+      [
+       110.1,
+       -1.52
+      ],
+      [
+       110.1,
+       0.03
+      ],
+      [
+       110.1,
+       1.58
+      ],
+      [
+       114.6,
+       1.58
+      ],
+      [
+       114.6,
+       0.03
+      ],
+      [
+       114.6,
+       -1.52
+      ]
+     ],
+     [
+      [
+       107.3,
+       -1.5
+      ],
+      [
+       104.3,
+       -1.5
+      ],
+      [
+       104.3,
+       0.03
+      ],
+      [
+       104.3,
+       1.6
+      ],
+      [
+       107.3,
+       1.6
+      ],
+      [
+       107.3,
+       0.03
+      ],
+      [
+       107.3,
+       -1.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-6",
+    "name": {
+     "fr": "Garage 6A-6B"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      109.1,
+      -0.102
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "bleu",
+     "pictogramme": "hippocampe",
+     "liaisons": [
+      "MSE:relationship:escalier-bleu",
+      "MSE:relationship:ascenseur-avant"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "0ac7a020-a296-4666-b3de-5c0304de9a94"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-6C-6D",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       97.815,
+       -13.5
+      ],
+      [
+       97.815,
+       13.5
+      ],
+      [
+       59.332,
+       13.5
+      ],
+      [
+       59.332,
+       -13.5
+      ],
+      [
+       97.815,
+       -13.5
+      ]
+     ],
+     [
+      [
+       72.6,
+       -1.55
+      ],
+      [
+       70.0,
+       -1.55
+      ],
+      [
+       70.0,
+       0.025
+      ],
+      [
+       70.0,
+       1.6
+      ],
+      [
+       72.6,
+       1.6
+      ],
+      [
+       75.6,
+       1.6
+      ],
+      [
+       75.6,
+       0.025
+      ],
+      [
+       75.6,
+       -1.55
+      ],
+      [
+       72.6,
+       -1.55
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-6",
+    "name": {
+     "fr": "Garage 6C-6D"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      78.573,
+      -0.131
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "rouge",
+     "pictogramme": "étoile de mer",
+     "liaisons": [
+      "MSE:relationship:escalier-rouge",
+      "MSE:relationship:ascenseur-milieu"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "68e20bcf-4ecc-4301-ab1f-7cd86a73422f"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:section:garage-6E-6F",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       58.785,
+       -13.5
+      ],
+      [
+       58.785,
+       13.5
+      ],
+      [
+       15.834,
+       13.5
+      ],
+      [
+       15.834,
+       -13.5
+      ],
+      [
+       58.785,
+       -13.5
+      ]
+     ],
+     [
+      [
+       30.05,
+       -1.55
+      ],
+      [
+       27.35,
+       -1.55
+      ],
+      [
+       27.35,
+       0.05
+      ],
+      [
+       27.35,
+       1.65
+      ],
+      [
+       30.05,
+       1.65
+      ],
+      [
+       30.05,
+       0.05
+      ],
+      [
+       30.05,
+       -1.55
+      ]
+     ],
+     [
+      [
+       24.1,
+       6.425
+      ],
+      [
+       24.1,
+       4.65
+      ],
+      [
+       21.0,
+       4.65
+      ],
+      [
+       21.0,
+       6.425
+      ],
+      [
+       21.0,
+       8.2
+      ],
+      [
+       24.1,
+       8.2
+      ],
+      [
+       24.1,
+       6.425
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "MSE:level:pont-6",
+    "name": {
+     "fr": "Garage 6E-6F"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      37.264,
+      -0.168
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": "vert",
+     "pictogramme": "poisson",
+     "liaisons": [
+      "MSE:relationship:escalier-vert",
+      "MSE:relationship:ascenseur-arriere"
+     ],
+     "source": {
+      "document": "back/data/reel/garages.json",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "nom, couleur, pictogramme : panneau de bord ; étendue le long du navire relevée sur l'application officielle et convertie (back/data/reel/garages.json) ; toute la largeur du garage supposée"
+     }
+    },
+    "uuid": "1ec92e7f-668f-4840-9020-071666cf5195"
+   }
+  }
+ ]
+}

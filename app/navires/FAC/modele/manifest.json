@@ -1,0 +1,33 @@
+{
+ "format": "cf-navire/1",
+ "imdf": "1.0.0",
+ "code": "FAC",
+ "nom": "Fac (démonstration)",
+ "type": "batiment",
+ "langue": "fr",
+ "langues": [
+  "fr"
+ ],
+ "demo": true,
+ "repere": {
+  "description": "x vers l'est, y vers le nord, z vers le haut ; origine au coin nord-ouest du relevé du RDC",
+  "unite": "m",
+  "origine": "coin nord-ouest du relevé du RDC",
+  "ecart_couples_m": null
+ },
+ "sources": [
+  {
+   "id": "releve-cao",
+   "titre": "Bâtiment de la fac (démonstration du repérage)",
+   "fichier": "sources/batiment-v2.json",
+   "sha256": "3fe148eede04ea76aabdb5518e823480eefdb0b44fa44588099200ba1c3647d8",
+   "note": "échelle estimée d'après les normes (portes d'ERP 0,90 / 1,40 m, giron 28-30 cm) : 0.0136 m par pixel de la photo redressée du RDC, ±6 % ; à confirmer par une cote mesurée ; hauteurs d'étage estimées"
+  }
+ ],
+ "geo": {
+  "lon": 9.1535,
+  "lat": 42.3047,
+  "cap": 0
+ },
+ "avertissement": "Bâtiment de l'université qui joue le rôle d'un navire pendant la démonstration. Échelle estimée à ±6 %, hauteurs d'étage estimées."
+}

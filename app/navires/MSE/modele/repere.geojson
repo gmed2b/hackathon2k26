@@ -1,0 +1,992 @@
+{
+ "type": "FeatureCollection",
+ "name": "repere",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.905,
+     -3.551
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10A",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-palace-dancing-bar",
+    "contenu": "cfnav://MSE/repere/10A",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (Palace Dancing Bar), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "0dd7a8f0-10a8-42f8-87df-b2071bb5a638"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.477,
+     3.34
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10B",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-hall-vert",
+    "contenu": "cfnav://MSE/repere/10B",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall arrière (escalier vert), bâbord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "7b6e7836-caab-47f5-bf44-2721b6e9729a"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10C",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.695,
+     -5.16
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10C",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-hall-vert",
+    "contenu": "cfnav://MSE/repere/10C",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall arrière (escalier vert), tribord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.2 m dans la circulation"
+    },
+    "uuid": "3335f9ce-4c9e-4236-b570-d662fb85b449"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10D",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.407,
+     1.857
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10D",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-hall-rouge",
+    "contenu": "cfnav://MSE/repere/10D",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall du milieu (escalier rouge)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "412915c6-d62c-4c65-8c31-8c35da857985"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10E",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.424,
+     6.561
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10E",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-palace-dancing-bar",
+    "contenu": "cfnav://MSE/repere/10E",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (pont extérieur arrière, bâbord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "8314511d-88fa-47ff-8454-4572674483b3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:10F",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.783,
+     -13.3
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "10F",
+    "level_id": "MSE:level:pont-10",
+    "unit_id": "MSE:unit:p10-pont-exterieur-arriere",
+    "contenu": "cfnav://MSE/repere/10F",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (pont extérieur arrière, tribord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.3 m dans la circulation"
+    },
+    "uuid": "5ea5a100-9e6c-4314-9c2b-cb98662aa658"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.679,
+     -5.668
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11A",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-pont-exterieur-arriere",
+    "contenu": "cfnav://MSE/repere/11A",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (pont extérieur arrière), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "ebe2b970-9da9-40c0-bd18-afad0ace710d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     68.828,
+     3.014
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11B",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-hall-rouge",
+    "contenu": "cfnav://MSE/repere/11B",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall du milieu (escalier rouge)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "8818b274-5165-4a43-a8a7-aa28dac1742a"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11C",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     60.775,
+     -6.724
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11C",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-pont-exterieur-tribord",
+    "contenu": "cfnav://MSE/repere/11C",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive tribord, derrière le hall du milieu), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "e4450193-35ee-4d92-99ab-a49b5bd4da35"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11D",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     60.294,
+     6.861
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11D",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-pont-exterieur-babord",
+    "contenu": "cfnav://MSE/repere/11D",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive bâbord, derrière le hall du milieu), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "006d1cef-2683-4e44-9010-fda9728c369a"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11E",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     91.039,
+     -6.999
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11E",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-coursive-tribord",
+    "contenu": "cfnav://MSE/repere/11E",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, tribord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "edca8b47-10c7-4890-8557-fff14633ae38"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:11F",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.441,
+     7.4
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "11F",
+    "level_id": "MSE:level:pont-11",
+    "unit_id": "MSE:unit:p11-coursive-babord",
+    "contenu": "cfnav://MSE/repere/11F",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, bâbord), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.1 m dans la circulation"
+    },
+    "uuid": "e0fa6d17-d869-44a2-92b3-243f1ef16775"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     68.663,
+     2.988
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7A",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-hall-rouge",
+    "contenu": "cfnav://MSE/repere/7A",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall du milieu (escalier rouge), près de la réception), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "cf7391d5-c01b-4fe4-aeb3-3fcc1d314777"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.041,
+     4.078
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7B",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-hall-bleu",
+    "contenu": "cfnav://MSE/repere/7B",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall avant (escalier bleu)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "9aa69b0b-e33a-4d6a-9b62-97cb31d0ef0f"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7C",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.137,
+     2.846
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7C",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-hall-vert",
+    "contenu": "cfnav://MSE/repere/7C",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall arrière (escalier vert)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "fd866a50-5d61-45cc-963e-9e6b82024302"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7D",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.28,
+     8.55
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7D",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-coursive-babord-arriere",
+    "contenu": "cfnav://MSE/repere/7D",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive arrière, bâbord (cabines 74xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.3 m dans la circulation"
+    },
+    "uuid": "516ba6bf-3060-4d87-90d3-0313ba41c3d4"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7E",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.4,
+     -9.438
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7E",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-coursive-tribord-arriere",
+    "contenu": "cfnav://MSE/repere/7E",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive arrière, tribord (cabines 74xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "58da73de-1d8d-4d7b-a90d-d075c2bb7768"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7F",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.903,
+     -8.867
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7F",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-coursive-tribord-avant",
+    "contenu": "cfnav://MSE/repere/7F",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive tribord, entre le hall du milieu et le hall avant), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "be15f1ee-38ae-4d18-b263-fb7d773bddb7"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7G",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.811,
+     -8.908
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7G",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-coursive-tribord-avant",
+    "contenu": "cfnav://MSE/repere/7G",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, tribord (cabines 71xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "02de22b9-3508-4a5f-8c56-ff2334e87138"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:7H",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     129.326,
+     8.72
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "7H",
+    "level_id": "MSE:level:pont-7",
+    "unit_id": "MSE:unit:p7-coursive-babord-avant",
+    "contenu": "cfnav://MSE/repere/7H",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, bâbord (cabines 71xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "ff116251-6553-4371-bb4d-a2e21cea7120"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.573,
+     8.528
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8A",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-hall-rouge-2",
+    "contenu": "cfnav://MSE/repere/8A",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall du milieu (escalier rouge)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "58e3a263-218e-4041-ab99-ec2b1ede4388"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.722,
+     2.981
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8B",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-hall-bleu",
+    "contenu": "cfnav://MSE/repere/8B",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall avant (escalier bleu)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "ec035206-defa-4d47-aa5c-bcc947201e00"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8C",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.674,
+     8.674
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8C",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-hall-vert",
+    "contenu": "cfnav://MSE/repere/8C",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall arrière (escalier vert), près de la boutique), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "193ca1ed-120d-46ac-afb7-a48ef69a9bbc"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8D",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.983,
+     8.6
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8D",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-coursive-babord-arriere",
+    "contenu": "cfnav://MSE/repere/8D",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive arrière, bâbord (cabines 84xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.4 m dans la circulation"
+    },
+    "uuid": "7f550849-78ab-462a-95ce-cc199e32d818"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8E",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.119,
+     -9.039
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8E",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-coursive-tribord-arriere",
+    "contenu": "cfnav://MSE/repere/8E",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive arrière, tribord (cabines 84xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "b901afef-c074-459e-9f8d-5224da9c9883"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8F",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.638,
+     -8.682
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8F",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-coursive-tribord",
+    "contenu": "cfnav://MSE/repere/8F",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive tribord, entre le hall du milieu et le hall avant (cabines 82xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "c2db1578-bcd0-453a-90d8-6651cbadf2d4"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8G",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.23,
+     -9.09
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8G",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-coursive-tribord",
+    "contenu": "cfnav://MSE/repere/8G",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, tribord (cabines 81xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "617a8efe-fb27-4faf-8c10-c61bf4f1a9a8"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:8H",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.252,
+     8.4
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "8H",
+    "level_id": "MSE:level:pont-8",
+    "unit_id": "MSE:unit:p8-coursive-babord",
+    "contenu": "cfnav://MSE/repere/8H",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (coursive avant, bâbord (cabines 81xx)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23) ; ramené de 0.3 m dans la circulation"
+    },
+    "uuid": "f11337ad-5acd-4d3e-82fa-316269138418"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     62.657,
+     8.159
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9A",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-hall-rouge",
+    "contenu": "cfnav://MSE/repere/9A",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall du milieu (escalier rouge)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "a7e72bad-3ddd-4f70-974f-ecdd21e08533"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.979,
+     9.779
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9B",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-riviera-lounge",
+    "contenu": "cfnav://MSE/repere/9B",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (Riviera Lounge), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "21755b98-3cd0-4bb1-ba55-a13602126a2e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9C",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.507,
+     9.769
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9C",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-hall-vert",
+    "contenu": "cfnav://MSE/repere/9C",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (hall arrière (escalier vert)), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "cc683e71-aa69-4fe1-91f6-b186e7c46a60"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9D",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.514,
+     -1.245
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9D",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-yellows",
+    "contenu": "cfnav://MSE/repere/9D",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (Yellow's), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "76abe67e-dfae-45bb-9eec-83f5c11e4dc1"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9E",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.435,
+     9.665
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9E",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-main-street-burger",
+    "contenu": "cfnav://MSE/repere/9E",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (Main Street Burger, côté Dolce Vita), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "81bdd840-6964-422e-bf77-8a302ef0c236"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:repere:9F",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.764,
+     3.483
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "9F",
+    "level_id": "MSE:level:pont-9",
+    "unit_id": "MSE:unit:p9-sweet-cafe",
+    "contenu": "cfnav://MSE/repere/9F",
+    "orientation_deg": null,
+    "hauteur_m": null,
+    "taille_m": null,
+    "source": {
+     "document": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+     "methode": "releve",
+     "verifie": false,
+     "note": "emplacement supposé des QR Scan & Go, à confirmer : repère manuscrit entouré sur le scan du plan général (salle familiale, près du Sweet Café de l'avant), mesuré à 0,5 m près (back/data/reel/qr-codes.json, commit 8309d23)"
+    },
+    "uuid": "b445282f-d97c-4fed-872e-dd25669d0a90"
+   }
+  }
+ ]
+}

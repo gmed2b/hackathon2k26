@@ -1,0 +1,197 @@
+{
+ "type": "FeatureCollection",
+ "name": "level",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:level:R1",
+   "feature_type": "level",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.178,
+       -32.344
+      ],
+      [
+       0.178,
+       -6.4
+      ],
+      [
+       16.576,
+       -6.4
+      ],
+      [
+       24.179,
+       -6.517
+      ],
+      [
+       34.437,
+       -17.073
+      ],
+      [
+       34.437,
+       -32.344
+      ],
+      [
+       0.178,
+       -32.344
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "unspecified",
+    "outdoor": false,
+    "ordinal": 1,
+    "name": {
+     "fr": "1er étage"
+    },
+    "short_name": {
+     "fr": "R+1"
+    },
+    "restriction": null,
+    "cf": {
+     "altitude_m": 5.0,
+     "usage": null,
+     "public": true,
+     "plan_fond": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "hauteurs d'étage estimées"
+     }
+    },
+    "uuid": "51f6fb24-a21e-4160-9f1e-e2517ea8e256"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:level:R2",
+   "feature_type": "level",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.061,
+       -32.766
+      ],
+      [
+       0.061,
+       -6.281
+      ],
+      [
+       24.401,
+       -6.281
+      ],
+      [
+       28.2,
+       -14.474
+      ],
+      [
+       28.2,
+       -17.081
+      ],
+      [
+       11.62,
+       -32.766
+      ],
+      [
+       0.061,
+       -32.766
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "unspecified",
+    "outdoor": false,
+    "ordinal": 2,
+    "name": {
+     "fr": "2e étage"
+    },
+    "short_name": {
+     "fr": "R+2"
+    },
+    "restriction": null,
+    "cf": {
+     "altitude_m": 8.6,
+     "usage": null,
+     "public": true,
+     "plan_fond": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "hauteurs d'étage estimées"
+     }
+    },
+    "uuid": "c5809421-9b2b-46b7-bb03-eeac953205b9"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:level:RDC",
+   "feature_type": "level",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.517,
+       -32.232
+      ],
+      [
+       0.517,
+       -6.637
+      ],
+      [
+       24.29,
+       -6.637
+      ],
+      [
+       30.124,
+       -16.592
+      ],
+      [
+       30.124,
+       -32.232
+      ],
+      [
+       0.517,
+       -32.232
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "unspecified",
+    "outdoor": false,
+    "ordinal": 0,
+    "name": {
+     "fr": "Rez-de-chaussée"
+    },
+    "short_name": {
+     "fr": "RDC"
+    },
+    "restriction": null,
+    "cf": {
+     "altitude_m": 0.0,
+     "usage": null,
+     "public": true,
+     "plan_fond": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false,
+      "note": ""
+     }
+    },
+    "uuid": "66abe929-5605-432d-98e7-48c63cfa7c5c"
+   }
+  }
+ ]
+}

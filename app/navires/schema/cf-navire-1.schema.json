@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://corsica-ferries.hackathon/schema/cf-navire-1.schema.json",
+  "title": "cf-navire/1 : modèle d'un navire (profil IMDF en repère local)",
+  "description": "Un navire (ou un bâtiment de démonstration) décrit comme un lieu IMDF (OGC 20-094) : venue, level, unit, opening, relationship, amenity, anchor, occupant, section, plus l'extension cf-navire (repères de localisation, attributs du métier). Écarts assumés avec IMDF : coordonnées en mètres dans le repère du navire (x vers l'avant, y vers bâbord, z vers le haut) au lieu de WGS84, identifiants lisibles (l'UUID IMDF est dans properties.uuid). Voir app/navires/README.md.",
+  "type": "object",
+  "required": ["manifest", "venue", "level", "unit", "opening", "relationship", "amenity", "anchor", "occupant", "section", "repere"],
+  "additionalProperties": false,
+  "properties": {
+    "manifest": { "$ref": "#/$defs/manifest" },
+    "venue": { "$ref": "#/$defs/collection_venue" },
+    "level": { "$ref": "#/$defs/collection_level" },
+    "unit": { "$ref": "#/$defs/collection_unit" },
+    "opening": { "$ref": "#/$defs/collection_opening" },
+    "relationship": { "$ref": "#/$defs/collection_relationship" },
+    "amenity": { "$ref": "#/$defs/collection_amenity" },
+    "anchor": { "$ref": "#/$defs/collection_anchor" },
+    "occupant": { "$ref": "#/$defs/collection_occupant" },
+    "section": { "$ref": "#/$defs/collection_section" },
+    "repere": { "$ref": "#/$defs/collection_repere" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Z0-9]{2,8}:[a-z]+:[A-Za-z0-9._-]+$", "description": "Identifiant lisible et stable : CODE:type:clé (ex. MSE:unit:cabine-7457)." },
+    "uuid": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", "description": "UUID v4 IMDF, attribué une fois et jamais réattribué." },
+    "labels": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "Libellés par langue (RFC 5646), comme les LABELS d'IMDF : {\"fr\": \"…\", \"it\": \"…\", \"en\": \"…\"}."
+    },
+    "position": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "anneau": { "type": "array", "minItems": 4, "items": { "$ref": "#/$defs/position" } },
+    "polygone": {
+      "type": "object", "required": ["type", "coordinates"], "additionalProperties": false,
+      "properties": { "type": { "const": "Polygon" }, "coordinates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anneau" } } }
+    },
+    "multipolygone": {
+      "type": "object", "required": ["type", "coordinates"], "additionalProperties": false,
+      "properties": { "type": { "const": "MultiPolygon" }, "coordinates": { "type": "array", "minItems": 1, "items": { "type": "array", "items": { "$ref": "#/$defs/anneau" } } } }
+    },
+    "surface": { "oneOf": [{ "$ref": "#/$defs/polygone" }, { "$ref": "#/$defs/multipolygone" }] },
+    "ligne": {
+      "type": "object", "required": ["type", "coordinates"], "additionalProperties": false,
+      "properties": { "type": { "const": "LineString" }, "coordinates": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/position" } } }
+    },
+    "point": {
+      "type": "object", "required": ["type", "coordinates"], "additionalProperties": false,
+      "properties": { "type": { "const": "Point" }, "coordinates": { "$ref": "#/$defs/position" } }
+    },
+    "reference": {
+      "type": "object", "required": ["id", "feature_type"], "additionalProperties": false,
+      "properties": { "id": { "$ref": "#/$defs/id" }, "feature_type": { "enum": ["unit", "opening", "level", "amenity", "anchor"] } }
+    },
+    "source": {
+      "type": "object", "required": ["document"], "additionalProperties": false,
+      "description": "D'où vient la donnée. Règle du projet : pas de faux, ce qui est estimé est dit.",
+      "properties": {
+        "document": { "type": "string" },
+        "methode": { "enum": ["releve", "ocr", "vectorisation", "saisie", "interpolee", "estimee", "fictive", "conversion"] },
+        "verifie": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "accessibilite": { "type": ["array", "null"], "items": { "enum": ["assisted.listening", "braille", "hearing", "hearingloop", "signlanginterpreter", "tactilepaving", "tdd", "trs", "volume", "wheelchair"] } },
+    "restriction": { "enum": [null, "employeesonly", "restricted"] },
+    "horaires": { "type": ["string", "null"], "description": "Horaires au format OSM opening_hours, comme IMDF (ex. \"Mo-Su 19:00-22:30\")." },
+
+    "manifest": {
+      "type": "object", "required": ["format", "imdf", "code", "nom", "type", "langue", "repere"], "additionalProperties": false,
+      "properties": {
+        "format": { "const": "cf-navire/1" },
+        "imdf": { "const": "1.0.0" },
+        "code": { "type": "string", "pattern": "^[A-Z0-9]{2,8}$" },
+        "nom": { "type": "string" },
+        "type": { "enum": ["navire", "batiment"] },
+        "langue": { "type": "string", "description": "Langue par défaut des libellés." },
+        "langues": { "type": "array", "items": { "type": "string" } },
+        "repere": {
+          "type": "object", "required": ["description", "unite"], "additionalProperties": false,
+          "properties": {
+            "description": { "type": "string" },
+            "unite": { "const": "m" },
+            "origine": { "type": "string" },
+            "ecart_couples_m": { "type": ["number", "null"], "description": "Écart entre deux couples, pour afficher les numéros de couple." }
+          }
+        },
+        "gabarit": { "type": ["string", "null"], "description": "Code d'un navire jumeau dont ce navire reprend le plan." },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "titre"], "additionalProperties": false,
+            "properties": { "id": { "type": "string" }, "titre": { "type": "string" }, "fichier": { "type": ["string", "null"] }, "sha256": { "type": ["string", "null"] }, "note": { "type": "string" } }
+          }
+        },
+        "geo": {
+          "type": ["object", "null"], "additionalProperties": false,
+          "description": "Point d'ancrage fictif pour l'export IMDF strict (WGS84) : le navire est posé à cette position, cap nord.",
+          "properties": { "lon": { "type": "number" }, "lat": { "type": "number" }, "cap": { "type": "number" } }
+        },
+        "demo": { "type": "boolean", "description": "Vrai pour un bâtiment qui joue le rôle d'un navire pendant la démonstration." },
+        "avertissement": { "type": "string" }
+      }
+    },
+
+    "feature": {
+      "type": "object", "required": ["type", "id", "feature_type", "geometry", "properties"],
+      "properties": {
+        "type": { "const": "Feature" },
+        "id": { "$ref": "#/$defs/id" },
+        "feature_type": { "type": "string" },
+        "properties": { "type": "object" }
+      }
+    },
+
+    "venue": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "venue" },
+        "geometry": { "$ref": "#/$defs/surface" },
+        "properties": {
+          "type": "object", "required": ["name"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["ferry", "university", "unspecified"], "description": "IMDF n'a pas de catégorie pour un navire : « ferry » vient de l'extension." },
+            "name": { "$ref": "#/$defs/labels" },
+            "alt_name": { "$ref": "#/$defs/labels" },
+            "display_point": { "$ref": "#/$defs/point" },
+            "cf": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "imo": { "type": ["string", "null"] },
+                "longueur_m": { "type": ["number", "null"] },
+                "largeur_m": { "type": ["number", "null"] },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "level": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "level" },
+        "geometry": { "oneOf": [{ "$ref": "#/$defs/surface" }, { "type": "null" }] },
+        "properties": {
+          "type": "object", "required": ["ordinal", "name", "short_name"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["parking", "unspecified"] },
+            "outdoor": { "type": "boolean" },
+            "ordinal": { "type": "integer", "description": "Ordre d'empilement IMDF. Sur un navire, le numéro du pont." },
+            "name": { "$ref": "#/$defs/labels" },
+            "short_name": { "$ref": "#/$defs/labels" },
+            "restriction": { "$ref": "#/$defs/restriction" },
+            "display_point": { "$ref": "#/$defs/point" },
+            "cf": {
+              "type": "object", "required": ["altitude_m"], "additionalProperties": false,
+              "properties": {
+                "altitude_m": { "type": "number", "description": "Altitude du plancher (sur le plan général : hauteur au-dessus de la ligne de base)." },
+                "usage": { "type": ["string", "null"] },
+                "public": { "type": "boolean" },
+                "plan_fond": {
+                  "type": ["object", "null"], "additionalProperties": false,
+                  "description": "Calque de fond (extrait du plan général) et sa transformation pixel → mètres : x = a·px + b·py + c, y = d·px + e·py + f.",
+                  "properties": { "fichier": { "type": "string" }, "affine": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "number" } }, "source": { "type": "string" } }
+                },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "type_espace": {
+      "enum": ["cabine", "coursive", "hall", "palier", "escalier", "ascenseur", "restaurant", "bar", "self", "salon", "boutique", "chenil", "espace-enfants", "reception", "sanitaires", "garage", "pont-exterieur", "salle", "amphi", "local", "zone-equipage", "vide", "autre"],
+      "description": "Type métier d'un espace (extension). La catégorie IMDF correspondante est dans properties.category."
+    },
+
+    "unit": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "unit" },
+        "geometry": { "$ref": "#/$defs/surface" },
+        "properties": {
+          "type": "object", "required": ["category", "level_id", "cf"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["auditorium", "classroom", "elevator", "foodservice", "lobby", "lounge", "nonpublic", "opentobelow", "parking", "recreation", "restroom", "restroom.wheelchair", "room", "stairs", "storage", "terrace", "unenclosedarea", "unspecified", "walkway", "waitingroom"] },
+            "level_id": { "$ref": "#/$defs/id" },
+            "name": { "$ref": "#/$defs/labels" },
+            "alt_name": { "$ref": "#/$defs/labels" },
+            "accessibility": { "$ref": "#/$defs/accessibilite" },
+            "restriction": { "$ref": "#/$defs/restriction" },
+            "display_point": { "$ref": "#/$defs/point" },
+            "cf": {
+              "type": "object", "required": ["type"], "additionalProperties": false,
+              "properties": {
+                "type": { "$ref": "#/$defs/type_espace" },
+                "numero": { "type": ["string", "null"], "description": "Numéro de cabine, clé de rapprochement avec le système de réservation et le data-name des SVG GWT." },
+                "traversable": { "type": "boolean", "description": "On peut passer au travers pour aller ailleurs (coursive, hall, restaurant…). Par défaut selon le type." },
+                "cote": { "enum": ["babord", "tribord", "axe", null] },
+                "tranche": { "enum": ["avant", "milieu", "arriere", null] },
+                "role_demo": { "type": ["string", "null"], "description": "Bâtiment de démonstration : rôle joué (ex. « Cabine 7213 »)." },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "opening": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "opening" },
+        "geometry": { "$ref": "#/$defs/ligne" },
+        "properties": {
+          "type": "object", "required": ["category", "level_id", "cf"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["automobile", "emergencyexit", "pedestrian", "pedestrian.principal", "service"] },
+            "level_id": { "$ref": "#/$defs/id" },
+            "name": { "$ref": "#/$defs/labels" },
+            "accessibility": { "$ref": "#/$defs/accessibilite" },
+            "restriction": { "$ref": "#/$defs/restriction" },
+            "door": {
+              "type": ["object", "null"], "additionalProperties": false,
+              "properties": { "type": { "enum": ["open", "sliding", "swinging", "revolving", "shutter", null] }, "automatic": { "type": "boolean" }, "material": { "enum": ["wood", "glass", "metal", "gate", null] } }
+            },
+            "display_point": { "$ref": "#/$defs/point" },
+            "cf": {
+              "type": "object", "required": ["unites"], "additionalProperties": false,
+              "properties": {
+                "unites": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "anyOf": [{ "$ref": "#/$defs/id" }, { "const": "exterieur" }] }, "description": "Les deux espaces que l'ouverture relie (« exterieur » hors du plan)." },
+                "sans_marche": { "type": "boolean" },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "relationship": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "relationship" },
+        "geometry": { "type": "null" },
+        "properties": {
+          "type": "object", "required": ["category", "direction", "intermediary", "cf"], "additionalProperties": false,
+          "description": "Liaison verticale (escalier, ascenseur, rampe) : les espaces qu'elle occupe sur chaque pont sont dans intermediary, comme la convention IMDF de l'ascenseur.",
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["elevator", "escalator", "ramp", "stairs", "traversal"] },
+            "direction": { "enum": ["directed", "undirected"] },
+            "origin": { "oneOf": [{ "$ref": "#/$defs/reference" }, { "type": "null" }] },
+            "intermediary": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/reference" } },
+            "destination": { "oneOf": [{ "$ref": "#/$defs/reference" }, { "type": "null" }] },
+            "hours": { "$ref": "#/$defs/horaires" },
+            "name": { "$ref": "#/$defs/labels" },
+            "cf": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "couleur": { "type": ["string", "null"], "description": "Couleur de la signalétique (ex. « rouge »)." },
+                "pictogramme": { "type": ["string", "null"], "description": "Pictogramme de la signalétique (ex. « étoile de mer »)." },
+                "sans_marche": { "type": "boolean" },
+                "longueur_m": { "type": ["number", "null"], "description": "Longueur de marche par pont franchi, si mesurée (escalier hélicoïdal…)." },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "amenity": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "amenity" },
+        "geometry": { "$ref": "#/$defs/point" },
+        "properties": {
+          "type": "object", "required": ["category", "unit_ids"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["animalreliefarea", "atm", "babychanging", "cabin", "defibrillator", "drinkingfountain", "elevator", "firstaid", "guestservices", "information", "lostandfound", "parking", "powerchargingstation", "restroom", "restroom.wheelchair", "restroom.family", "seating", "shower", "smokingarea", "stairs", "vendingmachine", "wifi", "service"] },
+            "unit_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+            "name": { "$ref": "#/$defs/labels" },
+            "alt_name": { "$ref": "#/$defs/labels" },
+            "accessibility": { "$ref": "#/$defs/accessibilite" },
+            "hours": { "$ref": "#/$defs/horaires" },
+            "cf": {
+              "type": "object", "additionalProperties": false,
+              "properties": { "description": { "type": ["string", "null"] }, "source": { "$ref": "#/$defs/source" } }
+            }
+          }
+        }
+      }
+    },
+
+    "anchor": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "anchor" },
+        "geometry": { "$ref": "#/$defs/point" },
+        "properties": {
+          "type": "object", "required": ["unit_id"], "additionalProperties": false,
+          "description": "Point d'ancrage IMDF d'un occupant (restaurant, bar, boutique) dans son espace.",
+          "properties": { "uuid": { "$ref": "#/$defs/uuid" }, "unit_id": { "$ref": "#/$defs/id" }, "address_id": { "type": "null" } }
+        }
+      }
+    },
+
+    "occupant": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "occupant" },
+        "geometry": { "type": "null" },
+        "properties": {
+          "type": "object", "required": ["category", "name", "anchor_id"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["bar", "cafe", "cafeteria", "restaurant", "foodcourt", "shopping", "giftshops", "dutyfree", "conveniencestore", "pets", "pets.boarding", "entertainment", "kidsplay", "unspecified"] },
+            "name": { "$ref": "#/$defs/labels" },
+            "anchor_id": { "$ref": "#/$defs/id" },
+            "hours": { "$ref": "#/$defs/horaires" },
+            "phone": { "type": ["string", "null"] },
+            "website": { "type": ["string", "null"] },
+            "cf": {
+              "type": "object", "additionalProperties": false,
+              "properties": { "description": { "type": ["string", "null"] }, "source": { "$ref": "#/$defs/source" } }
+            }
+          }
+        }
+      }
+    },
+
+    "section": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "properties": {
+        "feature_type": { "const": "section" },
+        "geometry": { "$ref": "#/$defs/surface" },
+        "properties": {
+          "type": "object", "required": ["category", "level_id"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "category": { "enum": ["parking", "eatingdrinking", "retail", "seating", "walkway", "private", "recreation", "servicearea", "unspecified"] },
+            "level_id": { "$ref": "#/$defs/id" },
+            "name": { "$ref": "#/$defs/labels" },
+            "display_point": { "$ref": "#/$defs/point" },
+            "cf": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "type": { "enum": ["zone-garage", "tranche", "autre"] },
+                "couleur": { "type": ["string", "null"] },
+                "pictogramme": { "type": ["string", "null"] },
+                "liaisons": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Escaliers ou ascenseurs à prendre depuis cette zone (zones de garage)." },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "repere": {
+      "allOf": [{ "$ref": "#/$defs/feature" }],
+      "description": "Extension cf-navire : repère physique de localisation (QR « Scan & Go », plaque de porte, panneau « Vous êtes ici »). IMDF n'a pas de type pour ça : son anchor sert aux adresses et aux occupants.",
+      "properties": {
+        "feature_type": { "const": "repere" },
+        "geometry": { "$ref": "#/$defs/point" },
+        "properties": {
+          "type": "object", "required": ["type", "level_id", "unit_id", "contenu"], "additionalProperties": false,
+          "properties": {
+            "uuid": { "$ref": "#/$defs/uuid" },
+            "type": { "enum": ["qr", "plaque", "panneau"] },
+            "code": { "type": ["string", "null"], "description": "Code affiché à bord (ex. « 7A »)." },
+            "level_id": { "$ref": "#/$defs/id" },
+            "unit_id": { "$ref": "#/$defs/id" },
+            "contenu": { "type": "string", "description": "Ce que lit le téléphone : cfnav://CODE/repere/ID pour un QR, le numéro pour une plaque." },
+            "orientation_deg": { "type": ["number", "null"], "description": "Direction vers laquelle regarde l'affiche, en degrés depuis l'axe x (sens trigonométrique). Null si non relevée." },
+            "hauteur_m": { "type": ["number", "null"] },
+            "taille_m": { "type": ["number", "null"] },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        }
+      }
+    },
+
+    "collection_venue": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/venue" } } } },
+    "collection_level": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/level" } } } },
+    "collection_unit": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/unit" } } } },
+    "collection_opening": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/opening" } } } },
+    "collection_relationship": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/relationship" } } } },
+    "collection_amenity": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/amenity" } } } },
+    "collection_anchor": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/anchor" } } } },
+    "collection_occupant": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/occupant" } } } },
+    "collection_section": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/section" } } } },
+    "collection_repere": { "$ref": "#/$defs/collection", "properties": { "features": { "type": "array", "items": { "$ref": "#/$defs/repere" } } } },
+    "collection": {
+      "type": "object", "required": ["type", "features"],
+      "properties": { "type": { "const": "FeatureCollection" }, "name": { "type": "string" } }
+    }
+  }
+}

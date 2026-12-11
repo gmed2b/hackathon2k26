@@ -1,0 +1,70 @@
+{
+ "type": "FeatureCollection",
+ "name": "venue",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:venue:fac",
+   "feature_type": "venue",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.061,
+       -32.766
+      ],
+      [
+       0.061,
+       -6.281
+      ],
+      [
+       24.401,
+       -6.281
+      ],
+      [
+       34.437,
+       -17.073
+      ],
+      [
+       34.437,
+       -32.344
+      ],
+      [
+       11.62,
+       -32.766
+      ],
+      [
+       0.061,
+       -32.766
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "university",
+    "name": {
+     "fr": "Fac (démonstration)"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      16.314,
+      -20.063
+     ]
+    },
+    "cf": {
+     "imo": null,
+     "longueur_m": null,
+     "largeur_m": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "uuid": "eb96ed9b-e9ce-46ac-9ffb-e98e6ccaffa0"
+   }
+  }
+ ]
+}

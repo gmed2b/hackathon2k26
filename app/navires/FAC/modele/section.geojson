@@ -1,0 +1,84 @@
+{
+ "type": "FeatureCollection",
+ "name": "section",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:section:garage-3A",
+   "feature_type": "section",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.29,
+       -14.498
+      ],
+      [
+       24.29,
+       -32.232
+      ],
+      [
+       30.124,
+       -32.232
+      ],
+      [
+       30.124,
+       -16.592
+      ],
+      [
+       28.098,
+       -16.592
+      ],
+      [
+       28.098,
+       -16.619
+      ],
+      [
+       25.663,
+       -16.619
+      ],
+      [
+       25.663,
+       -14.498
+      ],
+      [
+       24.29,
+       -14.498
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "parking",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Garage 3A"
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      28.016,
+      -31.552
+     ]
+    },
+    "cf": {
+     "type": "zone-garage",
+     "couleur": null,
+     "pictogramme": null,
+     "liaisons": [
+      "FAC:relationship:escalier-b",
+      "FAC:relationship:ascenseur"
+     ],
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "saisie",
+      "verifie": false,
+      "note": "Entrée principale : Garage 3A (départ du passager)"
+     }
+    },
+    "uuid": "d28c11e5-2c98-4113-a275-24d12ffe8279"
+   }
+  }
+ ]
+}

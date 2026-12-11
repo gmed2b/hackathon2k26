@@ -1,0 +1,2576 @@
+{
+ "type": "FeatureCollection",
+ "name": "unit",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-amphi-haut",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.178,
+       -16.827
+      ],
+      [
+       0.178,
+       -32.344
+      ],
+      [
+       21.045,
+       -32.344
+      ],
+      [
+       21.045,
+       -22.332
+      ],
+      [
+       24.373,
+       -22.332
+      ],
+      [
+       24.373,
+       -19.132
+      ],
+      [
+       21.045,
+       -19.132
+      ],
+      [
+       21.045,
+       -16.827
+      ],
+      [
+       0.178,
+       -16.827
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "auditorium",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Amphithéâtre (haut)"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "amphi",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      10.612,
+      -27.338
+     ]
+    },
+    "uuid": "97b333eb-0fdd-4e5d-85d9-e48c1b52e357"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-ascenseur",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       25.669,
+       -14.482
+      ],
+      [
+       25.669,
+       -16.503
+      ],
+      [
+       28.013,
+       -16.503
+      ],
+      [
+       28.013,
+       -14.482
+      ],
+      [
+       25.669,
+       -14.482
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "elevator",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Ascenseur"
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "restriction": null,
+    "cf": {
+     "type": "ascenseur",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      26.841,
+      -15.492
+     ]
+    },
+    "uuid": "e32ac231-e2e3-40ce-8bd6-77c74a1958e9"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-couloir",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       11.887,
+       -14.599
+      ],
+      [
+       11.887,
+       -16.827
+      ],
+      [
+       21.045,
+       -16.827
+      ],
+      [
+       21.045,
+       -19.132
+      ],
+      [
+       24.373,
+       -19.132
+      ],
+      [
+       24.373,
+       -17.073
+      ],
+      [
+       26.239,
+       -17.073
+      ],
+      [
+       26.239,
+       -30.025
+      ],
+      [
+       24.373,
+       -30.025
+      ],
+      [
+       24.373,
+       -32.344
+      ],
+      [
+       28.764,
+       -32.344
+      ],
+      [
+       28.764,
+       -17.073
+      ],
+      [
+       28.013,
+       -17.073
+      ],
+      [
+       28.013,
+       -16.503
+      ],
+      [
+       25.669,
+       -16.503
+      ],
+      [
+       25.669,
+       -14.599
+      ],
+      [
+       11.887,
+       -14.599
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Couloir R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      27.502,
+      -24.578
+     ]
+    },
+    "uuid": "52f6f2e0-6422-4ca6-b42a-fda1d8d81d58"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-eas-ne",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       31.575,
+       -17.073
+      ],
+      [
+       31.575,
+       -19.132
+      ],
+      [
+       34.437,
+       -19.132
+      ],
+      [
+       34.437,
+       -17.073
+      ],
+      [
+       31.575,
+       -17.073
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Espace d'attente sécurisé (nord-est)"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "palier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      33.006,
+      -18.102
+     ]
+    },
+    "uuid": "bfffc3a6-4991-4569-8f5e-4e31b7a1a1ec"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-eas-se",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       31.575,
+       -30.051
+      ],
+      [
+       31.575,
+       -32.344
+      ],
+      [
+       34.437,
+       -32.344
+      ],
+      [
+       34.437,
+       -30.051
+      ],
+      [
+       31.575,
+       -30.051
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Espace d'attente sécurisé (sud-est)"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "palier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      33.006,
+      -31.197
+     ]
+    },
+    "uuid": "a2a2f810-e4bb-41d5-bced-afd91cb846c5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-escalier-a",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.548,
+       -14.599
+      ],
+      [
+       7.548,
+       -16.827
+      ],
+      [
+       11.887,
+       -16.827
+      ],
+      [
+       11.887,
+       -14.599
+      ],
+      [
+       7.548,
+       -14.599
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "stairs",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Escalier A"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "escalier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      9.718,
+      -15.713
+     ]
+    },
+    "uuid": "abc2daef-5994-440c-9fa7-68405da0d4a2"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-escalier-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.045,
+       -26.45
+      ],
+      [
+       21.045,
+       -28.523
+      ],
+      [
+       24.373,
+       -28.523
+      ],
+      [
+       24.373,
+       -26.45
+      ],
+      [
+       21.045,
+       -26.45
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "stairs",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Escalier B"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "escalier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.709,
+      -27.486
+     ]
+    },
+    "uuid": "e1d4b5aa-fa67-4ddd-8ceb-cfe15be4946d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-1",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.373,
+       -17.073
+      ],
+      [
+       24.373,
+       -22.694
+      ],
+      [
+       26.239,
+       -22.694
+      ],
+      [
+       26.239,
+       -17.073
+      ],
+      [
+       24.373,
+       -17.073
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.306,
+      -19.883
+     ]
+    },
+    "uuid": "ee16dc94-912a-4695-9c6f-8d8f13d29ac0"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-2",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.373,
+       -22.694
+      ],
+      [
+       24.373,
+       -24.145
+      ],
+      [
+       26.239,
+       -24.145
+      ],
+      [
+       26.239,
+       -22.694
+      ],
+      [
+       24.373,
+       -22.694
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.306,
+      -23.419
+     ]
+    },
+    "uuid": "7c7a0bbc-c1a5-4613-8253-4e094be8158c"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-3",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.373,
+       -24.145
+      ],
+      [
+       24.373,
+       -24.896
+      ],
+      [
+       26.239,
+       -24.896
+      ],
+      [
+       26.239,
+       -24.145
+      ],
+      [
+       24.373,
+       -24.145
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.306,
+      -24.52
+     ]
+    },
+    "uuid": "93f1a71f-9aca-40a9-a2c7-209fbe4a3cb6"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-4",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.373,
+       -26.45
+      ],
+      [
+       24.373,
+       -30.025
+      ],
+      [
+       26.239,
+       -30.025
+      ],
+      [
+       26.239,
+       -26.45
+      ],
+      [
+       24.373,
+       -26.45
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.306,
+      -28.237
+     ]
+    },
+    "uuid": "b0d87742-1d94-4c76-8505-0e93d51ee855"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-amphi",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.045,
+       -22.332
+      ],
+      [
+       21.045,
+       -24.896
+      ],
+      [
+       24.373,
+       -24.896
+      ],
+      [
+       24.373,
+       -22.332
+      ],
+      [
+       21.045,
+       -22.332
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.709,
+      -23.614
+     ]
+    },
+    "uuid": "72634a74-d3eb-4030-b5cb-a988260d5da6"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.045,
+       -28.523
+      ],
+      [
+       21.045,
+       -32.344
+      ],
+      [
+       24.373,
+       -32.344
+      ],
+      [
+       24.373,
+       -28.523
+      ],
+      [
+       21.045,
+       -28.523
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.709,
+      -30.434
+     ]
+    },
+    "uuid": "20a8ba04-1e43-494d-a380-56cc2ad1d1c5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-local-ouest",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.178,
+       -11.97
+      ],
+      [
+       0.178,
+       -16.827
+      ],
+      [
+       2.367,
+       -16.827
+      ],
+      [
+       2.367,
+       -11.97
+      ],
+      [
+       0.178,
+       -11.97
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Local ouest"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      1.272,
+      -14.399
+     ]
+    },
+    "uuid": "306b7cd5-69af-4ea0-bc36-98b2e885dba3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-palier-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.045,
+       -24.896
+      ],
+      [
+       21.045,
+       -26.45
+      ],
+      [
+       24.373,
+       -26.45
+      ],
+      [
+       24.373,
+       -24.896
+      ],
+      [
+       21.045,
+       -24.896
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Palier de l'escalier B"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "palier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.709,
+      -25.673
+     ]
+    },
+    "uuid": "d00708fd-f039-438a-a9b2-be3d2833c6bf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-passage-ouest",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       2.367,
+       -6.4
+      ],
+      [
+       2.367,
+       -16.827
+      ],
+      [
+       3.546,
+       -16.827
+      ],
+      [
+       3.546,
+       -6.4
+      ],
+      [
+       2.367,
+       -6.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Passage ouest"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      2.957,
+      -11.614
+     ]
+    },
+    "uuid": "f2d8f545-ec75-470f-85bb-f745d8b6afc3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-salle-1",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       3.546,
+       -6.4
+      ],
+      [
+       3.546,
+       -16.827
+      ],
+      [
+       7.548,
+       -16.827
+      ],
+      [
+       7.548,
+       -14.599
+      ],
+      [
+       16.576,
+       -14.599
+      ],
+      [
+       16.576,
+       -6.4
+      ],
+      [
+       3.546,
+       -6.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "room",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Salle de cours R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "cabine",
+     "numero": "7213",
+     "role_demo": "Cabine 7213",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      10.061,
+      -10.5
+     ]
+    },
+    "uuid": "67c32240-aa31-4935-a123-c95b559f88a5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-salle-conseil",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       28.764,
+       -19.132
+      ],
+      [
+       28.764,
+       -30.051
+      ],
+      [
+       34.437,
+       -30.051
+      ],
+      [
+       34.437,
+       -19.132
+      ],
+      [
+       28.764,
+       -19.132
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Salle du conseil"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      31.6,
+      -24.591
+     ]
+    },
+    "uuid": "b0a70798-b560-4854-afc5-97dbbbd11356"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-salle-nord",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       16.576,
+       -6.517
+      ],
+      [
+       16.576,
+       -13.757
+      ],
+      [
+       24.179,
+       -13.757
+      ],
+      [
+       24.179,
+       -6.517
+      ],
+      [
+       16.576,
+       -6.517
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Salle nord R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      20.377,
+      -10.137
+     ]
+    },
+    "uuid": "1291600f-0e19-4a51-829a-737385a302f9"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-sas-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.373,
+       -24.896
+      ],
+      [
+       24.373,
+       -26.45
+      ],
+      [
+       26.239,
+       -26.45
+      ],
+      [
+       26.239,
+       -24.896
+      ],
+      [
+       24.373,
+       -24.896
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Sas de l'escalier B"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      25.306,
+      -25.673
+     ]
+    },
+    "uuid": "61f5a213-8aa7-4af9-8b4d-22c5641e4cbe"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-wc-ne",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       28.764,
+       -17.073
+      ],
+      [
+       28.764,
+       -19.132
+      ],
+      [
+       31.575,
+       -19.132
+      ],
+      [
+       31.575,
+       -17.073
+      ],
+      [
+       28.764,
+       -17.073
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Toilettes nord-est R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "sanitaires",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      30.169,
+      -18.102
+     ]
+    },
+    "uuid": "7092f170-b05b-41e3-91af-704d22fd7ff0"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-wc-ouest",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.178,
+       -6.4
+      ],
+      [
+       0.178,
+       -11.97
+      ],
+      [
+       2.367,
+       -11.97
+      ],
+      [
+       2.367,
+       -6.4
+      ],
+      [
+       0.178,
+       -6.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Toilettes ouest R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "sanitaires",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      1.272,
+      -9.185
+     ]
+    },
+    "uuid": "ebdca053-bbcd-4b49-afb9-97b34f45f45e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r1-wc-se",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       28.764,
+       -30.051
+      ],
+      [
+       28.764,
+       -32.344
+      ],
+      [
+       31.575,
+       -32.344
+      ],
+      [
+       31.575,
+       -30.051
+      ],
+      [
+       28.764,
+       -30.051
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "level_id": "FAC:level:R1",
+    "name": {
+     "fr": "Toilettes sud-est R+1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "sanitaires",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      30.169,
+      -31.197
+     ]
+    },
+    "uuid": "500fc6ba-257a-4a1d-84a2-b97ff7e79941"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-ascenseur",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       25.742,
+       -14.474
+      ],
+      [
+       25.742,
+       -17.081
+      ],
+      [
+       28.2,
+       -17.081
+      ],
+      [
+       28.2,
+       -14.474
+      ],
+      [
+       25.742,
+       -14.474
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "elevator",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Ascenseur"
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "restriction": null,
+    "cf": {
+     "type": "ascenseur",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      26.971,
+      -15.777
+     ]
+    },
+    "uuid": "9f0f91ea-96dc-475f-a09f-e59b329b58d5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-bureau-1",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       11.62,
+       -6.281
+      ],
+      [
+       11.62,
+       -14.474
+      ],
+      [
+       16.506,
+       -14.474
+      ],
+      [
+       16.506,
+       -6.281
+      ],
+      [
+       11.62,
+       -6.281
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Salle nord-est 1"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      14.063,
+      -10.377
+     ]
+    },
+    "uuid": "d51886b0-9ce8-4bd4-94c3-1c5a8512aaa3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-bureau-2",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       16.506,
+       -6.281
+      ],
+      [
+       16.506,
+       -14.474
+      ],
+      [
+       24.401,
+       -14.474
+      ],
+      [
+       24.401,
+       -6.281
+      ],
+      [
+       16.506,
+       -6.281
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Salle nord-est 2"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      20.453,
+      -10.377
+     ]
+    },
+    "uuid": "1023183f-ea6f-421f-82ac-8a902a4f48c0"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-couloir",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       11.62,
+       -14.474
+      ],
+      [
+       11.62,
+       -16.932
+      ],
+      [
+       25.742,
+       -16.932
+      ],
+      [
+       25.742,
+       -14.474
+      ],
+      [
+       11.62,
+       -14.474
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Couloir R+2"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      18.681,
+      -15.703
+     ]
+    },
+    "uuid": "86ee1d6f-3c3a-49c5-91b5-e686d0a6b731"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-escalier-a",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       7.494,
+       -13.193
+      ],
+      [
+       7.494,
+       -16.574
+      ],
+      [
+       11.62,
+       -16.574
+      ],
+      [
+       11.62,
+       -13.193
+      ],
+      [
+       7.494,
+       -13.193
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "stairs",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Escalier A"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "escalier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      9.557,
+      -14.884
+     ]
+    },
+    "uuid": "d2ee9759-e605-4135-b392-78a060e2e14d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-salle-1",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.061,
+       -6.281
+      ],
+      [
+       0.061,
+       -25.199
+      ],
+      [
+       11.62,
+       -25.199
+      ],
+      [
+       11.62,
+       -6.281
+      ],
+      [
+       0.061,
+       -6.281
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "room",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Salle de cours R+2"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "cabine",
+     "numero": "8014",
+     "role_demo": "Cabine 8014",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      5.84,
+      -15.74
+     ]
+    },
+    "uuid": "2869eaf3-521a-4ced-a509-a8bdc6197165"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-salle-sud",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.061,
+       -25.199
+      ],
+      [
+       0.061,
+       -32.766
+      ],
+      [
+       11.62,
+       -32.766
+      ],
+      [
+       11.62,
+       -25.199
+      ],
+      [
+       0.061,
+       -25.199
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Salle sud R+2"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": "Lido Beach Bar",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      5.84,
+      -28.983
+     ]
+    },
+    "uuid": "bc3de8dc-7cca-45f8-ab76-822105db2cd6"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:r2-vide",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       11.62,
+       -16.932
+      ],
+      [
+       11.62,
+       -32.766
+      ],
+      [
+       34.784,
+       -32.766
+      ],
+      [
+       34.784,
+       -17.081
+      ],
+      [
+       28.2,
+       -17.081
+      ],
+      [
+       28.2,
+       -16.932
+      ],
+      [
+       11.62,
+       -16.932
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "opentobelow",
+    "level_id": "FAC:level:R2",
+    "name": {
+     "fr": "Vide sur les étages inférieurs"
+    },
+    "cf": {
+     "type": "vide",
+     "traversable": false,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "uuid": "efaa996a-6ff4-4050-8e3b-2998f9546fad"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-amphi",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.517,
+       -16.796
+      ],
+      [
+       0.517,
+       -32.232
+      ],
+      [
+       14.702,
+       -32.232
+      ],
+      [
+       14.702,
+       -16.796
+      ],
+      [
+       0.517,
+       -16.796
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "auditorium",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Amphithéâtre"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "amphi",
+     "numero": null,
+     "role_demo": "Restaurant Dolce Vita",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      7.609,
+      -24.514
+     ]
+    },
+    "uuid": "e855a432-3dba-4873-9b7f-14e86569603e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-ascenseur",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       25.663,
+       -14.498
+      ],
+      [
+       25.663,
+       -16.619
+      ],
+      [
+       28.098,
+       -16.619
+      ],
+      [
+       28.098,
+       -14.498
+      ],
+      [
+       25.663,
+       -14.498
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "elevator",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Ascenseur"
+    },
+    "accessibility": [
+     "wheelchair"
+    ],
+    "restriction": null,
+    "cf": {
+     "type": "ascenseur",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      26.88,
+      -15.558
+     ]
+    },
+    "uuid": "69d5b914-714d-4cc2-8d7c-00b89db55c24"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-couloir-nord",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.702,
+       -16.796
+      ],
+      [
+       14.702,
+       -19.217
+      ],
+      [
+       24.29,
+       -19.217
+      ],
+      [
+       24.29,
+       -16.796
+      ],
+      [
+       14.702,
+       -16.796
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Couloir nord"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      19.496,
+      -18.006
+     ]
+    },
+    "uuid": "a0349993-56c4-4a3e-87f2-2ce1cc1cf588"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-couloir-sud",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.702,
+       -30.029
+      ],
+      [
+       14.702,
+       -32.232
+      ],
+      [
+       24.29,
+       -32.232
+      ],
+      [
+       24.29,
+       -30.029
+      ],
+      [
+       14.702,
+       -30.029
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "walkway",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Couloir sud"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "coursive",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      19.496,
+      -31.13
+     ]
+    },
+    "uuid": "b2f3b4de-2e84-41ea-9e70-e7f7c36d07ce"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-escalier-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.998,
+       -26.316
+      ],
+      [
+       20.998,
+       -30.029
+      ],
+      [
+       24.29,
+       -30.029
+      ],
+      [
+       24.29,
+       -26.316
+      ],
+      [
+       20.998,
+       -26.316
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "stairs",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Escalier B"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "escalier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.644,
+      -28.172
+     ]
+    },
+    "uuid": "dcf18eeb-7be2-416a-a43d-fa88e9373080"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-hall",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.29,
+       -14.498
+      ],
+      [
+       24.29,
+       -32.232
+      ],
+      [
+       30.124,
+       -32.232
+      ],
+      [
+       30.124,
+       -16.592
+      ],
+      [
+       28.098,
+       -16.592
+      ],
+      [
+       28.098,
+       -16.619
+      ],
+      [
+       25.663,
+       -16.619
+      ],
+      [
+       25.663,
+       -14.498
+      ],
+      [
+       24.29,
+       -14.498
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Hall d'accueil"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "hall",
+     "numero": null,
+     "role_demo": "Garage 3A (départ du passager)",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      27.207,
+      -24.425
+     ]
+    },
+    "uuid": "8fac6eac-0eb7-42e8-be9e-fc871f71244d"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-local",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.998,
+       -19.217
+      ],
+      [
+       20.998,
+       -22.44
+      ],
+      [
+       24.29,
+       -22.44
+      ],
+      [
+       24.29,
+       -19.217
+      ],
+      [
+       20.998,
+       -19.217
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "storage",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Local"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "local",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.644,
+      -20.828
+     ]
+    },
+    "uuid": "c0b826ec-776c-4006-b3c9-12636410d1ca"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-palier-b",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       20.998,
+       -22.44
+      ],
+      [
+       20.998,
+       -26.316
+      ],
+      [
+       24.29,
+       -26.316
+      ],
+      [
+       24.29,
+       -22.44
+      ],
+      [
+       20.998,
+       -22.44
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "lobby",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Palier de l'escalier B"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "palier",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": false
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      22.644,
+      -24.378
+     ]
+    },
+    "uuid": "67998345-2472-4de6-a772-f0cefad578c3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-salle-1",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.517,
+       -6.637
+      ],
+      [
+       0.517,
+       -16.796
+      ],
+      [
+       24.29,
+       -16.796
+      ],
+      [
+       24.29,
+       -6.637
+      ],
+      [
+       0.517,
+       -6.637
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "classroom",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Salle de cours RDC"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "salle",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      12.403,
+      -11.716
+     ]
+    },
+    "uuid": "7b2e2a03-2ba5-4457-9ea6-7111c58b5ca7"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-sanitaires",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.702,
+       -19.217
+      ],
+      [
+       14.702,
+       -24.63
+      ],
+      [
+       20.998,
+       -24.63
+      ],
+      [
+       20.998,
+       -19.217
+      ],
+      [
+       14.702,
+       -19.217
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Toilettes RDC (nord)"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "sanitaires",
+     "numero": null,
+     "role_demo": "Toilettes",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      17.85,
+      -21.923
+     ]
+    },
+    "uuid": "d6377470-e748-4ff9-b03a-33d5bcbea829"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:unit:rdc-sanitaires-sud",
+   "feature_type": "unit",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       14.702,
+       -24.63
+      ],
+      [
+       14.702,
+       -30.029
+      ],
+      [
+       20.998,
+       -30.029
+      ],
+      [
+       20.998,
+       -24.63
+      ],
+      [
+       14.702,
+       -24.63
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "category": "restroom",
+    "level_id": "FAC:level:RDC",
+    "name": {
+     "fr": "Toilettes RDC (sud)"
+    },
+    "accessibility": null,
+    "restriction": null,
+    "cf": {
+     "type": "sanitaires",
+     "numero": null,
+     "role_demo": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "releve",
+      "verifie": true
+     }
+    },
+    "display_point": {
+     "type": "Point",
+     "coordinates": [
+      17.85,
+      -27.329
+     ]
+    },
+    "uuid": "e2797203-c7c3-4f31-9ca2-b536bf507459"
+   }
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "format": "cf-navire/1",
+ "imdf": "1.0.0",
+ "code": "MSE",
+ "nom": "Mega Serena",
+ "type": "navire",
+ "langue": "fr",
+ "langues": [
+  "fr"
+ ],
+ "demo": false,
+ "repere": {
+  "description": "x en mètres le long du navire, positif vers l'avant, depuis le couple 0 (perpendiculaire arrière) ; y vers bâbord ; z vers le haut, depuis la ligne de base (altitude des ponts inscrite sur le plan général). C'est le repère du plan général (proue à droite, bâbord en haut du plan) et du modèle 3D (design/modele-3d) : les données d'origine avaient déjà y vers bâbord, rien n'a été inversé. Couples : 0,7 m d'écart au centre du navire (couples 30 à 210, lu sur la règle du plan : couple 100 à x ≈ 67,6 m, couple 200 à x ≈ 137 m), 0,6 m aux extrémités.",
+  "unite": "m",
+  "origine": "couple 0 (perpendiculaire arrière), axe du navire, ligne de base",
+  "ecart_couples_m": 0.7
+ },
+ "sources": [
+  {
+   "id": "plan-general",
+   "titre": "Plan général Forship / Tekno Consulting 26-000-001 rév. 1 (11/12/2025), 1:200",
+   "fichier": "app/navires/MSE/sources/plan-general-26-000-001.pdf",
+   "sha256": "0772b00e554448b7ddf02cec9c333cb4c4458a65f6903d3958c7bc5ea49ce210",
+   "note": "Scan 2 pages A4 à 200 dpi. Document propriétaire : jamais versionné (.gitignore)."
+  },
+  {
+   "id": "cabines-ga",
+   "titre": "Cabines lues par OCR sur le plan général (modèle 3D)",
+   "fichier": "app/design/modele-3d/donnees/cabines-ga.json",
+   "sha256": "b69f4d27b3cc1ccc095a39a95f90edbad7791be8f5103d7e58173a742e66ceb7",
+   "note": "476 cabines en mètres"
+  },
+  {
+   "id": "svg-pont-7",
+   "titre": "SVG du check-in, pont 7",
+   "fichier": "app/back/data/plans/MSE-DECK-7.svg",
+   "sha256": "5863875596534eb50f3e725e94b490d402e693d1fda8db872bf78f8e9f53f5dc",
+   "note": "numérotation officielle"
+  },
+  {
+   "id": "svg-pont-8",
+   "titre": "SVG du check-in, pont 8",
+   "fichier": "app/back/data/plans/MSE-DECK-8.svg",
+   "sha256": "720a50514d0ae2ea459039d12d7af55b7a13c2e2d7e7d068e5fb69b603f28b0f",
+   "note": "numérotation officielle"
+  },
+  {
+   "id": "svg-pont-11",
+   "titre": "SVG du check-in, pont 11",
+   "fichier": "app/back/data/plans/MSE-DECK-11.svg",
+   "sha256": "f05a04cb3df5475b5662f5cadd843c761ded7eb1889597f443cd0a613feea33f",
+   "note": "numérotation officielle"
+  },
+  {
+   "id": "ponts",
+   "titre": "Ponts du Mega Serena (données réelles)",
+   "fichier": "app/back/data/reel/ponts.json",
+   "sha256": "95a85bc0db0f8376da0db8803346c976bad73d0ae663d9658436069c7de6825e",
+   "note": "altitudes des ponts 6 à 12"
+  },
+  {
+   "id": "navire",
+   "titre": "Identité et dimensions",
+   "fichier": "app/back/data/reel/navire.json",
+   "sha256": "30050f5d3264e74776d6f4d8d65f3e358869af94f4c0f463e0739190e7f1cb78"
+  },
+  {
+   "id": "lieux",
+   "titre": "Lieux à bord",
+   "fichier": "app/back/data/reel/lieux.json",
+   "sha256": "81751d51120e2dc334c5f56f78d51a0a4650e1dc15f50daa9c992ad086b03e38",
+   "note": "positions en unités SVG, converties"
+  },
+  {
+   "id": "garages",
+   "titre": "Zones de garage",
+   "fichier": "app/back/data/reel/garages.json",
+   "sha256": "3c316af8ea70847dfdcd0a684a7678a5c8ccc9029272afad59dd40d25773340d"
+  },
+  {
+   "id": "liaisons",
+   "titre": "Escaliers et ascenseurs",
+   "fichier": "app/back/data/reel/liaisons.json",
+   "sha256": "3d731bf6c05dfc387e3991e0e9128b9e1e38fa8af95cfaf73c3ea8af329d2eb0"
+  },
+  {
+   "id": "qr-codes",
+   "titre": "Repères manuscrits 7A à 11F du plan général",
+   "fichier": "app/navires/MSE/sources/qr-codes-8309d23.json",
+   "sha256": "3d070c99ac91ae46e54ae771f5a62930253714df12a985029b6ccdd3f05f39ed",
+   "note": "copie du fichier retiré au commit suivant 8309d23 ; QR Scan & Go supposés, non confirmés"
+  },
+  {
+   "id": "cabines-attributs",
+   "titre": "Attributs commerciaux des cabines (FICTIFS)",
+   "fichier": "app/back/data/fictif/cabines-attributs.json",
+   "sha256": "87f742b26b6d22239abceb601d0e7991ce8a0b86594396cde8c4e7ceae9728cd",
+   "note": "données inventées pour la démo"
+  },
+  {
+   "id": "plan-pont-6",
+   "titre": "Plan général vectorisé, pont 6",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-6.json",
+   "sha256": "1b2799149085ac38cff6d6541ef477713adb912f38d40f9be97f70911d8daf13",
+   "note": "contour, régions"
+  },
+  {
+   "id": "plan-pont-7",
+   "titre": "Plan général vectorisé, pont 7",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-7.json",
+   "sha256": "0108eb1cbde43a59d7e13bf56c6b84ceb6370f9c01658ba29ae92e77fcc59ed5",
+   "note": "contour, régions"
+  },
+  {
+   "id": "plan-pont-8",
+   "titre": "Plan général vectorisé, pont 8",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-8.json",
+   "sha256": "90a350b177d6397ce7f3ce896ea384f69a6ed63f9a4f396851aba23c6008945a",
+   "note": "contour, régions"
+  },
+  {
+   "id": "plan-pont-9",
+   "titre": "Plan général vectorisé, pont 9",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-9.json",
+   "sha256": "c3d3110a80df76424ad66fb37e0b77c0ff405ed814058891feab750612aa23a4",
+   "note": "contour, régions"
+  },
+  {
+   "id": "plan-pont-10",
+   "titre": "Plan général vectorisé, pont 10",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-10.json",
+   "sha256": "78aecddb21a81d448c43535faa55845ef69d6795736d1e154546d7cf5b51ba34",
+   "note": "contour, régions"
+  },
+  {
+   "id": "plan-pont-11",
+   "titre": "Plan général vectorisé, pont 11",
+   "fichier": "app/design/modele-3d/donnees/plan-pont-11.json",
+   "sha256": "e27f823790aab5c498e460384e74a7041474a02c5f72500afd8ed8757f03c01a",
+   "note": "contour, régions"
+  }
+ ],
+ "geo": {
+  "lon": 5.9335,
+  "lat": 43.1195,
+  "cap": 0
+ },
+ "avertissement": "Modèle reconstruit pour le hackathon à partir du plan général du chantier (document propriétaire, non versionné), des SVG du check-in et de sources publiques. Coursives, espaces publics, portes et noyaux d'escalier sont saisis ou estimés (voir source.methode de chaque élément) ; ponts 3 et 5 entièrement estimés. Ancrage géographique fictif (port de Toulon, cap nord) pour l'export IMDF seulement. Attributs commerciaux des cabines fictifs (catalogue.json)."
+}

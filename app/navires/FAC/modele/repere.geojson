@@ -1,0 +1,238 @@
+{
+ "type": "FeatureCollection",
+ "name": "repere",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-R1-ASC",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.834,
+     -16.814
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "R1-ASC",
+    "level_id": "FAC:level:R1",
+    "unit_id": "FAC:unit:r1-couloir",
+    "contenu": "cfnav://fac-demo/repere/QR-R1-ASC",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "e1004329-5c0e-4a44-a0c4-057fe0fd5fff"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-R1-ESC-A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.457,
+     -15.7
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "R1-ESC-A",
+    "level_id": "FAC:level:R1",
+    "unit_id": "FAC:unit:r1-couloir",
+    "contenu": "cfnav://fac-demo/repere/QR-R1-ESC-A",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "3063b76e-8007-40c7-bd83-311fcfa1d17b"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-R1-ESC-B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.69,
+     -25.673
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "R1-ESC-B",
+    "level_id": "FAC:level:R1",
+    "unit_id": "FAC:unit:r1-palier-b",
+    "contenu": "cfnav://fac-demo/repere/QR-R1-ESC-B",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "140024d3-ccde-4cc8-838e-73317506376f"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-R2-ASC",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.997,
+     -15.695
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "R2-ASC",
+    "level_id": "FAC:level:R2",
+    "unit_id": "FAC:unit:r2-couloir",
+    "contenu": "cfnav://fac-demo/repere/QR-R2-ASC",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "0d5f3fcc-a478-4166-a014-752f3fe9d972"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-R2-ESC-A",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.144,
+     -15.219
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "R2-ESC-A",
+    "level_id": "FAC:level:R2",
+    "unit_id": "FAC:unit:r2-escalier-a",
+    "contenu": "cfnav://fac-demo/repere/QR-R2-ESC-A",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "d72750ea-5623-4f11-a718-ecf4fe6af565"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-RDC-ASC",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.955,
+     -17.408
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "RDC-ASC",
+    "level_id": "FAC:level:RDC",
+    "unit_id": "FAC:unit:rdc-hall",
+    "contenu": "cfnav://fac-demo/repere/QR-RDC-ASC",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "91b6e159-a91a-43de-8226-f95584d8153c"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-RDC-ENTREE",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.016,
+     -31.552
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "RDC-ENTREE",
+    "level_id": "FAC:level:RDC",
+    "unit_id": "FAC:unit:rdc-hall",
+    "contenu": "cfnav://fac-demo/repere/QR-RDC-ENTREE",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "65df0d32-3554-4af7-99e3-1d51eceefaad"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:repere:QR-RDC-ESC-B",
+   "feature_type": "repere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.644,
+     -23.392
+    ]
+   },
+   "properties": {
+    "type": "qr",
+    "code": "RDC-ESC-B",
+    "level_id": "FAC:level:RDC",
+    "unit_id": "FAC:unit:rdc-palier-b",
+    "contenu": "cfnav://fac-demo/repere/QR-RDC-ESC-B",
+    "orientation_deg": null,
+    "hauteur_m": 1.5,
+    "taille_m": 0.125,
+    "source": {
+     "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+     "methode": "releve",
+     "verifie": false,
+     "note": "Affiche imprimée ; orientation et hauteur à relever sur place"
+    },
+    "uuid": "dfd8298c-edc4-43a3-8450-5203a4401d53"
+   }
+  }
+ ]
+}

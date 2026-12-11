@@ -3,6 +3,7 @@
 | Document | Contenu |
 |---|---|
 | **[bilan-10-decembre.md](bilan-10-decembre.md)** | **Bilan de fin de journée : ce qui est fait, ce qui manque, comment lancer et tester à la fac** |
+| **[architecture-flotte.md](architecture-flotte.md)** | **Proposition pour le mentor : un modèle de navire unique pour toute la flotte, atelier de plans, guidage sans GPS (état de l'art sourcé)** |
 | [defi.md](defi.md) | Texte officiel du défi Corsica Ferries |
 | [briefing-mentor.md](briefing-mentor.md) | Transcription du briefing oral du mentor |
 | [contrat-api.md](contrat-api.md), [exemple-api-cabines.json](exemple-api-cabines.json) | Contrat front ↔ back du choix de cabine |

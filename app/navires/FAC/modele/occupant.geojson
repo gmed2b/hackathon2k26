@@ -1,0 +1,52 @@
+{
+ "type": "FeatureCollection",
+ "name": "occupant",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:occupant:lieu-r2-grande-salle",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "bar",
+    "name": {
+     "fr": "Lido Beach Bar"
+    },
+    "anchor_id": "FAC:anchor:lieu-r2-grande-salle",
+    "hours": null,
+    "cf": {
+     "description": "Salle sud R+2 (rôle de démonstration)",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "saisie",
+      "verifie": false
+     }
+    },
+    "uuid": "29b3cff2-118d-4447-9792-7daa9bdf8d51"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:occupant:lieu-rdc-amphi",
+   "feature_type": "occupant",
+   "geometry": null,
+   "properties": {
+    "category": "restaurant",
+    "name": {
+     "fr": "Dolce Vita"
+    },
+    "anchor_id": "FAC:anchor:lieu-rdc-amphi",
+    "hours": null,
+    "cf": {
+     "description": "Amphithéâtre (rôle de démonstration)",
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "saisie",
+      "verifie": false
+     }
+    },
+    "uuid": "510ba738-630a-428a-a6f4-6c6ab621a1d4"
+   }
+  }
+ ]
+}

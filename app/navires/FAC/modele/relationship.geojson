@@ -1,0 +1,124 @@
+{
+ "type": "FeatureCollection",
+ "name": "relationship",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "FAC:relationship:ascenseur",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "elevator",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "FAC:unit:rdc-ascenseur",
+      "feature_type": "unit"
+     },
+     {
+      "id": "FAC:unit:r1-ascenseur",
+      "feature_type": "unit"
+     },
+     {
+      "id": "FAC:unit:r2-ascenseur",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Ascenseur"
+    },
+    "cf": {
+     "couleur": null,
+     "pictogramme": null,
+     "sans_marche": true,
+     "longueur_m": null,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "ascenseur : dessert RDC, R+1 et R+2 (capitaine) ; au R+2, l'ascenseur ouvre sur le demi-niveau du couloir"
+     }
+    },
+    "uuid": "43b326b5-c93d-435e-9a32-2c7aa5302ff5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:relationship:escalier-a",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "stairs",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "FAC:unit:r1-escalier-a",
+      "feature_type": "unit"
+     },
+     {
+      "id": "FAC:unit:r2-escalier-a",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Escalier A"
+    },
+    "cf": {
+     "couleur": null,
+     "pictogramme": null,
+     "sans_marche": false,
+     "longueur_m": 6.89,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "escalier A (au nord de l'amphi) : volée basse du R+2 vers le R+1"
+     }
+    },
+    "uuid": "bc872638-5650-40d7-96cb-4b9b33576200"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "FAC:relationship:escalier-b",
+   "feature_type": "relationship",
+   "geometry": null,
+   "properties": {
+    "category": "stairs",
+    "direction": "undirected",
+    "origin": null,
+    "destination": null,
+    "intermediary": [
+     {
+      "id": "FAC:unit:rdc-escalier-b",
+      "feature_type": "unit"
+     },
+     {
+      "id": "FAC:unit:r1-escalier-b",
+      "feature_type": "unit"
+     }
+    ],
+    "name": {
+     "fr": "Escalier B (hélicoïdal)"
+    },
+    "cf": {
+     "couleur": null,
+     "pictogramme": null,
+     "sans_marche": false,
+     "longueur_m": 9.54,
+     "source": {
+      "document": "Plans d'évacuation de la fac, relevé CAO (batiment-v2.json)",
+      "methode": "estimee",
+      "verifie": false,
+      "note": "escalier B, hélicoïdal : monte toute la hauteur de l'amphi, arrive au R+1 dans la zone de la flèche verte"
+     }
+    },
+    "uuid": "a370ffc2-4674-436a-b01c-55f518d2f3d1"
+   }
+  }
+ ]
+}

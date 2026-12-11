@@ -1,0 +1,210 @@
+{
+ "type": "FeatureCollection",
+ "name": "anchor",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:boutique",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50.131,
+     5.201
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p8-boutique",
+    "address_id": null,
+    "uuid": "d8abdd9c-4bce-4d96-954f-e1e4860364f5"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:dolce-vita",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.012,
+     -9.024
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-dolce-vita",
+    "address_id": null,
+    "uuid": "20b77049-2823-403e-a2ce-74f7b540eaaf"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:lido-beach-bar",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.9,
+     -0.976
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p11-lido-beach-bar",
+    "address_id": null,
+    "uuid": "bb09f7ef-9e4c-4d9c-9bd9-1d32b8b10132"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:main-street-burger",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.337,
+     9.478
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-main-street-burger",
+    "address_id": null,
+    "uuid": "44d394f4-6ce6-415c-ad27-82d98078fee3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:palace-dancing-bar",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.038,
+     1.016
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p10-palace-dancing-bar",
+    "address_id": null,
+    "uuid": "7b62947d-cbfa-4e07-9730-2cb61bc5de3e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:riviera-lounge",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.037,
+     10.47
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-riviera-lounge",
+    "address_id": null,
+    "uuid": "2c21ec81-421f-4ea0-b94e-4fb643a578ba"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:salle-jeux-enfants",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.32,
+     8.986
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-family-room",
+    "address_id": null,
+    "uuid": "73b109d4-d18e-4f23-846b-7e7c90a15e4e"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:salle-jeux-video",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.7,
+     11.565
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-kids-room",
+    "address_id": null,
+    "uuid": "49be1e4d-ab9a-449c-bef9-85984ad44cac"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:sweet-cafe",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.7,
+     5.311
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-sweet-cafe",
+    "address_id": null,
+    "uuid": "65432862-736c-443b-8578-83a00ce39131"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:sweet-cafe-avant",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.671,
+     0.5
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-sweet-cafe",
+    "address_id": null,
+    "uuid": "773291bb-2a13-4735-8512-aa317fdda926"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:wellness-spa",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.548,
+     -8.461
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-wellness-spa",
+    "address_id": null,
+    "uuid": "2c93578f-6c1f-403f-81da-e1bfae508ed3"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "MSE:anchor:yellows",
+   "feature_type": "anchor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.491,
+     1.529
+    ]
+   },
+   "properties": {
+    "unit_id": "MSE:unit:p9-yellows",
+    "address_id": null,
+    "uuid": "bb31790f-2524-47bf-94d7-dae2936bf3e0"
+   }
+  }
+ ]
+}
