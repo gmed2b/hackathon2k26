@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude UX du choix de cabine</title>
+<meta name="claude:search" content="Étude d’ergonomie du site de choix de cabine et de l’app Corsica Ferries. Chaque écran est comparé avant et après la refonte, avec la position mesurée de chaque élément posée sur une carte de portée du pouce. Rapport d’audit UX avec cartes de chaleur, parcours utilisateur, état de l’art et justification de chaque emplacement.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE travail : un rapport d'étude pour le jury, rigueur d'un service infographie
+   IDEA le plan affiché à bord : chaque écran est un pont, chaque action une cabine repérée et justifiée
+   PICTURE le comparateur, deux écrans avant / après posés sur la carte de portée du pouce, positions mesurées
+   COLOUR blanc, marine Corsica Ferries #252b6a en bandes, jaune #ffed00 pour l'action principale et la zone facile
+   TYPE Montserrat 800 pour les titres, Montserrat 500 pour le texte (la police du site Corsica Ferries)
+   LAYOUT bandeau marine : constat et quatre chiffres ; comparateur pleine largeur (choix, deux écrans, liste) ; téléphone : empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10132e);--ink:light-dark(#151a45,#eef0fb);--muted:light-dark(#4f557c,#aab0d4);--line:light-dark(#dde0ee,#2d3266);--panel:light-dark(#f3f4fa,#181c43);--navy:#252b6a;--band:light-dark(#252b6a,#1a1f50);--yellow:#ffed00;--heat:#ffc400;--plan:light-dark(#dbe4f7,#2a3a74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);max-width:28ch}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--band);color:#fff}
+.top .lead{margin-top:14px;max-width:62ch;font-size:17px;color:#e6e8f7}
+.top .lead b{color:var(--yellow)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:1px;margin-top:28px;background:rgb(255 255 255/.16)}
+.fg{background:var(--band);padding:14px 18px 4px 0}
+.fg span{display:block;font-size:14px;color:#cfd3ee}
+.fg strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;white-space:nowrap;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fg strong i{font-style:normal;color:#9aa2d8;font-weight:600}
+.fg strong em{font-style:normal;color:var(--yellow)}
+.fg small{display:block;font-size:13px;color:#b9bee3;margin-top:2px}
+.pick{display:flex;flex-wrap:wrap;gap:18px 28px;margin:18px 0 22px}
+.pick div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pick h3{width:100%;font-size:14px;font-weight:700;color:var(--muted)}
+.chip{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--yellow)}
+.chip:focus-visible,.rows li:focus-visible{outline:3px solid var(--heat);outline-offset:2px}
+.cmp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;position:sticky;top:12px}
+figure{margin:0}
+figcaption{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px}
+figcaption span{font-weight:500;color:var(--muted);white-space:nowrap}
+.dev{position:relative;background:var(--panel);border:1px solid var(--line)}
+.dev svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:18px;height:12px;display:inline-block;border:1px solid var(--line)}
+.model{margin-top:8px;font-size:13px;color:var(--muted);max-width:70ch}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:12px 6px;border-bottom:1px solid var(--line);cursor:default}
+.rows li.on{background:var(--panel)}
+.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:13px;font-weight:800}
+.n.p{background:var(--yellow);color:var(--navy);box-shadow:0 0 0 1.5px var(--navy) inset}
+.rows b{font-weight:800}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;font-size:13px;font-weight:700;background:var(--yellow);color:var(--navy);white-space:nowrap}
+.rows p{font-size:14px;color:var(--muted);margin-top:3px}
+.zz{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.z{padding:2px 8px;font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.z-facile,.z-visible{background:var(--heat);border-color:var(--heat);color:#1d1a00}
+.z-extension{background:color-mix(in srgb,var(--heat) 32%,var(--bg));border-color:color-mix(in srgb,var(--heat) 60%,var(--bg))}
+.z-difficile{background:var(--bg)}
+.z-defiler,.z-hors{background:repeating-linear-gradient(135deg,var(--panel) 0 5px,var(--line) 5px 7px)}
+.zz small{color:var(--muted);font-size:13px;white-space:nowrap}
+.alt{background:var(--panel)}
+.trip{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s}
+.trip li{position:relative;padding:44px 16px 0 0;counter-increment:s}
+.trip li::before{content:counter(s);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:14px;z-index:1}
+.trip li::after{content:"";position:absolute;top:14px;left:30px;right:0;border-top:2px dashed var(--navy);opacity:.45}
+.trip li:last-child::after{display:none}
+.trip li:nth-child(6)::before{background:var(--yellow);color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.trip h3{font-size:16px}
+.trip p{font-size:14px;margin-top:6px;color:var(--muted)}
+.trip p b{color:var(--ink);font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:22px 36px;margin-top:22px}
+.rules div{border-top:2px solid var(--navy);padding-top:12px}
+.rules p{font-size:15px;color:var(--muted);margin-top:6px}
+.scroll{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--muted);font-weight:700;padding:8px 12px 8px 0;border-bottom:2px solid var(--navy)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:22%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.two ul{margin:10px 0 0;padding-left:20px}
+.two li{margin-bottom:8px;font-size:15px}
+.foot{font-size:13px;color:var(--muted)}
+@media(max-width:1000px){.trip{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.trip li:nth-child(3)::after{display:none}}
+@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}.pair{position:static}}
+@media(max-width:600px){.trip{grid-template-columns:minmax(0,1fr)}.trip li::after{display:none}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:700}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Le plan d’abord, l’action sous le pouce</h1>
+  <p class="lead">Avant la refonte, l’en-tête d’étape occupait plus de la moitié de l’écran du téléphone et poussait le plan sous la barre du bas. Après, <b>le plan remplit l’écran à toutes les tailles</b> et les actions principales de l’app tombent dans la zone que le pouce atteint sans changer de prise. Chiffres mesurés sur les réservations de démonstration.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<main>
+<section class="band" id="carte"><div class="wrap">
+  <h2>Chaque écran, avant et après, sur la carte de portée</h2>
+  <div class="pick" id="pick"></div>
+  <div class="cmp">
+    <div>
+      <div class="pair" id="pair"></div>
+      <div class="key" id="key"></div>
+      <p class="model" id="model"></p>
+    </div>
+    <ol class="rows" id="rows"></ol>
+  </div>
+</div></section>
+
+<section class="band alt" id="parcours"><div class="wrap">
+  <h2>Le parcours : du mail à la cabine, puis à bord</h2>
+  <ol class="trip">
+    <li><h3>Le mail, une semaine avant</h3><p><b>Besoin :</b> comprendre en une phrase ce qu’on attend de soi.</p><p><b>Réponse :</b> « Choisissez votre cabine », un seul bouton qui ouvre la bonne réservation.</p></li>
+    <li><h3>Le bandeau de la réservation</h3><p><b>Besoin :</b> être sûr que c’est le bon voyage.</p><p><b>Réponse :</b> un billet compact (heures, ports, date, passagers), replié sur téléphone.</p></li>
+    <li><h3>Le plan et le conseiller</h3><p><b>Besoin :</b> voir où l’on dormira, comparer, se faire guider.</p><p><b>Réponse :</b> le plan prend l’écran ; le conseiller et Continuer sont sous les pouces.</p></li>
+    <li><h3>Le récapitulatif</h3><p><b>Besoin :</b> vérifier avant de s’engager.</p><p><b>Réponse :</b> le choix en premier, « Valider mes cabines » collé en bas.</p></li>
+    <li><h3>La confirmation</h3><p><b>Besoin :</b> savoir que c’est noté et ce qui vient ensuite.</p><p><b>Réponse :</b> « Bon voyage ! », la simulation dite comme telle, la suite dans l’app.</p></li>
+    <li><h3>À bord, dans l’app</h3><p><b>Besoin :</b> agir debout, souvent d’une main, un sac ou un enfant dans l’autre.</p><p><b>Réponse :</b> une action principale par écran, toujours en bas, au même endroit.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="regles"><div class="wrap">
+  <h2>Six règles de placement, appliquées aux deux applications</h2>
+  <div class="rules">
+    <div><h3>Une action principale par écran, en bas</h3><p>Jaune, pleine largeur ou à droite, au même endroit d’un écran à l’autre : on la trouve sans la chercher.</p></div>
+    <div><h3>On regarde en haut, on touche en bas</h3><p>Titres, billet et informations montent ; boutons, zoom et conseiller descendent dans la zone du pouce.</p></div>
+    <div><h3>La surface de travail prend le reste</h3><p>La hauteur du plan est mesurée à l’affichage : la barre du bas ne le coupe jamais, quel que soit l’écran.</p></div>
+    <div><h3>Les commandes rares restent dans les coins hauts</h3><p>Aide, compte, menu : à leur place habituelle, loin des gestes fréquents et des touches par erreur.</p></div>
+    <div><h3>Rien d’essentiel à faire défiler</h3><p>Continuer, Valider, le zoom et l’action de l’app sont visibles dès l’ouverture, à toutes les tailles mesurées.</p></div>
+    <div><h3>Des cibles de 44 px au moins</h3><p>Boutons, onglets et zoom font 44 px ou plus : la recommandation d’Apple et le niveau AAA des WCAG.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <h2>Ce que dit l’état de l’art, et ce qu’on en a fait</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Source</th><th>Constat</th><th>Dans nos écrans</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">Hoober, UXmatters, 2013</a></td><td>1 333 personnes observées : 49 % tiennent le téléphone d’une main, 36 % le tiennent à deux mains et touchent d’une seule, 15 % utilisent les deux.</td><td>Les actions fréquentes sont placées pour une main, gauche ou droite : la zone facile est l’union des deux pouces.</td></tr>
+      <tr><td><a href="https://www.nngroup.com/articles/scrolling-and-attention/">Nielsen Norman Group, 2018</a></td><td>57 % du temps de lecture se passe au-dessus de la ligne de flottaison, 74 % dans les deux premiers écrans.</td><td>Le plan et l’action de l’étape tiennent dans le premier écran ; légende et filtres passent dessous.</td></tr>
+      <tr><td><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">WCAG 2.2, critère 2.5.8 (AA)</a></td><td>Une cible fait au moins 24 × 24 px CSS, ou est assez espacée de ses voisines. Le critère 2.5.5 (AAA) demande 44 × 44 px.</td><td>Toutes les commandes mesurées font 44 px ou plus de haut.</td></tr>
+      <tr><td><a href="https://developer.apple.com/design/tips/">Apple, conseils de conception</a></td><td>Une zone de toucher d’au moins 44 × 44 points.</td><td>Barre d’action de l’app : 56 pt de haut ; zoom du plan : 44 px.</td></tr>
+      <tr><td><a href="https://support.google.com/accessibility/android/answer/7101858">Google, accessibilité Android</a></td><td>Des cibles d’au moins 48 × 48 dp.</td><td>Les boutons principaux font 48 à 56 px de haut sur téléphone.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+  <h2>Méthode et limites</h2>
+  <div class="two">
+    <div><h3>Comment c’est mesuré</h3><ul>
+      <li>Site : positions relevées dans le navigateur (getBoundingClientRect) sur la réservation DEMO-FAC-001, à 375 × 812, 768 × 1024 et 1440 × 900 px, avant et après la refonte, en haut de page.</li>
+      <li>App : captures du simulateur iPhone 18 Pro (402 × 874 pt), boîtes relevées sur les captures ; deux boutons à contour lus à l’œil.</li>
+      <li>Zones : calculées au centre de chaque élément, par le modèle décrit sous la carte.</li>
+    </ul></div>
+    <div><h3>Ce que l’étude ne prouve pas</h3><ul>
+      <li>Ce n’est pas une carte de clics : aucun test avec des voyageurs n’a encore été mené. La carte montre l’effort pour atteindre, pas l’usage réel.</li>
+      <li>Le modèle de portée est une simplification des zones décrites par Hoober, pas une mesure.</li>
+      <li>Une taille d’écran par famille ; les très grandes polices système n’ont pas été mesurées.</li>
+    </ul></div>
+  </div>
+  <p class="foot" style="margin-top:24px">Données de réservation fictives. Mesures du 11 décembre 2026, branche navires-modele.</p>
+</div></section>
+</main>
+
+<script>
+{
+const DATA = __DATA__;
+const WEB = [
+  ['continuer','Continuer',1,'L’action de l’étape. Dans la barre collée en bas, à droite : sous le pouce droit sur téléphone, toujours visible sur tablette et ordinateur.'],
+  ['conseil','Me faire conseiller',0,'Téléphone : bouton flottant en bas à gauche, pour l’autre pouce, sans se confondre avec Continuer. Tablette : dans la barre du bas. Ordinateur : dans le bandeau, face au titre.'],
+  ['outils','Zoom du plan',0,'En bas à droite du plan, en colonne sur téléphone : à portée du pouce. Avant, il fallait faire défiler la page pour l’atteindre.'],
+  ['plan','Plan du navire',0,'La surface de travail. Sa hauteur est mesurée pour remplir l’écran entre les onglets et la barre du bas, qui ne le coupe plus.'],
+  ['ponts','Onglets des ponts',0,'Juste au-dessus du plan qu’ils commandent : on change de pont sans quitter le plan des yeux.'],
+  ['entete','Bandeau de l’étape',0,'Le titre dit où l’on en est ; le reste de l’ancien en-tête (texte, rappel du trajet) est ramené au billet.'],
+  ['billet','Billet du trajet',0,'Heures, ports, date et passagers sur une ligne : « c’est bien mon voyage » sans quitter l’étape. Sur téléphone, il se déplie d’un geste.'],
+  ['aide','Besoin d’aide ?',0,'En haut à droite : un usage rare, à sa place habituelle. L’aide fréquente, le conseiller, est en bas.'],
+  ['topbar','Barre d’en-tête',0,'Une seule ligne : logo, étapes, aide. Un repère, pas une action fréquente.'],
+  ['barre','Barre de sélection',0,'Collée en bas : le compte, les cabines choisies et Continuer, au même endroit à chaque étape.'],
+  ['cabine','Cabine choisie',0,'Dans la barre du bas : on voit ce qu’on valide au moment de valider, et on la retire d’un geste.'],
+  ['legende','Légende',0,'Sous le plan : on la consulte, on ne décide pas avec.'],
+  ['recherche','Recherche et filtres',0,'Sous le plan, repliés : utiles pour qui cherche un numéro, secondaires pour les autres.']
+];
+const NAV = new Set(['topbar','entete','barre']);
+const nf = new Intl.NumberFormat('fr-FR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = p => p ? 'captures/' + p.split('/').pop().replace(/\.png$/, '.jpg') : null;
+
+const screens = [];
+for (const [id, label] of [['telephone','Téléphone'],['tablette','Tablette'],['ordinateur','Ordinateur']]) {
+  const a = DATA.web.avant[id], b = DATA.web.apres[id];
+  screens.push({ id: 'site-' + id, group: 'Site d’enregistrement', label, vw: a.vw, vh: a.vh, hs: Math.round(a.vh * (id === 'telephone' ? 1.45 : 1.32)),
+    model: id === 'telephone' ? 'pouce' : 'pli', doc: [a.doc, b.doc],
+    els: WEB.map(([k, nom, p, why]) => ({ k, nom, p: !!p, why, nav: NAV.has(k), plan: k === 'plan', av: a.els[k] || null, ap: b.els[k] || null })) });
+}
+const M = DATA.mobile;
+/* « Mon compte » affiche le nom du titulaire du compte de démonstration : il reste hors de la page publiée. */
+for (const e of M.ecrans.filter(x => x.nom !== 'Mon compte')) {
+  screens.push({ id: 'app-' + e.nom, group: 'App Corsica Ferries', label: e.nom, vw: M.ecran.w, vh: M.ecran.h, hs: M.ecran.h, model: 'pouce',
+    img: [img(e.capture.avant), img(e.capture.apres)],
+    els: e.elements.map((x, i) => ({ k: 'm' + i, nom: x.nom, p: x.role === 'principale', why: x.note || '', nav: x.role === 'navigation', plan: false, av: x.avant, ap: x.apres })) });
+}
+
+/* Modèle de portée : base de chaque pouce aux coins bas de l'écran ; facile < 65 % de la largeur, extension < 95 %. */
+function zone(s, r) {
+  if (!r) return 'hors';
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  if (cy > s.vh) return 'defiler';
+  if (s.model === 'pli') return 'visible';
+  const d = Math.min(Math.hypot(cx, s.vh - cy), Math.hypot(s.vw - cx, s.vh - cy)) / s.vw;
+  return d < .65 ? 'facile' : d < .95 ? 'extension' : 'difficile';
+}
+const ZL = { facile: 'facile', extension: 'extension', difficile: 'difficile', visible: 'visible', defiler: 'à faire défiler', hors: 'hors écran' };
+
+/* Les quatre chiffres du bandeau, calculés sur les mesures. */
+const vis = d => { const p = d.els.plan, b = d.els.barre; return Math.max(0, Math.min(p.y + p.h, b.y, d.vh) - Math.max(p.y, 0)); };
+const pct = (v, t) => Math.round(v / t * 100) + ' %';
+const T = [DATA.web.avant.telephone, DATA.web.apres.telephone], Tb = [DATA.web.avant.tablette, DATA.web.apres.tablette];
+const app = screens.filter(s => s.group.startsWith('App')).flatMap(s => s.els.filter(e => e.p).map(e => [zone(s, e.av), zone(s, e.ap)]));
+const figs = [
+  ['Plan visible sur téléphone', pct(vis(T[0]), 812), pct(vis(T[1]), 812), `de l’écran, ${nf.format(vis(T[0]))} → ${nf.format(vis(T[1]))} px`],
+  ['Plan visible sur tablette', pct(vis(Tb[0]), 1024), pct(vis(Tb[1]), 1024), `de l’écran, ${nf.format(vis(Tb[0]))} → ${nf.format(vis(Tb[1]))} px`],
+  ['En-tête au-dessus du plan, téléphone', nf.format(T[0].els.topbar.h + T[0].els.entete.h), nf.format(T[1].els.topbar.h + T[1].els.entete.h) + ' px', 'barre et bandeau de l’étape'],
+  ['Actions principales de l’app au pouce', app.filter(z => z[0] === 'facile').length + ' / ' + app.length, app.filter(z => z[1] === 'facile').length + ' / ' + app.length, 'en zone facile, ' + app.filter(z => z[1] === 'extension').length + ' en extension']
+];
+document.getElementById('figs').innerHTML = figs.map(([l, a, b, s]) => `<div class="fg"><span>${l}</span><strong><i>${a}</i> → <em>${b}</em></strong><small>${s}</small></div>`).join('');
+
+let cur = screens[0], hl = -1;
+const pick = document.getElementById('pick'), pair = document.getElementById('pair'), rows = document.getElementById('rows');
+const groups = [...new Set(screens.map(s => s.group))];
+pick.innerHTML = groups.map(g => `<div><h3>${g}</h3>${screens.filter(s => s.group === g).map(s => `<button class="chip" type="button" data-id="${esc(s.id)}" aria-pressed="false">${esc(s.label)}</button>`).join('')}</div>`).join('');
+pick.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = screens.find(s => s.id === b.dataset.id); hl = -1; render(); });
+
+function frame(s, side) {
+  const W = s.vw, H = s.hs, vh = s.vh, svg = pair.querySelectorAll('svg')[side];
+  const sc = (svg.clientWidth || 300) / W, u = v => +(v / sc).toFixed(2), p = 'f' + side;
+  let h = `<defs><clipPath id="${p}c"><rect width="${W}" height="${vh}"/></clipPath>
+    <pattern id="${p}h" width="${u(8)}" height="${u(8)}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${u(8)}" height="${u(8)}" fill="var(--panel)"/><rect width="${u(2)}" height="${u(8)}" fill="var(--line)"/></pattern>`;
+  const piv = [[0, vh], [W, vh]];
+  if (s.model === 'pouce') piv.forEach(([x, y], i) => { h += `<radialGradient id="${p}g${i}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${W * .95}"><stop offset="0" style="stop-color:var(--heat);stop-opacity:.78"/><stop offset=".66" style="stop-color:var(--heat);stop-opacity:.55"/><stop offset=".69" style="stop-color:var(--heat);stop-opacity:.24"/><stop offset="1" style="stop-color:var(--heat);stop-opacity:0"/></radialGradient>`; });
+  h += `</defs>`;
+  if (H > vh) h += `<rect y="${vh}" width="${W}" height="${H - vh}" fill="url(#${p}h)"/>`;
+  const src = s.img && s.img[side];
+  if (src) h += `<image href="${esc(src)}" width="${W}" height="${vh}" preserveAspectRatio="none"/>`;
+  const list = s.els.map((e, i) => ({ e, i, r: side ? e.ap : e.av })).filter(o => o.r).sort((a, b) => b.r.w * b.r.h - a.r.w * a.r.h);
+  for (const { e, i, r } of list) {
+    const on = hl === i, dim = hl >= 0 && !on;
+    let fill = 'none', st = 'var(--navy)', sw = 1.5;
+    if (!src) fill = e.p ? 'var(--yellow)' : e.plan ? 'var(--plan)' : e.nav ? 'var(--navy)' : 'var(--bg)';
+    if (src && e.p) { st = 'var(--navy)'; sw = 3; }
+    if (on) { st = e.p || src ? '#e2008a' : 'var(--yellow)'; sw = 3.5; if (src) fill = 'rgb(255 237 0 / .3)'; }
+    h += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${fill}" fill-opacity="${!src && e.nav ? .92 : 1}" stroke="${st}" stroke-width="${u(sw)}" opacity="${dim ? .35 : 1}"${src && !e.p && !on ? ` stroke-dasharray="${u(4)} ${u(3)}"` : ''}/>`;
+  }
+  h += `<g clip-path="url(#${p}c)" style="mix-blend-mode:multiply">`;
+  if (s.model === 'pouce') {
+    piv.forEach(([x, y], i) => { h += `<circle cx="${x}" cy="${y}" r="${W * .95}" fill="url(#${p}g${i})"/>`; });
+    piv.forEach(([x, y]) => { for (const k of [.65, .95]) h += `<circle cx="${x}" cy="${y}" r="${W * k}" fill="none" stroke="var(--navy)" stroke-opacity=".55" stroke-dasharray="${u(5)} ${u(4)}" stroke-width="${u(1.2)}"/>`; });
+  } else h += `<rect width="${W}" height="${vh}" style="fill:var(--heat)" fill-opacity=".2"/>`;
+  h += `</g>`;
+  h += `<line x1="0" x2="${W}" y1="${vh}" y2="${vh}" stroke="var(--navy)" stroke-width="${u(2)}" stroke-dasharray="${u(6)} ${u(4)}"/>`;
+  for (const { e, i, r } of list) {
+    if (e.k === 'topbar' || e.k === 'barre') continue;
+    const cx = e.k === 'entete' ? r.x + u(18) : r.x + r.w / 2, cy = e.k === 'entete' ? r.y + u(18) : r.y + r.h / 2;
+    const dim = hl >= 0 && hl !== i;
+    h += `<g opacity="${dim ? .35 : 1}"><circle cx="${cx}" cy="${cy}" r="${u(12)}" fill="${e.p ? 'var(--yellow)' : 'var(--navy)'}" stroke="${e.p ? 'var(--navy)' : '#fff'}" stroke-width="${u(1.5)}"/><text x="${cx}" y="${cy}" dy=".35em" text-anchor="middle" font-size="${u(13)}" font-weight="800" fill="${e.p ? 'var(--navy)' : '#fff'}" font-family="Montserrat,sans-serif">${i + 1}</text></g>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = h;
+}
+
+function render() {
+  const s = cur;
+  pick.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === s.id));
+  pair.innerHTML = ['Avant', 'Après'].map((t, i) => `<figure><figcaption>${t}<span>${s.doc ? 'page de ' + nf.format(s.doc[i]) + ' px' : nf.format(s.vw) + ' × ' + nf.format(s.vh) + ' pt'}</span></figcaption><div class="dev"><svg role="img" aria-label="${t} : ${esc(s.label)}, positions mesurées sur la carte de portée"></svg></div></figure>`).join('');
+  pair.querySelectorAll('svg').forEach((v, i) => v.style.aspectRatio = `${s.vw} / ${s.hs}`);
+  rows.innerHTML = s.els.map((e, i) => {
+    const za = zone(s, e.av), zb = zone(s, e.ap);
+    const y = r => r ? nf.format(r.y) : '—';
+    return `<li tabindex="0" data-i="${i}"><span class="n${e.p ? ' p' : ''}">${i + 1}</span><div><b>${esc(e.nom)}</b>${e.p ? '<span class="tag">Action principale</span>' : ''}${e.why ? `<p>${esc(e.why)}</p>` : ''}</div>
+      <div class="zz"><span class="z z-${za}">Avant : ${ZL[za]}</span><span class="z z-${zb}">Après : ${ZL[zb]}</span><small>haut à ${y(e.av)} → ${y(e.ap)} ${s.doc ? 'px' : 'pt'}</small></div></li>`;
+  }).join('');
+  const key = s.model === 'pouce'
+    ? [['facile', 'Facile d’une main'], ['extension', 'Extension du pouce'], ['difficile', 'Difficile'], ['defiler', 'À faire défiler']]
+    : [['visible', 'Visible sans défiler'], ['defiler', 'À faire défiler']];
+  document.getElementById('key').innerHTML = key.map(([z, l]) => `<span><i class="z-${z}"></i>${l}</span>`).join('') + '<span><i style="border:0;border-top:2px dashed var(--navy);height:0"></i>Bas de l’écran</span>';
+  document.getElementById('model').textContent = s.model === 'pouce'
+    ? 'Carte de portée : zone facile à moins de 65 % de la largeur d’écran de la base d’un pouce (coin bas gauche ou bas droit, main gauche ou droite), extension jusqu’à 95 %. Simplification des zones décrites par Hoober, pas une mesure. La zone de chaque élément est lue à son centre.'
+    : 'Tablette et ordinateur se touchent du doigt ou se pilotent à la souris : le critère retenu est d’être visible sans défiler. La zone de chaque élément est lue à son centre.';
+  draw();
+}
+const draw = () => { frame(cur, 0); frame(cur, 1); };
+function setHl(i) { hl = i; rows.querySelectorAll('li').forEach(l => l.classList.toggle('on', +l.dataset.i === i)); draw(); }
+rows.addEventListener('mouseover', e => { const l = e.target.closest('li'); if (l && +l.dataset.i !== hl) setHl(+l.dataset.i); });
+rows.addEventListener('mouseleave', () => setHl(-1));
+rows.addEventListener('focusin', e => { const l = e.target.closest('li'); if (l) setHl(+l.dataset.i); });
+rows.addEventListener('focusout', () => setHl(-1));
+rows.addEventListener('click', e => { const l = e.target.closest('li'); if (l) setHl(+l.dataset.i === hl ? -1 : +l.dataset.i); });
+render();
+const ro = new ResizeObserver(() => draw());
+ro.observe(pair);
+}
+</script>
+</body>
+</html>

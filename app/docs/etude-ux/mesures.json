@@ -1,0 +1,1520 @@
+{
+ "web": {
+  "avant": {
+   "telephone": {
+    "vw": 375,
+    "vh": 812,
+    "doc": 1594,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 86,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 124,
+      "y": 35,
+      "w": 128,
+      "h": 44
+     },
+     "aide": {
+      "x": 267,
+      "y": 28,
+      "w": 108,
+      "h": 58
+     },
+     "entete": {
+      "x": 0,
+      "y": 86,
+      "w": 375,
+      "h": 450
+     },
+     "titre": {
+      "x": 28,
+      "y": 149,
+      "w": 319,
+      "h": 51
+     },
+     "conseil": {
+      "x": 12,
+      "y": 394,
+      "w": 351,
+      "h": 44
+     },
+     "ponts": {
+      "x": 12,
+      "y": 500,
+      "w": 351,
+      "h": 46
+     },
+     "plan": {
+      "x": 12,
+      "y": 558,
+      "w": 351,
+      "h": 520
+     },
+     "outils": {
+      "x": 132,
+      "y": 1029,
+      "w": 223,
+      "h": 40
+     },
+     "barre": {
+      "x": 0,
+      "y": 748,
+      "w": 375,
+      "h": 64,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 214,
+      "y": 758,
+      "w": 149,
+      "h": 44
+     },
+     "cabine": {
+      "x": 49,
+      "y": 758,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 12,
+      "y": 1136,
+      "w": 351,
+      "h": 87
+     },
+     "recherche": {
+      "x": 12,
+      "y": 1359,
+      "w": 351,
+      "h": 54
+     }
+    }
+   },
+   "tablette": {
+    "vw": 768,
+    "vh": 1024,
+    "doc": 1560,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 104,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 195,
+      "y": 46,
+      "w": 347,
+      "h": 44
+     },
+     "aide": {
+      "x": 569,
+      "y": 32,
+      "w": 199,
+      "h": 72
+     },
+     "entete": {
+      "x": 0,
+      "y": 104,
+      "w": 768,
+      "h": 679
+     },
+     "titre": {
+      "x": 55,
+      "y": 190,
+      "w": 657,
+      "h": 30
+     },
+     "conseil": {
+      "x": 58,
+      "y": 606,
+      "w": 292,
+      "h": 44
+     },
+     "ponts": {
+      "x": 34,
+      "y": 739,
+      "w": 700,
+      "h": 46
+     },
+     "plan": {
+      "x": 34,
+      "y": 797,
+      "w": 700,
+      "h": 340
+     },
+     "outils": {
+      "x": 499,
+      "y": 1085,
+      "w": 223,
+      "h": 40
+     },
+     "barre": {
+      "x": 34,
+      "y": 964,
+      "w": 700,
+      "h": 60,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 573,
+      "y": 972,
+      "w": 145,
+      "h": 44
+     },
+     "cabine": {
+      "x": 157,
+      "y": 972,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 34,
+      "y": 1179,
+      "w": 700,
+      "h": 44
+     },
+     "recherche": {
+      "x": 34,
+      "y": 1355,
+      "w": 700,
+      "h": 52
+     }
+    }
+   },
+   "ordinateur": {
+    "vw": 1440,
+    "vh": 900,
+    "doc": 1396,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 104,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 484,
+      "y": 46,
+      "w": 651,
+      "h": 44
+     },
+     "aide": {
+      "x": 1211,
+      "y": 32,
+      "w": 229,
+      "h": 72
+     },
+     "entete": {
+      "x": 0,
+      "y": 104,
+      "w": 1440,
+      "h": 476
+     },
+     "titre": {
+      "x": 99,
+      "y": 223,
+      "w": 688,
+      "h": 47
+     },
+     "conseil": {
+      "x": 1061,
+      "y": 410,
+      "w": 292,
+      "h": 44
+     },
+     "ponts": {
+      "x": 63,
+      "y": 536,
+      "w": 1313,
+      "h": 46
+     },
+     "plan": {
+      "x": 63,
+      "y": 594,
+      "w": 1313,
+      "h": 423
+     },
+     "outils": {
+      "x": 1142,
+      "y": 965,
+      "w": 223,
+      "h": 40
+     },
+     "barre": {
+      "x": 63,
+      "y": 840,
+      "w": 1313,
+      "h": 60,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 1215,
+      "y": 848,
+      "w": 145,
+      "h": 44
+     },
+     "cabine": {
+      "x": 186,
+      "y": 848,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 63,
+      "y": 1058,
+      "w": 1313,
+      "h": 18
+     },
+     "recherche": {
+      "x": 63,
+      "y": 1208,
+      "w": 1313,
+      "h": 52
+     }
+    }
+   }
+  },
+  "apres": {
+   "telephone": {
+    "vw": 375,
+    "vh": 812,
+    "doc": 1249,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 56,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 139,
+      "y": 6,
+      "w": 124,
+      "h": 44
+     },
+     "aide": {
+      "x": 319,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "entete": {
+      "x": 0,
+      "y": 56,
+      "w": 375,
+      "h": 123
+     },
+     "titre": {
+      "x": 12,
+      "y": 68,
+      "w": 351,
+      "h": 26
+     },
+     "conseil": {
+      "x": 12,
+      "y": 688,
+      "w": 153,
+      "h": 44,
+      "pos": "absolute"
+     },
+     "billet": {
+      "x": 12,
+      "y": 104,
+      "w": 351,
+      "h": 54
+     },
+     "ponts": {
+      "x": 12,
+      "y": 185,
+      "w": 351,
+      "h": 46
+     },
+     "plan": {
+      "x": 12,
+      "y": 243,
+      "w": 351,
+      "h": 489
+     },
+     "outils": {
+      "x": 311,
+      "y": 604,
+      "w": 44,
+      "h": 120
+     },
+     "barre": {
+      "x": 0,
+      "y": 744,
+      "w": 375,
+      "h": 68,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 210,
+      "y": 754,
+      "w": 153,
+      "h": 48
+     },
+     "cabine": {
+      "x": 12,
+      "y": 756,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 12,
+      "y": 791,
+      "w": 351,
+      "h": 87
+     },
+     "recherche": {
+      "x": 12,
+      "y": 1014,
+      "w": 351,
+      "h": 54
+     }
+    }
+   },
+   "tablette": {
+    "vw": 768,
+    "vh": 1024,
+    "doc": 1355,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 60,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 177,
+      "y": 8,
+      "w": 347,
+      "h": 44
+     },
+     "aide": {
+      "x": 580,
+      "y": 0,
+      "w": 188,
+      "h": 60
+     },
+     "entete": {
+      "x": 0,
+      "y": 60,
+      "w": 768,
+      "h": 209
+     },
+     "titre": {
+      "x": 34,
+      "y": 76,
+      "w": 700,
+      "h": 35
+     },
+     "conseil": {
+      "x": 319,
+      "y": 972,
+      "w": 238,
+      "h": 44
+     },
+     "billet": {
+      "x": 34,
+      "y": 152,
+      "w": 700,
+      "h": 89
+     },
+     "ponts": {
+      "x": 34,
+      "y": 277,
+      "w": 700,
+      "h": 46
+     },
+     "plan": {
+      "x": 34,
+      "y": 335,
+      "w": 700,
+      "h": 617
+     },
+     "outils": {
+      "x": 499,
+      "y": 900,
+      "w": 223,
+      "h": 40
+     },
+     "barre": {
+      "x": 34,
+      "y": 964,
+      "w": 700,
+      "h": 60,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 573,
+      "y": 972,
+      "w": 145,
+      "h": 44
+     },
+     "cabine": {
+      "x": 157,
+      "y": 972,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 34,
+      "y": 994,
+      "w": 700,
+      "h": 44
+     },
+     "recherche": {
+      "x": 34,
+      "y": 1166,
+      "w": 700,
+      "h": 52
+     }
+    }
+   },
+   "ordinateur": {
+    "vw": 1440,
+    "vh": 900,
+    "doc": 1187,
+    "els": {
+     "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 64,
+      "pos": "sticky"
+     },
+     "stepper": {
+      "x": 426,
+      "y": 10,
+      "w": 651,
+      "h": 44
+     },
+     "aide": {
+      "x": 1228,
+      "y": 0,
+      "w": 212,
+      "h": 64
+     },
+     "entete": {
+      "x": 0,
+      "y": 64,
+      "w": 1440,
+      "h": 133
+     },
+     "titre": {
+      "x": 63,
+      "y": 93,
+      "w": 429,
+      "h": 35
+     },
+     "conseil": {
+      "x": 1132,
+      "y": 101,
+      "w": 245,
+      "h": 48
+     },
+     "billet": {
+      "x": 535,
+      "y": 80,
+      "w": 554,
+      "h": 89
+     },
+     "ponts": {
+      "x": 63,
+      "y": 205,
+      "w": 1313,
+      "h": 46
+     },
+     "plan": {
+      "x": 63,
+      "y": 263,
+      "w": 1313,
+      "h": 565
+     },
+     "outils": {
+      "x": 1142,
+      "y": 776,
+      "w": 223,
+      "h": 40
+     },
+     "barre": {
+      "x": 63,
+      "y": 840,
+      "w": 1313,
+      "h": 60,
+      "pos": "sticky"
+     },
+     "continuer": {
+      "x": 1215,
+      "y": 848,
+      "w": 145,
+      "h": 44
+     },
+     "cabine": {
+      "x": 186,
+      "y": 848,
+      "w": 97,
+      "h": 44
+     },
+     "legende": {
+      "x": 63,
+      "y": 870,
+      "w": 1313,
+      "h": 18
+     },
+     "recherche": {
+      "x": 63,
+      "y": 1016,
+      "w": 1313,
+      "h": 52
+     }
+    }
+   }
+  }
+ },
+ "mobile": {
+  "ecran": {
+   "w": 402,
+   "h": 874
+  },
+  "unite": "points iOS, mesurés sur les captures 1206×2622 ramenées à 402×874 (composantes connexes par couleur de charte, outil boites.py) ; « lu sur la vue » = relevé à l’œil sur la capture quand l’élément n’a pas de couleur pleine (bouton contour).",
+  "appareil": "iPhone 18 Pro (simulateur), barre d’onglets flottante, zone de sécurité haute ≈ 62 pt",
+  "zonePouce": {
+   "tiersBas": {
+    "y": 583,
+    "h": 291
+   },
+   "note": "Le tiers bas de l’écran (y ≥ 583) est atteint sans changer de prise, d’une main, avec l’un ou l’autre pouce."
+  },
+  "ecrans": [
+   {
+    "nom": "Ma traversée",
+    "capture": {
+     "avant": "mobile/ma-traversee-avant.png",
+     "apres": "mobile/ma-traversee-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Présenter mon QR code",
+      "role": "principale",
+      "avant": null,
+      "apres": {
+       "x": 16,
+       "y": 710,
+       "w": 370,
+       "h": 56
+      },
+      "note": "Avant : le QR code était sous la ligne de flottaison (défilement obligatoire). Après : action jaune ancrée au-dessus des onglets, ouvre le QR en plein écran."
+     },
+     {
+      "nom": "Fermer (QR plein écran)",
+      "role": "secondaire",
+      "avant": null,
+      "apres": {
+       "x": 17,
+       "y": 773,
+       "w": 368,
+       "h": 54
+      },
+      "note": "Nouvel écran, capture mobile/qr-plein-ecran-apres.png."
+     },
+     {
+      "nom": "Carte d’embarquement (partie visible)",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 205,
+       "w": 370,
+       "h": 579
+      },
+      "apres": {
+       "x": 16,
+       "y": 193,
+       "w": 370,
+       "h": 504
+      },
+      "note": "Le trajet passe en frise verticale : « Corte (démonstration) » ne se coupe plus au milieu du mot."
+     },
+     {
+      "nom": "Mes traversées passées",
+      "role": "secondaire",
+      "avant": null,
+      "apres": null,
+      "note": "Hors écran avant et après ; rétrogradé de jaune (principal) à contour : une seule action jaune par écran."
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "À bord",
+    "capture": {
+     "avant": "mobile/a-bord-avant.png",
+     "apres": "mobile/a-bord-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Aller à ma cabine",
+      "role": "principale",
+      "avant": {
+       "x": 16,
+       "y": 427,
+       "w": 370,
+       "h": 83
+      },
+      "apres": {
+       "x": 16,
+       "y": 710,
+       "w": 370,
+       "h": 56
+      },
+      "note": "Geste le plus fréquent : ancré en bas, au-dessus des onglets."
+     },
+     {
+      "nom": "Retrouver ma voiture",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 523,
+       "w": 370,
+       "h": 95
+      },
+      "apres": {
+       "x": 16,
+       "y": 591,
+       "w": 370,
+       "h": 67
+      },
+      "note": "Juste au-dessus de l’action principale (geste du débarquement)."
+     },
+     {
+      "nom": "Que faire à bord",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 630,
+       "w": 370,
+       "h": 90
+      },
+      "apres": {
+       "x": 16,
+       "y": 446,
+       "w": 179,
+       "h": 128
+      }
+     },
+     {
+      "nom": "Ouvrir ma cabine (démonstration)",
+      "role": "secondaire",
+      "avant": null,
+      "apres": {
+       "x": 207,
+       "y": 446,
+       "w": 179,
+       "h": 128
+      },
+      "note": "Avant : hors écran, sous la barre d’onglets."
+     },
+     {
+      "nom": "Explorer le navire / le bâtiment",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 320,
+       "w": 370,
+       "h": 94
+      },
+      "apres": {
+       "x": 16,
+       "y": 284,
+       "w": 179,
+       "h": 150
+      }
+     },
+     {
+      "nom": "Scanner un QR code",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 733,
+       "w": 370,
+       "h": 46
+      },
+      "apres": {
+       "x": 207,
+       "y": 284,
+       "w": 179,
+       "h": 150
+      },
+      "note": "Avant : à moitié masqué par la barre d’onglets (seule la partie visible est mesurée)."
+     },
+     {
+      "nom": "Carte voiture et cabine",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 151,
+       "w": 369,
+       "h": 152
+      },
+      "apres": {
+       "x": 16,
+       "y": 139,
+       "w": 369,
+       "h": 128
+      }
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Réservation",
+    "capture": {
+     "avant": "mobile/reservation-avant.png",
+     "apres": "mobile/reservation-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Rechercher",
+      "role": "principale",
+      "avant": {
+       "x": 16,
+       "y": 474,
+       "w": 370,
+       "h": 55
+      },
+      "apres": {
+       "x": 16,
+       "y": 710,
+       "w": 370,
+       "h": 56
+      },
+      "note": "Sorti du formulaire, ancré en bas."
+     },
+     {
+      "nom": "Traversée",
+      "role": "secondaire",
+      "avant": {
+       "x": 17,
+       "y": 221,
+       "w": 300,
+       "h": 55
+      },
+      "apres": {
+       "x": 17,
+       "y": 185,
+       "w": 300,
+       "h": 55
+      }
+     },
+     {
+      "nom": "Inverser le sens",
+      "role": "secondaire",
+      "avant": {
+       "x": 331,
+       "y": 221,
+       "w": 54,
+       "h": 55
+      },
+      "apres": {
+       "x": 331,
+       "y": 185,
+       "w": 54,
+       "h": 55
+      }
+     },
+     {
+      "nom": "Date aller",
+      "role": "secondaire",
+      "avant": {
+       "x": 17,
+       "y": 315,
+       "w": 177,
+       "h": 55
+      },
+      "apres": {
+       "x": 17,
+       "y": 279,
+       "w": 177,
+       "h": 55
+      }
+     },
+     {
+      "nom": "Date retour",
+      "role": "secondaire",
+      "avant": {
+       "x": 208,
+       "y": 315,
+       "w": 177,
+       "h": 55
+      },
+      "apres": {
+       "x": 208,
+       "y": 279,
+       "w": 177,
+       "h": 55
+      }
+     },
+     {
+      "nom": "Formulaire (bandeau marine)",
+      "role": "secondaire",
+      "avant": {
+       "x": 0,
+       "y": 159,
+       "w": 402,
+       "h": 394
+      },
+      "apres": {
+       "x": 0,
+       "y": 123,
+       "w": 402,
+       "h": 314
+      }
+     },
+     {
+      "nom": "Ouvrir le site de la compagnie",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 671,
+       "w": 370,
+       "h": 66
+      },
+      "apres": {
+       "x": 16,
+       "y": 556,
+       "w": 370,
+       "h": 66
+      },
+      "note": "Lu sur la vue (bouton contour)."
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Notifications",
+    "capture": {
+     "avant": "mobile/notifications-avant.png",
+     "apres": "mobile/notifications-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Recevoir le rappel (démonstration)",
+      "role": "principale",
+      "avant": null,
+      "apres": {
+       "x": 17,
+       "y": 711,
+       "w": 368,
+       "h": 54
+      },
+      "note": "Avant : bouton en fin de liste, hors écran."
+     },
+     {
+      "nom": "Filtres Toutes / Lues / Non lues",
+      "role": "navigation",
+      "avant": {
+       "x": 16,
+       "y": 151,
+       "w": 370,
+       "h": 52
+      },
+      "apres": {
+       "x": 16,
+       "y": 139,
+       "w": 370,
+       "h": 52
+      }
+     },
+     {
+      "nom": "Première notification",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 218,
+       "w": 370,
+       "h": 130
+      },
+      "apres": {
+       "x": 16,
+       "y": 206,
+       "w": 370,
+       "h": 130
+      }
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Mon compte",
+    "capture": {
+     "avant": "mobile/compte-avant.png",
+     "apres": "mobile/compte-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Bandeau identité",
+      "role": "secondaire",
+      "avant": {
+       "x": 0,
+       "y": 151,
+       "w": 402,
+       "h": 187
+      },
+      "apres": {
+       "x": 0,
+       "y": 123,
+       "w": 402,
+       "h": 171
+      },
+      "note": "Plus de marge au-dessus, bandeau resserré."
+     },
+     {
+      "nom": "Pastille Yellow",
+      "role": "secondaire",
+      "avant": {
+       "x": 289,
+       "y": 210,
+       "w": 70,
+       "h": 69
+      },
+      "apres": {
+       "x": 289,
+       "y": 174,
+       "w": 70,
+       "h": 69
+      }
+     },
+     {
+      "nom": "Bloc Votre fidélité",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 390,
+       "w": 370,
+       "h": 181
+      },
+      "apres": {
+       "x": 16,
+       "y": 346,
+       "w": 370,
+       "h": 181
+      }
+     },
+     {
+      "nom": "Bloc Mes informations (partie visible)",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 619,
+       "w": 370,
+       "h": 165
+      },
+      "apres": {
+       "x": 16,
+       "y": 575,
+       "w": 370,
+       "h": 209
+      }
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Ouvrir ma cabine",
+    "capture": {
+     "avant": "mobile/ouvrir-cabine-avant.png",
+     "apres": "mobile/ouvrir-cabine-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Cadenas (ouvrir)",
+      "role": "principale",
+      "avant": {
+       "x": 111,
+       "y": 351,
+       "w": 180,
+       "h": 180
+      },
+      "apres": {
+       "x": 111,
+       "y": 489,
+       "w": 180,
+       "h": 180
+      },
+      "note": "Centre passé de y = 441 à y = 579 : dans le tiers bas."
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Itinéraire (pas à pas)",
+    "capture": {
+     "avant": "mobile/itineraire-avant.png",
+     "apres": "mobile/itineraire-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Étape suivante",
+      "role": "principale",
+      "avant": null,
+      "apres": {
+       "x": 84,
+       "y": 710,
+       "w": 302,
+       "h": 56
+      },
+      "note": "Avant : sous la carte d’étape, défilement obligatoire en marchant. Vérifié : un appui passe à l’étape 2 (mobile/itineraire-etape2-apres.png)."
+     },
+     {
+      "nom": "Étape précédente",
+      "role": "secondaire",
+      "avant": null,
+      "apres": {
+       "x": 16,
+       "y": 710,
+       "w": 56,
+       "h": 56
+      },
+      "note": "Lu sur la vue (bouton contour)."
+     },
+     {
+      "nom": "Bloc destination et réglages",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 233,
+       "w": 370,
+       "h": 316
+      },
+      "apres": {
+       "x": 16,
+       "y": 221,
+       "w": 370,
+       "h": 256
+      },
+      "note": "Interrupteurs « Sans marches » et « Voix » regroupés en deux pastilles côte à côte."
+     },
+     {
+      "nom": "Sans marches",
+      "role": "secondaire",
+      "avant": null,
+      "apres": {
+       "x": 35,
+       "y": 416,
+       "w": 159,
+       "h": 43
+      }
+     },
+     {
+      "nom": "Voix",
+      "role": "secondaire",
+      "avant": null,
+      "apres": {
+       "x": 206,
+       "y": 414,
+       "w": 163,
+       "h": 47
+      }
+     },
+     {
+      "nom": "Mode Pas à pas",
+      "role": "navigation",
+      "avant": {
+       "x": 17,
+       "y": 566,
+       "w": 116,
+       "h": 78
+      },
+      "apres": {
+       "x": 17,
+       "y": 494,
+       "w": 116,
+       "h": 78
+      }
+     },
+     {
+      "nom": "Pictogramme de l’étape (partie visible)",
+      "role": "secondaire",
+      "avant": {
+       "x": 125,
+       "y": 715,
+       "w": 152,
+       "h": 63
+      },
+      "apres": {
+       "x": 125,
+       "y": 643,
+       "w": 152,
+       "h": 55
+      }
+     },
+     {
+      "nom": "Retour À bord",
+      "role": "navigation",
+      "avant": {
+       "x": 12,
+       "y": 74,
+       "w": 110,
+       "h": 48
+      },
+      "apres": {
+       "x": 12,
+       "y": 68,
+       "w": 110,
+       "h": 48
+      },
+      "note": "Lu sur la vue. Doublé en bas par « Retour à bord » à l’arrivée."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Retrouver ma voiture",
+    "capture": {
+     "avant": "mobile/voiture-avant.png",
+     "apres": "mobile/voiture-apres.png",
+     "apresMemo": "mobile/voiture-memo-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Me guider vers ma voiture",
+      "role": "principale",
+      "avant": null,
+      "apres": {
+       "x": 16,
+       "y": 710,
+       "w": 370,
+       "h": 56
+      },
+      "note": "Mémo enregistré (zone 3A du pont 0). Avant : premier bouton sous la carte du mémo, état non capturé avant."
+     },
+     {
+      "nom": "Pont 0",
+      "role": "secondaire",
+      "avant": {
+       "x": 18,
+       "y": 277,
+       "w": 366,
+       "h": 83
+      },
+      "apres": {
+       "x": 18,
+       "y": 265,
+       "w": 366,
+       "h": 83
+      }
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   },
+   {
+    "nom": "Que faire à bord",
+    "capture": {
+     "avant": "mobile/que-faire-avant.png",
+     "apres": "mobile/que-faire-apres.png"
+    },
+    "elements": [
+     {
+      "nom": "Première catégorie",
+      "role": "secondaire",
+      "avant": {
+       "x": 16,
+       "y": 150,
+       "w": 179,
+       "h": 139
+      },
+      "apres": {
+       "x": 16,
+       "y": 138,
+       "w": 179,
+       "h": 140
+      },
+      "note": "Écran inchangé (grille déjà au pouce) : seul l’en-tête compact le remonte ; retour par glissement depuis n’importe où."
+     },
+     {
+      "nom": "En-tête",
+      "role": "navigation",
+      "avant": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 133
+      },
+      "apres": {
+       "x": 0,
+       "y": 0,
+       "w": 402,
+       "h": 121
+      },
+      "note": "En-tête compacté de 12 pt ; le contenu remonte d’autant."
+     },
+     {
+      "nom": "Barre d’onglets",
+      "role": "navigation",
+      "avant": {
+       "x": 14,
+       "y": 779,
+       "w": 374,
+       "h": 65
+      },
+      "apres": {
+       "x": 14,
+       "y": 780,
+       "w": 374,
+       "h": 64
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
