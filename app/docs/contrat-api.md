@@ -16,6 +16,7 @@ Source complète : [exemple-api-cabines.json](exemple-api-cabines.json) *(donné
   - `reservationId` (`string`)
   - `navire` (`string`)
   - `passagers` (`{ adultes, enfants, animaux, mobiliteReduite }`)
+  - **Ajout** : `navireCode` (`MSE`, `FAC`…) : le site charge le navire de la réservation depuis `GET /flotte/{navireCode}`
   - `nbCabinesAChoisir` (`number`)
   - `cabinesDisponibles` (`Array<Cabine>`) avec pour chaque cabine :
     - `numero` (`string`, ex. `"7012"`)
@@ -25,7 +26,7 @@ Source complète : [exemple-api-cabines.json](exemple-api-cabines.json) *(donné
     - `accessiblePMR` (`boolean`)
     - `animauxAcceptes` (`boolean`)
     - `serrureConnectee` (`boolean`)
-    - **Ajout** : `source`, `aVerifier`, `champsFictifs` (d'où vient chaque champ), et la position sur le plan : `x`, `y`, `largeur`, `hauteur`, `forme`, `sectionPlan`
+    - **Ajout** : `source`, `aVerifier`, `champsFictifs` (d'où vient chaque champ), et la position dans le modèle du navire : `x`, `y` (centre, en mètres, x vers l'avant, y vers bâbord), `largeur`, `hauteur` (emprise en mètres), `forme` (`polygone` : la forme exacte est dans `GET /flotte/{code}`), `sectionPlan`
   - `cabinesChoisies` (`Array<Cabine>`) : les cabines de la réservation. Comme sur le site réel, une cabine est **attribuée par défaut** : elle est là avant tout choix du passager, et elle fait partie des `cabinesDisponibles` de sa réservation (il peut la garder).
   - **Ajouts** :
     - `statut` : `"ATTRIBUEE_PAR_DEFAUT"` (cabine attribuée d'office, à afficher par exemple « 8466 attribuée par défaut » pour FAMILLE-001), `"CONFIRMEE"` (choix validé par le passager) ou `"A_CHOISIR"` (aucune cabine) ;
@@ -64,13 +65,20 @@ Format : `{ "erreur": { "code": "...", "message": "...", "details": { ... } } }`
 
 ### 4. Paquets hors ligne
 
-- `GET /reservation/{reservationId}/paquet` : un seul téléchargement pour le voyage, dès qu'une cabine est attribuée. Contient `reservation` (comme la section 1, avec `statut`, `vehicule` et `cabines`), `itineraires` calculés d'avance (même forme que `GET /navires/{code}/itineraire`), `plusProches`, et `navire` (le paquet ci-dessous).
-- `GET /navires/{code}/paquet` : ponts, cabines, lieux avec leur position, garages, escaliers et ascenseurs, origine des données, et `graphe` au format `NavigationGraph` du front (`front/src/types/navigation.ts`, plus le type de nœud `garage` et `ligneDroite` sur les arêtes).
+- `GET /reservation/{reservationId}/paquet` (`paquet-passager/2`) : dès qu'une cabine est attribuée. Contient `reservation` (comme la section 1, avec `statut`, `vehicule` et `cabines`), `navire` (`code`, `version`, `empreinte`, adresse du paquet du navire) et `itineraires` calculés d'avance entre la zone de garage et chaque cabine, dans les deux sens, avec et sans escalier (même forme que `GET /flotte/{code}/itineraire`).
+- `GET /flotte/{code}/paquet` (`paquet-navire/2`) : le modèle publié du navire (cf-navire/1), son catalogue, le graphe de navigation calculé (`cf-graphe/1`) et les fermetures du jour. Partagé par tous les passagers.
 - Mise à jour : en-tête `ETag` ; le renvoyer dans `If-None-Match` donne `304` si rien n'a changé.
 
-### 5. Données du navire et itinéraires
+### 5. Les navires (format cf-navire/1)
 
-`GET /navires/{code}` puis `/ponts`, `/cabines`, `/lieux`, `/garages`, `/liaisons`, `/traversees`, et `/itineraire?depart=garage:5C-5D&arrivee=cabine:7233&pmr=false`. Points d'itinéraire : `cabine:NUMERO`, `garage:ZONE`, `lieu:ID`, et à l'arrivée `type:TYPE` pour le plus proche.
+Format et workflow : [../navires/README.md](../navires/README.md). Les passagers ne voient que la dernière version publiée.
+
+- `GET /flotte` : navires publiés, avec leurs ponts.
+- `GET /flotte/{code}` : modèle complet et catalogue des cabines.
+- `GET /flotte/{code}/plans/{pont}` : plan SVG d'un pont, généré depuis le modèle, compatible avec le moteur GWT (`<g data-name="7457">` par cabine).
+- `GET /flotte/{code}/itineraire?de=…&a=…&pmr=false` : départ et arrivée en identifiant du modèle (`MSE:section:garage-5C-5D`, `MSE:occupant:dolce-vita`), numéro de cabine (`7457`), code ou contenu de QR (`7A`, `cfnav://MSE/repere/7A`) ou position touchée (`pos:<pont>:<x>:<y>`). Réponse : `etapes` (départ, marche avec `trace` en mètres et manœuvres, escalier ou ascenseur avec couleur et pictogramme, arrivée), `longueur_m`, `duree_s` (estimée).
+- `GET /flotte/{code}/cabines/{numero}`, `GET /flotte/{code}/reperes/{code}`.
+- `/atelier/...` : l'outil de gestion (brouillon, contrôles, publication, fermetures, export IMDF). Voir `/docs`.
 
 ### 6. Pas encore fourni
 

@@ -8,7 +8,7 @@ Projet du hackathon de l'Université de Corse, défi Corsica Ferries : *facilite
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine, mobile, modèle 3D, intégration, pitch | `mobile/` (app native), `data/`, `design/modele-3d/`, intégration sur `main` |
+| Mehdi | Capitaine, mobile, modèle 3D, navires et atelier, intégration, pitch | `mobile/` (app native), `navires/`, `atelier/`, `data/`, `design/modele-3d/`, intégration sur `main` |
 | Mélissa, Momo | Web app d'enregistrement (choix de cabine), design | `front/` |
 | L3 (AngelFireLA) | Back-end et données | `back/` |
 | M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `design/`, `docs/` |
@@ -17,10 +17,12 @@ Projet du hackathon de l'Université de Corse, défi Corsica Ferries : *facilite
 ## Le dépôt
 
 ```
-back/     API FastAPI + SQLite (contrat du choix de cabine, paquet hors ligne, itinéraires)
+navires/  LES navires de la flotte au format cf-navire/1 (profil IMDF) : modèle, catalogue, versions publiées, sources
+atelier/  L'outil de gestion de la flotte (back-office) : éditer, contrôler, publier, fermer un ascenseur
+back/     API FastAPI : /flotte (navires publiés, plans, itinéraires, paquet hors ligne), /atelier, /reservation
 front/    LA web app : enregistrement en ligne, choix de cabine (mail → réservation → plan 2D/3D + conseiller → validation)
 mobile/   L'app : Corsica Ferries native (Expo), carte d'embarquement, À bord, explorer en 3D, guidage, AR
-data/     Plans de la fac (le « navire » de la démo), modèle 3D allégé du navire, outils de conversion
+data/     Relevé et modèle 3D de la fac, modèle 3D allégé du navire, outils de conversion
 design/   Modèle Blender, plan vectoriel, maquettes, tableau blanc
 docs/     Défi, contrats, recherches, bilan
 ```
@@ -62,6 +64,7 @@ Un seul front, un seul mobile. Les anciennes versions (`front-3d/`, `vitrine-3d/
 - Bilan de fin de journée (fait, à faire) : [docs/bilan-10-decembre.md](docs/bilan-10-decembre.md)
 - Repérage AR et test à la fac : [docs/reperage-ar.md](docs/reperage-ar.md)
 - Format des QR codes et des messages capteurs : [docs/contrat-pont-natif.md](docs/contrat-pont-natif.md)
+- Les navires (format, workflow) : [navires/README.md](navires/README.md) et [docs/architecture-flotte.md](docs/architecture-flotte.md)
 - Recherches : [docs/recherche/](docs/recherche/)
 - Guide de l'équipe (méthode, pitch, jury) : [docs/guide-hackathon.md](docs/guide-hackathon.md)
 - Plans de ponts, photos, modèles 3D : `../references/README.md`
