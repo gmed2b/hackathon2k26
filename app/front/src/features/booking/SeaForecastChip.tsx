@@ -6,10 +6,12 @@ import { useAdvisor } from '../../stores/advisorStore';
 import type { SeaForecast } from '../../services/meteoMarine';
 import { PREFER_MIDSHIP_LABEL, useMidshipPreferred, usePreferMidship } from './advisor/seaAdvice';
 import {
-  BEYOND_HORIZON_TEXT, NBSP, RETRYABLE, UNAVAILABLE_REASON, UNAVAILABLE_TEXT, chipLabel, chipText, fetchedLabel, hourLabel,
-  isRough, kmh, meters, roughAdvice, sector, seaPhrase,
+  BEYOND_HORIZON_TEXT, NBSP, RETRYABLE, UNAVAILABLE_REASON, UNAVAILABLE_TEXT, celsius, chipLabel, chipText, fetchedLabel, hourLabel,
+  isRough, kmh, meters, roughAdvice, sector, seaPhrase, skyLabel, windFrom,
 } from './seaForecastText';
 import { useCrossingForecast } from './useSeaForecast';
+import { SeaGlyph, SkyGlyph, WindArrow, WindGlyph } from './WeatherGlyphs';
+import type { SkyAt } from '../../services/meteoMarine';
 
 const OPEN_METEO = 'https://open-meteo.com/';
 const dash = '—';
@@ -21,7 +23,13 @@ const dash = '—';
  * Le détail est une boîte de dialogue native (Échap, focus gardé), rattachée à .fp-root pour que les styles
  * du bandeau qui l'accueille ne s'y appliquent pas.
  */
-export function SeaForecastChip() {
+export function SeaForecastChip({ variant = 'chip' }: {
+  /**
+   * `chip` : la pastille sur une ligne (récapitulatif, mode intégré). `panel` : la météo de la traversée en grand,
+   * moitié droite du bandeau de l'étape 1 (mer, vent, ciel aux deux ports), avec des icônes animées.
+   */
+  variant?: 'chip' | 'panel';
+} = {}) {
   const forecast = useCrossingForecast();
   const preferred = useMidshipPreferred();
   const preferMidship = usePreferMidship();
@@ -63,14 +71,16 @@ export function SeaForecastChip() {
 
   if (!forecast) return null;
   const { entry, crossing, retry } = forecast;
+  const panel = variant === 'panel';
+  const root = panel ? 'fp-sea fp-wx' : 'fp-sea';
 
   if (entry.status === 'loading') {
-    return <div className="fp-sea" data-state="loading" ref={anchor}>
-      <p className="fp-sea__note"><Waves className="fp-icon" aria-hidden /> Prévision de mer…</p>
+    return <div className={root} data-state="loading" ref={anchor}>
+      <p className="fp-sea__note"><Waves className="fp-icon" aria-hidden /> {panel ? 'Météo de votre traversée…' : 'Prévision de mer…'}</p>
     </div>;
   }
   if (entry.status === 'beyond-horizon') {
-    return <div className="fp-sea" data-state="horizon" ref={anchor}>
+    return <div className={root} data-state="horizon" ref={anchor}>
       <p className="fp-sea__note"><Waves className="fp-icon" aria-hidden /> {BEYOND_HORIZON_TEXT}.</p>
     </div>;
   }
@@ -109,16 +119,74 @@ export function SeaForecastChip() {
     </div>
   </dialog>;
 
-  return <div className="fp-sea" data-state={ok ? (rough ? 'rough' : 'calm') : 'unavailable'} ref={anchor}>
+  const state = ok ? (rough ? 'rough' : 'calm') : 'unavailable';
+  const credit = ok && <a className="fp-sea__credit" href={OPEN_METEO} target="_blank" rel="noopener noreferrer">Prévision Open-Meteo</a>;
+
+  if (panel) {
+    return <div className={root} data-state={state} ref={anchor}>
+      <button ref={trigger} type="button" className="fp-wx__card" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
+        aria-label={ok ? panelLabel(ok) : `Météo de votre traversée${NBSP}: ${UNAVAILABLE_TEXT.toLowerCase()}. Afficher le détail.`}>
+        <span className="fp-wx__head">
+          <span>Météo de votre traversée</span>
+          <span className="fp-wx__more">Détail<ChevronRight className="fp-icon" aria-hidden /></span>
+        </span>
+        {ok ? <span className="fp-wx__grid">
+          <span className="fp-wx__item fp-wx__item--sea">
+            <SeaGlyph code={ok.sea.code} />
+            <span className="fp-wx__text">
+              <strong>{rough && <AlertTriangle className="fp-icon" aria-hidden />}{seaPhrase(ok)}</strong>
+              <small>vagues jusqu’à {meters(ok.wave.value)}</small>
+            </span>
+          </span>
+          <span className="fp-wx__item">
+            <WindGlyph />
+            <span className="fp-wx__text">
+              <strong>{ok.wind ? `Vent ${kmh(ok.wind.value)}` : 'Vent non disponible'}</strong>
+              {ok.wind?.direction != null && <small><WindArrow from={ok.wind.direction} />{windFrom(ok.wind.direction)}</small>}
+            </span>
+          </span>
+          {(ok.sky.depart || ok.sky.arrivee) && <span className="fp-wx__item fp-wx__item--sky">
+            {ok.sky.depart && <SkyLine sky={ok.sky.depart} port={ok.from.nom} />}
+            {ok.sky.arrivee && <SkyLine sky={ok.sky.arrivee} port={ok.to.nom} />}
+          </span>}
+        </span>
+          : <span className="fp-wx__none"><Waves className="fp-icon" aria-hidden /> {UNAVAILABLE_TEXT}</span>}
+      </button>
+      {credit}
+      {host && createPortal(body, host)}
+    </div>;
+  }
+
+  return <div className="fp-sea" data-state={state} ref={anchor}>
     <button ref={trigger} type="button" className="fp-sea__chip" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
       aria-label={ok ? chipLabel(ok) : `${UNAVAILABLE_TEXT}${NBSP}: prévision de mer pour votre traversée. Afficher le détail.`}>
       {rough ? <AlertTriangle className="fp-icon" aria-hidden /> : <Waves className="fp-icon" aria-hidden />}
       <span className="fp-sea__text">{ok ? chipText(ok) : UNAVAILABLE_TEXT}</span>
       <ChevronRight className="fp-icon fp-sea__more" aria-hidden />
     </button>
-    {ok && <a className="fp-sea__credit" href={OPEN_METEO} target="_blank" rel="noopener noreferrer">Prévision Open-Meteo</a>}
+    {credit}
     {host && createPortal(body, host)}
   </div>;
+}
+
+/** Une ligne du ciel : l'icône, le port, la température (le libellé du temps est lu et au survol). */
+function SkyLine({ sky, port }: { sky: SkyAt; port: string }) {
+  return <span className="fp-wx__sky" title={`${port}${NBSP}: ${skyLabel(sky.code).toLowerCase()}`}>
+    <SkyGlyph code={sky.code} isDay={sky.isDay} />
+    <span>{port}</span>
+    <strong>{sky.temperature === null ? dash : celsius(sky.temperature)}</strong>
+  </span>;
+}
+
+/** Ce que lit un lecteur d'écran sur le panneau : il commence par le texte visible, puis chaque valeur. */
+function panelLabel(f: SeaForecast): string {
+  const sky = (s: SkyAt | null, where: string) => s && `${where}${NBSP}: ${skyLabel(s.code).toLowerCase()}${s.temperature === null ? '' : `, ${celsius(s.temperature)}`}`;
+  return [
+    `Météo de votre traversée${NBSP}: ${seaPhrase(f).toLowerCase()}, vagues jusqu’à ${meters(f.wave.value)}`,
+    f.wind ? `vent jusqu’à ${kmh(f.wind.value)}${f.wind.direction === null ? '' : ` ${windFrom(f.wind.direction)}`}` : 'vent non disponible',
+    sky(f.sky.depart, `${f.from.nom} au départ`),
+    sky(f.sky.arrivee, `${f.to.nom} à l’arrivée`),
+  ].filter(Boolean).join(', ') + '. Afficher le détail.';
 }
 
 function Detail({ forecast: f, rough, preferred, dateDepart, onPrefer }: {
@@ -139,6 +207,8 @@ function Detail({ forecast: f, rough, preferred, dateDepart, onPrefer }: {
       <li>Vent{NBSP}: {f.wind
         ? <>jusqu’à <strong>{kmh(f.wind.value)}</strong>{f.wind.direction !== null && `, secteur ${sector(f.wind.direction)}`}{f.gusts && `, rafales jusqu’à ${kmh(f.gusts.value)}`}</>
         : 'prévision non disponible'}</li>
+      {f.sky.depart && <li>Au départ ({f.from.nom}, {hourLabel(f.sky.depart.time, overnight)}){NBSP}: {skyLabel(f.sky.depart.code).toLowerCase()}{f.sky.depart.temperature !== null && `, ${celsius(f.sky.depart.temperature)}`}</li>}
+      {f.sky.arrivee && <li>À l’arrivée ({f.to.nom}, {hourLabel(f.sky.arrivee.time, overnight)}){NBSP}: {skyLabel(f.sky.arrivee.code).toLowerCase()}{f.sky.arrivee.temperature !== null && `, ${celsius(f.sky.arrivee.temperature)}`}</li>}
     </ul>
 
     {rough && <div className="fp-sea__advice">
@@ -176,6 +246,7 @@ function Detail({ forecast: f, rough, preferred, dateDepart, onPrefer }: {
       Valeurs les plus fortes prévues entre {hourLabel(f.window.start, overnight)} et {hourLabel(f.window.end, overnight)}, en trois points{NBSP}:
       le port de départ, le milieu du trajet à vol d’oiseau (pas la route exacte du navire) et le port d’arrivée.
       Hauteur significative des vagues{NBSP}; état de la mer selon l’échelle de Douglas de l’OMM, termes de Météo-France.
+      Ciel et température{NBSP}: sur chaque port, à l’heure pleine du départ et à celle qui suit l’arrivée.
       Prévision indicative{NBSP}: elle ne remplace pas les informations de la compagnie.
     </p>
     <p className="fp-sea__source">

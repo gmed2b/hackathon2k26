@@ -52,6 +52,33 @@ export function sector(degrees: number): string {
   return SECTORS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
 }
 
+/** Direction d'où vient le vent → « du nord-ouest », « d’est », « d’ouest ». */
+export function windFrom(degrees: number): string {
+  const s = sector(degrees);
+  return /^[eo]/.test(s) ? `d’${s}` : `du ${s}`;
+}
+
+/** « 15 °C » (arrondi au degré). */
+export const celsius = (t: number) => `${Math.round(t)}${NBSP}°C`;
+
+/**
+ * Code de temps de l'OMM (WMO 4677, celui d'Open-Meteo) → libellé court. Les codes absents de la liste
+ * d'Open-Meteo restent « Temps non précisé » : jamais un temps deviné.
+ */
+export function skyLabel(code: number): string {
+  if (code === 0) return 'Ciel dégagé';
+  if (code === 1) return 'Plutôt dégagé';
+  if (code === 2) return 'Partiellement nuageux';
+  if (code === 3) return 'Couvert';
+  if (code === 45 || code === 48) return 'Brouillard';
+  if (code >= 51 && code <= 57) return 'Bruine';
+  if (code >= 61 && code <= 67) return 'Pluie';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Neige';
+  if (code >= 80 && code <= 82) return 'Averses';
+  if (code >= 95 && code <= 99) return 'Orage';
+  return 'Temps non précisé';
+}
+
 const LOCAL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/;
 /** Heure murale de la traversée → Date « locale » pour les noms de jour (sans changer de fuseau). */
 function localDate(value: string): Date | null {

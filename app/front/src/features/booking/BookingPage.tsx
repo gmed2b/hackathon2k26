@@ -265,8 +265,7 @@ export function BookingPage() {
     const confirmed = submit.status === 'confirmed';
     return <div className="fp-flow fp-checkin fp-guided" ref={top} data-screen={screen} data-standalone="true">
       {screen === 'choix' ? <>
-        <StepBand step={1} title={many ? 'Choisissez vos cabines' : 'Choisissez votre cabine'} trip
-          lead={already ? alreadyText : `Touchez une cabine du plan pour voir sa photo et son emplacement, puis choisissez-la.`} />
+        <StepBand step={1} title={many ? 'Choisissez vos cabines' : 'Choisissez votre cabine'} trip />
         <div className="fp-guided__split" key="choix">
           <div className="fp-guided__body" data-screen-body>
             {notices}

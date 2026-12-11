@@ -229,6 +229,21 @@ export function windUrl(points: ForecastPoint[], window: CrossingWindow): string
   })}`;
 }
 
+/**
+ * Le ciel aux deux ports, à l'heure du départ et à celle de l'arrivée : temps (code OMM), température, jour ou nuit.
+ * Une requête à part, sans `cell_selection=sea` : le temps qu'il fait sur le port, là où l'on embarque et débarque.
+ * Facultative : si elle échoue, la mer et le vent restent affichés, le ciel n'apparaît pas.
+ */
+export const SKY_VARIABLES = ['weather_code', 'temperature_2m', 'is_day'] as const;
+
+/** URL du ciel au port de départ et au port d'arrivée (deux points, dans cet ordre). */
+export function skyUrl(points: ForecastPoint[], window: CrossingWindow): string {
+  return `${FORECAST_URL}?${new URLSearchParams({
+    ...coords(points.filter(p => p.id !== 'large')), hourly: SKY_VARIABLES.join(','), timezone: TIMEZONE,
+    start_hour: window.start, end_hour: window.end,
+  })}`;
+}
+
 /* ------------------------------------------------------------------ Résultat */
 
 export interface Peak {
@@ -256,6 +271,17 @@ export interface HourRow {
   gusts: number | null;
 }
 
+/** Le ciel prévu sur un port, à une heure : code de temps de l'OMM (0 ciel dégagé … 99 orage avec grêle). */
+export interface SkyAt {
+  point: PointId;
+  time: string;
+  code: number;
+  /** Température à 2 m, en °C ; null si le service ne la donne pas. */
+  temperature: number | null;
+  /** Jour ou nuit à cette heure (soleil ou lune sur l'icône) ; null si inconnu. */
+  isDay: boolean | null;
+}
+
 export interface SeaForecast {
   from: Port;
   to: Port;
@@ -270,6 +296,8 @@ export interface SeaForecast {
   gusts: Peak | null;
   /** État de la mer (Douglas) pour la hauteur `wave.value`. */
   sea: SeaState;
+  /** Le ciel au départ (port de départ, heure du départ) et à l'arrivée (port d'arrivée, heure d'arrivée) ; null si absent. */
+  sky: { depart: SkyAt | null; arrivee: SkyAt | null };
   /** Instant de la réception de la prévision (ISO 8601). La réponse d'Open-Meteo ne donne pas l'heure du run du modèle. */
   fetchedAt: string;
 }
@@ -335,6 +363,8 @@ const maxOf = (values: (number | null)[]) => {
 export function aggregateCrossing(input: {
   from: Port; to: Port; points: ForecastPoint[]; window: CrossingWindow;
   marine: unknown; wind: unknown | null; fetchedAt: string; now: string;
+  /** Réponse de `skyUrl` (deux points : départ, arrivée) ; null ou absente si la requête a échoué. */
+  sky?: unknown | null;
 }): SeaForecastResult {
   const { points, window } = input;
   const marine = readLocations(input.marine, points.length, MARINE_VARIABLES);
@@ -378,6 +408,17 @@ export function aggregateCrossing(input: {
   const windPeak = peak(speed);
   const windPoint = windPeak ? points.findIndex(p => p.id === windPeak.point) : -1;
 
+  // Le ciel : port de départ à l'heure pleine du départ, port d'arrivée à l'heure pleine qui suit l'arrivée.
+  const sky = input.sky == null ? null : readLocations(input.sky, 2, SKY_VARIABLES);
+  const skyAt = (index: 0 | 1, point: PointId, time: string): SkyAt | null => {
+    const i = sky ? sky[index].time.indexOf(time) : -1;
+    if (!sky || i < 0) return null;
+    const code = sky[index].series.weather_code[i];
+    if (code === null || !Number.isInteger(code) || code < 0 || code > 99) return null;
+    const day = sky[index].series.is_day[i];
+    return { point, time, code, temperature: sky[index].series.temperature_2m[i], isDay: day === null ? null : day === 1 };
+  };
+
   return {
     status: 'ok',
     forecast: {
@@ -404,6 +445,7 @@ export function aggregateCrossing(input: {
       wind: windPeak ? { ...windPeak, direction: direction(windPoint, windPeak.time) } : null,
       gusts: peak(gust),
       sea,
+      sky: { depart: skyAt(0, 'depart', window.start), arrivee: skyAt(1, 'arrivee', window.end) },
       fetchedAt: input.fetchedAt,
     },
   };
@@ -416,7 +458,7 @@ export interface SeaForecastOptions {
   fetch?: typeof fetch;
   /** Instant de référence (tests). */
   now?: Date;
-  /** Délai d'expiration des deux requêtes, en millisecondes. */
+  /** Délai d'expiration des requêtes (mer, vent, ciel), en millisecondes. */
   timeoutMs?: number;
   /** Annulation par l'appelant (changement de réservation) : la promesse est alors rejetée (AbortError). */
   signal?: AbortSignal;
@@ -436,7 +478,7 @@ async function getJson(doFetch: typeof fetch, url: string, signal: AbortSignal):
 }
 
 /**
- * Prévision de la mer et du vent pour une traversée. Ne lève une erreur que si l'appelant annule (`signal`) ;
+ * Prévision de la mer, du vent et du ciel aux ports pour une traversée. Ne lève une erreur que si l'appelant annule (`signal`) ;
  * tout autre échec devient un résultat « indisponible » explicite.
  */
 export async function fetchSeaForecast(crossing: Crossing, options: SeaForecastOptions = {}): Promise<SeaForecastResult> {
@@ -463,9 +505,10 @@ export async function fetchSeaForecast(crossing: Crossing, options: SeaForecastO
   if (options.signal?.aborted) controller.abort();
   options.signal?.addEventListener('abort', cancel);
   try {
-    const [marine, wind] = await Promise.allSettled([
+    const [marine, wind, sky] = await Promise.allSettled([
       getJson(doFetch, marineUrl(points, window), controller.signal),
       getJson(doFetch, windUrl(points, window), controller.signal),
+      getJson(doFetch, skyUrl(points, window), controller.signal),
     ]);
     if (options.signal?.aborted) throw new DOMException('Prévision annulée', 'AbortError');
     if (marine.status === 'rejected') return unavailable(timedOut ? 'timeout' : 'network');
@@ -478,6 +521,7 @@ export async function fetchSeaForecast(crossing: Crossing, options: SeaForecastO
       from, to, points, window, now,
       marine: marine.value.body,
       wind: wind.status === 'fulfilled' && wind.value.ok ? wind.value.body : null,
+      sky: sky.status === 'fulfilled' && sky.value.ok ? sky.value.body : null,
       fetchedAt: (options.now ?? new Date()).toISOString(),
     });
   } finally {

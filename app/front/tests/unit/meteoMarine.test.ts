@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  DOUGLAS, ROUGH_FROM, crossingPoints, crossingWindow, douglas, fetchSeaForecast, findPort, marineUrl, parseUnlocode, windUrl,
+  DOUGLAS, ROUGH_FROM, crossingPoints, crossingWindow, douglas, fetchSeaForecast, findPort, marineUrl, parseUnlocode, skyUrl, windUrl,
   type SeaForecast, type SeaForecastResult,
 } from '../../src/services/meteoMarine';
 import {
-  chipLabel, chipText, hourLabel, isRough, meters, roughAdvice, sector, seaIntro, seasickFirst, NBSP, SEASICK_FIRST_DOUGLAS, SEASICK_FIRST_WIND_KMH,
+  celsius, chipLabel, chipText, hourLabel, isRough, meters, roughAdvice, sector, seaIntro, seasickFirst, skyLabel, windFrom,
+  NBSP, SEASICK_FIRST_DOUGLAS, SEASICK_FIRST_WIND_KMH,
 } from '../../src/features/booking/seaForecastText';
 import { preferMidship } from '../../src/features/booking/advisor/seaAdvice';
 import { preferencesFrom } from '../../src/features/booking/advisor/questions';
@@ -13,6 +14,8 @@ import { configureSeaForecast, useSeaForecastStore } from '../../src/stores/seaF
 import type { Crossing } from '../../src/types/api';
 // Réponses RÉELLES d'Open-Meteo, ENREGISTRÉES le 11/12/2026 par scripts/meteo-traversee.ts (voir `_description`).
 import recorded from './fixtures/open-meteo-toulon-bastia-2026-12-12.json';
+// Le ciel aux deux ports, réponse RÉELLE enregistrée le 11/12/2026 (requête `skyUrl`).
+import recordedSky from './fixtures/open-meteo-ciel-toulon-bastia-2026-12-12.json';
 
 const TLN_BIA: Crossing = { id: 'TLN-BIA-2026-12-12', depart: 'Toulon', arrivee: 'Bastia', dateDepart: '2026-12-12T17:00', dateArrivee: '2026-12-13T09:00' };
 /** Instant de l'enregistrement : la traversée est alors dans l'horizon de prévision. */
@@ -23,14 +26,18 @@ const [MARINE, WIND] = recorded.requetes;
 type Body = { latitude: number; longitude: number; hourly: { time: string[]; [variable: string]: (string | number | null)[] } }[];
 const MARINE_BODY = MARINE.body as unknown as Body;
 const WIND_BODY = WIND.body as unknown as Body;
+const SKY = recordedSky.requete;
+const SKY_BODY = SKY.body as unknown as Body;
 const clone = (body: Body): Body => JSON.parse(JSON.stringify(body));
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
-/** `fetch` injecté : renvoie la réponse enregistrée de l'API marine ou de l'API de prévision selon l'URL. */
-function replay(marine: unknown = MARINE_BODY, wind: unknown = WIND_BODY, status = { marine: 200, wind: 200 }) {
+/** `fetch` injecté : renvoie la réponse enregistrée de l'API marine, du ciel ou du vent selon l'URL. */
+function replay(marine: unknown = MARINE_BODY, wind: unknown = WIND_BODY, status = { marine: 200, wind: 200 }, sky: unknown = SKY_BODY) {
   return vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
-    return url.startsWith('https://marine-api.') ? json(marine, status.marine) : json(wind, status.wind);
+    if (url.startsWith('https://marine-api.')) return json(marine, status.marine);
+    if (url.includes('hourly=weather_code')) return json(sky);
+    return json(wind, status.wind);
   });
 }
 
@@ -115,7 +122,7 @@ describe('agrégation sur la traversée (réponse Open-Meteo enregistrée)', () 
     const fetch = replay();
     const f = ok(await fetchSeaForecast(TLN_BIA, { fetch, now: RECORDED_AT }));
 
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(3);
     for (const [, init] of fetch.mock.calls as unknown as [string, RequestInit][]) {
       expect(init).toMatchObject({ referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store' });
     }
@@ -128,6 +135,22 @@ describe('agrégation sur la traversée (réponse Open-Meteo enregistrée)', () 
     expect(f.hours[0]).toEqual({ time: '2026-12-12T17:00', wave: 1.16, swell: 0.92, wind: 8.1, gusts: 14 });
     expect(f.points.map(p => [p.point.id, p.wave, p.wind])).toEqual([['depart', 0.68, 19.5], ['large', 1.16, 14.5], ['arrivee', 0.26, 9.7]]);
     expect(f.fetchedAt).toBe(RECORDED_AT.toISOString());
+  });
+
+  it('donne le ciel au port de départ et au port d’arrivée, et s’en passe si la requête échoue', async () => {
+    const points = crossingPoints(findPort('Toulon')!, findPort('Bastia')!);
+    expect(skyUrl(points, crossingWindow(TLN_BIA)!)).toBe(SKY.url);
+    expect(new URL(SKY.url).searchParams.get('latitude')).toBe('43.1167,42.7'); // deux ports, pas le point au large
+    const f = ok(await fetchSeaForecast(TLN_BIA, { fetch: replay(), now: RECORDED_AT }));
+    expect(f.sky.depart).toEqual({ point: 'depart', time: '2026-12-12T17:00', code: 0, temperature: 15.3, isDay: true });
+    expect(f.sky.arrivee).toEqual({ point: 'arrivee', time: '2026-12-13T09:00', code: 1, temperature: 10.2, isDay: true });
+    expect([skyLabel(0), skyLabel(1), skyLabel(3), skyLabel(63), skyLabel(95)]).toEqual(['Ciel dégagé', 'Plutôt dégagé', 'Couvert', 'Pluie', 'Orage']);
+    expect(celsius(15.3)).toBe(`15${NBSP}°C`);
+    expect([windFrom(293), windFrom(90), windFrom(180), windFrom(270)]).toEqual(['du nord-ouest', 'd’est', 'du sud', 'd’ouest']);
+
+    const failed = ok(await fetchSeaForecast(TLN_BIA, { fetch: replay(MARINE_BODY, WIND_BODY, undefined, { error: true }), now: RECORDED_AT }));
+    expect(failed.sky).toEqual({ depart: null, arrivee: null });
+    expect(failed.sea.label).toBe('peu agitée');
   });
 
   it('écrit la pastille en français, sans arrondi trompeur', async () => {
@@ -295,8 +318,8 @@ describe('store : une requête par traversée', () => {
     ensure(TLN_BIA);
     expect(useSeaForecastStore.getState().entry).toEqual({ status: 'loading' });
     await vi.waitFor(() => expect(useSeaForecastStore.getState().entry?.status).not.toBe('loading'));
-    // Deux requêtes (vagues + vent), pas quatre. La date réelle du test décide de « ok », « hors horizon » ou « terminée ».
-    expect(fetch.mock.calls.length).toBeLessThanOrEqual(2);
+    // Trois requêtes (vagues, vent, ciel), pas six. La date réelle du test décide de « ok », « hors horizon » ou « terminée ».
+    expect(fetch.mock.calls.length).toBeLessThanOrEqual(3);
     configureSeaForecast({});
   });
 });

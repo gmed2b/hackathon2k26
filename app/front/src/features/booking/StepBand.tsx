@@ -9,7 +9,10 @@ interface Props {
   step: 1 | 2 | 3;
   title: string;
   lead?: ReactNode;
-  /** Le billet de la traversée (étape 1). */
+  /**
+   * Étape 1 : le bandeau se partage en deux, le trajet à gauche et la météo de la traversée à droite.
+   * Le titre n'est plus affiché (l'étape en cours est déjà écrite dans la barre des étapes) : il reste lu.
+   */
   trip?: boolean;
   /** À droite du bandeau (sur grand écran seulement). */
   action?: ReactNode;
@@ -26,14 +29,17 @@ interface Props {
  * comme l'exige sa licence (CC BY-SA 2.5, Wikimedia Commons).
  */
 export function StepBand({ step, title, lead, trip, action, photo }: Props) {
-  return <section className="fp-stepband" data-step={step} data-photo={photo ? 'true' : undefined} aria-labelledby="fp-step-title">
+  return <section className="fp-stepband" data-step={step} data-trip={trip ? 'true' : undefined} data-photo={photo ? 'true' : undefined} aria-labelledby="fp-step-title">
     {photo && <div className="fp-stepband__photo" aria-hidden><img src={photoSrc} alt="" /></div>}
     <div className="fp-stepband__inner">
-      <div className="fp-stepband__head">
-        <h1 id="fp-step-title" className="fp-stepband__title" tabIndex={-1}>{title}</h1>
-        {lead && <p className="fp-stepband__lead">{lead}</p>}
-      </div>
+      {trip
+        ? <h1 id="fp-step-title" className="fp-sr-only" tabIndex={-1}>{title}</h1>
+        : <div className="fp-stepband__head">
+          <h1 id="fp-step-title" className="fp-stepband__title" tabIndex={-1}>{title}</h1>
+          {lead && <p className="fp-stepband__lead">{lead}</p>}
+        </div>}
       {trip && <TripTicket />}
+      {trip && <div className="fp-stepband__wx"><SeaForecastChip variant="panel" /></div>}
       {action && <div className="fp-stepband__action">{action}</div>}
     </div>
     {photo && <p className="fp-stepband__credit">Photo d’illustration : le Mega Express entre au port de Bastia · Lundeux, CC BY-SA 2.5, Wikimedia Commons</p>}
@@ -46,7 +52,7 @@ export function StepBand({ step, title, lead, trip, action, photo }: Props) {
 /**
  * Le billet : départ, arrivée, date, passagers, cabine payée, référence. Uniquement ce que l'API
  * fournit. Sur téléphone, il se replie sur une ligne (heures, date) et se déplie d'un geste.
- * Dessous, la pastille de l'état de la mer prévu pour la traversée (Open-Meteo, source citée).
+ * La météo de la traversée (Open-Meteo, source citée) est à côté, dans la moitié droite du bandeau.
  */
 function TripTicket() {
   const data = useBooking(s => s.data);
@@ -93,7 +99,5 @@ function TripTicket() {
         {sim && <li className="fp-trip__sim">{sim}</li>}
       </ul>
     </div>
-    {/* Hors du détail repliable : sur téléphone aussi, l'état de la mer prévu reste visible. */}
-    <SeaForecastChip />
   </div>;
 }
