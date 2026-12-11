@@ -1,5 +1,5 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { router } from 'expo-router';
+import { router, useSegments } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useDonnees } from '../donnees';
@@ -15,10 +15,15 @@ const ONGLETS: { nom: string; titre: string; icone: string; iconeActive: string;
   { nom: 'notifications', titre: 'Notifications', icone: 'notifications-outline', iconeActive: 'notifications', href: '/notifications' },
 ];
 
+/** Écrans plein écran, sans barre d'onglets : le guidage sur le plan et en réalité augmentée (comme un GPS). */
+const SANS_BARRE = new Set(['naviguer', 'guidage-ar']);
+
 /** Barre d'onglets flottante en pilule, comme celle de l'app officielle. */
 export function BarreOnglets({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const { notifications } = useDonnees();
+  const segments = useSegments();
   const nonLues = notifications.filter((n) => !n.lue).length;
+  if (SANS_BARRE.has(segments[segments.length - 1] ?? '')) return null;
 
   return (
     <View

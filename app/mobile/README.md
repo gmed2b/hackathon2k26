@@ -50,14 +50,14 @@ src/
     (onglets)/index.tsx     Ma traversée : carte d'embarquement (QR code), hors ligne
     (onglets)/reservation.tsx, compte.tsx, notifications.tsx
     (onglets)/a-bord/       pile de l'onglet À bord
-      index.tsx             hub : carte de contexte (voiture, cabine) et gros boutons
+      index.tsx             accueil sans défilement : « Où êtes-vous garé ? », « Aller à ma cabine » (numéro en grand), gros boutons
       voiture.tsx           Retrouver ma voiture (parking mémo)
       que-faire.tsx         lieux par catégorie, le plus proche de la cabine d'abord
       scanner.tsx           QR codes des panneaux (expo-camera) ; sans caméra : /a-bord/scanner?contenu=cfnav://…
       ouvrir-cabine.tsx     démonstration
       explorer.tsx          explorer le navire en 3D native (src/explorer/) : /a-bord/explorer?pont=8
-      naviguer.tsx          guidage pas à pas sur le plan (src/navigation/) : /a-bord/naviguer?vers=cabine:7243
-      guidage-ar.tsx        réalité augmentée (vue native Swift) : /a-bord/guidage-ar?vers=…&depuis=…&pmr=1
+      naviguer.tsx          guidage façon GPS (src/navigation/) : /a-bord/naviguer?vers=cabine:7243
+      guidage-ar.tsx        réalité augmentée (vue native Swift), voix et retour au plan : /a-bord/guidage-ar?vers=…&depuis=…&pmr=1
     menu/index.tsx, menu/[page].tsx
   composants/               en-tête, barre d'onglets, boutons, QR code, pictogrammes…
   donnees/                  couche hors ligne (voir ci-dessous)
@@ -76,6 +76,17 @@ L'app ne lit qu'un format de navire : le paquet `paquet-navire/2` publié par le
 - repères QR : `cfnav://CODE/repere/ID` donne la position et le pont (`trouverRepere`) ;
 - graphe : les nœuds `passage=false` (centres de cabine, lieux, repères) ne sont jamais traversés, sauf au départ et à l'arrivée ; les liaisons fermées (`fermetures`) sont retirées ; en mode sans marches, seules les arêtes `sans_marche` ; hors PMR, chaque ascenseur compte 20 m d'attente (même règle que le back, testée à 0,2 m près sur ses itinéraires) ;
 - `exporterPlanLocalisation` produit le JSON lu par le localisateur natif (cloisons déduites des espaces).
+
+### Le guidage (`naviguer.tsx`, `src/navigation/ui/`)
+
+Comme un GPS, à une main, sans barre d'onglets :
+
+- **Plan plein écran** (`VuePlan.tsx`) : dessiné à partir du modèle du navire (espaces colorés par type, portes, numéros de cabine, noms des lieux), comme le plan du site. L'itinéraire est tracé sur le graphe (jaune devant, gris derrière), la destination en jaune. En suivi, la flèche est en bas et le plan tourne pour que la marche aille vers le haut ; un doigt déplace, deux doigts zooment, « Recentrer » et « Vue d'ensemble » reviennent sans geste. Sans capteur, la flèche marque le début de l'étape en cours.
+- **En haut** (`BarreConsigne`) : la consigne en grand avec son pictogramme et la signalétique ; « Dans 12 m » / « Ensuite » ; toucher la barre redit la consigne.
+- **En bas**, un panneau qui se tire vers le haut : replié, la destination, le temps et la distance restants (`restant()` de `progression.ts`, mêmes vitesses que l'itinéraire), « Quitter », ‹ et « Étape suivante » ; déplié, toutes les étapes (`ListeEtapes`), « Sans marches », le départ, « J'y suis », « Rejouer le parcours » (simulation).
+- **Boutons flottants** : voix et QR à droite, « Réalité augmentée » à gauche.
+- **Voix** (`voix.ts`) : expo-speech en français, un seul réglage gardé sur le téléphone pour le plan et la réalité augmentée ; avec VoiceOver, c'est VoiceOver qui annonce.
+- **Consignes** (`consignes.ts`) : elles parlent des lieux (« Traversez le hall jusqu'à l'ascenseur », « Cabine 8014 : au bout du couloir, à gauche »), fusionnent les tronçons d'un même espace, ignorent les virages de moins de 40°, et ne donnent les mètres qu'à partir de 20 m. Les tests vérifient le nombre d'étapes des trajets types.
 
 Le navire suit la réservation (`traversee.navireCode`) : `MSE` (Mega Serena) pour `FAMILLE-001`, `FAC` (le bâtiment de la fac qui joue le navire) pour `DEMO-FAC-001`.
 

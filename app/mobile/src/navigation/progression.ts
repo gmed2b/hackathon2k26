@@ -1,6 +1,6 @@
 import { trouverRepere } from './adaptateur';
 import { arrondirDistance, type Consignes } from './consignes';
-import type { Itineraire, Troncon } from './itineraire';
+import { FORFAIT_ASCENSEUR, VITESSE_ESCALIER, VITESSE_MARCHE, type Itineraire, type Troncon } from './itineraire';
 import { angleNormalise, distance, projeter, type Plan, type Point } from './modele';
 
 /** Position fournie par le localisateur (ou la simulation), dans le repère du plan. */
@@ -70,6 +70,26 @@ export function capItineraire(it: Itineraire, niveau: string, s: number): number
   const b = pointA(T, Math.min(fin, Math.max(s, T[0].abscisse) + 1));
   if (!a || !b || distance(a, b) < 1e-3) return null;
   return Math.atan2(b.y - a.y, b.x - a.x);
+}
+
+/**
+ * Ce qu'il reste à parcourir depuis l'abscisse s : distance (m) et durée estimée (s), avec les mêmes hypothèses
+ * de vitesse que l'itinéraire (marche, escalier, forfait d'ascenseur compté tant qu'on n'en est pas sorti).
+ */
+export function restant(it: Itineraire, s: number): { distance: number; dureeS: number } {
+  let dureeS = 0;
+  let d = 0;
+  for (let i = 0; i < it.troncons.length; i++) {
+    const t = it.troncons[i];
+    const fin = t.abscisse + t.longueur;
+    if (fin <= s) continue;
+    const reste = fin - Math.max(s, t.abscisse);
+    d += reste;
+    if (t.mode === 'marche') dureeS += reste / VITESSE_MARCHE;
+    else if (t.mode === 'escalier') dureeS += reste / VITESSE_ESCALIER;
+    else if (i === 0 || it.troncons[i - 1].mode !== 'ascenseur' || it.troncons[i - 1].abscisse + it.troncons[i - 1].longueur <= s) dureeS += FORFAIT_ASCENSEUR;
+  }
+  return { distance: d, dureeS };
 }
 
 function nomDestination(c: Consignes): string {

@@ -1,5 +1,4 @@
 import * as Haptics from 'expo-haptics';
-import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
@@ -7,7 +6,8 @@ import { ecouterReperes } from '../bus';
 import type { Consignes, Etape } from '../consignes';
 import type { Itineraire } from '../itineraire';
 import type { Plan } from '../modele';
-import { etapePourRepere, suivre, type EtatSuivi, type Position, type Suivi } from '../progression';
+import { etapePourRepere, restant, suivre, type EtatSuivi, type Position, type Suivi } from '../progression';
+import { parler, taire, useVoix } from '../voix';
 
 /** Le lecteur d'écran est-il actif ? (VoiceOver, TalkBack) */
 export function useLecteurEcran(): boolean {
@@ -40,7 +40,6 @@ type Options = {
   plan: Plan | null;
   itineraire: Itineraire | null;
   consignes: Consignes | null;
-  voix: boolean;
   /** Appelé quand la position s'écarte de plus de 5 m de l'itinéraire. */
   onRecalcul?: (position: Position) => void;
 };
@@ -52,8 +51,10 @@ type Etat = { cle: string; etape: number; suivi: Suivi | null; position: Positio
  * validation d'une étape par le QR code d'un palier.
  *
  * La position arrive par `positionner(p)` : le localisateur natif l'appellera à chaque mesure, la simulation aussi.
+ * La voix suit le réglage partagé du guidage (src/navigation/voix.ts), le même qu'en réalité augmentée.
  */
-export function useGuidage({ plan, itineraire, consignes, voix, onRecalcul }: Options) {
+export function useGuidage({ plan, itineraire, consignes, onRecalcul }: Options) {
+  const [voix, setVoix] = useVoix();
   const cle = cleItineraire(itineraire);
   const [brut, setBrut] = useState<Etat>({ cle, etape: 0, suivi: null, position: null });
   const etat: Etat = brut.cle === cle ? brut : { cle, etape: 0, suivi: null, position: null };
@@ -71,15 +72,11 @@ export function useGuidage({ plan, itineraire, consignes, voix, onRecalcul }: Op
       return;
     }
     if (!options.current.voix) return;
-    Speech.stop().catch(() => {});
-    Speech.speak(texte, { language: 'fr-FR' });
+    parler(texte);
   }, []);
 
-  // Voix coupée : on se tait tout de suite ; et en quittant l'écran.
-  useEffect(() => {
-    if (!voix) Speech.stop().catch(() => {});
-  }, [voix]);
-  useEffect(() => () => void Speech.stop().catch(() => {}), []);
+  // En quittant l'écran, on se tait.
+  useEffect(() => () => taire(), []);
 
   // Annonce et vibration à chaque nouvelle étape.
   const derniereAnnonce = useRef<string | null>(null);
@@ -135,12 +132,25 @@ export function useGuidage({ plan, itineraire, consignes, voix, onRecalcul }: Op
   }, [plan, itineraire, consignes, cle]);
 
   const derniere = (consignes?.etapes.length ?? 1) - 1;
+  // Abscisse atteinte : celle de la position suivie, sinon le début de l'étape en cours.
+  const abscisse = etat.suivi?.abscisse ?? consignes?.etapes[etat.etape]?.debut ?? 0;
   return {
     etape: etat.etape,
     suivi: etat.suivi,
     position: etat.position,
+    abscisse,
+    /** Distance (m) et durée (s) qui restent jusqu'à la destination. */
+    reste: itineraire ? restant(itineraire, abscisse) : null,
     arrive: etat.etape === derniere && derniere > 0,
     lecteurEcran: lecteur,
+    voix,
+    /** Allume ou coupe la voix ; en la rallumant, on redit la consigne en cours. */
+    basculerVoix: () => {
+      const active = !voix;
+      setVoix(active);
+      const e = consignes?.etapes[etat.etape];
+      if (active && e && !lecteur) parler(e.annonce);
+    },
     aller,
     positionner,
     suivante: () => aller(etat.etape + 1),

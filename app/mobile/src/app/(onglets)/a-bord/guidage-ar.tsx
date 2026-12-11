@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GuidageARView, type EstimationGuidage, type PointGuidage } from '../../../../modules/capteurs-bord';
@@ -19,7 +19,13 @@ import {
   type Itineraire,
   type Plan,
 } from '../../../navigation';
-import { HAUTEUR_BARRE_ONGLETS, couleurs, espace, police, texte } from '../../../theme';
+import { Icone } from '../../../composants/Icone';
+import { useLecteurEcran } from '../../../navigation/ui/useGuidage';
+import { parler, taire, useVoix } from '../../../navigation/voix';
+import { CIBLE_MIN, couleurs, espace, ombre, police, rayons, texte } from '../../../theme';
+
+/** Hauteur de la bande du bas (voix, retour au plan), posée sur la vue de réalité augmentée. */
+const HAUTEUR_BANDE = 52;
 
 /**
  * Orientation des affiches QR relevée sur place, en degrés dans le repère du guidage
@@ -67,6 +73,9 @@ function pointsDe(it: Itineraire): PointGuidage[] {
  * (cloisons déduites des espaces). Avec DEMO-FAC-001, le bâtiment de la fac, où l'on peut marcher.
  * L'itinéraire est recalculé depuis la position réelle dès que le localisateur natif est sûr de lui,
  * et quand on s'écarte de plus de 5 m de l'itinéraire.
+ *
+ * La voix dit chaque nouvelle consigne, avec le même réglage que sur le plan (src/navigation/voix.ts) ;
+ * avec VoiceOver, c'est VoiceOver qui l'annonce.
  */
 export default function GuidageAR() {
   useKeepAwake();
@@ -118,6 +127,18 @@ export default function GuidageAR() {
   );
 
   const [consigne, setConsigne] = useState<string | null>(null);
+  // Phrase à dire : la consigne de l'étape en entier, le message du suivi (« Vous avez dépassé… »), ou l'arrivée.
+  const [parole, setParole] = useState<string | null>(null);
+  const [voix, setVoix] = useVoix();
+  const lecteur = useLecteurEcran();
+  useEffect(() => {
+    if (!parole) return;
+    if (lecteur) AccessibilityInfo.announceForAccessibility(parole);
+    else if (voix) parler(parole);
+    // On ne redit pas la consigne quand seule la voix change : le bouton s'en charge.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [parole]);
+  useEffect(() => () => taire(), []);
   const suiviRef = useRef<EtatSuivi | undefined>(undefined);
   const dejaRecale = useRef(false);
   const dernierRecalcul = useRef(0);
@@ -145,8 +166,11 @@ export default function GuidageAR() {
         }
       }
       dejaRecale.current = true;
-      const texteEtape = s.etat === 'en-route' ? (s.message ?? consignes.etapes[s.etape]?.texte ?? null) : null;
+      const etape = consignes.etapes[s.etape];
+      const texteEtape = s.etat === 'en-route' ? (s.message ?? etape?.texte ?? null) : null;
       setConsigne((c) => (c === texteEtape ? c : texteEtape));
+      const dire = s.etat === 'en-route' ? (s.message ?? etape?.annonce ?? null) : s.etat === 'arrive' ? (consignes.etapes[consignes.etapes.length - 1]?.annonce ?? s.message) : s.message;
+      setParole((p) => (p === dire ? p : dire));
     },
     [plan, itineraire, consignes, depart],
   );
@@ -169,21 +193,69 @@ export default function GuidageAR() {
     );
   }
 
+  const basBande = Math.max(insets.bottom, espace.m);
+  const fermer = () => (router.canGoBack() ? router.back() : router.replace('/a-bord'));
+  const basculerVoix = () => {
+    const active = !voix;
+    setVoix(active);
+    if (active && parole && !lecteur) parler(parole);
+  };
+
   return (
-    <GuidageARView
-      style={StyleSheet.absoluteFill}
-      plan={json}
-      itineraire={points}
-      destination={destination}
-      consigne={consigne}
-      margeBas={Math.max(insets.bottom - 6, espace.m) + HAUTEUR_BARRE_ONGLETS + espace.s}
-      onEstimation={surEstimation}
-      onFermer={() => (router.canGoBack() ? router.back() : router.replace('/a-bord'))}
-    />
+    <View style={styles.racine}>
+      <GuidageARView
+        style={StyleSheet.absoluteFill}
+        plan={json}
+        itineraire={points}
+        destination={destination}
+        consigne={consigne}
+        margeBas={basBande + HAUTEUR_BANDE + espace.s}
+        onEstimation={surEstimation}
+        onFermer={fermer}
+      />
+      <View style={[styles.bande, { bottom: basBande }]} pointerEvents="box-none">
+        <Pressable
+          onPress={basculerVoix}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: voix }}
+          accessibilityLabel="Guidage vocal"
+          style={({ pressed }) => [styles.pilule, voix && styles.piluleActive, pressed && styles.appui]}
+        >
+          <Icone nom={voix ? 'volume-high' : 'volume-mute'} taille={22} couleur={voix ? couleurs.blanc : couleurs.marine} />
+          <Text style={[styles.piluleTexte, voix && styles.piluleTexteActive]} maxFontSizeMultiplier={1.3}>
+            {voix ? 'Voix activée' : 'Voix coupée'}
+          </Text>
+        </Pressable>
+        <Pressable onPress={fermer} accessibilityRole="button" accessibilityLabel="Revenir au plan" style={({ pressed }) => [styles.pilule, pressed && styles.appui]}>
+          <Icone nom="map" taille={22} couleur={couleurs.marine} />
+          <Text style={styles.piluleTexte} maxFontSizeMultiplier={1.3}>
+            Plan
+          </Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  racine: { flex: 1, backgroundColor: '#000' },
+  bande: { position: 'absolute', left: espace.m, right: espace.m, flexDirection: 'row', gap: espace.s },
+  pilule: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: espace.s,
+    minHeight: Math.max(CIBLE_MIN, HAUTEUR_BANDE),
+    borderRadius: rayons.pilule,
+    backgroundColor: couleurs.blanc,
+    ...ombre,
+    shadowOpacity: 0.25,
+  },
+  piluleActive: { backgroundColor: couleurs.marine },
+  piluleTexte: { fontFamily: police, fontSize: 16, fontWeight: '700', color: couleurs.marine },
+  piluleTexteActive: { color: couleurs.blanc },
+  appui: { opacity: 0.7 },
   erreur: { flex: 1, backgroundColor: couleurs.fond, paddingHorizontal: espace.xl, gap: espace.m },
   titre: { ...texte.titre, fontFamily: police },
   lien: { ...texte.corps, color: couleurs.marine, fontWeight: '700', textDecorationLine: 'underline', paddingVertical: espace.m },

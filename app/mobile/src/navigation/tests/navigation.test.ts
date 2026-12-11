@@ -20,7 +20,7 @@ import { arrondirDistance, genererConsignes, type Consignes } from '../consignes
 import { lePlusProche, resoudre } from '../destinations';
 import { calculerItineraire, distancesDepuis, type Itineraire } from '../itineraire';
 import type { Plan } from '../modele';
-import { etapePourRepere, suivre } from '../progression';
+import { etapePourRepere, restant, suivre } from '../progression';
 import { positionSimulee } from '../simulation';
 
 const AFFICHER = process.env.CONSIGNES === '1';
@@ -328,6 +328,30 @@ describe('navire', () => {
     const dolce = mse.lieux.find((l) => l.nom === 'Dolce Vita')!;
     assert.ok((d.get(dolce.noeud) ?? 0) > 10);
   });
+});
+
+describe('temps et distance restants (panneau du guidage)', () => {
+  for (const [plan, depuis, vers, pmr] of [
+    [fac, 'voiture', 'cabine:8014', true],
+    [fac, 'voiture', 'cabine:8014', false],
+    [mse, 'garage:3A-3B', 'cabine:8466', false],
+  ] as const) {
+    test(`${plan.id} ${depuis} → ${vers}${pmr ? ' (sans marches)' : ''} : du tout au rien, sans jamais remonter`, () => {
+      const { it } = trajet(plan, depuis, vers, pmr, '8014');
+      const debut = restant(it, 0);
+      assert.ok(Math.abs(debut.distance - it.longueur) < 1e-6, 'au départ, toute la longueur');
+      assert.ok(Math.abs(debut.dureeS - it.dureeS) < 1e-6, 'au départ, toute la durée de l’itinéraire');
+      const fin = restant(it, it.longueur);
+      assert.equal(fin.distance, 0);
+      assert.equal(fin.dureeS, 0);
+      let prec = debut;
+      for (let s = 0; s <= it.longueur; s += 0.25) {
+        const r = restant(it, s);
+        assert.ok(r.distance <= prec.distance + 1e-9 && r.dureeS <= prec.dureeS + 1e-9, `remonte à s=${s}`);
+        prec = r;
+      }
+    });
+  }
 });
 
 describe('progression', () => {

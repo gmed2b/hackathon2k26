@@ -1,38 +1,50 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  AccessibilityInfo,
+  ActivityIndicator,
+  Alert,
+  Animated,
+  PanResponder,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BarreAction } from '../../../composants/BarreAction';
-import { EnTete } from '../../../composants/EnTete';
-import { ecrireDemoFac } from '../../../explorer/reglages';
 import { Bandeau, Bloc, Bouton } from '../../../composants/elements';
+import { EnTete } from '../../../composants/EnTete';
 import { Icone } from '../../../composants/Icone';
 import { useDonnees } from '../../../donnees';
-import { CIBLE_MIN, HAUTEUR_ACTION, HAUTEUR_BARRE_ONGLETS, basBarreOnglets, couleurs, espace, police, rayons, texte } from '../../../theme';
+import { ecrireDemoFac } from '../../../explorer/reglages';
 import { trouverRepere } from '../../../navigation/adaptateur';
 import { ecouterReperes } from '../../../navigation/bus';
-import { genererConsignes } from '../../../navigation/consignes';
+import { arrondirDistance, genererConsignes } from '../../../navigation/consignes';
 import { lePlusProche, lieuxDeDepart, resoudre, type Cible, type ContexteDestinations } from '../../../navigation/destinations';
 import { calculerItineraire, noeudLePlusProche } from '../../../navigation/itineraire';
+import { ecrireDerniereArrivee, lireDerniereArrivee } from '../../../navigation/memoire';
 import { niveauDe, type Plan } from '../../../navigation/modele';
 import { positionSimulee } from '../../../navigation/simulation';
-import { ecrireDerniereArrivee, lireDerniereArrivee } from '../../../navigation/memoire';
 import { ChoixDepart } from '../../../navigation/ui/ChoixDepart';
-import { PasAPas } from '../../../navigation/ui/PasAPas';
+import { BarreConsigne, ListeEtapes } from '../../../navigation/ui/PasAPas';
 import { cleItineraire, useGuidage } from '../../../navigation/ui/useGuidage';
-import { VuePlan } from '../../../navigation/ui/VuePlan';
+import { BoutonRond, VuePlan } from '../../../navigation/ui/VuePlan';
+import { CIBLE_MIN, HAUTEUR_ACTION, couleurs, espace, ombre, police, rayons, texte } from '../../../theme';
 
 /** SIMULATION « Rejouer le parcours » : marche à 1,4 m/s, accélérée 3 fois. Aucune mesure. */
 const SIMULATION = { vitesse: 1.4, acceleration: 3, pasMs: 200 };
 
-type ModeGuidage = 'pas' | 'plan';
-
 const estVoiture = (cle: string) => cle === 'voiture' || cle.startsWith('garage:');
+const quitter = () => (router.canGoBack() ? router.back() : router.replace('/a-bord'));
 
 /**
- * Se faire guider vers une destination, sans réalité augmentée (plan A/B/C, docs/plan-app-mobile.md § 4).
+ * Se faire guider vers une destination, comme avec un GPS (docs/plan-app-mobile.md § 4) :
+ * le plan du navire en plein écran, la consigne en grand en haut, la destination et le temps restant dans un panneau
+ * en bas qui se déplie sur la liste des étapes ; la réalité augmentée et la voix à portée de pouce.
  *
  * Paramètres :
  * - `vers`   : `cabine`, `cabine:7243`, `voiture`, `garage:3A-3B`, `lieu:dolce-vita`, `type:toilettes` ou l'id d'un lieu du plan ;
@@ -44,7 +56,6 @@ const estVoiture = (cle: string) => cle === 'voiture' || cle.startsWith('garage:
  */
 export default function Naviguer() {
   useKeepAwake();
-  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ vers?: string; depuis?: string }>();
   const versCle = params.vers ?? 'cabine';
   const donnees = useDonnees();
@@ -60,9 +71,6 @@ export default function Naviguer() {
 
   // ——— Réglages du trajet ———
   const [pmr, setPmr] = useState(!!donnees.reservation?.passagers.mobiliteReduite);
-  const [voix, setVoix] = useState(true);
-  const [mode, setMode] = useState<ModeGuidage>('pas');
-  const [geste, setGeste] = useState(false);
 
   // ——— Départ ———
   // Dans le bâtiment de démonstration, la voiture est au Garage 3A (le hall d'entrée).
@@ -116,7 +124,6 @@ export default function Naviguer() {
     plan,
     itineraire,
     consignes,
-    voix,
     // Écart de plus de 5 m : on recalcule depuis le nœud le plus proche de la position mesurée.
     onRecalcul: (p) => {
       if (!plan || simulation) return;
@@ -152,24 +159,16 @@ export default function Naviguer() {
   }, [guidage.arrive, plan, versCle]);
 
   const nomNiveau = (id: string) => (plan ? niveauDe(plan, id).nom : id);
-  // Pendant le guidage, « Précédente » / « Suivante » sont ancrées en bas (zone du pouce) : on avance en marchant,
-  // téléphone dans une main, sans faire défiler. Le contenu garde la place de cette barre.
-  const guidageAffiche = !!(plan && destination && !montrerChoix && itineraire && consignes);
-  const [hauteurAction, setHauteurAction] = useState<number | null>(null);
-  const bas = guidageAffiche
-    ? (hauteurAction ?? basBarreOnglets(insets.bottom) + HAUTEUR_BARRE_ONGLETS + 2 * espace.m + HAUTEUR_ACTION) + espace.l
-    : HAUTEUR_BARRE_ONGLETS + espace.xl + insets.bottom + espace.l;
 
-  return (
-    <View style={styles.racine}>
-      <EnTete titre="Itinéraire" retour={{ libelle: 'À bord' }} />
-      <ScrollView scrollEnabled={!geste} contentContainerStyle={[styles.contenu, { paddingBottom: bas }]}>
+  if (!plan || !destination || montrerChoix || !itineraire || !consignes) {
+    // Avant le guidage : chargement, destination inconnue, choix du départ, pas d'itinéraire.
+    return (
+      <EcranPreparation>
         {plan?.demo ? (
           <Bandeau icone="school-outline" ton="demo">
             Démonstration dans le bâtiment de la fac : il joue le navire.
           </Bandeau>
         ) : null}
-
         {!plan ? (
           planIntrouvable ? (
             <Bandeau icone="alert-circle-outline" ton="alerte">
@@ -180,23 +179,17 @@ export default function Naviguer() {
           )
         ) : !destination ? (
           <Bandeau icone="alert-circle-outline" ton="alerte">
-            {estVoiture(versCle) && !plan.demo
-              ? 'Notez d’abord où est garée votre voiture (Retrouver ma voiture).'
-              : 'Cette destination n’est pas sur le plan.'}
+            {estVoiture(versCle) && !plan.demo ? 'Notez d’abord où est garée votre voiture (Retrouver ma voiture).' : 'Cette destination n’est pas sur le plan.'}
           </Bandeau>
         ) : (
           <>
-            <EnTeteGuidage
-              destination={destination}
-              depart={montrerChoix ? null : depart}
-              resume={consignes?.resume ?? null}
-              pmr={pmr}
-              onPmr={setPmr}
-              voix={voix}
-              onVoix={() => setVoix((v) => !v)}
-              onChangerDepart={() => setChoixOuvert(true)}
-            />
-
+            <Bloc style={styles.blocDestination}>
+              <Text style={texte.libelle}>DESTINATION</Text>
+              <Text style={styles.destinationTitre} accessibilityRole="header">
+                {destination.nom}
+              </Text>
+              {destination.precision ? <Text style={texte.petit}>{destination.precision}</Text> : null}
+            </Bloc>
             {montrerChoix ? (
               <ChoixDepart
                 voiture={voitureConnue && !estVoiture(versCle)}
@@ -208,252 +201,374 @@ export default function Naviguer() {
                 }}
                 onScanner={() => router.push('/a-bord/scanner')}
               />
-            ) : !itineraire || !consignes ? (
-              <Bandeau icone="alert-circle-outline" ton="alerte">
-                {pmr ? 'Aucun itinéraire sans marches n’est connu vers cette destination.' : 'Aucun itinéraire n’est connu vers cette destination.'}
-              </Bandeau>
             ) : (
               <>
-                <SelecteurMode
-                  mode={mode}
-                  onMode={setMode}
-                  onRealiteAugmentee={
-                    plan.demo
-                      ? () =>
-                          router.push(
-                            `/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}${pmr ? '&pmr=1' : ''}` as never,
-                          )
-                      : () =>
-                          // La réalité augmentée se teste là où l'on peut marcher pendant la démonstration : le bâtiment de la fac.
-                          Alert.alert(
-                            'Réalité augmentée',
-                            'Le guidage en réalité augmentée se fait pour l’instant dans le bâtiment de la fac, qui joue le navire. Passer en démonstration fac ?',
-                            [
-                              { text: 'Annuler', style: 'cancel' },
-                              { text: 'Passer en démo fac', onPress: () => ecrireDemoFac(true) },
-                            ],
-                          )
-                  }
-                />
-
-                {mode === 'pas' ? (
-                  <PasAPas
-                    consignes={consignes}
-                    etape={guidage.etape}
-                    suivi={guidage.suivi}
-                    nomNiveau={nomNiveau}
-                    onJySuis={guidage.jySuis}
-                    onScanner={plan.reperes.length ? () => router.push('/a-bord/scanner') : null}
-                    onRepeter={guidage.repeter}
-                  />
-                ) : (
-                  <View style={styles.modePlan}>
-                    <EtapeCompacte
-                      texte={consignes.etapes[guidage.etape].texte}
-                      detail={guidage.suivi?.message ?? consignes.etapes[guidage.etape].detail}
-                      numero={guidage.etape + 1}
-                      total={consignes.etapes.length}
-                    />
-                    <VuePlan
-                      plan={plan}
-                      itineraire={itineraire}
-                      consignes={consignes}
-                      etape={guidage.etape}
-                      position={guidage.position}
-                      simulation={simulation}
-                      onGeste={setGeste}
-                    />
-                    {!simulation ? (
-                      <Bouton
-                        titre="Rejouer le parcours"
-                        icone="play-outline"
-                        variante="secondaire"
-                        indication="Simulation : un point avance seul le long de l’itinéraire, sans capteur"
-                        onPress={() => {
-                          guidage.aller(0);
-                          setSim({ cle: cleIt, s: 0 });
-                        }}
-                      />
-                    ) : (
-                      <Bouton titre="Arrêter la simulation" icone="stop-outline" variante="secondaire" onPress={arreterSimulation} />
-                    )}
-                    <Text style={styles.note}>
-                      « Rejouer le parcours » est une simulation : le point bleu avance seul, trois fois plus vite qu’à pied. Votre vraie position arrivera avec les capteurs du téléphone.
-                    </Text>
-                  </View>
-                )}
-
-                {plan.avertissement ? <Text style={styles.note}>{plan.avertissement}</Text> : null}
+                <Bandeau icone="alert-circle-outline" ton="alerte">
+                  {pmr ? 'Aucun itinéraire sans marches n’est connu vers cette destination.' : 'Aucun itinéraire n’est connu vers cette destination.'}
+                </Bandeau>
+                {pmr ? <Bouton titre="Accepter les escaliers" variante="secondaire" onPress={() => setPmr(false)} /> : null}
               </>
             )}
           </>
         )}
-      </ScrollView>
-      {guidageAffiche ? (
-        <BarreAction onHauteur={setHauteurAction}>
-          {guidage.arrive ? (
-            <Bouton titre="Retour à bord" icone="boat" onPress={() => router.back()} style={styles.flex} />
-          ) : (
-            <>
-              <Pressable
-                onPress={guidage.precedente}
-                disabled={guidage.etape === 0}
-                accessibilityRole="button"
-                accessibilityLabel="Étape précédente"
-                accessibilityState={{ disabled: guidage.etape === 0 }}
-                style={({ pressed }) => [styles.precedente, guidage.etape === 0 && styles.inactif, pressed && styles.appui]}
-              >
-                <Icone nom="chevron-back" taille={28} couleur={couleurs.marine} />
-              </Pressable>
-              <Bouton
-                titre="Étape suivante"
-                icone="chevron-forward"
-                iconeFin
-                indication="Passe à l’étape suivante"
-                onPress={guidage.suivante}
-                style={styles.flex}
-              />
-            </>
-          )}
-        </BarreAction>
-      ) : null}
+      </EcranPreparation>
+    );
+  }
+
+  const e = consignes.etapes[guidage.etape];
+  const ouvrirRealiteAugmentee = () => {
+    if (plan.demo) {
+      router.push(`/a-bord/guidage-ar?vers=${encodeURIComponent(versCle)}${cleDepart ? `&depuis=${encodeURIComponent(cleDepart)}` : ''}${pmr ? '&pmr=1' : ''}` as never);
+      return;
+    }
+    // La réalité augmentée se teste là où l'on peut marcher pendant la démonstration : le bâtiment de la fac.
+    Alert.alert('Réalité augmentée', 'Le guidage en réalité augmentée se fait pour l’instant dans le bâtiment de la fac, qui joue le navire. Passer en démo fac ?', [
+      { text: 'Annuler', style: 'cancel' },
+      { text: 'Passer en démo fac', onPress: () => ecrireDemoFac(true) },
+    ]);
+  };
+
+  const reste = guidage.reste;
+  const minutes = reste ? Math.max(1, Math.round(reste.dureeS / 60)) : consignes.dureeMin;
+  const metres = reste ? arrondirDistance(reste.distance) : consignes.distance;
+  const resume = guidage.arrive ? 'Vous êtes arrivé' : `${minutes} min · ${metres} m · étape ${guidage.etape + 1} sur ${consignes.etapes.length}`;
+
+  return (
+    <EcranGuidage
+      carte={(marges) => (
+        <VuePlan
+          plan={plan}
+          itineraire={itineraire}
+          consignes={consignes}
+          etape={guidage.etape}
+          position={guidage.position}
+          abscisse={guidage.abscisse}
+          marges={marges}
+        />
+      )}
+      barre={
+        <BarreConsigne
+          consignes={consignes}
+          etape={guidage.etape}
+          suivi={guidage.suivi}
+          nomNiveau={nomNiveau}
+          onRepeter={guidage.repeter}
+        />
+      }
+      mentions={[...(plan.demo ? ['Démo : la fac joue le navire'] : []), ...(simulation ? ['Simulation : position fabriquée'] : [])]}
+      ronds={
+        <>
+          <BoutonRond
+            icone={guidage.voix ? 'volume-high' : 'volume-mute'}
+            libelle={guidage.voix ? 'Guidage vocal activé. Touchez pour le couper' : 'Guidage vocal coupé. Touchez pour l’activer'}
+            actif={guidage.voix}
+            onPress={guidage.basculerVoix}
+          />
+          {plan.reperes.length ? <BoutonRond icone="qr-code-outline" libelle="Scanner le QR code d’un panneau" onPress={() => router.push('/a-bord/scanner')} /> : null}
+        </>
+      }
+      flottants={
+        <>
+          {simulation ? (
+            <Pressable onPress={arreterSimulation} accessibilityRole="button" accessibilityLabel="Arrêter la simulation" style={({ pressed }) => [styles.pilule, styles.piluleClaire, pressed && styles.appui]}>
+              <Icone nom="stop" taille={18} couleur={couleurs.marine} />
+              <Text style={[styles.piluleTexte, { color: couleurs.marine }]} maxFontSizeMultiplier={1.3}>
+                Arrêter la simulation
+              </Text>
+            </Pressable>
+          ) : null}
+          <Pressable
+            onPress={ouvrirRealiteAugmentee}
+            accessibilityRole="button"
+            accessibilityLabel="Réalité augmentée"
+            accessibilityHint="Ouvre la caméra : la flèche du trajet s’affiche dans le couloir"
+            style={({ pressed }) => [styles.pilule, pressed && styles.appui]}
+          >
+            <Icone nom="camera" taille={20} couleur={couleurs.jaune} />
+            <Text style={styles.piluleTexte} maxFontSizeMultiplier={1.3}>
+              Réalité augmentée
+            </Text>
+          </Pressable>
+        </>
+      }
+      entete={
+        <View style={styles.entete}>
+          <View style={styles.ligneEntete}>
+            <View style={styles.flex} accessible accessibilityLabel={`Vers ${destination.nom}. ${resume}.`}>
+              <Text style={styles.destination} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+                {destination.nom}
+              </Text>
+              <Text style={[styles.resume, guidage.arrive && { color: couleurs.succes }]} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+                {resume}
+              </Text>
+            </View>
+            <Pressable onPress={quitter} accessibilityRole="button" accessibilityLabel="Quitter l’itinéraire" style={({ pressed }) => [styles.quitter, pressed && styles.appui]}>
+              <Icone nom="close" taille={22} couleur={couleurs.erreur} />
+              <Text style={styles.quitterTexte} maxFontSizeMultiplier={1.3}>
+                Quitter
+              </Text>
+            </Pressable>
+          </View>
+          <View style={styles.ligneEntete}>
+            {guidage.arrive ? (
+              <Bouton titre="Terminer" icone="checkmark-circle" onPress={quitter} style={styles.flex} />
+            ) : (
+              <>
+                <Pressable
+                  onPress={guidage.precedente}
+                  disabled={guidage.etape === 0}
+                  accessibilityRole="button"
+                  accessibilityLabel="Étape précédente"
+                  accessibilityState={{ disabled: guidage.etape === 0 }}
+                  style={({ pressed }) => [styles.precedente, guidage.etape === 0 && styles.inactif, pressed && styles.appui]}
+                >
+                  <Icone nom="chevron-back" taille={28} couleur={couleurs.marine} />
+                </Pressable>
+                <Bouton titre="Étape suivante" icone="chevron-forward" iconeFin indication="Passe à l’étape suivante" onPress={guidage.suivante} style={styles.flex} />
+              </>
+            )}
+          </View>
+        </View>
+      }
+      libelleEtapes={`${consignes.etapes.length} étapes`}
+    >
+      <ListeEtapes consignes={consignes} etape={guidage.etape} nomNiveau={nomNiveau} onChoisir={guidage.aller} />
+
+      <Text style={styles.titreSection} accessibilityRole="header">
+        TRAJET
+      </Text>
+      <Bloc style={styles.options}>
+        <LigneOption
+          icone={pmr ? 'checkmark-circle' : 'accessibility-outline'}
+          titre="Sans marches"
+          sousTitre={pmr ? 'Ascenseurs seulement' : 'Escaliers compris'}
+          role="switch"
+          coche={pmr}
+          onPress={() => setPmr(!pmr)}
+        />
+        <LigneOption icone="flag-outline" titre={`Depuis : ${depart?.nom ?? '—'}`} sousTitre="Changer de point de départ" onPress={() => setChoixOuvert(true)} />
+        {!guidage.arrive ? (
+          <LigneOption icone="checkmark-done-outline" titre="J’y suis" sousTitre="Terminer : vous êtes arrivé" onPress={guidage.jySuis} />
+        ) : null}
+        {simulation ? (
+          <LigneOption icone="stop-outline" titre="Arrêter la simulation" onPress={arreterSimulation} derniere />
+        ) : (
+          <LigneOption
+            icone="play-outline"
+            titre="Rejouer le parcours"
+            sousTitre="Simulation : la flèche avance seule, trois fois plus vite qu’à pied"
+            onPress={() => {
+              guidage.aller(0);
+              setSim({ cle: cleIt, s: 0 });
+            }}
+            derniere
+          />
+        )}
+      </Bloc>
+      <Text style={styles.note}>
+        Sans capteur, la flèche marque le début de l’étape en cours. « Rejouer le parcours » est une simulation, pas votre position.
+        {e.type !== 'arrivee' && plan.reperes.length ? ' Scannez le QR code d’un palier pour valider une étape.' : ''}
+      </Text>
+      {plan.avertissement ? <Text style={styles.note}>{plan.avertissement}</Text> : null}
+    </EcranGuidage>
+  );
+}
+
+/** Écran classique (en-tête, contenu qui défile) : avant que le guidage ne commence. */
+function EcranPreparation({ children }: { children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={styles.racine}>
+      <EnTete titre="Itinéraire" retour={{ libelle: 'À bord' }} />
+      <ScrollView contentContainerStyle={[styles.contenu, { paddingBottom: insets.bottom + espace.xxl }]}>{children}</ScrollView>
     </View>
   );
 }
 
-function EnTeteGuidage({
-  destination,
-  depart,
-  resume,
-  pmr,
-  onPmr,
-  voix,
-  onVoix,
-  onChangerDepart,
+type Marges = { haut: number; bas: number };
+
+/**
+ * L'écran du guidage, à une main : le plan en plein écran ; en haut la consigne ; à droite la voix et le QR ;
+ * en bas, au-dessus du panneau, la réalité augmentée ; le panneau du bas (destination, temps restant, étape suivante)
+ * se tire vers le haut, ou se touche, pour montrer toutes les étapes.
+ */
+function EcranGuidage({
+  carte,
+  barre,
+  mentions,
+  ronds,
+  flottants,
+  entete,
+  libelleEtapes,
+  children,
 }: {
-  destination: Cible;
-  depart: Cible | null;
-  resume: string | null;
-  pmr: boolean;
-  onPmr: (v: boolean) => void;
-  voix: boolean;
-  onVoix: () => void;
-  onChangerDepart: () => void;
+  carte: (marges: Marges) => ReactNode;
+  barre: ReactNode;
+  /** Ce qui est simulé, gardé visible : « Démonstration : la fac joue le navire », « Simulation ». */
+  mentions: string[];
+  ronds: ReactNode;
+  flottants: ReactNode;
+  entete: ReactNode;
+  libelleEtapes: string;
+  children: ReactNode;
 }) {
+  const insets = useSafeAreaInsets();
+  const { height: hauteurEcran } = useWindowDimensions();
+  const [hautBarre, setHautBarre] = useState(insets.top + 120);
+  const [hEntete, setHEntete] = useState(HAUTEUR_ACTION * 2 + 60);
+  const [ouvert, setOuvert] = useState(false);
+
+  const hRepliee = hEntete + insets.bottom;
+  // Déplié, le panneau s'arrête sous la consigne : elle reste lisible.
+  const hOuvert = Math.max(hRepliee + 160, hauteurEcran - hautBarre - espace.s);
+  const decalage = Math.max(0, hOuvert - hRepliee);
+
+  const y = useRef(new Animated.Value(decalage)).current;
+  const departGeste = useRef(0);
+  const [sobre, setSobre] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setSobre).catch(() => {});
+    const abo = AccessibilityInfo.addEventListener('reduceMotionChanged', setSobre);
+    return () => abo.remove();
+  }, []);
+
+  const animer = (ouvrir: boolean) => {
+    const cible = ouvrir ? 0 : decalage;
+    if (sobre) y.setValue(cible);
+    else Animated.spring(y, { toValue: cible, useNativeDriver: true, bounciness: 0, speed: 18 }).start();
+  };
+  const basculer = (ouvrir: boolean) => {
+    setOuvert(ouvrir);
+    animer(ouvrir);
+  };
+  // La hauteur repliée change (taille du texte, arrivée) : le panneau se recale.
+  useEffect(() => {
+    animer(ouvert);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decalage]);
+
+  const geste = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 8 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderGrant: () => {
+          y.stopAnimation((v) => {
+            departGeste.current = v;
+          });
+        },
+        onPanResponderMove: (_, g) => y.setValue(Math.max(0, Math.min(decalage, departGeste.current + g.dy))),
+        onPanResponderRelease: (_, g) => {
+          const v = departGeste.current + g.dy;
+          const ouvrir = g.vy < -0.4 ? true : g.vy > 0.4 ? false : v < decalage / 2;
+          setOuvert(ouvrir);
+          const cible = ouvrir ? 0 : decalage;
+          Animated.spring(y, { toValue: cible, useNativeDriver: true, bounciness: 0, speed: 18, velocity: g.vy }).start();
+        },
+        onPanResponderTerminationRequest: () => false,
+      }),
+    [y, decalage],
+  );
+
+  const marges = { haut: hautBarre, bas: hRepliee };
+
   return (
-    <Bloc style={styles.entete}>
-      <Text style={texte.libelle}>DESTINATION</Text>
-      <Text style={styles.destination} accessibilityRole="header">
-        {destination.nom}
-      </Text>
-      {destination.precision ? <Text style={texte.petit}>{destination.precision}</Text> : null}
-      {resume ? <Text style={styles.resume}>{resume}</Text> : null}
-      {depart ? (
-        <View style={styles.depart}>
-          <Text style={[texte.corps, styles.flex]}>
-            Depuis : <Text style={texte.corpsFort}>{depart.nom}</Text>
-          </Text>
-          <Pressable onPress={onChangerDepart} accessibilityRole="button" accessibilityLabel="Changer le point de départ" style={styles.lien}>
-            <Text style={styles.lienTexte}>Changer</Text>
-          </Pressable>
+    <View style={styles.racine}>
+      {carte(marges)}
+
+      <View style={[styles.haut, { paddingTop: insets.top + espace.s }]} pointerEvents="box-none" onLayout={(ev) => setHautBarre(ev.nativeEvent.layout.height)}>
+        {barre}
+      </View>
+      <View style={[styles.ronds, { top: hautBarre + espace.m }]} pointerEvents="box-none">
+        {ronds}
+      </View>
+      {mentions.length ? (
+        <View style={[styles.mentions, { top: hautBarre + espace.s }]} pointerEvents="none">
+          {mentions.map((m) => (
+            <View key={m} style={styles.mention}>
+              <Text style={styles.mentionTexte} maxFontSizeMultiplier={1.3}>
+                {m}
+              </Text>
+            </View>
+          ))}
         </View>
       ) : null}
-      {/* Deux réglages en pastilles côte à côte : l'étape du guidage remonte d'autant dans l'écran. */}
-      <View style={styles.reglages}>
-        <Pressable
-          onPress={() => onPmr(!pmr)}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: pmr }}
-          accessibilityLabel="Itinéraire sans marches, ascenseurs seulement"
-          style={({ pressed }) => [styles.pastille, pmr && styles.pastilleActive, pressed && styles.appui]}
-        >
-          <Icone nom={pmr ? 'checkmark-circle' : 'accessibility-outline'} taille={20} couleur={pmr ? couleurs.blanc : couleurs.marine} />
-          <Text style={[styles.pastilleTexte, pmr && styles.pastilleTexteActive]} numberOfLines={2}>
-            Sans marches
-          </Text>
-        </Pressable>
-        <Pressable
-          onPress={onVoix}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: voix }}
-          accessibilityLabel="Guidage vocal"
-          style={({ pressed }) => [styles.pastille, voix && styles.pastilleActive, pressed && styles.appui]}
-        >
-          <Icone nom={voix ? 'volume-high' : 'volume-mute-outline'} taille={20} couleur={voix ? couleurs.blanc : couleurs.marine} />
-          <Text style={[styles.pastilleTexte, voix && styles.pastilleTexteActive]} numberOfLines={2}>
-            {voix ? 'Voix activée' : 'Voix coupée'}
-          </Text>
-        </Pressable>
+      <View style={[styles.flottants, { bottom: hRepliee + espace.m }]} pointerEvents="box-none">
+        {flottants}
       </View>
-    </Bloc>
+
+      <Animated.View style={[styles.panneau, { height: hOuvert, transform: [{ translateY: y }] }]}>
+        <View {...geste.panHandlers} onLayout={(ev) => setHEntete(Math.round(ev.nativeEvent.layout.height))}>
+          <Pressable
+            onPress={() => basculer(!ouvert)}
+            accessibilityRole="button"
+            accessibilityLabel={ouvert ? 'Masquer les étapes' : `Afficher les étapes, ${libelleEtapes}`}
+            style={styles.poignee}
+            hitSlop={{ top: 8, bottom: 0, left: 0, right: 0 }}
+          >
+            <View style={styles.poigneeTrait} />
+          </Pressable>
+          {entete}
+        </View>
+        <Animated.ScrollView
+          style={[styles.flex, { opacity: y.interpolate({ inputRange: [0, Math.max(1, decalage)], outputRange: [1, 0], extrapolate: 'clamp' }) }]}
+          contentContainerStyle={[styles.contenuPanneau, { paddingBottom: insets.bottom + espace.xl }]}
+          accessibilityElementsHidden={!ouvert}
+          importantForAccessibility={ouvert ? 'auto' : 'no-hide-descendants'}
+          scrollEnabled={ouvert}
+        >
+          {children}
+        </Animated.ScrollView>
+      </Animated.View>
+    </View>
   );
 }
 
-function SelecteurMode({
-  mode,
-  onMode,
-  onRealiteAugmentee,
+function LigneOption({
+  icone,
+  titre,
+  sousTitre,
+  onPress,
+  role = 'button',
+  coche,
+  derniere,
 }: {
-  mode: ModeGuidage;
-  onMode: (m: ModeGuidage) => void;
-  /** Ouvre l'écran de réalité augmentée (plan de la fac seulement) ; absent : bouton « Bientôt ». */
-  onRealiteAugmentee?: () => void;
+  icone: string;
+  titre: string;
+  sousTitre?: string;
+  onPress: () => void;
+  role?: 'button' | 'switch';
+  coche?: boolean;
+  derniere?: boolean;
 }) {
-  const onglet = (m: ModeGuidage, titre: string, icone: string) => {
-    const actif = mode === m;
-    return (
-      <Pressable
-        onPress={() => onMode(m)}
-        accessibilityRole="tab"
-        accessibilityState={{ selected: actif }}
-        accessibilityLabel={titre}
-        style={[styles.onglet, actif && styles.ongletActif]}
-      >
-        <Icone nom={icone} taille={22} couleur={actif ? couleurs.blanc : couleurs.marine} />
-        <Text style={[styles.ongletTexte, actif && styles.ongletTexteActif]}>{titre}</Text>
-      </Pressable>
-    );
-  };
   return (
-    <View style={styles.onglets} accessibilityRole="tablist">
-      {onglet('pas', 'Pas à pas', 'footsteps-outline')}
-      {onglet('plan', 'Plan', 'map-outline')}
-      {onRealiteAugmentee ? (
-        <Pressable
-          onPress={onRealiteAugmentee}
-          accessibilityRole="button"
-          accessibilityLabel="Réalité augmentée : ouvrir la caméra"
-          style={({ pressed }) => [styles.onglet, pressed && { opacity: 0.7 }]}
-        >
-          <Icone nom="scan-outline" taille={22} couleur={couleurs.marine} />
-          <Text style={styles.ongletTexte}>Réalité augmentée</Text>
-        </Pressable>
+    <Pressable
+      onPress={onPress}
+      accessibilityRole={role}
+      accessibilityState={role === 'switch' ? { checked: !!coche } : undefined}
+      accessibilityLabel={sousTitre ? `${titre}, ${sousTitre}` : titre}
+      style={({ pressed }) => [styles.option, !derniere && styles.optionSeparee, pressed && styles.appui]}
+    >
+      <View style={[styles.optionIcone, coche && styles.optionIconeCochee]}>
+        <Icone nom={icone} taille={22} couleur={coche ? couleurs.blanc : couleurs.marine} />
+      </View>
+      <View style={styles.flex}>
+        <Text style={styles.optionTitre} maxFontSizeMultiplier={1.6}>
+          {titre}
+        </Text>
+        {sousTitre ? (
+          <Text style={styles.optionSousTitre} maxFontSizeMultiplier={1.6}>
+            {sousTitre}
+          </Text>
+        ) : null}
+      </View>
+      {role === 'switch' ? (
+        <View style={[styles.interrupteur, coche && styles.interrupteurActif]}>
+          <View style={[styles.interrupteurRond, coche && styles.interrupteurRondActif]} />
+        </View>
       ) : (
-        <Pressable
-          disabled
-          accessibilityRole="tab"
-          accessibilityState={{ disabled: true, selected: false }}
-          accessibilityLabel="Réalité augmentée, bientôt disponible"
-          style={[styles.onglet, styles.ongletInactif]}
-        >
-          <Icone nom="scan-outline" taille={22} couleur={couleurs.texteSecondaire} />
-          <Text style={[styles.ongletTexte, { color: couleurs.texteSecondaire }]}>Réalité augmentée</Text>
-          <Text style={styles.bientot}>Bientôt</Text>
-        </Pressable>
+        <Icone nom="chevron-forward" taille={20} couleur={couleurs.texteSecondaire} />
       )}
-    </View>
-  );
-}
-
-function EtapeCompacte({ texte: t, detail, numero, total }: { texte: string; detail: string | null; numero: number; total: number }) {
-  return (
-    <View style={styles.compacte} accessible accessibilityLabel={`Étape ${numero} sur ${total}. ${t}. ${detail ?? ''}`} accessibilityLiveRegion="polite">
-      <Text style={texte.libelle}>
-        ÉTAPE {numero} SUR {total}
-      </Text>
-      <Text style={styles.compacteTexte}>{t}</Text>
-      {detail ? <Text style={texte.corps}>{detail}</Text> : null}
-    </View>
+    </Pressable>
   );
 }
 
@@ -461,30 +576,57 @@ const styles = StyleSheet.create({
   racine: { flex: 1, backgroundColor: couleurs.fond },
   contenu: { padding: espace.l, gap: espace.l },
   flex: { flex: 1 },
-  entete: { gap: espace.s },
-  destination: { ...texte.titre, fontSize: 26 },
-  resume: { ...texte.corpsFort, color: couleurs.marine },
-  depart: { flexDirection: 'row', alignItems: 'center', gap: espace.s, marginTop: espace.xs },
-  lien: { minHeight: CIBLE_MIN, justifyContent: 'center', paddingHorizontal: espace.s },
-  lienTexte: { fontFamily: police, fontSize: 16, fontWeight: '700', color: couleurs.marine, textDecorationLine: 'underline' },
-  reglages: { flexDirection: 'row', gap: espace.s, marginTop: espace.xs },
-  pastille: {
-    flex: 1,
+  appui: { opacity: 0.7 },
+  blocDestination: { gap: espace.xs },
+  destinationTitre: { ...texte.titre, fontSize: 26 },
+  haut: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: espace.s },
+  ronds: { position: 'absolute', right: espace.m, gap: espace.s, alignItems: 'flex-end' },
+  mentions: { position: 'absolute', left: 84, right: 84, alignItems: 'center', gap: espace.xs },
+  mention: { backgroundColor: couleurs.demoFond, borderRadius: rayons.m, paddingHorizontal: espace.s, paddingVertical: 3, ...ombre, shadowOpacity: 0.12 },
+  mentionTexte: { fontFamily: police, fontSize: 12, fontWeight: '700', color: couleurs.demoTexte, textAlign: 'center' },
+  flottants: { position: 'absolute', left: espace.m, gap: espace.s, alignItems: 'flex-start' },
+  pilule: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: espace.s,
-    minHeight: CIBLE_MIN + 4,
-    paddingHorizontal: espace.s + 2,
-    paddingVertical: espace.xs,
+    minHeight: CIBLE_MIN + 8,
+    paddingHorizontal: espace.l,
+    borderRadius: rayons.pilule,
+    backgroundColor: couleurs.marine,
+    ...ombre,
+    shadowOpacity: 0.25,
+  },
+  piluleClaire: { backgroundColor: couleurs.blanc },
+  piluleTexte: { fontFamily: police, fontSize: 16, fontWeight: '700', color: couleurs.blanc },
+  panneau: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: couleurs.blanc,
+    borderTopLeftRadius: rayons.l + 4,
+    borderTopRightRadius: rayons.l + 4,
+    ...ombre,
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: -2 },
+  },
+  poignee: { height: 22, alignItems: 'center', justifyContent: 'center' },
+  poigneeTrait: { width: 44, height: 5, borderRadius: 3, backgroundColor: '#B9BED0' },
+  entete: { paddingHorizontal: espace.l, paddingBottom: espace.m, gap: espace.m },
+  ligneEntete: { flexDirection: 'row', alignItems: 'center', gap: espace.m },
+  destination: { fontFamily: police, fontSize: 20, fontWeight: '700', color: couleurs.marine },
+  resume: { fontFamily: police, fontSize: 15, fontWeight: '600', color: couleurs.texteSecondaire, marginTop: 2 },
+  quitter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: CIBLE_MIN,
+    paddingHorizontal: espace.m,
     borderRadius: rayons.pilule,
     borderWidth: 2,
-    borderColor: couleurs.marine,
-    backgroundColor: couleurs.blanc,
+    borderColor: couleurs.erreur,
   },
-  pastilleActive: { backgroundColor: couleurs.marine },
-  pastilleTexte: { flexShrink: 1, fontFamily: police, fontSize: 14, fontWeight: '700', color: couleurs.marine },
-  pastilleTexteActive: { color: couleurs.blanc },
-  appui: { opacity: 0.7 },
+  quitterTexte: { fontFamily: police, fontSize: 15, fontWeight: '700', color: couleurs.erreur },
   precedente: {
     width: HAUTEUR_ACTION,
     minHeight: HAUTEUR_ACTION,
@@ -496,27 +638,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   inactif: { opacity: 0.4 },
-  onglets: { flexDirection: 'row', gap: espace.s },
-  onglet: {
-    flex: 1,
-    minHeight: CIBLE_MIN + 20,
-    borderRadius: rayons.m,
-    borderWidth: 2,
-    borderColor: couleurs.marine,
-    backgroundColor: couleurs.blanc,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: espace.s,
-    paddingHorizontal: espace.xs,
-    gap: 2,
-  },
-  ongletActif: { backgroundColor: couleurs.marine },
-  ongletInactif: { borderColor: couleurs.bordure, backgroundColor: couleurs.grisBleuClair, borderStyle: 'dashed' },
-  ongletTexte: { fontFamily: police, fontSize: 14, fontWeight: '700', color: couleurs.marine, textAlign: 'center' },
-  ongletTexteActif: { color: couleurs.blanc },
-  bientot: { fontFamily: police, fontSize: 12, fontWeight: '600', color: couleurs.texteSecondaire },
-  modePlan: { gap: espace.m },
-  compacte: { backgroundColor: couleurs.blanc, borderRadius: rayons.l, padding: espace.l, gap: espace.xs, borderWidth: 2, borderColor: couleurs.grisBleu },
-  compacteTexte: { fontFamily: police, fontSize: 22, fontWeight: '700', color: couleurs.marine },
+  contenuPanneau: { paddingHorizontal: espace.l, paddingTop: espace.xs, gap: espace.m },
+  titreSection: { ...texte.libelle, marginTop: espace.s },
+  options: { paddingVertical: 0, paddingHorizontal: 0, overflow: 'hidden' },
+  option: { flexDirection: 'row', alignItems: 'center', gap: espace.m, minHeight: 60, paddingHorizontal: espace.l, paddingVertical: espace.s },
+  optionSeparee: { borderBottomWidth: 1, borderBottomColor: couleurs.separateur },
+  optionIcone: { width: 40, height: 40, borderRadius: rayons.s, backgroundColor: couleurs.grisBleuClair, alignItems: 'center', justifyContent: 'center' },
+  optionIconeCochee: { backgroundColor: couleurs.marine },
+  optionTitre: { fontFamily: police, fontSize: 16, fontWeight: '700', color: couleurs.texte },
+  optionSousTitre: { fontFamily: police, fontSize: 14, color: couleurs.texteSecondaire },
+  interrupteur: { width: 52, height: 32, borderRadius: 16, backgroundColor: couleurs.bordure, padding: 3, justifyContent: 'center' },
+  interrupteurActif: { backgroundColor: couleurs.succes },
+  interrupteurRond: { width: 26, height: 26, borderRadius: 13, backgroundColor: couleurs.blanc },
+  interrupteurRondActif: { alignSelf: 'flex-end' },
   note: { ...texte.petit },
 });
