@@ -62,3 +62,17 @@ export function labelScale(vb: Box, W: number, H: number, fontUnits: number, px:
   const { s } = meet(vb, W, H);
   return Math.min(max, Math.max(min, px / (fontUnits * s)));
 }
+
+/**
+ * Cadre du modèle compilé (mètres) retrouvé à partir des cabines : le plan est `((maxY − y)·S, (maxX − x)·S)`
+ * (compile.ts), et chaque cabine porte son point d'affichage dans les deux repères. Médiane, pour ignorer un écart isolé.
+ */
+export function planFrame(cabins: { center: Vec; meters: Vec }[], unitsPerMeter: number): { maxX: number; maxY: number; S: number } | null {
+  if (!cabins.length) return null;
+  const median = (values: number[]) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  return {
+    maxX: median(cabins.map(c => c.meters[0] + c.center[1] / unitsPerMeter)),
+    maxY: median(cabins.map(c => c.meters[1] + c.center[0] / unitsPerMeter)),
+    S: unitsPerMeter,
+  };
+}

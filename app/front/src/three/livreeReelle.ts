@@ -113,10 +113,11 @@ const zone = (z: { x: readonly number[]; y: readonly number[] }) => ({ value: ne
 /**
  * Applique la livrée à une maquette Accueil3D chargée (après `pret`).
  * `marquages` : inscription et tête de Maure (dessinées sur un canvas ; ignorées s'il n'y en a pas).
+ * `mer` : disque de mer à la flottaison ; false quand la maquette a déjà sa mer (`maquette/environnement.ts`).
  * Renvoie la fonction qui retire la mer et la lumière ajoutées, ou null si la maquette n'a pas la
  * structure attendue (rien n'est alors modifié).
  */
-export function appliquerLivreeReelle(vue: unknown, { marquages = true } = {}): (() => void) | null {
+export function appliquerLivreeReelle(vue: unknown, { marquages = true, mer: avecMer = true } = {}): (() => void) | null {
   const { navire, scene } = (vue ?? {}) as Internes;
   if (!navire?.isObject3D || !(scene as THREE.Scene | undefined)?.isScene) return null;
   const sceneVue = scene as THREE.Scene;
@@ -198,7 +199,8 @@ export function appliquerLivreeReelle(vue: unknown, { marquages = true } = {}): 
   mer.scale.set(longueur, longueur * 0.5, 1);
   mer.renderOrder = -1;
   mer.raycast = () => {}; // la mer ne capte pas les touchers
-  sceneVue.add(mer);
+  mer.visible = avecMer;
+  if (avecMer) sceneVue.add(mer);
 
   const precedent = sceneVue.onBeforeRender;
   sceneVue.onBeforeRender = function (...args) {
@@ -209,7 +211,7 @@ export function appliquerLivreeReelle(vue: unknown, { marquages = true } = {}): 
     lampe.position.copy(camera.position).add(new THREE.Vector3(0, 40, 0));
     const materiauMer = mer.material as THREE.MeshBasicMaterial;
     materiauMer.opacity = 0.85 * v;
-    mer.visible = v > 0.01;
+    mer.visible = avecMer && v > 0.01;
   };
 
   return () => {

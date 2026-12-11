@@ -75,6 +75,8 @@ for (const vp of VIEWPORTS) {
     }
 
     test('reservation-3d', async ({ page }) => {
+      // Rendu logiciel (SwiftShader), plusieurs tailles en parallèle, puis le passage du plan à la maquette : lent ici.
+      test.slow();
       await page.goto('/module/booking');
       await planReady(page);
       const button3d = page.getByRole('button', { name: /Vue 3D/ });
@@ -82,6 +84,7 @@ for (const vp of VIEWPORTS) {
       await button3d.click();
       await expect(page.locator('.fp-ship-model canvas')).toBeVisible();
       await expect(page.locator('.fp-ship-model .a3d-chargement')).toHaveCount(0, { timeout: 20_000 });
+      await expect(page.locator('.fp-stage')).toHaveAttribute('data-visual', 'navire', { timeout: 20_000 });
       // Barre d'outils 3D et scène dans le cadre.
       await page.getByRole('toolbar', { name: 'Réglages de la vue 3D' }).evaluate(el => el.scrollIntoView({ block: 'start' }));
       await settle(page);

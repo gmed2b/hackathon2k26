@@ -11,24 +11,64 @@ const settled = async (page: Page) => {
 const num = async (page: Page, attr: string) => Number(await canvas(page).getAttribute(attr));
 
 test.describe('Vue 3D', () => {
-  test('choix de cabine : maquette 3D du navire, lieux épinglés, disposition et changement de pont', async ({ page }) => {
+  test('choix de cabine : maquette 3D sur la mer, préréglages de caméra, et passage 3D ↔ 2D par la tranche du pont', async ({ page }) => {
+    // Rendu logiciel (SwiftShader) et trois navigateurs en parallèle : la maquette et ses passages sont lents ici.
+    test.slow();
     await openBooking(page);
     const button3d = page.getByRole('button', { name: /Vue 3D/ });
     test.skip(await button3d.isDisabled(), 'WebGL indisponible dans ce Chromium sans écran');
+    const stage = page.locator('.fp-stage');
     await button3d.click();
     await expect(model(page).locator('canvas')).toBeVisible();
-    // Le message de chargement disparaît quand le modèle est affiché (il reste, en erreur, si WebGL échoue).
-    await expect(model(page).locator('.a3d-chargement')).toHaveCount(0, { timeout: 20_000 });
+    // Le plan monte dans le navire puis la maquette est seule à l'écran (le plan 2D reste monté, caché).
+    await expect(stage).toHaveAttribute('data-visual', 'navire', { timeout: 30_000 });
+    await expect(model(page).locator('.a3d-chargement')).toHaveCount(0);
+    await expect(page.locator('.fp-maquette__plan')).toHaveAttribute('data-visible', 'false');
     await expect(model(page).getByRole('button', { name: /^Dolce Vita, pont 9/ })).toBeAttached();
     await expect(page.getByText(/emplacements des cabines et des lieux approximatifs/)).toBeVisible();
 
-    await page.getByRole('button', { name: 'Navire assemblé' }).click();
-    await expect(page.getByRole('button', { name: 'Navire assemblé' })).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('button', { name: 'Ponts écartés' }).click();
+    // Préréglages de caméra et ponts écartés, posés sur la scène.
+    const reglages = page.getByRole('toolbar', { name: 'Réglages de la vue 3D' });
+    for (const nom of ['Profil', 'Dessus', 'Trois quarts']) {
+      await reglages.getByRole('button', { name: nom, exact: true }).click();
+      await expect(reglages.getByRole('button', { name: nom, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    }
+    const ecartes = reglages.getByRole('button', { name: 'Ponts écartés', exact: true });
+    await ecartes.click();
+    await expect(ecartes).toHaveAttribute('aria-pressed', 'true');
+    await ecartes.click();
+    await expect(ecartes).toHaveAttribute('aria-pressed', 'false');
+
+    // Choisir un pont depuis la 3D : sa tranche sort du navire et se pose comme le plan 2D, qui prend le relais.
     await deckTab(page, 8).click();
     await expect(deckTab(page, 8)).toHaveAttribute('aria-pressed', 'true');
-    await page.getByRole('button', { name: 'Vue d’ensemble' }).click();
+    await expect(stage).toHaveAttribute('data-visual', 'plan', { timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Plan 2D/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.fp-maquette__plan')).toHaveAttribute('data-visible', 'true');
+    await expect(page.locator('.fp-maquette__navire')).toHaveAttribute('data-visible', 'false');
+    await expect(page.locator('.fp-plan__svg')).toHaveAttribute('data-pont', /.+/);
+
+    // Et le chemin inverse, interrompu en route puis repris : on finit bien sur la maquette.
+    await button3d.click();
+    await expect(stage).toHaveAttribute('data-visual', 'vers-navire');
+    await page.getByRole('button', { name: /Plan 2D/ }).click();
+    await button3d.click();
+    await expect(stage).toHaveAttribute('data-visual', 'navire', { timeout: 15_000 });
     await expect(page.locator('details.fp-textalt')).toBeAttached();
+  });
+
+  test('choix de cabine : mouvements réduits, le passage 3D ↔ 2D est immédiat', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openBooking(page);
+    const button3d = page.getByRole('button', { name: /Vue 3D/ });
+    test.skip(await button3d.isDisabled(), 'WebGL indisponible dans ce Chromium sans écran');
+    const stage = page.locator('.fp-stage');
+    await button3d.click();
+    await expect(stage).toHaveAttribute('data-visual', 'navire', { timeout: 30_000 });
+    await page.getByRole('button', { name: /Plan 2D/ }).click();
+    await expect(stage).toHaveAttribute('data-visual', 'plan', { timeout: 1_500 });
+    await button3d.click();
+    await expect(stage).toHaveAttribute('data-visual', 'navire', { timeout: 1_500 });
   });
 
   test('exploration : vue 3D des plans, rotation, zoom, disposition des ponts et changement de pont', async ({ page }) => {

@@ -232,6 +232,48 @@
 .fp-root[data-embedded='true'] .fp-stage { height: clamp(380px, 62vh, 760px); }
 /* Maquette 3D de l'appli de Mehdi (Accueil3D) : elle remplit la scène ; ses propres styles sont préfixés .a3d. */
 .fp-ship-model { position: absolute; inset: 0; }
+/*
+ * Plan 2D et maquette 3D superposés (MaquetteStage.tsx) : la tranche du pont passe de l'un à l'autre. Le calque 3D,
+ * au-dessus, apparaît ou s'efface en fondu quand il montre la même image que le plan ; le plan 2D, lui, ne bouge pas.
+ */
+.fp-maquette__plan, .fp-maquette__navire { position: absolute; inset: 0; }
+.fp-maquette__plan { z-index: 1; }
+.fp-maquette__plan[data-visible='false'] { opacity: 0; pointer-events: none; }
+.fp-maquette__navire { z-index: 2; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out; }
+.fp-maquette__navire[data-visible='true'] { opacity: 1; }
+.fp-maquette__navire[data-active='true'] { pointer-events: auto; }
+.fp-maquette__vues { position: absolute; z-index: 4; top: 12px; right: 12px; display: flex; gap: 8px; animation: fp-maquette-in 0.3s ease-out both; }
+.fp-maquette__groupe { display: flex; }
+.fp-maquette__vues button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 0;
+  background: rgb(255 255 255 / 0.9); color: var(--fp-navy); font: 700 0.6875rem/1 var(--fp-font); letter-spacing: 0.04em;
+  text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 24px -14px rgb(37 43 106 / 0.7);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color 0.2s, color 0.2s;
+}
+.fp-maquette__groupe button + button { border-left: 1px solid rgb(37 43 106 / 0.12); }
+.fp-maquette__vues button[aria-pressed='true'] { background: var(--fp-navy); color: var(--fp-white); }
+.fp-maquette__vues button[aria-pressed='true'] .fp-icon { color: var(--fp-yellow); }
+.fp-maquette__vues button:not([aria-pressed='true']):hover { background: var(--fp-yellow); }
+.fp-maquette__vues button:focus-visible { outline: 2px solid var(--fp-navy); outline-offset: 2px; }
+.fp-maquette__charge {
+  position: absolute; z-index: 6; left: 50%; bottom: 16px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px;
+  margin: 0; padding: 8px 14px; background: rgb(255 255 255 / 0.92); color: var(--fp-navy); font-size: 0.75rem; font-weight: 700;
+  box-shadow: 0 10px 24px -14px rgb(37 43 106 / 0.7); white-space: nowrap;
+}
+.fp-maquette__roue { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(37 43 106 / 0.2); border-top-color: var(--fp-navy); animation: fp-maquette-roue 0.8s linear infinite; }
+@keyframes fp-maquette-roue { to { transform: rotate(360deg); } }
+@keyframes fp-maquette-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 640px) {
+  /* Téléphone : pictogrammes seuls (le nom reste lu par les lecteurs d'écran et affiché au survol). */
+  .fp-maquette__vues { top: 8px; right: 8px; gap: 6px; }
+  .fp-maquette__vues button { min-width: 40px; min-height: 40px; padding: 0 10px; justify-content: center; }
+  .fp-maquette__vues button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-maquette__navire { transition: none; }
+  .fp-maquette__vues { animation: none; }
+  .fp-maquette__roue { animation: none; }
+}
 .fp-stage__tools {
   position: absolute; z-index: 3; right: var(--fp-space-2); top: var(--fp-space-2); display: grid; gap: var(--fp-space-1);
 }

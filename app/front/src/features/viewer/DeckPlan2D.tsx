@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
 import { Maximize, Minus, Plus, ScanLine } from 'lucide-react';
 import type { PlanCabin, ShipConfig } from '../../types/ship';
@@ -7,6 +7,17 @@ import { deckName, directionLabels } from '../../data/ships';
 import { beamFitScale, centerOn, labelScale, outerViewBox, toOuter, visibleBox, type Box, type Orientation, type Vec, type ZoomState } from './planGeometry';
 import { PlanMinimap } from './PlanMinimap';
 import { VISUAL_LABEL, type DeckVisuals, type PlanMarker } from './types';
+import { rasterPlan, type ImagePlan } from './planRaster';
+
+/** Accès au plan affiché, pour le passage 2D ↔ 3D de la maquette (ShipViewer). */
+export interface DeckPlanHandle {
+  /** Pont dessiné et transformation plan (unités du plan) → pixels client ; null tant que le plan n'est pas prêt. */
+  projection(): { deck: number; matrice: DOMMatrix } | null;
+  /** Image du plan tel qu'il est affiché sur la zone donnée (coordonnées client). */
+  image(zone: DOMRect): Promise<ImagePlan | null>;
+  /** Termine d'un coup les animations d'entrée du plan (le passage depuis la 3D en tient lieu). */
+  finirEntree(): void;
+}
 
 interface Props {
   ship: ShipConfig;
@@ -29,6 +40,7 @@ interface Props {
    * `overview` montre tout le navire quand le plan est horizontal (grand écran), puis zoome sur la cabine touchée.
    */
   initialView?: 'reading' | 'overview';
+  handle?: Ref<DeckPlanHandle | null>;
 }
 
 const MAX_SCALE = 12;
@@ -52,11 +64,13 @@ function zoneSpans(cabins: PlanCabin[]): [string, number, number][] {
  * - Cadrage de lecture : la largeur du navire occupe la zone ; mini-carte pour la vue d'ensemble.
  * - Souris, molette, pincement, clavier (Tab entre cabines, Entrée/Espace, flèches pour se déplacer).
  */
-export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true, describe, wheelZoom = true, initialView = 'reading' }: Props) {
+export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interactiveAll = false, onCabin, label, minimap = true, describe, wheelZoom = true, initialView = 'reading', handle }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const zoom = useRef<ReactZoomPanPinchRef | null>(null);
   const overlayRef = useRef<SVGGElement | null>(null);
+  const composedRef = useRef<{ deck: number; svg: SVGSVGElement; deckLayer: SVGGElement } | null>(null);
+  const entreeFinie = useRef<SVGSVGElement | null>(null);
   const [size, setSize] = useState<{ W: number; H: number } | null>(null);
   const [state, setState] = useState<{ status: 'loading' | 'ready' | 'error'; message?: string }>({ status: 'loading' });
   const [ready, setReady] = useState(0);
@@ -92,6 +106,7 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       const composed = composePlan(ship, deck, { orientation, title: label ?? `Plan : ${deckName(ship, deck)}, ${ship.name}` });
       host.current.replaceChildren(composed.svg);
       overlayRef.current = composed.overlay;
+      composedRef.current = { deck, svg: composed.svg, deckLayer: composed.deckLayer };
       composed.svg.querySelectorAll<SVGGElement>('g[data-name]').forEach(g => {
         g.classList.add('fp-cabin');
         g.dataset.numero = g.getAttribute('data-name') ?? '';
@@ -102,6 +117,27 @@ export function DeckPlan2D({ ship, deck, visuals, focused, markers = [], interac
       setState({ status: 'error', message: error instanceof Error ? error.message : 'Plan illisible' });
     }
   }, [orientation, deck, deckInfo?.status, ship, label]);
+
+  useImperativeHandle(handle, () => ({
+    projection() {
+      const c = composedRef.current;
+      const m = c && c.svg.isConnected ? c.deckLayer.getScreenCTM() : null;
+      return c && m && state.status === 'ready' ? { deck: c.deck, matrice: DOMMatrix.fromMatrix(m) } : null;
+    },
+    image(zone) {
+      const c = composedRef.current;
+      return c ? rasterPlan(c.svg, c.deckLayer, zone) : Promise.resolve(null);
+    },
+    finirEntree() {
+      // Une fois par plan composé : les animations d'entrée n'existent qu'à la composition.
+      if (!composedRef.current || entreeFinie.current === composedRef.current.svg) return;
+      entreeFinie.current = composedRef.current.svg;
+      for (const a of stage.current?.getAnimations({ subtree: true }) ?? []) {
+        // Seules les animations finies (entrée du plan) ; le halo de la cabine choisie tourne en boucle.
+        if (Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity)) a.finish();
+      }
+    },
+  }), [state.status]);
 
   const apply = useCallback((z: ZoomState, animate = true, duration = 320) => {
     const api = zoom.current;
