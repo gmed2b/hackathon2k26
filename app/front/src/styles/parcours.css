@@ -215,7 +215,7 @@
   /* Commandes du plan : un seul bloc en bas à droite ; « Tout le pont » devient marine dès qu'on a zoomé. */
   & .fp-guided .fp-stage__tools { top: auto; right: 12px; bottom: 12px; display: flex; gap: 0; box-shadow: 0 12px 26px -14px rgb(37 43 106 / 0.7); }
   & .fp-guided .fp-stage__tools .fp-btn {
-    width: 40px; min-height: 40px; border: 0; border-radius: 0; background: var(--fp-white); color: var(--fp-navy); box-shadow: none;
+    width: 44px; min-height: 44px; border: 0; border-radius: 0; background: var(--fp-white); color: var(--fp-navy); box-shadow: none;
     transition: background-color 0.2s, color 0.2s;
   }
   & .fp-guided .fp-stage__tools .fp-btn + .fp-btn { border-left: 1px solid var(--fp-p-line); }

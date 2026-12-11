@@ -37,7 +37,7 @@ export function SelectionBar({ selectedCabins, onFocus, onContinue, onAdvice }: 
         })}
       </ul>
       {onAdvice && <button type="button" className="fp-btn fp-selbar__help" onClick={onAdvice}>
-        <Compass className="fp-icon" aria-hidden /> <span className="fp-selbar__help-pre">Me faire </span>conseiller
+        <Compass className="fp-icon" aria-hidden /> <span><span className="fp-selbar__help-pre">Me faire </span>conseiller</span>
       </button>}
       <button type="button" className="fp-btn fp-btn--primary fp-selbar__go" onClick={onContinue} disabled={!ready}>
         Continuer <ArrowRight className="fp-icon" aria-hidden />
