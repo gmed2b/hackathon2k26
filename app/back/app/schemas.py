@@ -17,7 +17,7 @@ class Schema(BaseModel):
 
 
 class Etiquettes(Schema):
-    """D'où vient l'élément : voir DONNEES-FICTIVES.md, section 2."""
+    """D'où vient l'élément : voir back/README.md, section « D'où viennent les données »."""
 
     source: str = Field(description="reel, a_verifier ou fictif")
     a_verifier: list[str] = Field(default_factory=list, description="champs douteux, à afficher « À vérifier »")

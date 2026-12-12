@@ -42,7 +42,7 @@ const estVoiture = (cle: string) => cle === 'voiture' || cle.startsWith('garage:
 const quitter = () => (router.canGoBack() ? router.back() : router.replace('/a-bord'));
 
 /**
- * Se faire guider vers une destination, comme avec un GPS (docs/plan-app-mobile.md § 4) :
+ * Se faire guider vers une destination, comme avec un GPS (mobile/README.md, « Le guidage ») :
  * le plan du navire en plein écran, la consigne en grand en haut, la destination et le temps restant dans un panneau
  * en bas qui se déplie sur la liste des étapes ; la réalité augmentée et la voix à portée de pouce.
  *
@@ -52,7 +52,7 @@ const quitter = () => (router.canGoBack() ? router.back() : router.replace('/a-b
  *
  * Plan : le navire de la réservation (paquet-navire/2 hors ligne, adapté par src/navigation/adaptateur.ts) ;
  * avec la réservation DEMO-FAC-001, le bâtiment de la fac qui joue le navire.
- * La position viendra du localisateur natif (modules/capteurs-bord) ; en attendant : étapes à la main, QR des paliers, simulation.
+ * Ce plan ne reçoit pas de position mesurée (seul l'écran AR utilise le localisateur natif) : étapes à la main, QR des paliers, simulation.
  */
 export default function Naviguer() {
   useKeepAwake();

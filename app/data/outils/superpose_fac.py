@@ -45,7 +45,7 @@ def vers_px(niv: str, x: float, y: float) -> tuple[float, float]:
 
 
 def main() -> None:
-    plan_v2 = CAO.parent / "batiment-v2.json"
+    plan_v2 = CAO.parent.parent.parent / "navires" / "FAC" / "sources" / "batiment-v2.json"
     plan = json.loads(plan_v2.read_text()) if plan_v2.exists() else None
     doc = ezdxf.readfile(CAO / "batiment-fac.dxf")
     msp = doc.modelspace()

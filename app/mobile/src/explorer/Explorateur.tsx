@@ -22,7 +22,7 @@ import { SceneExplorateur, type Vue } from './scene';
 import type { LieuExplo, NiveauExplo, SourceExplo } from './sources';
 
 /**
- * Explorer le navire : une seule scène, trois façons de la regarder (plan-app-mobile.md §3).
+ * Explorer le navire : une seule scène, trois façons de la regarder.
  *  1. vue éclatée (ouverture) : ponts écartés, pictogrammes des lieux, votre cabine, votre voiture ;
  *  2. vue pont : toucher un pont (ou le sélecteur à droite), vue de dessus, noms selon le zoom ;
  *  3. fiche lieu : toucher un pictogramme, bouton « Y aller » vers le guidage.

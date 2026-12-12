@@ -604,7 +604,7 @@ Un jour et demi, deux développeurs avec leurs agents. Dans l'ordre, chaque éta
    - Remesurer au télémètre ou au mètre les couloirs et les halls du parcours de démo.
    - Ajouter **les portes** (position, largeur), **les numéros de salle** et **la position et l'orientation de chaque affiche**.
    - RoomPlan pour vérifier, si un iPhone Pro est disponible.
-2. **Format `cf-plan/1`** : ajouter `portes` (avec `numero`) et les transmettre à l'écran AR (`DonneesGuidage`). C'est un changement de contrat, à écrire dans `docs/contrat-pont-natif.md` après accord.
+2. **Format `cf-plan/1`** : ajouter `portes` (avec `numero`) et les transmettre à l'écran AR (`DonneesGuidage`). C'est un changement de contrat, à écrire dans l’ancien contrat du pont natif (retiré depuis) après accord.
 3. **Enregistreur de session** (2 h) :
    - écrire en JSON les poses ARKit, les QR, les textes lus, le baromètre et les pas ;
    - ajouter une vue de débogage qui dessine le nuage et le groupe dominant sur le plan.

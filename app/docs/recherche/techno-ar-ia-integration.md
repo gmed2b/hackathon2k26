@@ -95,7 +95,7 @@ Veille du 10 décembre 2026 pour le défi Corsica Ferries. Elle complète [capte
 
 **L'erreur d'angle compte plus que l'erreur de position.** [Déduit, calcul] L'écart latéral vaut d × tan(θ). Avec 5° d'erreur sur 30 m : 30 × tan(5°) ≈ 2,6 m. Avec 2° : environ 1,05 m. Il faut donc des flèches courtes et un recalage fréquent.
 
-**Mise en œuvre dans notre architecture.** L'app hôte React Native lance déjà une session ARKit et lit les QR avec Vision ([contrat-pont-natif.md](../contrat-pont-natif.md)).
+**Mise en œuvre dans notre architecture.** L'app hôte React Native lance déjà une session ARKit et lit les QR avec Vision (ancien contrat du pont natif, retiré depuis).
 
 | Option | Comment | Ce qu'on sait |
 |---|---|---|
@@ -444,7 +444,7 @@ this.dispatchEvent(new CustomEvent('cabines-choisies', {
 2. **Au check-in** : monté dans GWT par JsInterop et Elemental2, ou dans une iframe en repli. Il remonte `cabines-choisies`. Le serveur Java revérifie.
 3. **Agent** : derrière notre API, jamais dans le navigateur. Sortie structurée (critères), choix des cabines par le code, rendu par nos composants (le principe d'A2UI). Repli sans agent toujours disponible.
 4. **À bord** : le paquet navire est servi en local. Pas de service worker ni de réseau. Le repérage reste celui du prototype : QR, capteurs, plan.
-5. **AR** : en bonus, en vue native, déclenchée par le web (`guider-ar`), bornée à un segment après un QR. Ce message et `ecouter` / `transcription` pour la voix seraient à ajouter au [contrat du pont natif](../contrat-pont-natif.md), après accord, ce document ne le modifie pas.
+5. **AR** : en bonus, en vue native, déclenchée par le web (`guider-ar`), bornée à un segment après un QR. Ce message et `ecouter` / `transcription` pour la voix seraient à ajouter au contrat du pont natif (retiré depuis), après accord, ce document ne le modifie pas.
 
 ### Les trois risques principaux
 

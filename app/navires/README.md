@@ -1,70 +1,37 @@
 # Les navires de la flotte (format cf-navire/1)
 
-Un seul modèle par navire, d'où sortent le plan 2D, les plans SVG du check-in, le graphe de navigation, le paquet
-hors ligne, les affiches QR et l'export IMDF. Personne ne redessine un plan à la main : on corrige le modèle,
-on publie, tout le reste est recalculé.
+Un seul modèle par navire, d'où sortent le plan 2D, les plans SVG du check-in, le graphe de navigation, les paquets
+hors ligne, les affiches QR et l'export IMDF. On ne redessine pas un plan à la main : on corrige le modèle, on
+publie, le reste est recalculé par le back.
 
-Pourquoi ce format : [docs/architecture-flotte.md](../docs/architecture-flotte.md).
+Le format (profil d'IMDF, ses deux écarts, la provenance obligatoire `cf.source`) et la façon dont un navire est rangé
+sur disque sont décrits dans le [README racine, section 5](../../README.md#5-imdf-et-le-format-cf-navire1). Le schéma
+complet : [schema/cf-navire-1.schema.json](schema/cf-navire-1.schema.json).
 
-## Le format
+## Navires présents
 
-**cf-navire/1** est un profil d'[IMDF](https://docs.ogc.org/cs/20-094/index.html) (Indoor Mapping Data Format,
-Apple, standard communautaire OGC 20-094) : les mêmes types d'objets GeoJSON, avec deux écarts assumés.
+| Code | Nom | Version publiée | D'où vient le modèle |
+|---|---|---|---|
+| `MSE` | Mega Serena | v3 | Plan général du chantier (Forship 26-000-001), lu par OCR et vectorisé dans `design/modele-3d/` ; numéros des SVG du check-in. 432 cabines (ponts 7, 8 et 11). Ponts 1, 2, 4 et 12 absents ; ponts 3 et 5 estimés |
+| `FAC` | Fac (démonstration) | v5 | Relevé CAO des plans d'évacuation ([../data/fac/cao/](../data/fac/cao/README.md)), puis retouché dans l'atelier. Au R+1, la salle de cours joue la cabine 7213, la porte de l'escalier A la cabine 8014, et le garage 3A est devant l'ascenseur |
 
-| Type | Ce que c'est à bord | Exemple |
-|---|---|---|
-| `venue` | le navire (ou le bâtiment de démo) | Mega Serena |
-| `level` | un pont, `ordinal` = numéro du pont, altitude dans `cf.altitude_m` | Pont 7, 19,8 m |
-| `unit` | un espace : cabine, coursive, hall, escalier, ascenseur, restaurant, garage… (`cf.type`) | cabine 7457 |
-| `opening` | une porte ou un passage entre deux espaces (`cf.unites`) | porte de la 7457 |
-| `relationship` | un escalier ou un ascenseur qui relie des ponts, avec sa couleur et son pictogramme | escalier rouge, étoile de mer |
-| `occupant` + `anchor` | un commerce et son point d'ancrage | Dolce Vita |
-| `amenity` | un service ponctuel : toilettes, information, défibrillateur… | toilettes du pont 7 |
-| `section` | une zone : zone de garage, avec l'escalier à prendre | Garage 5C-5D |
-| `repere` *(extension)* | un repère physique de localisation : QR « Scan & Go », plaque, panneau | QR 7A |
-
-Écarts avec IMDF :
-1. **Coordonnées en mètres** dans le repère du navire (x vers l'avant depuis le couple 0, y vers bâbord, z vers le
-   haut ; pour la fac x vers l'est, y vers le nord). Un navire bouge : le WGS84 n'a pas de sens à bord. L'export
-   IMDF strict pose le navire à un point d'ancrage fictif (`manifest.geo`).
-2. **Identifiants lisibles** (`MSE:unit:cabine-7457`) ; l'UUID v4 exigé par IMDF est dans `properties.uuid`,
-   dérivé de l'identifiant, donc jamais réattribué.
-
-Ce qui est propre au métier est dans `properties.cf` : type d'espace, numéro de cabine, côté, tranche,
-traversable, couleur d'escalier, et surtout **`source`** (document, méthode : relevé, OCR, interpolée, estimée,
-fictive… et `verifie`). Règle du projet : rien d'estimé ou d'inventé ne passe pour vrai.
-
-Le schéma complet : [schema/cf-navire-1.schema.json](schema/cf-navire-1.schema.json).
-
-## Un navire sur disque
-
-```
-navires/<CODE>/
-  modele/           le brouillon : manifest.json + un .geojson par type (trié par id, pour des différences lisibles)
-  catalogue.json    attributs commerciaux des cabines (catégorie, capacité, PMR, animaux, serrure) : hors plan
-  versions/         versions publiées, immuables : v0001.json, v0002.json…
-  sources/          documents d'origine (plan général, SVG du check-in, relevés) ; PDF et images compris (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication)
-  exploitation.json fermetures du jour (ascenseur en panne…), hors git
-```
-
-Navires présents :
-
-| Code | Nom | D'où vient le modèle |
-|---|---|---|
-| `MSE` | Mega Serena | plan général du chantier (Forship 26-000-001), OCR et vectorisation de `design/modele-3d/`, numéros des SVG du check-in. Ponts 1, 2, 4 et 12 absents ; ponts garage estimés |
-| `FAC` | Fac (démonstration) | relevé CAO des plans d'évacuation ; deux salles jouent les cabines 7213 et 8014, l'entrée le garage 3A |
+Les fichiers `sources/` du Mega Serena (plan général en PDF, SVG du check-in, relevés) sont des documents de Corsica
+Ferries ou de Forship. Ils sont versionnés avec l'accord du mentor parce que le dépôt est privé, et doivent être retirés
+avant toute publication.
 
 ## Le workflow
 
 1. **Amorcer** un navire depuis ses documents, une seule fois : un importeur par navire
-   (`back/app/navires/importeurs/mse.py`, `fac.py`) écrit `modele/`. Le relancer écrase le brouillon.
-2. **Corriger et compléter** dans l'atelier (`atelier/`) : espaces, portes, lieux, QR, catalogue.
+   (`back/app/navires/importeurs/mse.py`, `fac.py`) écrit `modele/`. **Le relancer écrase le brouillon**, y compris
+   les retouches faites dans l'atelier.
+2. **Corriger et compléter** dans l'atelier ([../atelier/](../atelier/README.md)) : espaces, portes, lieux, QR, catalogue.
 3. **Contrôler** : schéma, références, géométrie, chevauchements, portes, espaces isolés, accès sans marche des
    cabines PMR. Une erreur bloque la publication.
-4. **Publier** : une version immuable, avec sa note et son auteur. L'API passagers (`/flotte`) sert la dernière.
+4. **Publier** : une version immuable (`versions/vNNNN.json`), avec sa note et son auteur. L'API passagers (`/flotte`)
+   sert la dernière.
 5. **Mettre à jour la base des réservations** : `cd back && uv run python -m app.importation`, puis redémarrer l'API.
-6. **Exploiter** : fermer un ascenseur ou une coursive depuis l'atelier ; les itinéraires l'évitent tout de suite,
-   sans republier.
+6. **Exploiter** : fermer un ascenseur ou une coursive depuis l'atelier. Les itinéraires l'évitent tout de suite,
+   sans republier (`exploitation.json`, hors git).
 
 Un navire jumeau (même plan) se crée dans l'atelier à partir d'un autre : on ne corrige que les différences.
 
@@ -72,7 +39,23 @@ Un navire jumeau (même plan) se crée dans l'atelier à partir d'un autre : on 
 
 ```bash
 cd back
-uv run python -m app.navires.importeurs.fac        # amorcer la fac depuis son relevé
-uv run python -m app.navires.importeurs.mse        # amorcer le Mega Serena (le PDF du plan général : MSE_PLAN_PDF=…)
+uv run python -m app.navires.importeurs.fac        # amorcer la fac depuis son relevé (écrase le brouillon)
+uv run python -m app.navires.importeurs.mse        # amorcer le Mega Serena (écrase le brouillon)
 uv run pytest -q tests/test_navires.py             # contrôles, graphe, itinéraires, cycle de publication
 ```
+
+L'importeur du Mega Serena lit aussi `design/modele-3d/donnees/`. La variable `MSE_PLAN_PDF` permet de lui donner le
+PDF du plan général, qu'il copie dans `sources/` ; sans elle, l'import tourne quand même.
+
+## Limites
+
+- **Rien n'est vérifié sur place.** Tous les éléments des deux modèles portent `verifie: false`. Sur le Mega Serena,
+  les positions viennent d'un OCR et d'une vectorisation du plan général, et une partie est interpolée ou estimée
+  (ponts garage 3 et 5, zones de garage, une cinquantaine d'espaces). Sur la fac, l'échelle est estimée à ±6 %.
+- **Les 34 QR du Mega Serena sont supposés** : ce sont des repères manuscrits relevés sur le scan du plan général
+  (7A à 11F). Rien ne confirme que ce soient les QR « Scan & Go » du bord.
+- **Les attributs des cabines sont fictifs** pour les deux navires (`catalogue.json`, `source: fictif`).
+- **Le modèle publié de la fac n'est plus celui de l'importeur** : la v5 a été retouchée dans l'atelier (démo au R+1).
+  Relancer `importeurs.fac` reviendrait à l'ancienne disposition (cabine 8014 au R+2, garage dans le hall du RDC).
+- **Pas de verrou** : deux publications simultanées, ou un fichier de version supprimé, peuvent écraser une version
+  (voir [back/README.md](../back/README.md#limites)).

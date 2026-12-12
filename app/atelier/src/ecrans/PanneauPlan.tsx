@@ -170,7 +170,7 @@ export function PanneauPlan(props: {
             <span>{c.libelle}</span>
           </label>
         ))}
-        <label className="champ-case" title={props.fondDeclare && !props.fondDisponible ? 'Image non servie : l’API ne publie pas encore les fonds de pont (voir README).' : undefined}>
+        <label className="champ-case" title={props.fondDeclare && !props.fondDisponible ? 'Image du fond de pont introuvable sur le serveur.' : undefined}>
           <input
             type="checkbox"
             disabled={!props.fondDisponible}

@@ -39,14 +39,17 @@ Identifiants des nouveaux éléments : `CODE:type:clé`, clé en minuscules avec
 
 ## API utilisée (`/atelier`, voir `app/back/app/routes/atelier.py`)
 
-`GET /navires`, `POST /navires`, `GET /navires/{code}/brouillon`, `PUT|DELETE /navires/{code}/features/{id}`, `PUT /navires/{code}/catalogue/cabines/{numero}`, `GET …/controles`, `GET …/differences`, `POST …/publier`, `GET …/versions`, `GET …/itineraire`, `GET …/affiches`, `GET …/export/imdf`, `GET|POST|DELETE …/fermetures`.
+`GET|POST /navires`, `GET …/brouillon`, `PUT …/manifest`, `PUT|DELETE …/features/{id}`, `PUT …/catalogue/cabines/{numero}`, `GET …/controles`, `GET …/differences`, `POST …/publier`, `GET …/versions`, `GET …/itineraire`, `GET …/fonds/{pont}` (plan général en fond, `cf.plan_fond`), `GET …/affiches`, `GET …/export/imdf`, `GET|POST|DELETE …/fermetures`.
+
+L'API a aussi `DELETE /atelier/navires/{code}` (seulement pour un navire jamais publié, sinon `409 NAVIRE_PUBLIE`), `GET …/empreinte`, `GET …/plans/{pont}` et `GET …/graphe`. L'atelier ne s'en sert pas.
 
 ## Limites connues
 
-- Le plan général en fond (`cf.plan_fond`) vient de `GET /atelier/navires/{code}/fonds/{pont}`.
-- Pas de suppression de navire depuis l'atelier (l'API n'en a pas).
-- Pas de mise à jour en direct si quelqu'un d'autre modifie le même brouillon : rechargez la page.
-- Pas d'édition de forme libre (polygones) : un espace se crée en rectangle, puis se corrige en JSON (« Modifier en JSON »).
+- **Pas de bouton pour supprimer un navire.** L'API sait supprimer un navire jamais publié, et `api.ts` a la fonction (`supprimerNavire`), mais aucun écran ne l'appelle. Un navire publié ne se supprime pas.
+- **Pas de travail à plusieurs** : si quelqu'un d'autre modifie le même brouillon, rien ne vous prévient et la dernière écriture gagne. Rechargez la page avant de modifier.
+- **Pas d'édition de forme libre** (polygones) : un espace se crée en rectangle, puis se corrige en JSON (« Modifier en JSON »). Les ponts desservis par un escalier se changent aussi en JSON.
+- **Pas de comptes** : un seul jeton partagé, et « Votre nom » est déclaratif.
+- **Plan général en fond** : seulement sur les ponts 7 à 11 du Mega Serena (images de `design/modele-3d/textures/`). Les ponts 3, 5 et 6 et la fac n'en ont pas.
 
 ## Organisation du code
 

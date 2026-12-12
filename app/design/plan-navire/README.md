@@ -22,7 +22,7 @@ uv run --with svgelements python extraire_cabines.py && python3 generer_plan.py
 - **Tout le reste a été relevé à l'œil** sur les captures de l'app : coque, services, garages, escaliers et ascenseurs. Dans le JSON, ces éléments portent `source: "capture app, approx."`.
 - Les captures sont à la même échelle que les SVG (575 px pour 1750 unités).
 
-## Questions pour les coaches
+## Questions restées sans réponse
 
 1. **Pont 11.** Le SVG du check-in place les cabines 1151-1192 vers l'arrière, alors que l'app les montre au milieu du navire. Nous avons recalé le bloc sur l'app. Laquelle des deux sources a raison ?
 2. **Cabines absentes des SVG.** L'app annonce les plages 8401-8466 et 7201-7254, mais les SVG commencent à 8423 et 7213. Les cabines 8401-8422 et 7201-7212 existent-elles, et pourquoi ne sont-elles pas sélectionnables ?

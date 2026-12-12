@@ -1,7 +1,7 @@
 /**
  * Pont d'échange avec l'application hôte (page GWT, iframe, WebView).
  * PROPOSITION d'intégration : ces événements ne sont pas, à ce jour, supportés
- * par Corsica Ferries. Voir docs/integration-gwt-webview.md.
+ * par Corsica Ferries. Voir app/docs/integration.md.
  *
  * Sécurité :
  *  - les messages sortants ne partent que vers une origine autorisée (jamais '*') ;

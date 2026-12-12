@@ -1,7 +1,7 @@
 """Registre des domaines de données : d'où vient chaque domaine, réel ou fictif.
 
 C'est le seul endroit du back qui choisit entre données réelles et fictives (voir
-DONNEES-FICTIVES.md, section 6). Le reste du code lit la base, où chaque élément porte
+back/README.md, section « D'où viennent les données »). Le reste du code lit la base, où chaque élément porte
 son étiquette : `source`, `aVerifier`, `champsFictifs`.
 
 Règles de fusion, champ par champ, pour un même élément (même identifiant) :

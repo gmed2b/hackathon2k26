@@ -57,7 +57,7 @@ export interface ReservationCabins {
   traversee?: Crossing;
   /** « fictif » : réservation simulée pour la démonstration. */
   source?: string;
-  /** Type de véhicule, ou null sans véhicule. Absent de GET /cabines à ce jour (seulement dans /paquet). */
+  /** Type de véhicule, ou null sans véhicule. Renvoyé par GET /cabines et par /paquet. */
   vehicule?: string | null;
 }
 

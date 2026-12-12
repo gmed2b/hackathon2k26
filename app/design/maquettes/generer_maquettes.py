@@ -30,7 +30,6 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 APP = ICI.parent.parent
-RACINE = APP.parent
 SORTIE = ICI / "corsica-ferries.figcraft"
 RENDUS = ICI / "rendus"
 POLICES = ICI / "polices"
@@ -1303,13 +1302,13 @@ def sha(p):
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="maquettes-"))
     images = {
-        "ho4": RACINE / "references/01-officiel-cabines/cabineHO4.jpg",
-        "ho4b": RACINE / "references/01-officiel-cabines/cabine1HO4.jpg",
-        "cc4": RACINE / "references/01-officiel-cabines/cabineCC4.jpg",
-        "lux": RACINE / "references/01-officiel-cabines/cabineLUX.jpg",
+        "ho4": APP / "design/maquettes/images/cabineHO4.jpg",
+        "ho4b": APP / "design/maquettes/images/cabine1HO4.jpg",
+        "cc4": APP / "design/maquettes/images/cabineCC4.jpg",
+        "lux": APP / "design/maquettes/images/cabineLUX.jpg",
         "rendu": APP / "design/modele-3d/rendus/mega-serena-trois-quarts.png",
         "panneau": APP / "docs/fournis/photo-panneau-mega-serena-pont-9.jpg",
-        "coursive": RACINE / "references/03-photos-commons/interior-of-mega-victoria-ship-1988/MV_Corridor_Deck_6_06_2023.jpg",
+        "coursive": APP / "design/maquettes/images/MV_Corridor_Deck_6_06_2023.jpg",
     }
     video = APP / "docs/fournis/checkin_cabine.mp4"
     if video.exists():

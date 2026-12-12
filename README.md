@@ -18,6 +18,8 @@ Texte officiel : [app/docs/defi.md](app/docs/defi.md). Briefing oral du mentor :
   - à bord, le module s'affiche dans l'**app mobile React Native** existante.
 - **Barème**, par ordre d'importance : réflexion et scénarios, expérience utilisateur, intégration dans l'écosystème, clarté du code, nouvelles fonctionnalités, avancement, mobilité et hors connexion, sécurité, open data, couverture du cahier des charges.
 
+**Pour qui.** Le cas le plus courant : une famille en voiture, traversée de nuit Toulon → Ajaccio, deux adultes et deux enfants, embarquement tardif, sacs à la main. Mais aussi les passagers en fauteuil, avec un chien, ou qui ont le mal de mer.
+
 **Le problème vécu.** Le passager arrive au garage et lit « Poisson 4 » sans savoir ce que ça veut dire. Il monte, se retrouve devant le plan de tous les ponts et ne sait ni où aller ni ce qu'il y a à bord. Le lendemain matin, il doit retrouver sa voiture.
 
 **Notre parti pris.** Un navire est décrit **une seule fois**, dans un format normé (IMDF). Tout le reste en est calculé : le plan 2D, les SVG compatibles avec le check-in GWT, la maquette 3D, le graphe de navigation, les itinéraires, le paquet hors ligne et les affiches QR. Corriger un plan, c'est corriger le modèle et publier.
@@ -66,7 +68,7 @@ flowchart LR
 |---|---|
 | back | Python 3.11+, FastAPI, SQLModel / SQLite, networkx (graphe), shapely (géométrie), jsonschema, svgelements, uv, pytest |
 | atelier | React 19, TypeScript, Vite, plan dessiné en SVG maison, qrcode |
-| front | React 19, TypeScript strict, Vite, Three.js (+ React Three Fiber), Zustand, Tailwind préfixé `fp:`, framer-motion, IndexedDB, service worker, Vitest, Playwright |
+| front | React 19, TypeScript strict, Vite, Three.js (+ React Three Fiber), Zustand, Tailwind préfixé `fp:`, IndexedDB, service worker, Vitest, Playwright |
 | mobile | Expo SDK 58 (React Native 0.88), Expo Router, expo-sqlite, expo-camera, Three.js **WebGPU** natif (`react-native-webgpu`), dev-client |
 | module natif | Swift, Expo Modules API, ARKit, RealityKit, CoreMotion, Vision |
 | modèle 3D | Blender (scripts Python), glTF compressé meshopt |
@@ -81,7 +83,7 @@ Pour Corsica Ferries, c'est un format ouvert et lisible, versionnable dans git, 
 
 ### Le profil cf-navire/1
 
-Schéma complet : [app/navires/schema/cf-navire-1.schema.json](app/navires/schema/cf-navire-1.schema.json) (JSON Schema 2020-12). Pourquoi ce choix, en détail : [app/docs/architecture-flotte.md](app/docs/architecture-flotte.md).
+Schéma complet : [app/navires/schema/cf-navire-1.schema.json](app/navires/schema/cf-navire-1.schema.json) (JSON Schema 2020-12).
 
 | Type IMDF | À bord | Propriétés métier (`properties.cf`) |
 |---|---|---|
@@ -217,7 +219,7 @@ Les deux paquets portent un `ETag` (empreinte sha256) et répondent `304` si rie
   - Hors PMR, l'ascenseur est pénalisé de 20 m équivalents.
   - Les éléments fermés (`exploitation.json`) sont retirés du graphe.
   - Les consignes en français sont découpées aux virages de 35° ou plus : « vers l'avant », « à bâbord ».
-- **Départ et arrivée** acceptent un id, un numéro de cabine, un contenu de QR (`cfnav://…`) ou une position `pos:<pont>:<x>:<y>`.
+- **Départ et arrivée** acceptent un id, un numéro de cabine, un contenu de QR (`cfnav://…`) un code de QR (`7A`) ou une position `pos:<id du pont>:<x>:<y>`.
 
 ## 7. Comment fonctionne chaque partie
 
@@ -239,7 +241,7 @@ Il a huit écrans : Flotte, Plan (édition des espaces, portes, lieux, QR sur fo
 ### La web app d'enregistrement (`app/front/`)
 
 - **Parcours** : le mail d'enregistrement (`npm run email`), puis `/module/booking?reservationId=…`. La réservation est déjà chargée. Le passager voit le plan 2D, **composé à partir du modèle**, ou la maquette 3D (GLB du Mega Serena). Il a ensuite :
-  - un conseiller (calme, proximité de l'escalier de son garage, PMR, animaux) ;
+  - un conseiller, qui pose une question à la fois (type de cabine, proximité, animal, mal de mer, priorité) et fait suivre le plan ;
   - la mer du jour (Open-Meteo) ;
   - les photos des cabines.
 
@@ -252,7 +254,7 @@ Il a huit écrans : Flotte, Plan (édition des espaces, portes, lieux, QR sur fo
   - une page hôte de démonstration ;
   - un service worker pour le hors ligne.
 
-  Détail : [app/front/docs/integration-gwt-webview.md](app/front/docs/integration-gwt-webview.md).
+  Détail : [app/docs/integration.md](app/docs/integration.md).
 
 ### L'app mobile (`app/mobile/`)
 
@@ -293,7 +295,6 @@ Il s'agit d'un module Expo local, écrit en Swift et autolinké. Son pod est com
   - les flèches n'apparaissent que si le suivi est bon et que le sol a été vu.
 - **Recalage sur le modèle** : un QR « Scan & Go » vu par la caméra donne une position absolue.
   - `PoseQr.swift` calcule le centre et la normale du QR dans le monde ARKit. Plusieurs poses sont moyennées avant d'être passées au localisateur.
-  - Le passager peut aussi toucher son point de départ sur le plan.
   - Après plus de 3 s de relocalisation, la session est réinitialisée puis réancrée.
 
 #### Les capteurs
@@ -305,21 +306,21 @@ Il s'agit d'un module Expo local, écrit en Swift et autolinké. Son pod est com
   - **Pas de boussole** : l'acier du navire fausse le magnétomètre.
 - **Vision** :
   - `VNDetectBarcodesRequest` lit les QR sur l'image ARKit, toutes les 0,15 s en guidage ;
-  - `VNRecognizeTextRequest` lit les numéros de porte. Le code est prêt, mais il est inactif tant que le plan ne contient pas les numéros.
+  - `VNRecognizeTextRequest` lit les numéros de porte (7213 et 8014 à la fac). C'est actif, mais ça n'a jamais été vérifié sur place.
 - **Le localisateur** (`ios/Localisation/`, Swift pur, sans dépendance à iOS) est un **filtre à 1000 particules** sur la transformation entre le repère ARKit et le plan du navire (angle, échelle, translation, pont).
   - Il avance tous les 0,25 m de trajectoire ARKit.
   - Une particule qui traverse un mur prend un poids nul. Les murs viennent d'une grille praticable de 10 cm (`CartePraticable`, parcours d'Amanatides–Woo) : c'est du **map matching par les murs**.
-  - Les QR, les portes et le point touché sont des observations absolues.
+  - Les QR et les numéros de porte lus sont des observations absolues.
   - Le **changement de pont** (`DetecteurEtage`) combine le dénivelé ARKit et le baromètre. Il n'est admis que près d'un escalier ou d'un ascenseur, et si le dénivelé est cohérent.
   - Si le suivi ARKit est perdu plus d'une seconde, le localisateur se replie sur les pas. Dans un ascenseur, il gèle ARKit.
   - L'estimation passe à « converge » quand le groupe de particules dominant est net et que le rayon d'incertitude est d'au plus 3 m.
-  - Côté JS, l'itinéraire est recalculé dès que l'écart à la position réelle dépasse 3 à 5 m.
+  - Côté JS, l'itinéraire est recalculé à la première position sûre à plus de 3 m du tracé, puis à chaque écart de plus de 5 m, au plus toutes les 4 s.
 - **Rejeu et tests** :
   - des sessions de capteurs peuvent être enregistrées au format `cf-session/1`, avec un geste caché (5 touchers sur le titre) ;
   - le même pilote les rejoue en direct ou en test ;
   - les tests SwiftPM sont dans `tests-localisation/` (`swift test`) : carte, localisateur, pilote, diagnostic, sur le plan de la fac.
 
-Format des QR : `cfnav://<navire>/repere/<id>`, par exemple `cfnav://fac-demo/repere/QR-R1-ESC-A`. Contrat détaillé : [app/docs/contrat-pont-natif.md](app/docs/contrat-pont-natif.md). Protocole de repérage à la fac : [app/docs/reperage-ar.md](app/docs/reperage-ar.md).
+Format des QR : `cfnav://<navire>/repere/<id>`, par exemple `cfnav://fac-demo/repere/QR-R1-ESC-A`. Principe, calcul de la pose d'un QR et protocole de test à la fac : [app/docs/reperage-ar.md](app/docs/reperage-ar.md).
 
 ## 8. Lancer en local (Mac)
 
@@ -359,7 +360,7 @@ Réservations de démo :
 Tests :
 
 ```sh
-cd app/back && uv run pytest -q                            # 40 tests : API, navires, réservations, sources
+cd app/back && uv run pytest -q                            # API, navires, réservations, sources
 cd app/front && npm test && npm run test:e2e                # Vitest + Playwright
 cd app/atelier && npm test
 cd app/mobile && npx tsc --noEmit && npx tsx --test src/navigation/tests/navigation.test.ts
@@ -368,18 +369,56 @@ cd app/mobile/modules/capteurs-bord/tests-localisation && swift test -c release
 
 ## 9. Ce qui est simulé (à dire au jury)
 
-- **Le navire est joué par le bâtiment de la fac** (`navires/FAC/`), relevé sur les plans d'évacuation. Deux salles jouent les cabines 7213 et 8014, et l'entrée joue le garage 3A.
-- **L'API de choix de cabine est simulée** : disponibilités, autres passagers et réservations sont fictifs (`app/back/data/fictif/`, documentés dans [DONNEES-FICTIVES.md](app/back/DONNEES-FICTIVES.md)).
-- **Les attributs commerciaux des cabines du Mega Serena sont fictifs** : catégorie, capacité, PMR, animaux. Ponts 1, 2, 4 et 12 absents ; ponts garage estimés.
+- **Le navire est joué par le bâtiment de la fac** (`navires/FAC/`), relevé sur les plans d'évacuation. Dans la version publiée (v5), tout se joue au R+1 : le garage 3A est devant l'ascenseur, la salle de cours joue la cabine 7213 et la porte de l'escalier A la cabine 8014.
+- **L'API de choix de cabine est simulée** : disponibilités, autres passagers et réservations sont fictifs (`app/back/data/fictif/`, voir [app/back/README.md](app/back/README.md)).
+- **Les attributs commerciaux des cabines du Mega Serena sont fictifs** : catégorie, capacité, PMR, animaux. Ponts 1, 2, 4 et 12 absents ; ponts 3 et 5 estimés à partir du contour du pont 6.
 - **L'app mobile n'est pas celle de la compagnie** : elle en reprend l'architecture et la marque pour montrer l'intégration. Elle n'est publiée sur aucun store.
 - **Les QR de bord** ont été imprimés et collés par l'équipe aux paliers de la fac (`app/data/fac/qr-codes-a-imprimer.pdf`).
-- **La précision du repérage AR n'a pas été mesurée** : aucun chiffre n'est annoncé.
 
-## 10. Le dépôt
+## 10. Les limites, honnêtement
+
+Ce qui suit vient d'une relecture du code à la fin du hackathon. Le détail est dans la section « Limites » du README de chaque appli.
+
+**Jamais mesuré**
+- **La précision du repérage n'a jamais été mesurée sur un téléphone.** L'écran AR a tourné sur iPhone à la fac (vidéo du pitch), mais aucune marche réelle n'a été enregistrée ni rejouée. Les seuls chiffres viennent de trajets simulés sur le Mac.
+- Rien n'a été essayé sur un navire en mouvement. ARKit peut y dériver.
+- Aucun test avec de vrais passagers. L'étude UX mesure des positions à l'écran, pas l'usage.
+
+**Données**
+- Aucun élément des deux modèles n'est vérifié sur place (`verifie: false` partout). Sur le Mega Serena, 53 espaces sont estimés et 58 interpolés. Les 34 QR sont des repères supposés. L'échelle de la fac est estimée à ±6 %.
+- Les attributs commerciaux de toutes les cabines sont fictifs, et les cabines attribuées par défaut ont été choisies à la main : on ne connaît pas la vraie règle.
+- Les durées d'itinéraire sont des estimations : 1,2 m/s à pied, 0,8 m/s en PMR, 30 s par ascenseur.
+
+**Pas fait**
+- La web app ne trace aucun itinéraire, alors que le back sait le calculer. Elle n'évalue ni le calme ni la proximité des ascenseurs : le conseiller les marque « non évaluable ».
+- Le conseiller comprend les phrases par mots-clés. Il n'utilise aucun modèle de langage.
+- La serrure connectée est seulement affichée : aucune cabine ne s'ouvre. Pas de prix, de paiement ni de vraie connexion au compte Corsica Ferries.
+- On ne sait pas où la voiture est garée : le paquet du passager calcule les trajets depuis toutes les zones de garage.
+- L'AR ne marche que sur le plan de la fac. Sur le Mega Serena, le bouton propose la démo de la fac.
+- Le plan 2D du mobile (Naviguer) ne reçoit aucune position mesurée : on avance par étapes, par QR ou par « J'y suis ».
+- Les données open data ne sont pas utilisées, sauf la météo marine d'Open-Meteo.
+
+**Essayé, mais pas abouti**
+- **QR sans orientation** : aucune des affiches de la fac n'a son orientation relevée. Le QR donne alors la position seule, et le cap vient des premiers pas. En simulation, le filtre se trompe un moment dans l'escalier en colimaçon.
+- Les murs vus par ARKit sont enregistrés mais pas utilisés par le localisateur. Le point de départ touché sur le plan est prévu dans la vue native, mais l'app ne le transmet pas.
+- Les tests Swift tournent sur le relevé CAO de la fac, avec ses murs. L'app envoie un plan exporté du paquet, sans murs : aucun test ne couvre ce plan-là.
+- **Code mort** : l'API `CapteursBord` (mesures brutes, affluence Bluetooth, balises iBeacon), écrite pour l'ancienne architecture WebView, n'est plus appelée. Les autorisations Bluetooth et localisation d'`app.json` ne servent qu'à elle.
+
+**Intégration et plateformes**
+- Le web component `<cf-navire>`, le protocole `postMessage` et la WebView sont des propositions. Ils ne sont pas testés dans le vrai moteur GWT ni dans l'app de la compagnie, et `<cf-navire>` n'a pas de test automatique.
+- La web app n'est testée que sous Chromium (Vitest et Playwright). Ni Safari, ni Firefox, ni lecteur d'écran.
+- L'app mobile ne tourne en pratique que sur iOS : le module natif n'a que du code Apple, et l'app n'a jamais été construite pour Android.
+
+**Bugs connus**
+- `depot.publier()` numérote la version suivante en comptant les fichiers, sans verrou. Si une version manque, ou si deux publications partent en même temps, une version existante est écrasée.
+- Rien n'empêche deux personnes de modifier le même brouillon en même temps. Les fermetures n'expirent jamais.
+- Chaque import de la base efface les choix de cabine. Relancer l'importeur de la fac ramènerait l'ancienne disposition et perdrait la v5 retouchée dans l'atelier.
+- `champsFictifs` mélange `accessiblePMR` (camelCase) et `animaux_acceptes` (snake_case).
+
+## 11. Le dépôt
 
 ```
 app/
-  SPEC.md        le produit (source de vérité pendant le hackathon)
   CLAUDE.md      règles de l'équipe et des agents de code
   navires/       les navires au format cf-navire/1 : MSE (Mega Serena), FAC (démo) ; schéma JSON
   back/          API FastAPI + SQLite + bibliothèque cf-navire (importeurs, contrôles, graphe, export IMDF)
@@ -387,12 +426,11 @@ app/
   front/         web app d'enregistrement (choix de cabine)
   mobile/        app iOS (Expo) + module natif Swift capteurs-bord
   data/          GLB allégé du navire, relevé CAO de la fac, outils de conversion et affiches QR
-  design/        modèle Blender du Mega Serena, plan vectoriel, maquettes, tableau blanc, pitch
+  design/        modèle Blender du Mega Serena, plan vectoriel, maquettes, pitch
   docs/          défi, briefing, contrats, études UX, recherches, fichiers fournis
-references/      plans, photos et modèles 3D publics de la flotte (usage interne, à ne pas republier)
 ```
 
-> Les fichiers fournis par Corsica Ferries (`app/docs/fournis/`, `app/navires/MSE/sources/`) et les références visuelles sont versionnés avec l'accord du mentor parce que le dépôt est privé. **Retirez-les avant toute publication.**
+> Les fichiers fournis par Corsica Ferries (`app/docs/fournis/`, `app/navires/MSE/sources/`) et les photos officielles des cabines (`app/front/src/assets/cabins/`, `app/design/maquettes/images/`) sont versionnés avec l'accord du mentor parce que le dépôt est privé. **Retirez-les avant toute publication.**
 
 ## L'équipe
 

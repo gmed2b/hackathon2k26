@@ -2,6 +2,10 @@
 
 > **Statut : proposition.** Nous ne connaissons ni le code GWT ni l'infrastructure de Corsica Ferries. Les routes, événements et extraits ci-dessous sont des propositions à valider avec leurs équipes ; rien ne suppose qu'ils existent déjà côté Corsica Ferries.
 
+Ce document décrit comment la web app de choix de cabine ([front/](../front/README.md), servie sous `/module/`) s'insère dans le site et dans l'app de la compagnie. Le code est dans `front/src/services/host/bridge.ts`, `front/public/module/cf-navire.js` et `front/public/module/host-demo.html`.
+
+Notre app mobile ([mobile/](../mobile/README.md)) est **native** : elle n'utilise pas de WebView et n'embarque pas ce module. La WebView (§ 6) reste l'intégration que nous proposons pour l'app existante de Corsica Ferries ; elle n'a été essayée sur aucun appareil.
+
 ## 1. Principe
 
 Le module est une application statique (HTML, JS, CSS, SVG) qui ne remplace pas le moteur de réservation : il s'affiche **dans** l'étape « Installations » du check-in, reçoit l'identifiant de réservation, et rend la main à l'hôte avec la sélection. La décision finale reste au serveur de réservation.
@@ -19,7 +23,8 @@ Page GWT (étape Installations)                 Module /module/ (iframe ou WebVi
 
 ## 2. Déploiement
 
-- `npm run build` produit `dist/module/index.html`, `dist/assets/*` (fichiers versionnés par empreinte), `dist/module/ships/<code>/signage/*` (photos de panneaux), `dist/module/sw.js`, `dist/module/host-demo.html`.
+- `npm run build` (dans `front/`) produit `dist/index.html` (redirection vers `/module/booking`), `dist/module/index.html`, `dist/assets/*` (fichiers versionnés par empreinte), `dist/module/ships/<code>/signage/*` (photos de panneaux), `dist/module/sw.js`, `dist/module/precache.json`, `dist/module/host-demo.html`, `dist/module/cf-navire.js`.
+- Le modèle du navire vient du back (`GET /flotte/{code}`), pas du build ; l'API aussi (`VITE_API_URL`, voir `front/.env.example`).
 - Servir `dist/` derrière le serveur Java (ou un CDN) **sous le même domaine que le check-in** est recommandé : cookies de session sans CORS, pas de cookies tiers, service worker de même origine. Exemple : `https://www.corsica-ferries.fr/module/`.
 - Le serveur doit renvoyer `module/index.html` pour `/module/booking`, `/module/explore` et `/module/navigation` (les routes en hash `#/booking` fonctionnent sans réécriture).
 - Ressources du navire sur un autre emplacement : `VITE_MODULE_ASSETS_URL`.
@@ -43,6 +48,8 @@ Paramètre `embedded=true` (ou `1`) :
   allow="camera"             <!-- seulement pour la lecture de QR code (page navigation) -->
   loading="lazy"></iframe>
 ```
+
+La page de démonstration `front/public/module/host-demo.html` (servie sous `/module/host-demo.html`) fait exactement cela : elle charge le module en iframe sur `DEMO-PLAN-001`, affiche les événements reçus après vérification de l'origine et de la source, et envoie les trois commandes (le bouton de changement de réservation charge `EXEMPLE-001`).
 
 Si l'iframe doit être en `sandbox`, il faut au minimum `allow-scripts allow-same-origin` (IndexedDB, service worker, appels API de même origine).
 
@@ -75,8 +82,11 @@ Enveloppe unique : `{ protocol: "corsicaferries", version: 1, type: string, payl
 
 - Le module n'accepte que les origines de `VITE_HOST_ORIGINS` (plus la sienne) ; tout message mal formé, de version inconnue ou avec des champs en trop est **ignoré** (tests : `tests/unit/bridge.test.ts`).
 - Origine cible des événements : `?hostOrigin=` si elle est dans la liste blanche, sinon l'origine du document parent si elle est autorisée ; **jamais `'*'`**.
-- L'hôte doit faire de même : vérifier `event.origin` **et** `event.source === iframe.contentWindow`, le protocole et la version (voir `public/module/host-demo.html`).
+- L'hôte doit faire de même : vérifier `event.origin` **et** `event.source === iframe.contentWindow`, le protocole et la version (voir `front/public/module/host-demo.html`).
+- Le nom du protocole, `corsicaferries`, et des ponts natifs (`CorsicaFerriesNative`) vient d'un nom de travail du projet. Il est gardé tel quel dans le code.
 - `selection:confirmed` est une **information d'interface**, pas une preuve : le serveur Java doit relire l'état de la réservation avant de passer à l'étape suivante.
+
+Tests : `front/tests/unit/bridge.test.ts` (validation des messages) et `front/tests/e2e/integration.spec.ts` (mode intégré, page hôte simulée dans les deux sens, hors connexion).
 
 ### Exemple côté GWT (JSNI, illustratif)
 
@@ -94,7 +104,31 @@ private native void listenToCabinModule(String moduleOrigin, JavaScriptObject fr
 }-*/;
 ```
 
-## 5. WebView de l'application mobile
+## 5. L'élément `<cf-navire>`
+
+`front/public/module/cf-navire.js` est un web component sans dépendance. Il ouvre le module dans une iframe (`embedded=true`, `hostOrigin` de la page, route `#/booking`) et traduit les messages `postMessage` en événements DOM. La page hôte n'a pas à écrire le code d'écoute du § 4.
+
+```html
+<script type="module" src="/module/cf-navire.js"></script>
+<cf-navire reservation="FAMILLE-001"></cf-navire>
+<script>
+  document.querySelector('cf-navire').addEventListener('cabines-choisies', e => console.log(e.detail.numeros));
+</script>
+```
+
+| Événement DOM | Détail | Message d'origine |
+|---|---|---|
+| `navire-pret` | `{ reservation, navire }` | `module:ready` |
+| `selection-modifiee` | `{ reservation, numeros, aChoisir }` | `selection:changed` |
+| `cabines-choisies` | `{ reservation, numeros, statut, simulation }` | `selection:confirmed` |
+| `choix-annule` | `{ reservation }` | `selection:cancelled` |
+| `navire-erreur` | `{ code, message, statut }` | `module:error` |
+
+`module:resize` règle la hauteur de l'iframe (320 px au moins). Changer l'attribut `reservation` envoie `host:set-reservation`. L'élément n'accepte que les messages de son iframe et de l'origine du module. L'origine de la page hôte doit figurer dans `VITE_HOST_ORIGINS` au build du module, sinon le module ne lui envoie rien. **Aucun test automatique** ne couvre cet élément.
+
+## 6. WebView de l'application mobile (proposition)
+
+Rappel : notre app mobile est native et n'utilise pas ce pont. Ce qui suit vaut pour une app qui chargerait le module dans une WebView, comme celle de Corsica Ferries. Le code côté module existe ; il n'a été essayé sur aucun appareil.
 
 Le module publie aussi chaque événement (chaîne JSON) sur les ponts natifs s'ils existent :
 
@@ -112,11 +146,11 @@ Points d'attention :
 - **Caméra (QR)** : `BarcodeDetector` n'existe pas partout (absent de Safari/WKWebView). Le module propose alors la saisie ou l'appui sur le plan ; l'application peut aussi scanner nativement puis ouvrir l'URL `…/module/navigation?ship=MSE&at=cabin:7141`.
 - Respecter les zones sûres (`env(safe-area-inset-bottom)` est déjà pris en compte par la barre mobile et les panneaux).
 
-## 6. QR codes à bord (proposition)
+## 7. QR codes à bord (proposition)
 
 Format court `FP1:<navire>:D<pont>[:C<cabine repère>]` (ex. `FP1:MSE:D7:C7141`) ou URL du module `…/module/navigation?ship=MSE&at=cabin:7141` (ouvre directement le module depuis l'appareil photo). Une cabine repère absente des plans ou un autre navire sont refusés.
 
-## 7. À valider avec Corsica Ferries
+## 8. À valider avec Corsica Ferries
 
 1. Origines exactes du check-in, de l'application et du module (liste blanche, CSP `frame-ancestors`).
 2. Mode d'authentification de l'API (cookie de session de même domaine recommandé) et format de l'identifiant transmis.

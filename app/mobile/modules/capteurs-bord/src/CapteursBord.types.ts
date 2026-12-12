@@ -1,6 +1,6 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
-/** Message du pont, au format de docs/contrat-pont-natif.md (champ « t » = type). */
+/** Message de l'ancien pont vers la WebView (champ « t » = type). API plus appelée par l'app : voir mobile/README.md, « Limites ». */
 export type MessagePont = { t: string; [cle: string]: unknown };
 
 export type CapteursBordModuleEvents = {

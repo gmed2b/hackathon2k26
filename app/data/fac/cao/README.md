@@ -1,6 +1,6 @@
 # Relevé CAO du bâtiment de la fac
 
-Le bâtiment de la fac joue le navire dans la démo de guidage (SPEC.md, section 8). Ce dossier contient son relevé CAO, refait à partir des photos des plans d'évacuation, ainsi que la chaîne qui produit le relevé `navires/FAC/sources/batiment-v2.json` (format cf-plan/2, source du modèle cf-navire/1 de la fac) et la maquette `../batiment-v2.glb`.
+Le bâtiment de la fac joue le navire dans la démo de guidage (voir le [README racine](../../../../README.md), section « Ce qui est simulé »). Ce dossier contient son relevé CAO, refait à partir des photos des plans d'évacuation, ainsi que la chaîne qui produit le relevé `navires/FAC/sources/batiment-v2.json` (format cf-plan/2, source du modèle cf-navire/1 de la fac) et la maquette `../batiment-v2.glb`.
 
 **Rien n'a été mesuré sur place.** Toutes les longueurs viennent d'une échelle estimée d'après les normes. Les hauteurs d'étage sont estimées elles aussi. Chaque élément du plan porte la source « plan d'évacuation, relevé CAO » et une fiabilité.
 
@@ -14,7 +14,7 @@ La v1 (`batiment.json`, `batiment.glb`, `blender_fac.py`, `releve_fac.py`) est r
 | `batiment-fac.scr` | Script CADCraft qui produit le DXF. Il est généré par `../../outils/releve_cao_fac.py`. |
 | `fonds/<NIV>-redresse.jpg` | Photos redressées : vue de face, nord en haut. `homographies.json` donne les transformations, `insertion-fonds.json` la position de chaque photo dans le dessin. |
 | `rendus/cotes-<NIV>.png` | Rendu CADCraft de chaque étage avec ses cotes (toutes estimées). |
-| `rendus/superposition-<NIV>.jpg` | Le dessin superposé sur la photo redressée : murs en rouge, portes en jaune, espaces en vert, escaliers en bleu, ascenseur en magenta, QR en orange. Le graphe de circulation est en bleu foncé et les lieux en violet. |
+| `rendus/superposition-<NIV>.jpg` | Le dessin superposé sur la photo redressée : murs en rouge, portes en jaune, espaces en vert, escaliers en bleu, ascenseur en magenta, QR en orange. Le graphe de circulation est en bleu foncé et les lieux en violet, quand le script trouve le relevé (voir plus bas). |
 
 ## Refaire la chaîne
 
@@ -29,6 +29,8 @@ uv run dxf_vers_plan.py       # DXF → navires/FAC/sources/batiment-v2.json (é
 uv run plan_vers_glb.py       # relevé → ../fac/batiment-v2.glb
 uv run superpose_fac.py       # contrôle visuel → cao/rendus/superposition-*.jpg
 ```
+
+Attention : `superpose_fac.py` cherche encore le relevé dans `data/fac/batiment-v2.json`, son ancienne place. Il ne le trouve plus : relancé aujourd'hui, il produit des superpositions sans graphe ni lieux (le code est à corriger, le chemin est dans `main()`).
 
 ## Méthode
 
@@ -75,7 +77,7 @@ La médiane vaut **0,0136 m/px** et les indices vont de 0,0131 à 0,0145, d'où 
 
 ## Ce que le relevé dit du bâtiment
 
-Les données de la démo viennent des réponses du capitaine.
+Les données de la démo viennent des réponses du capitaine. **Attention : c'est la disposition du relevé, et donc de l'importeur.** Le modèle publié de la fac (`navires/FAC/`, v5) a été retouché ensuite dans l'atelier : la démo se joue au R+1, où la salle aux tables joue la cabine 7213, la porte de l'escalier A sur le couloir joue la cabine 8014, et le garage 3A est devant l'ascenseur. La salle sud du R+2 ne joue plus de cabine.
 
 - **Départ (« garage »)** : le hall d'entrée du RDC, au point bleu « Vous êtes ici » près de la façade sud-est. Nœud `rdc-entree`, repère `QR-RDC-ENTREE`.
 - **Cabine** : la salle aux tables du R+1, au nord-ouest, à côté des toilettes ouest. Nœud `r1-salle-1`, lieu `lieu-r1-salle-1`, rôle « Cabine 7213 ». La salle du conseil redevient une salle ordinaire.
@@ -136,17 +138,7 @@ Les données de la démo viennent des réponses du capitaine.
 
 - **Superpositions** : le dessin et les photos concordent à quelques pixels sur les trois étages (voir `rendus/superposition-*.jpg`).
 - **Test des murs** de `dxf_vers_plan.py` : 154 liaisons à plat, **0 traversée de mur**. Tous les lieux sont joignables depuis `rdc-entree`. Huit nœuds isolés sont retirés, ceux du passage ouest du R+1.
-- **Tests du front rejoués sur `batiment-v2.json`** : une copie de `front-3d/test/reperage.test.ts` a tourné hors du dépôt, sans rien modifier dans `front-3d/`.
-  - **Réussis** : itinéraires entrée → salle du conseil, → amphi et → salle nord-ouest du R+1 sans escalier, et le repérage simulé de ces trajets. Entrée → cabine par l'ascenseur : erreur médiane 1,1 m, erreur finale 1,5 m au plus. Entrée → amphi : erreur médiane 0,5 m. Entrée → salle R+2 par l'ascenseur : erreur médiane 1,2 m.
-  - **« Évite les escaliers » vers `r2-salle-1`** : échouait avec le relevé du 10/12, où la salle de cours du R+2 était d'un seul bloc au pied de la volée. Depuis le retracé du 11/12, la salle sud (cabine 8014) est de plain-pied avec le couloir : le trajet par l'ascenseur est sans marche (back et tests du mobile).
-  - **Repérage simulé par les escaliers** : il dépasse le seuil de 3 m du test. Erreur médiane : 1,2 m vers la salle du conseil (erreur finale 3,1 m), 3,1 m vers le R+2, 3,7 m vers la salle nord-ouest. En cause, le simulateur du front, qui modélise tout escalier comme deux volées droites avec un demi-tour : l'escalier B est hélicoïdal.
-
-## Pour passer le front sur la v2 (historique : `front-3d/` est retiré, l'app mobile lit déjà la v2)
-
-- Importer `data/fac/batiment-v2.json` au lieu de `batiment.json`. Les champs cf-plan/1 sont tous là ; le type `Plan` attend `format: 'cf-plan/1'`.
-- Dans `src/plan/demo-navire.ts`, faire pointer `'cabine-7213'` vers `'lieu-r1-salle-1'` au lieu de `'lieu-r1-salle-conseil'`.
-- Les tests qui utilisent `r1-salle-conseil` comme cabine et `r2-salle-1` sans escalier sont à revoir.
-- La maquette `batiment-v2.glb` utilise le même repère que `batiment.glb` : X vers l'est, Y vers le haut, Z vers le sud. Elle est centrée sur le milieu du bâtiment, à (17,49 ; 19,60) dans le plan. Elle contient un nœud par espace (nommé par son id), un nœud `murs-<NIV>` par étage et un nœud `escalier-<id>` par cage.
+- **Itinéraires** : le back et l'app mobile testent les trajets de la démo sur le modèle publié (`back/tests/test_api.py`, `test_navires.py`).
 
 ## Note sur les photos
 

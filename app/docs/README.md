@@ -1,18 +1,28 @@
 # docs/
 
+Le [README à la racine](../../README.md) explique le projet. Ce dossier garde les sources, les contrats et les études.
+
+## Les sources
+
 | Document | Contenu |
 |---|---|
-| **[architecture-flotte.md](architecture-flotte.md)** | **Proposition pour le mentor : un modèle de navire unique pour toute la flotte, atelier de plans, guidage sans GPS (état de l'art sourcé)** |
-| **[etude-ux.md](etude-ux.md)** | **Étude UX du 11/12 : parcours, état de l'art sourcé, carte de portée du pouce avant / après ([page interactive](etude-ux/index.html)), justification de chaque emplacement** |
-| [defi.md](defi.md) | Texte officiel du défi Corsica Ferries |
-| [briefing-mentor.md](briefing-mentor.md) | Transcription du briefing oral du mentor |
-| [contrat-api.md](contrat-api.md), [exemple-api-cabines.json](exemple-api-cabines.json) | Contrat front ↔ back du choix de cabine |
-| [vision-enregistrement.md](vision-enregistrement.md) | Notes de Mehdi : le parcours mail → réservation → choix de cabine, l'écran, le conseiller |
-| [plan-app-mobile.md](plan-app-mobile.md) | Plan de l'app mobile native (v2) : écrans, explorer, guidage, localisation, rétroplanning |
-| [reperage-ar.md](reperage-ar.md) | Repérage en réalité augmentée (v2) et ce qui reste à mesurer à la fac |
-| [contrat-pont-natif.md](contrat-pont-natif.md) | Format des QR codes de bord et des messages du module natif `capteurs-bord` |
-| [recherche/](recherche/) | Veilles : app et site Corsica Ferries, charte, parcours de check-in, Corsica Linea, capteurs, localisation, AR |
-| [fournis/app-officielle/](fournis/app-officielle/) | Captures de l'app officielle |
-| `fournis/` | Fichiers remis par Corsica Ferries (dépôt privé depuis le 11/12/2026 : versionnés avec l'accord du mentor, à retirer avant toute publication) |
+| [defi.md](defi.md) | Le texte officiel du défi, transcrit à l'identique |
+| [briefing-mentor.md](briefing-mentor.md) | Le briefing oral du mentor du 10/12 : enregistrement et réservation, l'existant, les fichiers remis |
+| `fournis/` | Les fichiers remis par Corsica Ferries : plans SVG du Mega Serena, vidéo du choix de cabine, exemple d'API, photo du panneau du pont 9, captures de l'app officielle, plans d'évacuation de la fac. Ils sont versionnés avec l'accord du mentor parce que le dépôt est privé. **Il faut les retirer avant toute publication.** |
 
-La documentation propre à chaque appli est dans son dossier : [front/docs/](../front/docs/README.md), [back/README.md](../back/README.md), [mobile/README.md](../mobile/README.md).
+## Les contrats et le fonctionnement
+
+| Document | Contenu |
+|---|---|
+| [contrat-api.md](contrat-api.md), [exemple-api-cabines.json](exemple-api-cabines.json) | L'API de choix de cabine (front ↔ back) et ce que le back y ajoute |
+| [integration.md](integration.md) | L'intégration du module de choix de cabine dans le moteur GWT et dans la WebView d'une app |
+| [reperage-ar.md](reperage-ar.md) | Le repérage en réalité augmentée : le principe, le format des QR codes, ce qui a été mesuré et ce qui ne l'a pas été |
+
+## Les études
+
+| Document | Contenu |
+|---|---|
+| [etude-ux.md](etude-ux.md) | L'étude UX du 11/12 : le placement des actions sous le pouce, mesuré avant et après la refonte ([page interactive](etude-ux/index.html)) |
+| [recherche/](recherche/) | Les veilles faites pendant le hackathon : l'app et le site Corsica Ferries, la charte, le parcours de check-in, Corsica Linea, les usagers, les capteurs, la localisation, l'AR |
+
+Les veilles de `recherche/` sont datées. Elles ont servi à choisir, et certaines décrivent des pistes abandonnées ensuite (un module web dans une WebView, des balises Bluetooth). Ce qui a été construit est décrit dans le README racine et dans le README de chaque appli.

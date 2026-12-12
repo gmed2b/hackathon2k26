@@ -2,7 +2,7 @@
  * Photos des types de cabine (visite immersive).
  *
  * Source : photos officielles de la page « Les cabines » de corsica-ferries.fr
- * (© Corsica Ferries, usage interne au hackathon — voir references/01-officiel-cabines).
+ * (© Corsica Ferries, usage interne au hackathon).
  * Elles illustrent un TYPE de cabine de la flotte, pas une cabine précise du Mega Serena :
  * l'interface le dit toujours (« photo d'illustration »).
  * Les descriptions reprennent le texte officiel de la page, sans ajout.

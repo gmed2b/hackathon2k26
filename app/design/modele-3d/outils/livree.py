@@ -11,7 +11,7 @@
 Hauteurs et zone de l'inscription : celles que Momo a relevées sur des photos du Mega Serena
 (app/front/src/three/livreeReelle.ts et marquages.ts) : carène rouge jusqu'à 7,3 m, filet bleu marine de 8,0 à
 8,9 m, jaune jusqu'à 17,2 m puis blanc, inscription entre x = 39,5 et 133,3 m, de 10,3 à 16,16 m de haut.
-Dessin relevé sur les photos libres du Mega Express et du Mega Express Two (references/03-photos-commons) :
+Dessin relevé sur les photos libres du Mega Express et du Mega Express Two (Wikimedia Commons) :
 « corsica ferries », tête de Maure, « sardinia ferries » en bas de casse, nom du navire en capitales vers l'avant.
 Approximations : police Georgia Bold à la place du logotype (dessin proche, pas identique) ; place du nom.
 La tête de Maure vient de app/mobile/assets/marque/tete-maure-silhouette.svg.

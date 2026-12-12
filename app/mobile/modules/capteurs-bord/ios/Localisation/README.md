@@ -5,9 +5,14 @@ Swift pur (Foundation et simd, ni ARKit ni UIKit). Ces fichiers sont compilés d
 SwiftPM `../../tests-localisation/`. Le contexte et les choix viennent de la veille
 `docs/recherche/localisation-etat-de-l-art.md` (§3.2, §4.3, liste « Développeur 1 »).
 
-**Tous les chiffres de ce document viennent de trajets simulés** sur le plan de la fac
-(`navires/FAC/sources/batiment-v2.json` ; le plan v1 `batiment.json` est retiré le 11/12). Aucun n'est encore mesuré
-avec un téléphone. Tous les réglages sont des **hypothèses** tant qu'ils n'ont pas été mesurés.
+**Tous les chiffres de ce document viennent de trajets simulés** sur le relevé CAO de la fac
+(`navires/FAC/sources/batiment-v2.json`, avec murs ; le plan v1 `batiment.json` est retiré depuis le 11/12).
+Aucun n'est mesuré avec un téléphone. Tous les réglages sont des **hypothèses** tant qu'ils n'ont pas été mesurés.
+
+**Attention : l'app n'envoie pas ce plan-là.** L'écran AR passe au localisateur le plan exporté du
+paquet navire (`exporterPlanLocalisation`, `src/navigation/adaptateur.ts`) : `cf-plan/2` **sans murs**,
+avec espaces, nœuds, liaisons, repères et portes. Les cloisons sont alors déduites des bords des espaces.
+Aucun test ne tourne sur ce plan exporté.
 
 ## Principe
 
@@ -92,10 +97,12 @@ passer à `observerEtage`. Seuil = max(1,2 m ; 0,6 × plus petit dénivelé vert
 - Espaces non praticables : `ferme`, `public: false`, `prive`, `praticable: false`, et les
   types `local`, `technique`, `local-technique`, `equipage` (hypothèse : à revoir avec le
   plan du navire).
-- **Manque dans les deux plans** : l'orientation des QR. Les tests l'injectent (hypothèse :
-  le panneau d'entrée fait face au couloir de départ). Il faut la relever sur place et
-  l'ajouter au plan (`orientation` en radians, `orientation_deg`, ou `normale`) ; l'écran AR
-  accepte aussi un tableau de surcharge (`ORIENTATIONS_RELEVEES` dans `guidage-ar.tsx`).
+- Plan envoyé par l'app : `cf-plan/2` sans `murs`, portes données par leur `axe` (voir plus haut).
+- **Manque partout** : l'orientation des QR (relevé CAO et plan exporté ; aucune des 8 affiches de
+  la fac n'en a). Les tests l'injectent (hypothèse : le panneau d'entrée fait face au couloir de
+  départ). Il faut la relever sur place et l'ajouter au plan (`orientation` en radians,
+  `orientation_deg`, ou `normale`) ; l'écran AR accepte aussi un tableau de surcharge, vide
+  aujourd'hui (`ORIENTATIONS_RELEVEES` dans `guidage-ar.tsx`).
 - **QR sans orientation** : accepté. Le QR donne la position seule (incertitude au moins
   `sigmaRepereSansOrientation`, car sa position est celle du nœud, pas de l'affiche), le cap
   est tiré sur 360° et se déduit de la marche (`distanceMinSansCap`), comme après un point
@@ -119,6 +126,7 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 | Échelle ARKit → plan | 0,95 à 1,05, σ initial 1,5 % | hypothèse (veille : ARKit sans LiDAR court de 2 à 3 %) |
 | Repère : σ position | 0,05 m + 0,04 m par mètre de distance, + 0,10 m de relevé | hypothèse |
 | Repère : σ cap | 3° + 2° de relevé | hypothèse |
+| Repère : distance maximale | 4 m (au-delà, le QR est ignoré) | hypothèse |
 | Numéro de porte : σ | 0,5 m | hypothèse |
 | Mur ARKit | ±8°, 0,3 m, σ 0,15 m, étendue ≥ 0,8 m | hypothèse, peu testé |
 | Étage | tolérance ±30 % du dénivelé, baromètre exigé | hypothèse |
@@ -126,6 +134,7 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 | Repère sans orientation relevée : σ position minimal | 0,3 m | hypothèse (1 m et 2 m font pire en simulation) |
 | Sortie sûre | groupe ≥ 2 × second, ≥ 50 %, rayon ≤ 3 m | hypothèse |
 | Repli marche | après 1 s sans suivi ; σ longueur 7 %, cap 4° par pas | hypothèse |
+| Cohérence avec le podomètre | ARKit qui avance de plus de 1,5 m sans aucun pas est rejeté | hypothèse |
 | Réinjection | σ 2 m, ±15° ; deux extinctions en 10 s → `perdu` | hypothèse |
 | Ascenseur | gel si immobile 2 s (< 0,3 m) dans la cabine ; dégel au-delà de 1 m | hypothèse |
 | Grille | 10 cm ; passage de porte 0,45 m de rayon ; mur ≤ 1 m d'épaisseur | hypothèse |
@@ -134,8 +143,9 @@ localisateur neuf et rend erreurs, temps de calcul, événements d'étage et com
 ## Résultats des tests (SIMULÉS)
 
 Lancer : `cd ../../tests-localisation && swift test` (debug) ou `swift test -c release`.
-`PLAN_FAC=<chemin depuis app/>` force un autre plan. 23 tests (6 ignorés selon le plan), tous verts
-sur le plan v2 au 11/12.
+`PLAN_FAC=<chemin depuis app/>` force un autre plan. 23 tests, tous verts sur le plan v2 le 12/12,
+dont 5 sautés exprès : 3 tests écrits pour les coordonnées du plan v1 (retiré) et 2 diagnostics
+(`DIAGNOSTIC=1`).
 
 Bruit simulé : ARKit court de 1,5 %, cap qui dérive (0,04°/m + marche aléatoire), bruit de
 pose 4 mm, QR vu à 1,2 m avec 4 cm et 2° d'erreur. Chiffres en release, plan v2 :
@@ -155,10 +165,14 @@ pose 4 mm, QR vu à 1,2 m avec 4 cm et 2° d'erreur. Chiffres en release, plan v
 | f. QR d'entrée **sans orientation** dans le plan (v2), 6 tirages | 6/6 convergés et justes à l'arrivée au R+1 ; première convergence après 10,8 à 15,3 m ; **limite** : dans 5 tirages sur 6, 2 à 11 échantillons « converge » à plus de 2,5 m dans le colimaçon avant correction |
 | g. Pilote : enregistrement puis rejeu du fichier | même état et même niveau ; position à moins de 0,3 m (arrondis du fichier) |
 
-Sur le plan v1 (moins de murs), le départ sans QR converge plus lentement (2 tirages sur 12
-restent `ambigu`, sans flèches) : c'est le comportement voulu quand le plan ne tranche pas.
+Avant son retrait, sur le plan v1 (sans murs, comme le plan exporté par l'app), le départ sans QR
+convergeait plus lentement (2 tirages sur 12 restaient `ambigu`, sans flèches). Ce résultat ne peut
+plus être rejoué.
 
-## Branchement dans l'écran AR (fait le 10/12, non essayé sur iPhone)
+## Branchement dans l'écran AR (fait le 10/12)
+
+L'écran a tourné sur un iPhone à la fac, mais aucune session réelle n'a été enregistrée ni rejouée :
+les deux fixtures `cf-session/1` des tests sont simulées.
 
 `../LocalisationAR.swift` transforme les mesures en `EvenementSession` et les passe à un
 `PiloteLocalisation` sur une file à part (`cf.localisation`) ; `../VueGuidageAR.swift` affiche.
@@ -172,11 +186,14 @@ restent `ambigu`, sans flèches) : c'est le comportement voulu quand le plan ne 
 4. **Pas** (`Mouvement.surPas`) → `.pas`, cap converti dans le repère ARKit par l'écart
    ARKit ↔ CoreMotion (figé quand le suivi est perdu) ; **baromètre** → `.barometre`.
 5. **Numéros de porte** (`../LecturePortes.swift`) → `.porte` : actif dès que le plan a des
-   `portes[].numero` (numéro de la cabine sur sa porte côté circulation, `numerosDesPortes`). **Murs** ARKit → `.mur`, enregistrés mais pas appliqués
-   (`appliquerMurs = false`). **Point touché** : propriété `depart` de la vue → `.toucher`.
+   `portes[].numero` (numéro de la cabine sur sa porte côté circulation, `numerosDesPortes`).
+   C'est le cas à la fac (7213 et 8014) et sur le Mega Serena. **Murs** ARKit → `.mur`, lus
+   seulement pendant un enregistrement, jamais appliqués (`appliquerMurs = false`).
+   **Point touché** : propriété `depart` de la vue → `.toucher` ; l'app ne la passe pas.
 6. Relocalisation de plus de 3 s → `resetTracking`, puis `.reancrage` (cap ancien = écart
    figé − cap CoreMotion) avant la première pose du nouveau repère.
-7. `fusionnerEstimation` et le module web : supprimés. L'affichage glisse vers
+7. `fusionnerEstimation` et le module web : supprimés (VisionAR prépare encore des messages pour
+   l'ancien pont ; personne ne les lit). L'affichage glisse vers
    `estimation.transformation` (échelle comprise) en 0,3 s, et saute après un réancrage.
 8. Flèches seulement si `flechesAutorisees` et suivi normal ; sinon « Position
    approximative » ou « Scannez le QR code du panneau le plus proche ».
@@ -187,6 +204,8 @@ restent `ambigu`, sans flèches) : c'est le comportement voulu quand le plan ne 
 
 - Aucune mesure réelle : tout est simulé. La première chose à faire à la fac est
   d'enregistrer des sessions et de les rejouer.
-- Lecture du texte des portes : codée, désactivée faute de numéros dans le plan. LiDAR : non branché.
+- Aucun test sur le plan que l'app envoie vraiment (exporté du paquet, sans murs).
+- Lecture des numéros de porte : active à la fac, jamais vérifiée sur place ni testée en
+  simulation avec Vision (seul `observerNumeroPorte` est testé). LiDAR : non branché.
 - Orientation des QR absente des plans.
 - `observerMur` peu testé ; l'ascenseur testé dans un seul scénario simulé.

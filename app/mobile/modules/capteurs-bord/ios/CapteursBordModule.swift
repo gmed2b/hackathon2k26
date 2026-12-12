@@ -7,8 +7,9 @@ struct OptionsDemarrage: Record {
 }
 
 /// Module natif « CapteursBord » : expose au JavaScript les capteurs utiles au repérage à bord.
-/// Les mesures partent par lots (20 par seconde au plus) sur l'événement « onMesures »,
-/// au format du contrat du pont (docs/contrat-pont-natif.md), prêtes à être relayées à la WebView.
+/// Les mesures partent par lots (20 par seconde au plus) sur l'événement « onMesures »
+/// (messages `{ t: type, … }` de l'ancien pont vers la WebView, aujourd'hui retirée).
+/// L'app ne l'appelle plus : seul l'écran de guidage AR (GuidageARModule) sert. Voir mobile/README.md, « Limites ».
 public class CapteursBordModule: Module {
   public func definition() -> ModuleDefinition {
     Name("CapteursBord")

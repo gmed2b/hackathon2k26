@@ -33,7 +33,7 @@ Le projet porte sur deux volets complémentaires :
 
 ## 2. Navire ciblé et contraintes techniques
 
-- **Navire ciblé :** Les données ne concernent qu'**un seul navire**, le dernier entré en production : le **Mega Serena** (mentionné à l'oral et recoupé avec [references/README.md](../../references/README.md)). La solution n'a pas besoin d'être généralisée à toute la flotte pour ce projet.
+- **Navire ciblé :** Les données ne concernent qu'**un seul navire**, le dernier entré en production : le **Mega Serena** (mentionné à l'oral). La solution n'a pas besoin d'être généralisée à toute la flotte pour ce projet.
 - **Application mobile existante :** Développée en **React Native (JavaScript)**.
 - **Fonctionnement hors ligne / données locales :**
   - La connexion internet à bord n'est pas garantie (dépend des clients, généralement pas de réseau).
@@ -61,9 +61,8 @@ Le projet porte sur deux volets complémentaires :
      - **aucun lieu** (restaurants, boutiques, zones pour les chiens, information) ni **garage**. Une partie a été retrouvée depuis sur le panneau de bord du Mega Serena : voir [app/back/data/reel/](../back/data/reel/README.md) ;
      - **seuls les ponts 7, 8 et 11** sont fournis ;
      - une cabine « 6328 » en commentaire, hors du plan, sur le pont 8 : un reste d'un autre fichier.
-   - Analyse détaillée : [app/back/CHOIX-TECHNIQUES.md](../back/CHOIX-TECHNIQUES.md), section 4.
    - **À demander au mentor** : le type de chaque cabine, la position réelle des escaliers et ascenseurs, les plans des garages et des ponts publics.
-2. **Vidéo d'enregistrement** — intégrée dans [checkin_cabine.mp4](../../sources/checkin-cabine/checkin_cabine.mp4) :
+2. **Vidéo d'enregistrement** — intégrée dans [fournis/checkin_cabine.mp4](fournis/checkin_cabine.mp4) :
    - Capture web (`Booking Web`, *INSTALLATIONS — Choix cabine en cours de modification*) illustrant le parcours actuel sur **Pont 11** :
      - **Panneau de droite (*Votre réservation*)** : trajet, passagers, véhicule, type d'installation payé (`1 Cabine sans hublot pour 3 passagers`).
      - **Légende (5 états/types)** : *Cabine en cours de sélection* (jaune), *Cabine indisponible ou attribuée* (gris), *Cabine standard (sans hublot)* (beige), *Cabine avec hublot* (vert), *Cabine avec hublot de luxe* (violet).

@@ -1,26 +1,26 @@
 # data/reel/ : ce qu'on sait vraiment du Mega Serena
 
-> Recherche du 10/12/2026. Chaque donnée cite ses sources (`sources.json`). Règle de [DONNEES-FICTIVES.md](../../DONNEES-FICTIVES.md) : un champ réel remplace toujours le même champ fictif.
+> Recherche du 10/12/2026. Chaque donnée cite ses sources (`sources.json`). Un champ réel remplace toujours le même champ fictif : voir [back/README.md](../../README.md#doù-viennent-les-données).
 
 ## Les fichiers
 
-> **11/12/2026** : les données sur le navire (`navire.json`, `ponts.json`, `garages.json`, `liaisons.json`, `lieux.json`) ont rejoint [navires/MSE/sources/reel/](../../../navires/MSE/sources/reel/) : ce sont des sources du modèle `cf-navire/1` du Mega Serena, qui les cite élément par élément. Ici ne restent que les traversées.
+Le back ne lit dans ce dossier que `traversees.json`. Les données sur le navire sont devenues des sources du modèle `cf-navire/1` du Mega Serena, qui les cite élément par élément : elles sont dans [navires/MSE/sources/reel/](../../../navires/MSE/sources/reel/). Les notes de recherche ci-dessous les concernent.
 
-| Fichier | Contenu |
-|---|---|
-| `sources.json` | Les 14 sources consultées, avec lien et fiabilité |
-| `navire.json` | Identité et chiffres du navire : IMO, dimensions et capacités du plan du chantier, première traversée, lignes |
-| `ponts.json` | Les 12 ponts : usage, altitude (ponts 6 à 12), nombre de cabines, mètres de voies. Recalage du plan du pont 11 |
-| `garages.json` | Les 9 zones de garage, avec couleur, pictogramme, escalier et étendue le long du navire |
-| `liaisons.json` | Les 3 escaliers de couleur et les 3 ascenseurs, placés sur le plan du chantier, avec les ponts desservis ; le parcours jaune |
-| `lieux.json` | 23 lieux à bord, avec pont, zone, position lue sur le plan de l'application et description officielle |
-| `traversees.json` | 4 vrais départs Toulon ↔ Bastia du site officiel ; le navire de chaque départ reste inconnu |
+| Fichier | Où | Contenu |
+|---|---|---|
+| `traversees.json` | ici | 4 vrais départs Toulon ↔ Bastia (10 au 13/12/2026) du site officiel ; le navire de chaque départ est `inconnu` |
+| `sources.json` | ici et dans `navires/MSE/sources/reel/` | Les 14 sources consultées, avec lien et fiabilité |
+| `navire.json` | `navires/MSE/sources/reel/` | Identité et chiffres du navire : IMO, dimensions et capacités du plan du chantier, première traversée, lignes |
+| `ponts.json` | `navires/MSE/sources/reel/` | Les 12 ponts : usage, altitude (ponts 6 à 12), nombre de cabines, mètres de voies. Recalage du plan du pont 11 |
+| `garages.json` | `navires/MSE/sources/reel/` | Les 9 zones de garage, avec couleur, pictogramme, escalier et étendue le long du navire |
+| `liaisons.json` | `navires/MSE/sources/reel/` | Les 3 escaliers de couleur et les 3 ascenseurs, placés sur le plan du chantier, avec les ponts desservis ; le parcours jaune |
+| `lieux.json` | `navires/MSE/sources/reel/` | 23 lieux à bord, avec pont, zone, position lue sur le plan de l'application et description officielle |
 
-Format provisoire, fixé avec l'import. Chaque élément porte :
+Chaque élément porte :
 - `source` : `reel` ou `a_verifier` ;
 - `sources` : les sources citées ;
 - `aVerifier` : les champs douteux, en général lus sur une photo floue ;
-- `inconnu` : les champs que la couche fictive complétera, avec son étiquette.
+- `inconnu` : les champs que la couche fictive complète (pour les traversées : le navire).
 
 ## Ce qu'on a appris
 
@@ -71,9 +71,9 @@ On l'a recalé sur les SVG du mentor : leurs cabines s'y superposent mur pour mu
 
 - **Escaliers et ascenseurs, placés sur le plan.** Chaque noyau est un hall avec une volée qui monte et une qui descend. L'avant a deux ascenseurs côte à côte, l'arrière un ascenseur de secours (« FIRE LIFT »). La gaine du milieu est au même endroit aux ponts 7 et 11. Les positions lues sur l'application étaient justes à 2 m près.
 - **Pont 11.** Le plan du chantier et l'application concordent ; le SVG est un schéma : bloc trop à l'arrière, 11 % trop long, rangées intérieures déplacées. L'import applique maintenant une échelle et une origine par axe, qui superposent exactement les deux rangées extérieures, et place les 18 cabines intérieures une par une.
-- **Altitude des ponts 6 à 12** au-dessus de la ligne de base : de 16,5 m à 34,15 m, écrits sur le plan. Celle des ponts 1 à 5 n'y est pas écrite : on ne l'estime pas.
+- **Altitude des ponts 6 à 12** au-dessus de la ligne de base : de 16,5 m à 34,15 m, écrits sur le plan. Celle des ponts 3 et 5 n'y est pas cotée : le modèle prend la valeur lue sur les étiquettes du profil (8,8 m et 14,0 m), marquée estimée. Ces deux ponts reprennent aussi le contour du pont 6, faute de plan.
 - **Dimensions et capacités** : 175,48 m, 30,82 m, 39 191 de jauge brute, 19,9 nœuds au maximum. Cabines passagers : 54 au pont 2, 219 au pont 7, 180 au pont 8, 42 au pont 11. Mètres de voies par pont de garage : le pont 4 porte 420 m de voies pour voitures.
-- **Non repris** : 34 points numérotés à la main sur le scan (7A à 11F). Ce sont peut-être les QR codes du bord, mais rien ne le confirme ; un itinéraire « depuis le point 7B » n'aurait de sens que s'ils l'étaient. Leurs positions mesurées restent dans l'historique git (commit 8309d23, fichier `data/reel/qr-codes.json`).
+- **Repris comme QR supposés** : 34 points numérotés à la main sur le scan (7A à 11F). Ce sont peut-être les QR codes du bord, mais rien ne le confirme. Leurs positions mesurées (`navires/MSE/sources/qr-codes-8309d23.json`) sont devenues les 34 repères du modèle, marqués non vérifiés : un itinéraire « depuis le point 7B » n'a de sens que si ce sont bien les QR du bord.
 
 **Écarts avec les SVG :**
 - Le plan du chantier dessine des cabines absentes des SVG : 7201 à 7212, 7324 à 7326 et 7343 au pont 7 et 8401 à 8422 au pont 8. Leur nombre correspond aux cabines d'équipage de son tableau (16 et 22).
@@ -83,11 +83,11 @@ On l'a recalé sur les SVG du mentor : leurs cabines s'y superposent mur pour mu
 
 ## Ce qui reste inconnu
 
-Le mentor n'a pas ces éléments (réponse du 11/12/2026) et il n'y aura pas d'autre envoi : on construit avec ce qu'on a. Ce qui manque reste affiché « non fourni » dans les apps, jamais estimé.
+Le mentor n'a pas ces éléments (réponse du 11/12/2026) et il n'y aura pas d'autre envoi : on a construit avec ce qu'on avait. Ce qui est estimé ou inventé dans le modèle le dit (`cf.source`).
 
 - **La position exacte des lieux** : placés d'après le plan de l'application, à quelques mètres près. Le pont 3 n'y a pas de pictogramme de sortie : sa position est estimée.
 - **Les toilettes accessibles** : déduites du pictogramme fauteuil roulant du plan, à vérifier.
-- **Les ponts 1 à 5 sur le plan du chantier** : la feuille 3/3 (garages, cabines du pont 2) manque, donc aussi leur altitude.
+- **Les ponts 1 à 5 sur le plan du chantier** : la feuille 3/3 (garages, cabines du pont 2) manque, donc aussi leur forme et leur altitude cotée.
 - **Le type de chaque cabine** (hublot, PMR, chien, serrure connectée).
 - **Les horaires des restaurants et bars.**
 - **Le sens de « TOP POSITION »** (pont 8) et du parcours jaune vers la sortie du pont 3.

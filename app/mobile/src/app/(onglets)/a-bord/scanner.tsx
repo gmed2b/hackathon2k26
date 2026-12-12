@@ -12,7 +12,7 @@ import { niveauDe, trouverRepere } from '../../../navigation';
 import { validerParRepere } from '../../../navigation/bus';
 import { couleurs, espace, police, rayons, texte } from '../../../theme';
 
-/** Contenu des QR codes de bord : cfnav://<navire>/repere/<id> (docs/contrat-pont-natif.md). */
+/** Contenu des QR codes de bord : cfnav://<plan>/repere/<id> (docs/reperage-ar.md, « QR codes de bord »). */
 const estQrDeBord = (contenu: string) => /^cfnav:\/\/[^/]+\/repere\/[^/?#]+/i.test(contenu.trim());
 
 /**

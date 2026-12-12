@@ -6,9 +6,10 @@ App mobile « Corsica Ferries » (Expo SDK 58, Expo Router, version 3.5.0). Elle
 
 | Fichier | Usage |
 |---|---|
-| `icone.png` (1024 × 1024) | Icône iOS et Android (`adaptiveIcon` sur fond `#F6E300`) |
-| `ecran-lancement.png` (1024 × 1024, transparent) | Écran de lancement (`expo-splash-screen`) : tête de Maure de 180 pt sur jaune `#F6E300`. L'app est forcée en clair (`userInterfaceStyle: light`), donc le même écran sert en mode sombre |
+| `icone.png` (1024 × 1024) | Icône de l'app (`icon`) |
+| `ecran-lancement.png` (1024 × 1024, transparent) | Écran de lancement (`expo-splash-screen`) : tête de Maure de 180 pt sur jaune `#F6E300`. L'app est forcée en clair (`userInterfaceStyle: light`), donc le même écran sert en mode sombre. Sert aussi de premier plan à l'icône adaptative Android, sur le même jaune |
 | `logotype.png` (237 × 83) | En-tête de la carte d'embarquement, à 110 pt de large (basse définition) |
+| `tete-maure-silhouette.svg` | Utilisé nulle part dans l'app |
 
 Police : Montserrat (`@expo-google-fonts/montserrat`, licence SIL OFL), graisses 400 à 800 intégrées au binaire par le plugin `expo-font` ; tous les styles de texte utilisent `police` de `src/theme.ts`. Le badge Corsica Club n'est pas repris (pastille générique dans « Mon compte »). Les pictogrammes des zones de garage sont dessinés pour l'app.
 
@@ -60,11 +61,14 @@ src/
     menu/index.tsx, menu/[page].tsx
   composants/               en-tête, barre d'onglets, boutons, QR code, pictogrammes…
   donnees/                  couche hors ligne (voir ci-dessous)
+  navigation/               modèle de guidage, itinéraire, consignes, suivi, voix ; ui/ : plan et pas à pas
+  explorer/                 vue 3D du navire (three.js sur WebGPU, react-native-webgpu)
   theme.ts                  couleurs, tailles, espacements : le seul endroit où elles sont définies
   garages.ts, lieux.ts      règles de présentation des zones de garage et des catégories de lieux
   notifications.ts          notification locale de démonstration
   outils/format.ts          dates et libellés en français
-modules/capteurs-bord/      module natif Swift (ARKit, QR, pas, baromètre, localisateur v2) : branché sur l'écran AR
+modules/capteurs-bord/      module natif Swift, iOS seulement : écran AR (ARKit, RealityKit, Vision, CoreMotion)
+                            et localisateur v2 (ios/Localisation/README.md) ; le reste de son API n'est plus appelé (voir « Limites »)
 ```
 
 ### Un seul modèle par navire (`src/navigation/`)
@@ -83,7 +87,8 @@ Comme un GPS, à une main, sans barre d'onglets :
 - **Plan plein écran** (`VuePlan.tsx`) : dessiné à partir du modèle du navire (espaces colorés par type, portes, numéros de cabine, noms des lieux), comme le plan du site. L'itinéraire est tracé sur le graphe (jaune devant, gris derrière), la destination en jaune. En suivi, la flèche est en bas et le plan tourne pour que la marche aille vers le haut ; un doigt déplace, deux doigts zooment, « Recentrer » et « Vue d'ensemble » reviennent sans geste. Sans capteur, la flèche marque le début de l'étape en cours.
 - **En haut** (`BarreConsigne`) : la consigne en grand avec son pictogramme et la signalétique ; « Dans 12 m » / « Ensuite » ; toucher la barre redit la consigne.
 - **En bas**, un panneau qui se tire vers le haut : replié, la destination, le temps et la distance restants (`restant()` de `progression.ts`, mêmes vitesses que l'itinéraire), « Quitter », ‹ et « Étape suivante » ; déplié, toutes les étapes (`ListeEtapes`), « Sans marches », le départ, « J'y suis », « Rejouer le parcours » (simulation).
-- **Boutons flottants** : voix et QR à droite, « Réalité augmentée » à gauche.
+- **Boutons flottants** : voix et QR à droite, « Réalité augmentée » à gauche. L'écran AR est décrit dans `../docs/reperage-ar.md`.
+- **Position** : ce plan ne reçoit aucune position mesurée. On avance avec « Étape suivante », « J'y suis », un QR scanné ou la simulation. Seul l'écran AR utilise le localisateur.
 - **Voix** (`voix.ts`) : expo-speech en français, un seul réglage gardé sur le téléphone pour le plan et la réalité augmentée ; avec VoiceOver, c'est VoiceOver qui annonce.
 - **Consignes** (`consignes.ts`) : elles parlent des lieux (« Traversez le hall jusqu'à l'ascenseur », « Cabine 8014 : au bout du couloir, à gauche »), fusionnent les tronçons d'un même espace, ignorent les virages de moins de 40°, et ne donnent les mètres qu'à partir de 20 m. Les tests vérifient le nombre d'étapes des trajets types.
 
@@ -127,9 +132,43 @@ Les couleurs des zones de garage suivent les données du back : bleu (hippocampe
 
 Libellés et rôles sur tous les éléments touchables, cibles d'au moins 44 points, tailles de texte qui suivent le réglage du téléphone (seuls l'en-tête et la barre d'onglets sont plafonnés pour rester utilisables), contrastes AA (texte blanc sur les couleurs de zone assombries, marine sur jaune).
 
+## Limites
+
+Ce que le code montre, sans plus.
+
+**Plateformes**
+
+- **iOS seulement en pratique.** Le module natif `capteurs-bord` n'a que du code iOS (`expo-module.config.json` : `apple`). Aucun projet Android n'est dans le dépôt, et rien ne montre que l'app ait été construite ou essayée sur Android. `app.json` garde pourtant une section `android` (paquet, icône adaptative).
+- L'AR demande un iPhone qui fait ARKit (iOS 16.4 au minimum pour le module). Sur le simulateur, l'écran AR affiche « La réalité augmentée n'est pas disponible sur cet appareil ».
+- L'occlusion des passants et l'onde lumineuse des flèches dépendent du modèle d'iPhone et d'iOS 18.
+
+**Localisation et AR** (détail : `../docs/reperage-ar.md` et `modules/capteurs-bord/ios/Localisation/README.md`)
+
+- **Aucune précision mesurée avec un téléphone.** Tous les chiffres du localisateur viennent de trajets simulés sur le Mac. L'écran AR a tourné sur un iPhone à la fac, mais aucune marche réelle n'a été enregistrée ni rejouée.
+- Les simulations utilisent le relevé CAO de la fac (avec murs). L'app envoie un autre plan, exporté du paquet navire, sans murs (cloisons déduites des espaces). Aucun test ne tourne sur ce plan.
+- **AR seulement à la fac.** Sur le Mega Serena, le bouton « Réalité augmentée » propose de passer en démo fac. Rien n'a été essayé sur un navire, qui bouge.
+- **QR sans orientation.** Aucune des 8 affiches de la fac n'a d'orientation relevée (`ORIENTATIONS_RELEVEES` est vide). Le QR donne la position seule ; le cap se déduit de quelques mètres de marche. En simulation, le filtre peut se tromper un moment dans l'escalier en colimaçon avant de se corriger. La position des affiches est celle des nœuds du plan, pas un relevé.
+- **Numéros de porte.** La lecture par Vision est branchée et active à la fac (7213, 8014), mais n'a jamais été vérifiée sur place.
+- **Murs vus par ARKit** : enregistrés pendant un enregistrement de session, jamais appliqués au localisateur (désactivés, peu testés).
+- **Point touché sur le plan** : prévu par la vue native, jamais passé par l'app. Sans QR ni numéro de porte lu, l'AR n'a pas de position.
+- **LiDAR** : non utilisé.
+- Le plan 2D (écran Naviguer) ne reçoit aucune position mesurée : la flèche suit les étapes, les QR ou la simulation « Rejouer le parcours ».
+
+**Code mort**
+
+- L'**API JS `CapteursBord`** (`capacites`, `demarrer`, `arreter`, `definirZone`, `scannerQr`, `devenirBalise`, événement `onMesures`) et la vue `CapteursBordView` ne sont appelées nulle part dans `src/`. Elles servaient l'ancien pont vers la WebView, retirée. Seuls `GuidageARView` et ses types sont utilisés. Le guidage AR ne démarre ni `Foule` ni `Balises`.
+- **Foule** (affluence anonyme par Bluetooth) et **Balises** (iBeacon) : codées, jamais lancées, jamais testées à bord.
+- Les autorisations **Bluetooth** (`NSBluetoothAlwaysUsageDescription`) et **localisation** (`NSLocationWhenInUseUsageDescription`) d'`app.json` ne servent qu'à ce code mort.
+- `guidageArDisponible()` n'est pas appelé.
+
+**Données et fonctions**
+
+- Voir « Ce qui est simulé » : réservation, compte, ouverture de cabine, notifications de démonstration, positions et distances indicatives.
+- Pas de traductions (le menu « Changer la langue » le dit).
+- Le rappel de débarquement n'est pas programmé sur l'heure d'arrivée réelle.
+
 ## Reste à faire
 
-- Mesures réelles à la fac : orientation des affiches QR, marches enregistrées, précision du localisateur (voir `../docs/reperage-ar.md`).
-- Réalité augmentée sur le navire : l'AR se teste dans le bâtiment de la fac ; sur le Mega Serena, le bouton propose la démo fac.
-- Traductions (le menu « Changer la langue » le dit).
-- Rappel de débarquement programmé sur l'heure d'arrivée réelle de la traversée.
+- Mesures réelles à la fac : orientation des affiches QR, marches enregistrées et rejouées, lecture des numéros de porte (voir `../docs/reperage-ar.md`).
+- Tester le localisateur sur le plan exporté par l'app.
+- Réalité augmentée sur un navire.

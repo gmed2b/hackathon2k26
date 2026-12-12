@@ -84,7 +84,7 @@ Autres constats sur le fichier **[Vérifié]** :
 - Le champ `wheelchair_accessible` vaut 1 (accessible) pour tous les trajets.
 - Le fichier ne donne pas le nom du navire.
 
-Ce que ça veut dire pour nous **[Déduit]** : le persona de [SPEC.md](../../SPEC.md) (famille en voiture, nuit Toulon → Ajaccio) correspond au cas le plus courant depuis la France. La cabine est un vrai sujet sur ces lignes, alors qu'elle l'est moins sur les traversées de jour depuis l'Italie.
+Ce que ça veut dire pour nous **[Déduit]** : notre persona (famille en voiture, nuit Toulon → Ajaccio) correspond au cas le plus courant depuis la France. La cabine est un vrai sujet sur ces lignes, alors qu'elle l'est moins sur les traversées de jour depuis l'Italie.
 
 ### 1.4 Les animaux
 
@@ -284,7 +284,7 @@ VV Insider (avantages et inconvénients par cabine) et CruiseDeckPlans (ce qu'il
 
 - Les plaintes portent sur la **qualité réelle** de la cabine (propreté, odeur) : notre app ne peut pas la régler. Mais elle peut **éviter les mauvaises surprises prévisibles** : bruit (arrière, sous un bar), absence de hublot, taille, voisinage des cabines chiens pour les personnes allergiques.
 - Montrer **la vraie photo et la vraie surface par catégorie** répond à la plainte « photos trompeuses ».
-- Le garage et le débarquement reviennent souvent : c'est le moment où le passager est perdu. Cela confirme la fonction principale de [SPEC.md](../../SPEC.md) (de la voiture à la cabine, et retour).
+- Le garage et le débarquement reviennent souvent : c'est le moment où le passager est perdu. Cela confirme notre fonction principale (de la voiture à la cabine, et retour).
 
 ---
 
@@ -392,7 +392,7 @@ Classées d'abord par valeur pour le passager, puis par faisabilité en deux jou
 
 **À garder pour le pitch, sans les coder** :
 
-- **Localiser ses enfants à bord** (Royal Caribbean, Princess) : il faut un bracelet ou des balises, ce qui est hors périmètre de [SPEC.md](../../SPEC.md). La question du RGPD se pose aussi.
+- **Localiser ses enfants à bord** (Royal Caribbean, Princess) : il faut un bracelet ou des balises, ce qui est hors de notre périmètre. La question du RGPD se pose aussi.
 - **Créneau d'arrivée au port et lecture des plaques** (Virgin Voyages, Schiphol, Tallink) : cela touche à l'organisation du port. C'est une extension possible, à présenter comme telle.
 - **Codes NaviLens à côté des QR codes « SCAN & GO »** : solution propriétaire. On peut la recommander pour l'accessibilité.
 - **Livraison là où l'on se trouve** (Princess) : demande une organisation de l'équipage.

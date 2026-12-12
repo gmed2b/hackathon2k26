@@ -20,6 +20,7 @@ npm run test:e2e          # Playwright Chromium sur le build de production (port
 npm run screenshots       # captures 375×812 → 1920×1080 dans artifacts/screenshots/ (non versionné)
 npm run email -- FAMILLE-001   # mail « Choisissez votre cabine » dans artifacts/emails/
 npm run fixtures               # enregistre les réponses du back (/flotte/MSE, /flotte/FAC, réservations de démo) pour ?mock
+npm run meteo                  # appel réel à Open-Meteo pour une traversée (prévision de mer)
 ```
 
 `E2E_SKIP_BUILD=1 npm run test:e2e` réutilise le dernier build.
@@ -41,9 +42,14 @@ npm run fixtures               # enregistre les réponses du back (/flotte/MSE, 
 - **Design system** : `src/styles/tokens.css` (valeurs mesurées sur corsica-ferries.fr, voir `docs/design-audit.md`) ; composants dans `src/styles/module.css`. Mélissa (design) peut modifier ces deux fichiers et `src/components/` sans toucher à la logique.
 - États de cabine jamais signalés par la seule couleur : motif (hachures), pictogramme (✓ ★) et libellé `aria-label`.
 - Textes en français, typographie française (espaces insécables, apostrophes ’).
-- Nouveau navire : publié par l'atelier, rien à coder ; `npm run fixtures` pour le mode simulé, `src/three/maquettes.ts` s'il a une maquette 3D (voir `docs/data-pipeline.md`).
+- Nouveau navire : publié par l'atelier, rien à coder ; `npm run fixtures` pour le mode simulé, `src/three/maquettes.ts` s'il a une maquette 3D (voir `docs/architecture.md`, « Ajouter un navire »).
 - Ne déclarez jamais un test réussi sans l'avoir exécuté.
 
 ## Documentation
 
-`docs/README.md` (point d'entrée du module), `docs/architecture.md`, `docs/integration-gwt-webview.md`, `docs/design-audit.md`, `docs/technical-choices.md`, `docs/data-pipeline.md`, `docs/user-needs.md`, `docs/demo-scenario.md`, `docs/features-status.md`.
+- `README.md` : le point d'entrée (parcours, lancer, pages, réservations de démo, tests, configuration, limites).
+- `docs/architecture.md` : dossiers, données des navires et fixtures, visualiseur, conseiller, API, hors connexion.
+- `docs/design-audit.md` : audit visuel de corsica-ferries.fr et design system.
+- `../docs/integration.md` : intégration GWT, `<cf-navire>`, WebView, protocole `postMessage`.
+
+Une limite connue s'écrit dans la section « Limites » du `README.md`.
