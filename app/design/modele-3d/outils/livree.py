@@ -8,7 +8,7 @@
   deux côtés) ;
 - tete-maure-cheminee.png : tête de Maure sur fond transparent, posée de chaque côté de la cheminée.
 
-Hauteurs et zone de l'inscription : celles que Momo a relevées sur des photos du Mega Serena
+Hauteurs et zone de l'inscription : celles que Mohammed a relevées sur des photos du Mega Serena
 (app/front/src/three/livreeReelle.ts et marquages.ts) : carène rouge jusqu'à 7,3 m, filet bleu marine de 8,0 à
 8,9 m, jaune jusqu'à 17,2 m puis blanc, inscription entre x = 39,5 et 133,3 m, de 10,3 à 16,16 m de haut.
 Dessin relevé sur les photos libres du Mega Express et du Mega Express Two (Wikimedia Commons) :

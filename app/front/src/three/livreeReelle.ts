@@ -7,7 +7,7 @@ import { textureInscription, textureLogoCheminee, ZONE_INSCRIPTION, ZONE_LOGO_CH
  * cheminée marine / jaune / noire, canots orange, inscription et tête de Maure (`marquages.ts`), et la mer
  * à la flottaison quand le navire est assemblé.
  *
- * Couleurs et hauteurs mesurées sur des photos du navire (méthode : README de la vitrine 3D de Momo, commit ad993d7, retirée du dépôt).
+ * Couleurs et hauteurs mesurées sur des photos du navire (méthode : README de la vitrine 3D de Mohammed, commit ad993d7, retirée du dépôt).
  *
  * Repère de la maquette de l'équipe : mètres, X vers la proue depuis la perpendiculaire arrière,
  * Y vers le haut depuis la quille.

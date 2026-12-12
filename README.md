@@ -1,6 +1,8 @@
 # Hackathon 2026 · défi Corsica Ferries
 
-Projet de l'équipe pour le hackathon de l'Université de Corse (10 et 11 décembre 2026). **Choisir sa cabine en connaissance de cause à l'enregistrement, puis trouver son chemin à bord**, du garage à la cabine et retour, sans réseau.
+Projet de l'**équipe 13 « PNJ »** : Lysandre-Ange, Mohammed, Melissa et Mehdi.
+
+Hackathon de l'Université de Corse (10 et 11 décembre 2026). **Choisir sa cabine en connaissance de cause à l'enregistrement, puis trouver son chemin à bord**, du garage à la cabine et retour, sans réseau.
 
 Projet étudiant : ce n'est pas une application officielle de Corsica Ferries.
 
@@ -433,4 +435,11 @@ app/
 
 ## L'équipe
 
-Mehdi (capitaine : mobile, module natif, modèle 3D, navires, cale, intégration, pitch), Mélissa et Momo (web app d'enregistrement, design), AngelFireLA (back-end et données), et deux étudiants de master (idéation, recherche, UX, maquettes).
+Équipe 13 « PNJ », quatre étudiants de l'Université de Corse :
+
+| Qui | Année | GitHub | Rôle |
+|---|---|---|---|
+| Lysandre-Ange | Licence 3 | [@angelfirela](https://github.com/angelfirela) | Back-end et données |
+| Mohammed | Master 1 | [@momo12235554](https://github.com/momo12235554) | Web app de choix de cabine, design |
+| Melissa | Master 2 | [@meyylt](https://github.com/meyylt) | Web app de choix de cabine, design |
+| Mehdi | Master 1 | [@gmed2b](https://github.com/gmed2b) | Capitaine : app mobile, module natif, modèle 3D, navires, Cale, intégration, pitch |

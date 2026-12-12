@@ -28,7 +28,7 @@ l'accroche, l'existant en une slide, le référentiel, puis deux démos, la stac
 | 04 | 1:15 → 2:00 | **Démo 1 : l'atelier** | En direct (ou `video/atelier.mp4`) : la flotte, éditer un pont, contrôler, publier, fermer un ascenseur. |
 | 05 | 2:00 → 4:05 | **Démo 2 : du mail à la cabine** | Le mail, le choix de cabine (conseiller, mer du jour, 2D/3D, photos), puis l'iPhone en mode avion jusqu'à la cabine 8014. |
 | 06 | 4:05 → 4:30 | La stack | Trois applis, une API, l'open data ; 2D d'abord, natif sur mobile, vos données restent chez vous. |
-| 07 | 4:30 → 4:50 | **Sketch** | Au mégaphone dans l'amphi : « Libérez les cabines ! » ; « C'est où, Poisson 4 ? » ; Momo : « Ouvre l'application. » On finit là. |
+| 07 | 4:30 → 4:50 | **Sketch** | Au mégaphone dans l'amphi : « Libérez les cabines ! » ; « C'est où, Poisson 4 ? » ; Mohammed : « Ouvre l'application. » On finit là. |
 
 ## Le deck web (reveal.js) : la version de l'oral
 

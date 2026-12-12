@@ -94,7 +94,7 @@ Un seul fichier pour le choix de cabine web, la WebView et le mobile.
 - **Intérieur des cabines** : seules 6 cabines « vitrines » sont meublées (aménagement type : 2 couchettes, bloc sanitaire). Il y en a une extérieure, une intérieure et la plus grande, aux ponts 7 et 8. Les autres n'ont que leur sol et leur porte. Ce n'est pas le mobilier réel.
 - **Mobilier des salles** : il est lu sur le GA pour les ponts 6 à 9 (pont 9 en partie). Ailleurs, dans les espaces publics (teinte verte du plan), les petites formes dessinées deviennent tables et chaises, d'après leur forme.
 - **Zones de garage** (3, 5, 6) : relevées sur l'app officielle, approximatives.
-- **Livrée** (décision du capitaine, 10/12) : les hauteurs viennent des relevés de Momo sur des photos du Mega Serena (`front/src/three/livreeReelle.ts`).
+- **Livrée** (décision du capitaine, 10/12) : les hauteurs viennent des relevés de Mohammed sur des photos du Mega Serena (`front/src/three/livreeReelle.ts`).
   - Coque : carène rouge jusqu'à 7,3 m, filet marine de 8,0 à 8,9 m, jaune jusqu'à 17,2 m.
   - Inscription : entre x = 39,5 et 133,3 m.
   - Cheminée : marine, jaune, puis noire.

@@ -329,7 +329,7 @@ def loft_superellipse(nom, sections, coll, m_cote, m_haut, n=48, expo=4.0, paren
 
 
 # Cheminée : base 40,0–62,8 m au pont 12, sommet 45,5–60,4 m à 44 m (vue longitudinale), largeur 9,5 m (pont 12)
-# Bandes relevées sur les photos du Mega Serena (front/src/three/livreeReelle.ts, Momo) : bleu marine jusqu'à
+# Bandes relevées sur les photos du Mega Serena (front/src/three/livreeReelle.ts, Mohammed) : bleu marine jusqu'à
 # 17 % de la hauteur, jaune jusqu'à 63 %, noir au-dessus.
 SECTIONS_CHEMINEE = [(34.15, 51.4, 11.4, 4.75), (39.0, 52.2, 9.8, 4.4), (42.6, 52.8, 7.9, 3.95), (44.0, 52.95, 7.45, 3.8)]
 
@@ -348,7 +348,7 @@ for nom, za, zb, mat in (("Cheminee_base", 34.15, Z_MARINE, "peinture_marine"), 
     zs = [za] + [s[0] for s in SECTIONS_CHEMINEE if za < s[0] < zb] + [zb]
     loft_superellipse(nom, [section_cheminee(z) for z in zs], C["Equipements"], mat, "metal_noir", parent=PIVOT[12])
 # Tête de Maure de chaque côté de la cheminée (sur les Corsica Ferries depuis 1989), 4 m de haut (zone relevée
-# par Momo sur les photos), posée à 4 cm du flanc qui rentre de 4,61 m (z 36,1) à 4,26 m (z 40,1) de demi-largeur.
+# par Mohammed sur les photos), posée à 4 cm du flanc qui rentre de 4,61 m (z 36,1) à 4,26 m (z 40,1) de demi-largeur.
 mb = Maillage()
 for sg in (-1, 1):
     xa, xb, za, zb, ya, yb = 50.2, 54.2, 36.1, 40.1, 4.65, 4.30

@@ -35,7 +35,7 @@ MARINE, JAUNE, GRIS, FOND, BLANC, SECOND, NUIT = '#252B6A', '#FFED00', '#DCE0EC'
 M, W, H = 48, 960, 540
 F, FB, FX = 'Montserrat', 'Montserrat', 'Montserrat ExtraBold'
 TOTAL = 7
-EQUIPE = [('Lysandre-Ange', 'Licence 3'), ('Mohamed', 'Master 1'), ('Mélissa', 'Master 2'), ('Mehdi', 'Master 1')]
+EQUIPE = [('Lysandre-Ange', 'Licence 3'), ('Mohammed', 'Master 1'), ('Melissa', 'Master 2'), ('Mehdi', 'Master 1')]
 
 cmds = []
 def c(cid, **p):
@@ -346,7 +346,7 @@ pied(6)
 # ---------------------------------------------------------------- 7 · Le sketch : « Libérez les cabines ! »
 diapo(NUIT, """[4:30 → 4:50] SKETCH, ET ON FINIT ICI. Le pote dans l'amphi, au mégaphone : « LIBÉREZ LES CABINES ! »
 On fait mine de sortir de la cabine, perdus : « Bon… on est garé où ? C'est où, Poisson 4 ?? »
-Momo, sur scène : « Bah… ouvre l'application. Elle te guide. » Puis : « Merci ! »""")
+Mohammed, sur scène : « Bah… ouvre l'application. Elle te guide. » Puis : « Merci ! »""")
 texte(M, 192, 640, 160, '« Libérez\nles cabines ! »', size=66, color=JAUNE, font=FX, ls=0.98)
 icone('megaphone', 700, 178, 190)
 

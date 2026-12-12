@@ -8,11 +8,10 @@ Projet du hackathon de l'Université de Corse (10 et 11/12/2026), défi Corsica 
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine : mobile, modèle 3D, navires et cale, intégration, pitch | `mobile/`, `navires/`, `cale/`, `data/`, `design/`, intégration sur `main` |
-| Mélissa, Momo | Web app de choix de cabine, design | `front/` |
-| L3 (AngelFireLA) | Back-end et données | `back/` |
-| M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `docs/` |
-| M2 | Idéation, UX/UI, maquettes, direction visuelle | `design/` |
+| Lysandre-Ange (L3, @angelfirela) | Back-end et données | `back/` |
+| Mohammed (M1, @momo12235554) | Web app de choix de cabine, design | `front/` |
+| Melissa (M2, @meyylt) | Web app de choix de cabine, design | `front/` |
+| Mehdi (M1, @gmed2b) | Capitaine : mobile, modèle 3D, navires et Cale, intégration, pitch | `mobile/`, `navires/`, `cale/`, `data/`, `design/`, intégration sur `main` |
 
 ## Le dépôt
 

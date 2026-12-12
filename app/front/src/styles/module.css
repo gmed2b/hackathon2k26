@@ -1,7 +1,7 @@
 /*
  * Styles du module. Règle d'or : tout est préfixé .fp-root / .fp-* — aucun sélecteur
  * global (html, body, *, button…) pour ne jamais altérer le site hôte.
- * Mélissa : les couleurs, rayons, ombres et tailles se règlent dans tokens.css.
+ * Melissa : les couleurs, rayons, ombres et tailles se règlent dans tokens.css.
  */
 
 /* ============ Base scopée ============ */

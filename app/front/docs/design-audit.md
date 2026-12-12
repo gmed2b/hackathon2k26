@@ -69,7 +69,7 @@ Résultat : `src/styles/tokens.css`. Les valeurs non mesurées sont marquées `[
 | Récapitulatif | colonne droite, bandeau prix bleu marine | colonne droite « Votre sélection », bandeau réservation bleu marine | pas de prix (hors périmètre) |
 | Mobile | en-tête 60 px | en-tête 60 px, navigation en icônes avec libellés accessibles | — |
 
-## Pour Mélissa (design)
+## Pour Melissa (design)
 
 - Modifier une couleur, une taille ou un rayon : `src/styles/tokens.css` uniquement.
 - Modifier l'allure de la page autonome (le site du prototype : barre du haut, en-têtes d'étape, panneau d'aide, récapitulatif) sans toucher au mode intégré : `src/styles/parcours.css`.
