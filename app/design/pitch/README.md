@@ -2,10 +2,10 @@
 
 | Fichier | Quoi |
 |---|---|
-| `pitch-corsica-ferries.deckcraft` | Le deck à éditer (DeckCraft), notes de l'orateur sur chaque slide |
-| `pitch-corsica-ferries.pptx` / `.pdf` | Les exports (le PDF sert de secours sur n'importe quel ordinateur) |
-| `pitch-captures-secours.pdf` (et `.pptx`, `.deckcraft`) | 4 slides de captures réelles (atelier, web app, mobile), si une démo ne passe pas |
-| `construire_deck.py` | Régénère les deux decks : `python3 construire_deck.py` (≈ 30 s) |
+| `web/` | **Le deck de l'oral** (reveal.js, hors ligne, vidéos des démos) : voir plus bas |
+| `pitch-corsica-ferries.pdf` | Version PDF statique, secours sur n'importe quel ordinateur |
+| `pitch-captures-secours.pdf` | 4 slides de captures réelles (atelier, web app, mobile), si une démo ne passe pas |
+| `construire_deck.py` | Régénère les PDF via DeckCraft : `python3 construire_deck.py` (≈ 30 s ; les `.deckcraft` / `.pptx` intermédiaires ne sont plus versionnés) |
 | `icones.py` | Les icônes (emojis rendus en PNG dans `captures/icones/`) : `uv run --with pillow python icones.py` |
 | `captures/` | Captures réelles, logos (`captures/logos/` : Università di Corsica et sa Fondation), écrans du mobile (`captures/mobile/`) |
 | `rendus/` | Chaque slide en PNG (non versionné, voir « Régénérer ») |

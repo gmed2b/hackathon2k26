@@ -134,7 +134,7 @@ final class CarteTests: XCTestCase {
 
   /// Le plan v2 (s'il existe) se charge et donne une carte exploitable.
   func testPlanV2SiDisponible() throws {
-    let url = Commun.racineApp.appendingPathComponent("data/fac/batiment-v2.json")
+    let url = Commun.racineApp.appendingPathComponent("navires/FAC/sources/batiment-v2.json")
     guard FileManager.default.fileExists(atPath: url.path) else { throw XCTSkip("batiment-v2.json pas encore livré") }
     let debut = DispatchTime.now().uptimeNanoseconds
     let p = try PlanLocalisation.charger(url: url)

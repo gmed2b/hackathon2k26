@@ -1,7 +1,5 @@
 .DS_Store
 .claude/settings.local.json
-# Audio de la vidéo source, retéléchargeable avec yt-dlp
-sources/video/video.wav
 
 # Dépendances et environnements
 node_modules/
@@ -19,3 +17,12 @@ app/design/modele-3d/mega-serena.glb
 
 # Construction SwiftPM des tests du localisateur
 app/mobile/modules/capteurs-bord/tests-localisation/.build/
+
+# Caches Python et outils
+__pycache__/
+.ruff_cache/
+
+# Intermédiaires du deck PDF (régénérés par construire_deck.py)
+app/design/pitch/*.deckcraft
+app/design/pitch/*.pptx
+app/design/pitch/rendus/

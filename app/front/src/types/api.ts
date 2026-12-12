@@ -1,6 +1,6 @@
 /**
  * Contrat de l'API simulée du hackathon, repris À L'IDENTIQUE du fichier
- * `data-sources/api/exemple-api-cabines (1).json`. Ne pas renommer les champs :
+ * `docs/exemple-api-cabines.json`. Ne pas renommer les champs :
  * le backend de l'équipe et, à terme, les systèmes Corsica Ferries s'y réfèrent.
  */
 

@@ -15,7 +15,7 @@
 
 ## 2. L'app : écrans
 
-On reprend l'app officielle, en plus simple (captures : [app-officielle/](app-officielle/)) :
+On reprend l'app officielle, en plus simple (captures : [fournis/app-officielle/](fournis/app-officielle/)) :
 - **les 5 onglets** : Ma traversée, Réservation, Mon compte, À bord, Notifications ;
 - **l'écran Menu**.
 
@@ -137,7 +137,7 @@ Il est refait proprement :
 - le graphe est généré automatiquement et vérifié : aucune liaison ne traverse un mur ;
 - le 3D est extrudé depuis ce plan, et non modélisé à la main.
 
-Fichiers : `data/fac/cao/`, `data/fac/batiment-v2.json`.
+Fichiers : `data/fac/cao/`, `navires/FAC/sources/batiment-v2.json`.
 
 **Échelle : approximation, sans relevé sur place** (décision du 10/12). Elle se déduit des largeurs normalisées des portes d'ERP :
 - 0,90 m pour une porte simple, 1,40 m pour une double porte, 1,80 m pour trois unités de passage ;

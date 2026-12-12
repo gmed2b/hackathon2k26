@@ -9,9 +9,8 @@ App mobile « Corsica Ferries » (Expo SDK 58, Expo Router, version 3.5.0). Elle
 | `icone.png` (1024 × 1024) | Icône iOS et Android (`adaptiveIcon` sur fond `#F6E300`) |
 | `ecran-lancement.png` (1024 × 1024, transparent) | Écran de lancement (`expo-splash-screen`) : tête de Maure de 180 pt sur jaune `#F6E300`. L'app est forcée en clair (`userInterfaceStyle: light`), donc le même écran sert en mode sombre |
 | `logotype.png` (237 × 83) | En-tête de la carte d'embarquement, à 110 pt de large (basse définition) |
-| `tete-maure-512.png`, `tete-maure-silhouette.svg` | Variantes, non utilisées pour l'instant |
 
-Police : Montserrat (`@expo-google-fonts/montserrat`, licence SIL OFL), graisses 400 à 800 intégrées au binaire par le plugin `expo-font` ; tous les styles de texte utilisent `police` de `src/theme.ts`. Le badge Corsica Club n'est pas repris (pastille générique dans « Mon compte »). Les pictogrammes des zones de garage sont dessinés pour l'app. Les anciennes images génériques (`assets/icon.png`, `assets/android-icon-*.png`, `assets/splash-icon.png`) ne servent plus.
+Police : Montserrat (`@expo-google-fonts/montserrat`, licence SIL OFL), graisses 400 à 800 intégrées au binaire par le plugin `expo-font` ; tous les styles de texte utilisent `police` de `src/theme.ts`. Le badge Corsica Club n'est pas repris (pastille générique dans « Mon compte »). Les pictogrammes des zones de garage sont dessinés pour l'app.
 
 Projet iOS généré : `ios/CorsicaFerries.xcworkspace` ; schéma d'URL `corsica-ferries://` ; identifiant `com.hackathon2k26.corsicaferries` inchangé.
 

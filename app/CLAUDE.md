@@ -60,11 +60,9 @@ Un seul front, un seul mobile. Les anciennes versions (`front-3d/`, `vitrine-3d/
 ## Ressources
 
 - Produit : [SPEC.md](SPEC.md)
-- Lancer et héberger : [../README.md](../README.md)
-- Bilan de fin de journée (fait, à faire) : [docs/bilan-10-decembre.md](docs/bilan-10-decembre.md)
+- Vue d'ensemble, architecture et lancement : [../README.md](../README.md)
 - Repérage AR et test à la fac : [docs/reperage-ar.md](docs/reperage-ar.md)
 - Format des QR codes et des messages capteurs : [docs/contrat-pont-natif.md](docs/contrat-pont-natif.md)
 - Les navires (format, workflow) : [navires/README.md](navires/README.md) et [docs/architecture-flotte.md](docs/architecture-flotte.md)
 - Recherches : [docs/recherche/](docs/recherche/)
-- Guide de l'équipe (méthode, pitch, jury) : [docs/guide-hackathon.md](docs/guide-hackathon.md)
 - Plans de ponts, photos, modèles 3D : `../references/README.md`
