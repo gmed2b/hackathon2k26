@@ -1,6 +1,6 @@
 # Hackathon 2026 · défi Corsica Ferries
 
-Projet de l'**équipe 13 « PNJ »** : Lysandre-Ange, Mohammed, Melissa et Mehdi.
+Projet de l'**équipe 13 « PNJ »** : Lysandre-Ange, Mohammed, Melissa et Mehdi. (Et merci à Claude, notre cinquième membre officieux. Il n'a jamais réclamé de cabine, mais il a beaucoup ramé ;)
 
 Hackathon de l'Université de Corse (10 et 11 décembre 2026). **Choisir sa cabine en connaissance de cause à l'enregistrement, puis trouver son chemin à bord**, du garage à la cabine et retour, sans réseau.
 
