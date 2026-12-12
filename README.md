@@ -431,6 +431,7 @@ app/
   data/          GLB allégé du navire, relevé CAO de la fac, outils de conversion et affiches QR
   design/        modèle Blender du Mega Serena, plan vectoriel, maquettes, pitch
   docs/          défi, briefing, contrats, études UX, recherches, fichiers fournis
+linkedin/        après la victoire : slide de titre, photo d'équipe et démo de la Cale
 ```
 
 > Les fichiers fournis par Corsica Ferries (`app/docs/fournis/`, `app/navires/MSE/sources/`) et les photos officielles des cabines (`app/front/src/assets/cabins/`, `app/design/maquettes/images/`) sont versionnés avec l'accord du mentor parce que le dépôt est privé. **Retirez-les avant toute publication.**
