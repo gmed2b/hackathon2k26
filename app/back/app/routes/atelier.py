@@ -212,7 +212,10 @@ def publier(code: str, requete: Request, donnees: dict = Body(default={})) -> di
     versions = depot.versions(n.code)
     if versions and versions[-1]["empreinte"] == n.empreinte():
         raise ErreurApi(409, "RIEN_A_PUBLIER", "Le brouillon est identique à la dernière version.")
-    return depot.publier(n, str(donnees.get("note") or ""), auteur(requete), resume)
+    try:
+        return depot.publier(n, str(donnees.get("note") or ""), auteur(requete), resume)
+    except FileExistsError:
+        raise ErreurApi(409, "PUBLICATION_SIMULTANEE", "Une autre publication vient d'avoir lieu : rechargez et réessayez.") from None
 
 
 @routeur.get("/navires/{code}/versions", summary="Historique des versions publiées")

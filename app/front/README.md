@@ -67,7 +67,6 @@ Avec l'API simulée, une confirmation ne modifie rien. Les fixtures sont dans `s
 - **Styles** préfixés `fp-`, tokens CSS, Tailwind v4 sans preflight : aucune fuite vers la page hôte. Montserrat auto-hébergée.
 - **API** derrière une interface (`CabinApi`) avec deux adaptateurs, simulé et HTTP, et des gardes de type sur les réponses.
 - **Service worker écrit à la main** : il ne met jamais en cache `/reservation/`.
-- `framer-motion` figure dans `package.json` mais n'est pas utilisé.
 
 ## Tests
 

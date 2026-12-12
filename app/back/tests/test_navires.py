@@ -64,6 +64,21 @@ def test_cycle_brouillon_publication(atelier):
     assert atelier.post("/atelier/navires/FAC/publier", json={}).json()["erreur"]["code"] == "RIEN_A_PUBLIER"
 
 
+def test_une_version_manquante_n_est_jamais_ecrasee(atelier, tmp_path):
+    """Avec un trou dans la suite (v0002 retirée), la publication prend le numéro suivant le plus grand."""
+    dossier = tmp_path / "FAC" / "versions"
+    fichiers = sorted(dossier.glob("v*.json"))
+    assert len(fichiers) >= 2
+    dernier = fichiers[-1].read_bytes()
+    fichiers[0].unlink()
+    feature = atelier.get("/atelier/navires/FAC/brouillon").json()["modele"]["unit"]["features"][0]
+    feature["properties"]["name"] = {"fr": "Salle renommée"}
+    atelier.put(f"/atelier/navires/FAC/features/{feature['id']}", json=feature)
+    publication = atelier.post("/atelier/navires/FAC/publier", json={"note": "test"})
+    assert publication.status_code == 200 and publication.json()["numero"] == int(fichiers[-1].stem[1:]) + 1
+    assert fichiers[-1].read_bytes() == dernier
+
+
 def test_une_erreur_bloque_la_publication(atelier):
     porte = atelier.get("/atelier/navires/FAC/brouillon").json()["modele"]["opening"]["features"][0]
     porte["properties"]["level_id"] = "FAC:level:inconnu"

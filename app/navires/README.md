@@ -57,5 +57,4 @@ PDF du plan général, qu'il copie dans `sources/` ; sans elle, l'import tourne 
 - **Les attributs des cabines sont fictifs** pour les deux navires (`catalogue.json`, `source: fictif`).
 - **Le modèle publié de la fac n'est plus celui de l'importeur** : la v5 a été retouchée dans l'atelier (démo au R+1).
   Relancer `importeurs.fac` reviendrait à l'ancienne disposition (cabine 8014 au R+2, garage dans le hall du RDC).
-- **Pas de verrou** : deux publications simultanées, ou un fichier de version supprimé, peuvent écraser une version
-  (voir [back/README.md](../back/README.md#limites)).
+- **Brouillon sans verrou** : deux personnes qui modifient le même brouillon en même temps s'écrasent (le dernier enregistrement gagne). Une version publiée, elle, n'est jamais écrasée (voir [back/README.md](../back/README.md#limites)).

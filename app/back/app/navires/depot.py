@@ -83,7 +83,10 @@ def publier(navire: Navire, note: str, auteur: str, controles: dict[str, int]) -
     """Fige le brouillon en une nouvelle version. Une version publiée n'est jamais modifiée."""
     dossier = _dossier_versions(navire.code)
     dossier.mkdir(parents=True, exist_ok=True)
-    numero = len(list(dossier.glob("v*.json"))) + 1
+    # Numéro suivant le plus grand publié (un trou dans la suite n'écrase rien). La création exclusive ("x")
+    # fait échouer une seconde publication simultanée au lieu d'écraser la première.
+    numeros = [int(f.stem[1:]) for f in dossier.glob("v*.json") if f.stem[1:].isdigit()]
+    numero = max(numeros, default=0) + 1
     entree = {
         "numero": numero,
         "publieeLe": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -94,7 +97,8 @@ def publier(navire: Navire, note: str, auteur: str, controles: dict[str, int]) -
         "modele": navire.en_dict(),
         "catalogue": navire.catalogue,
     }
-    (dossier / f"v{numero:04d}.json").write_text(json.dumps(entree, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(dossier / f"v{numero:04d}.json", "x", encoding="utf-8") as f:
+        f.write(json.dumps(entree, ensure_ascii=False) + "\n")
     return {k: entree[k] for k in ("numero", "publieeLe", "note", "auteur", "empreinte", "controles")}
 
 

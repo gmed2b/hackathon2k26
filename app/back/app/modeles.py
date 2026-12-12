@@ -24,7 +24,7 @@ def _objet() -> Any:
 class Navire(SQLModel, table=True):
     code: str = Field(primary_key=True)  # code des plans, par exemple « MSE »
     nom: str
-    details: dict = _objet()  # contenu de data/reel/navire.json, avec ses sources
+    details: dict = _objet()  # version publiée, empreinte, type et drapeau démo du navire (importation)
 
 
 class Pont(SQLModel, table=True):
@@ -47,7 +47,7 @@ class Cabine(SQLModel, table=True):
     y: float
     largeur: float
     hauteur: float
-    forme: str  # « rectangle », ou « encoche » le long de la coque
+    forme: str  # toujours « polygone » : la forme exacte est dans le modèle (GET /flotte/{code})
     section_plan: str | None = None  # avant, centre ou arriere, comme sur le site d'enregistrement
     type: str | None = None  # interieure, exterieure ou suite (valeurs du contrat d'API)
     capacite: int | None = None

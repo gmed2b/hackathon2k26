@@ -32,7 +32,7 @@ Texte officiel : [app/docs/defi.md](app/docs/defi.md). Briefing oral du mentor :
 | **API** | Les trois applis | Choix de cabine (contrat du mentor), navires publiés, plans SVG, itinéraires, paquets hors ligne, API de l'atelier | [`app/back/`](app/back/README.md) |
 | **Web app d'enregistrement** | Le passager, à J-7 | Le mail → la réservation déjà chargée → plan 2D ou maquette 3D, conseiller, mer du jour, photos des cabines → validation. S'intègre au site GWT par un web component ou une iframe | [`app/front/`](app/front/README.md) |
 | **App mobile « Corsica Ferries »** | Le passager, au port et à bord | Carte d'embarquement hors ligne, mémo parking, explorer le navire en 3D, guidage pas à pas sur le plan, **guidage en réalité augmentée** recalé par les QR de bord | [`app/mobile/`](app/mobile/README.md) |
-| **Modèles de navires** | Tous | Mega Serena (`MSE`, 8 ponts, 440 cabines) et le bâtiment de la fac (`FAC`, qui joue le navire pendant la démo) au format cf-navire/1 | [`app/navires/`](app/navires/README.md) |
+| **Modèles de navires** | Tous | Mega Serena (`MSE`, 8 ponts, 432 cabines au check-in et 8 hors vente) et le bâtiment de la fac (`FAC`, qui joue le navire pendant la démo) au format cf-navire/1 | [`app/navires/`](app/navires/README.md) |
 | **Pitch** | Le jury | Deck reveal.js hors ligne avec les vidéos des démos, PDF de secours | [`app/design/pitch/`](app/design/pitch/README.md) |
 
 Le parcours de démo complet va du mail d'enregistrement au choix de la cabine 8014 dans la web app, puis à l'iPhone en mode avion, de la sortie de l'ascenseur jusqu'à la porte de la cabine, à la fac.
@@ -409,11 +409,10 @@ Ce qui suit vient d'une relecture du code à la fin du hackathon. Le détail est
 - La web app n'est testée que sous Chromium (Vitest et Playwright). Ni Safari, ni Firefox, ni lecteur d'écran.
 - L'app mobile ne tourne en pratique que sur iOS : le module natif n'a que du code Apple, et l'app n'a jamais été construite pour Android.
 
-**Bugs connus**
-- `depot.publier()` numérote la version suivante en comptant les fichiers, sans verrou. Si une version manque, ou si deux publications partent en même temps, une version existante est écrasée.
-- Rien n'empêche deux personnes de modifier le même brouillon en même temps. Les fermetures n'expirent jamais.
-- Chaque import de la base efface les choix de cabine. Relancer l'importeur de la fac ramènerait l'ancienne disposition et perdrait la v5 retouchée dans l'atelier.
-- `champsFictifs` mélange `accessiblePMR` (camelCase) et `animaux_acceptes` (snake_case).
+**Limites de l'outillage**
+- Rien n'empêche deux personnes de modifier le même brouillon en même temps : le dernier qui enregistre gagne. Une publication, elle, n'écrase jamais une version existante (une seconde publication simultanée reçoit un 409).
+- Les fermetures n'expirent pas toutes seules : il faut rouvrir l'élément dans l'atelier.
+- La base SQLite est jetable : chaque import efface les choix de cabine. Relancer l'importeur de la fac ramènerait l'ancienne disposition et perdrait la v5 retouchée dans l'atelier.
 
 ## 11. Le dépôt
 

@@ -21,8 +21,9 @@ from app.navires.modele import texte
 from app.sources import charger_domaine
 
 TRANCHES = {"avant": "avant", "milieu": "centre", "arriere": "arriere"}
-ATTRIBUTS = {"categorie": "type", "capacite": "capacite", "accessiblePMR": "accessible_pmr",
-             "animauxAcceptes": "animaux_acceptes", "serrureConnectee": "serrure_connectee"}
+# Attribut du catalogue → nom du champ dans l'API (GET /reservation/{id}/cabines), tel que listé dans `champsFictifs`.
+ATTRIBUTS = {"categorie": "type", "capacite": "capacite", "accessiblePMR": "accessiblePMR",
+             "animauxAcceptes": "animauxAcceptes", "serrureConnectee": "serrureConnectee"}
 
 
 @dataclass
@@ -59,7 +60,7 @@ def _cabines(code: str) -> tuple[Navire, list[Pont], list[Cabine]]:
             type=attributs.get("categorie"), capacite=attributs.get("capacite"), accessible_pmr=attributs.get("accessiblePMR"),
             animaux_acceptes=attributs.get("animauxAcceptes"), serrure_connectee=attributs.get("serrureConnectee"),
             source="reel", a_verifier=["position"] if methode in ("estimee", "interpolee") else [],
-            champs_fictifs=[c.replace("accessible_pmr", "accessiblePMR") for c in fictifs]))
+            champs_fictifs=fictifs))
     return navire, lignes_ponts, cabines
 
 

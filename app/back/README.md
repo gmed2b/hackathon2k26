@@ -143,8 +143,7 @@ Positions en mètres, dans le repère du navire : x vers l'avant, y vers bâbord
 - **Zone de garage inconnue** : le paquet du passager calcule les trajets depuis toutes les zones de garage du navire.
 - **Durées estimées** : la durée d'un itinéraire repose sur une vitesse de marche supposée (1,2 m/s, 0,8 m/s en PMR) et 30 s d'attente par ascenseur (`duree_estimee: true`).
 - **Accès à l'atelier** : un seul jeton partagé, pas de comptes. Le nom de l'auteur (`X-Auteur`) est déclaratif.
-- **Publication sans verrou** : le numéro de version est le nombre de fichiers `v*.json` plus un (`depot.publier`). Si un fichier de version manque ou si deux publications partent en même temps, une version existante peut être écrasée.
+- **Publication** : le numéro de version suit le plus grand publié, et le fichier est créé en exclusif. Un trou dans la suite n'écrase rien, et une seconde publication simultanée reçoit `409 PUBLICATION_SIMULTANEE`.
 - **Pas de contrôle de concurrence sur le brouillon** : deux personnes qui modifient le même brouillon s'écrasent. La route `/empreinte` existe, mais aucune écriture ne la vérifie.
 - **Les fermetures n'expirent pas** : un ascenseur fermé le reste jusqu'à ce qu'on le rouvre dans l'atelier.
-- **Bug connu** : `champsFictifs` mélange les noms de champs, `accessiblePMR` en camelCase mais `animaux_acceptes` et `serrure_connectee` en snake_case (`app/importation/importer.py`).
 - **Non fait** : la météo et l'assistant envisagés au départ ne sont pas dans le back (la pastille de l'état de la mer du front appelle Open-Meteo directement).
