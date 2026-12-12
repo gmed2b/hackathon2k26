@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, X } from 'lucide-react';
 import type { CabinShowcase } from '../data/cabinPhotos';
 import { CabinPanorama } from './CabinPanorama';
@@ -11,8 +12,13 @@ export function CabinTour({ showcase, cabinLabel, onClose }: { showcase: CabinSh
   const [index, setIndex] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
+  // La fenêtre est rendue à la racine du module (.fp-root) : posée dans la fiche du plan,
+  // un ancêtre animé (transform) la confinerait à la taille de la fiche sur grand écran.
+  const [root, setRoot] = useState<Element | null>(null);
+  const marker = <span hidden ref={el => { if (el && !root) setRoot(el.closest('.fp-root') ?? document.body); }} />;
 
   useEffect(() => {
+    if (!root) return;
     const previous = document.activeElement as HTMLElement | null;
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -31,11 +37,11 @@ export function CabinTour({ showcase, cabinLabel, onClose }: { showcase: CabinSh
       document.removeEventListener('keydown', onKey);
       previous?.focus?.();
     };
-  }, [onClose]);
+  }, [onClose, root]);
 
   const photo = showcase.photos[Math.min(index, showcase.photos.length - 1)];
 
-  return <div className="fp-tour" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
+  const dialog = <div className="fp-tour" role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
     <div className="fp-tour__backdrop" onClick={onClose} aria-hidden />
     <div className="fp-tour__panel">
       <header className="fp-tour__head">
@@ -66,4 +72,6 @@ export function CabinTour({ showcase, cabinLabel, onClose }: { showcase: CabinSh
       </div>
     </div>
   </div>;
+
+  return <>{marker}{root && createPortal(dialog, root)}</>;
 }

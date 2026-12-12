@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équipe PNJ</title>
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+
+<!-- Icônes au trait, grille 24, trait 1,7 : dessinées pour le deck, aucune emoji. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-montagne" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-4 6 10Z"/><path d="m7.1 10.5 1.9 1.4 1.6-1.4"/></symbol>
+  <symbol id="i-navire" viewBox="0 0 24 24"><path d="M3 14h18l-2.6 5H5.6Z"/><path d="M6 14v-4h12v4"/><path d="M10 10V6h4v4"/><path d="M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+  <symbol id="i-famille" viewBox="0 0 24 24"><circle cx="7.5" cy="6" r="2.5"/><circle cx="16.5" cy="6" r="2.5"/><path d="M3 20v-4a4.5 4.5 0 0 1 9 0v4"/><path d="M12 20v-4a4.5 4.5 0 0 1 9 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-outils" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></symbol>
+  <symbol id="i-lit" viewBox="0 0 24 24"><path d="M3 19V7"/><path d="M3 15h18v4"/><path d="M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.7"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 17h4v4h-4"/></symbol>
+  <symbol id="i-fichier" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="m9.5 12.5-2 2 2 2M14.5 12.5l2 2-2 2"/></symbol>
+  <symbol id="i-equerre" viewBox="0 0 24 24"><path d="M3 21V3l18 18Z"/><path d="M7 17v-4l4 4Z"/></symbol>
+  <symbol id="i-batiment" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-calques" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-itineraire" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 17V9a3 3 0 0 1 6 0v6a3 3 0 0 0 6 0V7"/></symbol>
+  <symbol id="i-horsligne" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.6a10 10 0 0 1 4.6-2.5M14.6 10.2A10 10 0 0 1 19 12.6"/><path d="M2 8.8a15 15 0 0 1 4-2.6M11 5a15 15 0 0 1 11 3.8"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-crayon" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16Z"/><path d="m14 7 3 3"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-publier" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-ascenseur" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M7.5 10 9 8l1.5 2M13.5 14l1.5 2 1.5-2"/></symbol>
+  <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M4 17h16v-5l-2.2-5H6.2L4 12Z"/><path d="M4 12h16"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="i-porte" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18M14.5 12h.01"/></symbol>
+  <symbol id="i-vague" viewBox="0 0 24 24"><path d="M2 8c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></symbol>
+  <symbol id="i-boussole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
+  <symbol id="i-cle" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-telephone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+</svg>
+
+<!-- Ambiance : lueur, houle, grain -->
+<div class="ambiance" aria-hidden="true">
+  <div class="lueur"></div><div class="lueur b"></div>
+  <svg class="houle" viewBox="0 0 2000 420" preserveAspectRatio="none">
+    <path d="M0 260 C 250 200, 500 320, 750 260 S 1250 200, 1500 260 S 1850 320, 2000 260"/>
+    <path d="M0 310 C 250 250, 500 370, 750 310 S 1250 250, 1500 310 S 1850 370, 2000 310"/>
+    <path d="M0 360 C 250 300, 500 420, 750 360 S 1250 300, 1500 360 S 1850 420, 2000 360"/>
+  </svg>
+  <div class="grain"></div>
+</div>
+<div class="pied"><span>Équipe PNJ · Hackathon de l'Université de Corse 2026</span></div>
+
+<div class="reveal"><div class="slides">
+
+<!-- ======================================================= 00 · ATTENTE -->
+<section id="attente" data-pied="non">
+  <div class="navire" id="eclate" aria-hidden="true"></div>
+  <div class="haut" style="top:110px">
+    <div class="plaque a g" style="--d:1"><img src="assets/img/cf-logo.png" alt="Corsica Ferries"></div>
+    <div class="kicker a" style="--d:2;margin-top:56px;display:flex">Défi Corsica Ferries</div>
+    <h1 class="geant a" style="--d:3;margin-top:22px;font-size:150px">De la voiture<br><span style="color:var(--jaune)">à la cabine.</span></h1>
+  </div>
+  <div style="position:absolute;left:var(--m);bottom:100px">
+    <div class="equipe a" style="--d:5">
+      <div><b>Lysandre-Ange</b><span>Licence 3</span></div>
+      <div><b>Mohammed</b><span>Master 1</span></div>
+      <div><b>Melissa</b><span>Master 2</span></div>
+      <div><b>Mehdi</b><span>Master 1</span></div>
+    </div>
+    <div class="a" style="--d:6;display:flex;align-items:center;gap:40px;margin-top:46px">
+      <div class="logos"><img src="assets/img/universite-corse.png" alt="Università di Corsica"><img src="assets/img/fondation-universite-corse.png" alt="Fondation de l'Università di Corsica"></div>
+      <p class="petit">Équipe PNJ · Hackathon de l'Université de Corse 2026</p>
+    </div>
+  </div>
+  <aside class="notes">[0:00 → 0:20] SLIDE D'ATTENTE, rien d'écrit : l'accroche se dit à l'oral.
+« Bon… est-ce que vous avez tous réservé vos vacances au ski ?
+Vous partez en bateau, vous prenez une cabine avec votre famille.
+Et trois jours avant, vous recevez le mail d'enregistrement… »</aside>
+</section>
+
+<!-- ======================================================= 01 · ACCROCHE -->
+<section id="accroche">
+  <div class="haut">
+    <div class="kicker a" style="--d:0">Cet hiver</div>
+    <h2 class="titre a" style="--d:1;margin-top:28px">Direction <em>le ski.</em></h2>
+  </div>
+  <div class="frise">
+    <svg class="ligne" viewBox="0 0 100 4" preserveAspectRatio="none"><path class="trace auto" pathLength="1" d="M0 2H100" stroke="#FFED00" stroke-width="3" stroke-dasharray="1" style="--d:3"/></svg>
+    <div class="etapes">
+      <div class="etape a" style="--d:2"><div class="rond"><svg class="ico"><use href="#i-montagne"/></svg></div><p>Les vacances au ski</p></div>
+      <div class="etape fragment leve"><div class="rond"><svg class="ico"><use href="#i-navire"/></svg></div><p>En bateau<span>avec la voiture</span></p></div>
+      <div class="etape fragment leve"><div class="rond"><svg class="ico"><use href="#i-famille"/></svg></div><p>Une cabine<span>en famille</span></p></div>
+      <div class="etape fragment leve"><div class="rond"><svg class="ico"><use href="#i-mail"/></svg></div><p>Quelques jours avant<span>le mail d'enregistrement</span></p></div>
+    </div>
+  </div>
+  <div class="notif fragment tombe">
+    <div class="app"><img src="assets/img/tete-maure-silhouette.svg" alt=""></div>
+    <div style="flex:1"><small><span>Corsica Ferries</span><span>maintenant</span></small><b>Votre traversée approche</b><p>Choisissez votre cabine à bord du Mega Serena.</p></div>
+  </div>
+  <div class="defi fragment leve">
+    <div class="l">Le défi</div>
+    <div class="q">Quelle cabine choisir ?<br>Et à bord, comment la trouver ?</div>
+  </div>
+  <aside class="notes">[0:00 → 0:20] ACCROCHE (à l'oral, chaque clic fait avancer la frise).
+« Bon… est-ce que vous avez tous réservé vos vacances au ski ?
+Vous partez en bateau, avec la voiture. [clic] Vous prenez une cabine, en famille. [clic]
+Et quelques jours avant, vous recevez le mail d'enregistrement… [clic : la notification tombe] [clic]
+Quelle cabine choisir ? Et à bord, comment la trouver ? C'est le défi que nous a confié Corsica Ferries. »</aside>
+</section>
+
+<!-- ======================================================= 02 · AUJOURD'HUI -->
+<section id="aujourdhui" class="clair" data-ton="clair" data-background-color="#F1F3F8">
+  <div class="haut">
+    <div class="kicker a" style="--d:0">Aujourd'hui</div>
+    <h2 class="titre a" style="--d:1;margin-top:28px;font-size:84px">Du bureau jusqu'à bord,<br>une vue <em>simplifiée</em> du navire.</h2>
+  </div>
+  <div class="trois">
+    <div class="a" style="--d:3">
+      <div class="vue carte-img travelling" style="background:#FFFDF2"><img src="assets/img/svg-trois-ponts.jpg" alt="Les SVG des ponts fournis" style="object-position:top"></div>
+      <h3><svg class="ico"><use href="#i-outils"/></svg>Chez Corsica Ferries</h3>
+      <p>Pas d'outil dédié pour tenir à jour le plan des navires.</p>
+    </div>
+    <div class="a" style="--d:4">
+      <div class="vue carte-img travelling"><img src="assets/img/checkin-aujourdhui.jpg" alt="Le choix de cabine actuel"></div>
+      <h3><svg class="ico"><use href="#i-lit"/></svg>Au check-in</h3>
+      <p>Une vue très simplifiée du navire, beaucoup de défilement.</p>
+    </div>
+    <div class="a" style="--d:5">
+      <div class="vue carte-img travelling"><img src="assets/img/panneau-pont-9.jpg" alt="Le panneau du pont 9 du Mega Serena"></div>
+      <h3><svg class="ico"><use href="#i-qr"/></svg>À bord</h3>
+      <p>Les panneaux font le job. Le QR de l'app : la même vue, « vous êtes ici », rien d'autre.</p>
+    </div>
+  </div>
+  <div class="sticker fragment tampon"><small>Au garage</small>« Poisson 4 » ?</div>
+  <p class="petit a" style="--d:6;position:absolute;left:var(--m);bottom:96px">Plans, vidéo du check-in et photo fournis pour le défi.</p>
+  <aside class="notes">[0:20 → 0:50] AUJOURD'HUI, EN TROIS IMAGES.
+« Chez Corsica Ferries, il n'existe pas d'outil dédié pour tenir à jour la représentation des navires : un plan par pont, retouché à la main.
+Au check-in, le passager choisit sur une vue très simplifiée du navire, avec beaucoup de défilement.
+À bord, les panneaux font leur travail. Mais le QR code relié à l'app ouvre la même vue de tous les ponts, un point rouge “vous êtes ici”… et rien d'autre.
+Et au garage, on lit “Poisson 4”. » [clic : le tampon]</aside>
+</section>
+
+<!-- ======================================================= 03 · IMDF -->
+<section id="imdf">
+  <div class="haut">
+    <div class="kicker a" style="--d:0">Notre réponse · un référentiel</div>
+    <h2 class="titre a" style="--d:1;margin-top:28px">Un standard, <em>un fichier</em> par navire.</h2>
+  </div>
+  <div class="schema">
+    <div class="liste">
+      <div class="item a g" style="--d:2"><svg class="ico"><use href="#i-fichier"/></svg>Les SVG du check-in</div>
+      <div class="item a g" style="--d:3"><svg class="ico"><use href="#i-equerre"/></svg>Le plan du chantier</div>
+      <div class="item a g" style="--d:4"><svg class="ico"><use href="#i-batiment"/></svg>Le relevé de la fac</div>
+    </div>
+    <div class="coeur a z" style="--d:5">
+      <div class="nom">IMDF</div>
+      <div class="sous"><b>Indoor Mapping Data Format</b> · standard ouvert de l'OGC · du JSON</div>
+<pre class="json"><span class="l" style="--i:0">{</span><span class="l" style="--i:1">  <span class="k">"id"</span>: <span class="s">"MSE:unit:cabine-8466"</span>,</span><span class="l" style="--i:2">  <span class="k">"feature_type"</span>: <span class="s">"unit"</span>,</span><span class="l" style="--i:3">  <span class="k">"geometry"</span>: { <span class="k">"type"</span>: <span class="s">"Polygon"</span>, <span class="k">"coordinates"</span>: [[ … ]] },</span><span class="l" style="--i:4">  <span class="k">"properties"</span>: {</span><span class="l" style="--i:5">    <span class="k">"level_id"</span>: <span class="s">"MSE:level:pont-8"</span>,</span><span class="l" style="--i:6">    <span class="k">"name"</span>: { <span class="k">"fr"</span>: <span class="s">"Cabine 8466"</span> },</span><span class="l" style="--i:7">    <span class="k">"cf"</span>: { <span class="k">"numero"</span>: <span class="s">"8466"</span>, <span class="k">"cote"</span>: <span class="s">"babord"</span>, <span class="k">"tranche"</span>: <span class="s">"arriere"</span> }</span><span class="l" style="--i:8">  }</span><span class="l" style="--i:9">}  <span class="c">// une cabine du Mega Serena, telle que publiée</span></span></pre>
+    </div>
+    <div class="liste sortie">
+      <div class="item fragment leve"><svg class="ico"><use href="#i-calques"/></svg>Le plan 2D et 3D</div>
+      <div class="item fragment leve"><svg class="ico"><use href="#i-itineraire"/></svg>Les itinéraires</div>
+      <div class="item fragment leve"><svg class="ico"><use href="#i-horsligne"/></svg>Le paquet hors ligne</div>
+      <div class="item fragment leve"><svg class="ico"><use href="#i-qr"/></svg>Les affiches QR</div>
+    </div>
+  </div>
+  <div class="chiffres a" style="--d:7">
+    <div class="lib">Le Mega Serena,<br>publié</div>
+    <div><b data-compte="8">8</b><span>ponts</span></div>
+    <div><b data-compte="432">432</b><span>cabines</span></div>
+    <div><b data-compte="619">619</b><span>espaces</span></div>
+    <div><b data-compte="665">665</b><span>portes</span></div>
+    <div><b data-compte="34">34</b><span>QR de bord</span></div>
+  </div>
+  <aside class="notes">[0:50 → 1:15] NOTRE RÉPONSE : UN RÉFÉRENTIEL.
+« Notre réponse, c'est d'abord un référentiel. Chaque navire est décrit dans un format normé : IMDF, l'Indoor Mapping Data Format.
+Un standard ouvert de l'OGC, créé par Apple pour les plans intérieurs, et c'est simplement du JSON. (Le bloc à l'écran est une vraie cabine du modèle publié.)
+Ponts, cabines, coursives, portes, escaliers, lieux, zones de garage, QR de bord : un navire, un fichier. Et tout le reste en est calculé : [4 clics]
+le plan 2D et 3D, les itinéraires, le paquet hors ligne, les affiches QR. »</aside>
+</section>
+
+<!-- ======================================================= 04 · DÉMO 1 : L'ATELIER (+ secours en bas) -->
+<section>
+  <section id="demo-atelier" data-pied="non" data-background-color="#F1F3F8">
+    <video class="film" data-autoplay muted playsinline preload="auto" poster="assets/video/atelier-demo.jpg" src="assets/video/atelier-demo.mp4"></video>
+    <div class="barre-jaune fragment leve"><svg class="ico"><use href="#i-fichier"/></svg>Un nouveau navire : un plan à saisir, pas une app à recoder.</div>
+    <aside class="notes">[1:15 → 1:45] DÉMO 1 · L'ATELIER, EN VIDÉO (25 s, accélérée x2, filmée sur une copie de la flotte ; elle démarre seule à l'arrivée sur la slide).
+0:00 La flotte : le Mega Serena et la fac, chacun avec ses ponts, ses cabines, ses contrôles et sa dernière version.
+0:02 Le plan d'un pont : on cherche la cabine 8466, sa fiche s'ouvre (type, côté, catalogue, provenance).
+0:06 On pose un repère QR « 8J » dans la coursive, à côté de la cabine.
+0:10 Les contrôles tournent sur tout le navire : zéro erreur. S'il y en avait une, la publication serait bloquée.
+0:12 Publier : les différences (un repère ajouté), une note, version 4. Le site et l'app la reçoivent.
+0:15 Exploitation : l'ascenseur milieu tombe en panne, on le ferme pour la journée, sans republier.
+0:19 L'itinéraire sans marches est recalculé : 36 m par l'ascenseur milieu, 71 m par les ascenseurs avant.
+[clic à la fin] Phrase clé : « Un nouveau navire, c'est un plan à saisir, pas une app à recoder. »</aside>
+  </section>
+  <section>
+    <div class="secours-tag">Secours · captures réelles</div>
+    <div class="haut"><div class="kicker">Démo 1 · l'atelier</div><h2 class="titre" style="margin-top:24px;font-size:64px">La flotte, un pont, un itinéraire recalculé.</h2></div>
+    <div class="mosaique" style="grid-template-columns:repeat(3,1fr);top:300px">
+      <figure class="a" style="--d:0"><div class="carte-img"><img src="assets/img/atelier-flotte.jpg" alt=""></div><figcaption>La flotte : un brouillon, des contrôles, des versions</figcaption></figure>
+      <figure class="a" style="--d:1"><div class="carte-img"><img src="assets/img/atelier-pont-7.jpg" alt=""></div><figcaption>Éditer un pont : la fiche de la cabine 7457</figcaption></figure>
+      <figure class="a" style="--d:2"><div class="carte-img"><img src="assets/img/atelier-itineraire.jpg" alt=""></div><figcaption>Ascenseur fermé : l'itinéraire sans marches est recalculé</figcaption></figure>
+    </div>
+    <aside class="notes">Secours de la démo 1 : raconter les mêmes étapes sur les captures.</aside>
+  </section>
+</section>
+
+<!-- ======================================================= 05 · DÉMO 2 : DU MAIL À LA CABINE (+ secours en bas) -->
+<section>
+  <section id="demo-web" data-pied="non" data-background-color="#F1F3F8">
+    <video class="film" data-autoplay muted playsinline preload="auto" poster="assets/video/web-enregistrement.jpg" src="assets/video/web-enregistrement.mp4"></video>
+    <aside class="notes">[1:45 → 2:20] DÉMO 2 · LE SITE, EN VIDÉO (33 s, elle démarre seule). Réservation FAMILLE-001, deux adultes, deux enfants.
+0:00 Le mail d'enregistrement, comme aujourd'hui : « Choisissez votre cabine ». Un bouton, rien à ressaisir.
+0:03 La mer du jour : la vraie prévision Open-Meteo de la traversée Toulon → Bastia, mer peu agitée, vent 27 km/h.
+0:06 Le conseiller cabine annonce la mer et demande : « Êtes-vous sensible au mal de mer ? » Oui → il propose la 7243, au milieu du navire, pont bas, et dit pourquoi.
+0:14 Les photos de la cabine, en grand, avant de choisir.
+0:21 On choisit la 7243 à la place de la 8466 attribuée.
+0:23 Récapitulatif, on valide : c'est noté, et la suite se passe dans l'app.
+Phrase : « On ne touche pas à votre moteur de réservation : le module se glisse dans le tunnel, en iframe. »</aside>
+  </section>
+  <section>
+    <div class="secours-tag">Secours · captures réelles</div>
+    <div class="haut"><div class="kicker">Web app · le choix de cabine</div><h2 class="titre" style="margin-top:24px;font-size:64px">La 2D pour choisir, la 3D pour se représenter.</h2></div>
+    <div class="mosaique" style="grid-template-columns:1fr 1fr">
+      <figure class="a" style="--d:0"><div class="navigateur"><div class="barre"><i></i><i></i><i></i><span>Choix de cabine · plan 2D</span></div><div class="ecran"><img src="assets/img/choix-plan.jpg" alt=""></div></div><figcaption>Tout le pont d'un coup d'œil, la cabine attribuée déjà sélectionnée</figcaption></figure>
+      <figure class="a" style="--d:1"><div class="navigateur"><div class="barre"><i></i><i></i><i></i><span>Choix de cabine · maquette 3D</span></div><div class="ecran"><img src="assets/img/vue-3d.jpg" alt=""></div></div><figcaption>Le Mega Serena en 3D, ponts écartés : où est la cabine dans le navire</figcaption></figure>
+    </div>
+    <aside class="notes">[1:50 → 2:10] WEB APP · LE CHOIX DE CABINE.
+« Comme aujourd'hui, le mail d'enregistrement ouvre la réservation. Ce qui change : on voit tout le navire.
+Pourquoi la 2D et la 3D ? La 2D pour choisir : tout le pont d'un coup d'œil, au doigt, rapide sur téléphone. La 3D pour se représenter où est la cabine dans le navire.
+Et ça se glisse dans votre tunnel de réservation, en iframe : on ne touche pas au moteur. »</aside>
+  </section>
+  <section>
+    <div class="secours-tag">Secours · captures réelles</div>
+    <div class="haut"><div class="kicker">Web app · ce qu'on ajoute</div><h2 class="titre" style="margin-top:24px;font-size:64px">Le conseiller, la mer du jour, les photos.</h2></div>
+    <div class="mosaique" style="grid-template-columns:repeat(3,1fr)">
+      <figure class="a" style="--d:0"><div class="carte-img" style="height:400px"><img src="assets/img/conseiller.jpg" alt="" style="object-position:right top"></div><figcaption><svg class="ico" style="color:var(--jaune);vertical-align:-4px"><use href="#i-bulle"/></svg> Quelques questions, et le plan montre la bonne cabine</figcaption></figure>
+      <figure class="a" style="--d:1"><div class="carte-img" style="height:400px"><img src="assets/img/meteo.jpg" alt="" style="object-position:center top"></div><figcaption><svg class="ico" style="color:var(--jaune);vertical-align:-4px"><use href="#i-vague"/></svg> La vraie prévision de la traversée (Open-Meteo)</figcaption></figure>
+      <figure class="a" style="--d:2"><div class="carte-img" style="height:400px"><img src="assets/img/photos.jpg" alt=""></div><figcaption><svg class="ico" style="color:var(--jaune);vertical-align:-4px"><use href="#i-photo"/></svg> La cabine en grand, avant de choisir</figcaption></figure>
+    </div>
+    <aside class="notes">[2:10 → 2:30] WEB APP · CE QU'ON AJOUTE.
+« Et on ajoute ce qui aide vraiment à choisir. Le conseiller : quelques questions, ou une phrase — “j'ai le mal de mer, on a un chien” — et le plan montre la cabine qui convient, en disant pourquoi.
+La mer du jour : la vraie prévision de votre traversée, en open data. Mer agitée ? Le conseiller propose une cabine au milieu du navire.
+Et les photos de la cabine, sur ordinateur comme sur téléphone. »</aside>
+  </section>
+  <section>
+    <div class="secours-tag">Secours · captures réelles</div>
+    <div class="haut"><div class="kicker">App mobile · à bord, sans réseau</div><h2 class="titre" style="margin-top:24px;font-size:64px">Du garage à la cabine, comme un GPS.</h2></div>
+    <div style="position:absolute;left:var(--m);right:var(--m);top:290px;display:flex;justify-content:center;gap:90px">
+      <div class="a" style="--d:0;text-align:center"><div class="telephone"><img src="assets/img/m-accueil-a-bord.jpg" alt=""></div><p class="petit" style="margin-top:22px;font-weight:700">Où êtes-vous garé ?</p></div>
+      <div class="a" style="--d:1;text-align:center;transform:translateY(-30px)"><div class="telephone"><img src="assets/img/m-guidage-plan.jpg" alt=""></div><p class="petit" style="margin-top:22px;font-weight:700">Le plan, la consigne, la voix</p></div>
+      <div class="a" style="--d:2;text-align:center"><div class="telephone"><img src="assets/img/m-guidage-etapes.jpg" alt=""></div><p class="petit" style="margin-top:22px;font-weight:700">Toutes les étapes</p></div>
+    </div>
+    <aside class="notes">[2:30 → 2:50] APP MOBILE · À BORD.
+« Le jour J, la cabine choisie sur le site est déjà dans l'app, et elle marche sans réseau, en mode avion.
+On arrive au garage : on note où on est garé, puis “Aller à ma cabine”. Le guidage s'ouvre comme un GPS : le vrai plan, le tracé, la consigne en grand, la voix.
+Un QR au palier pour se recaler, la réalité augmentée si on veut, et le matin, retour à la voiture.
+C'est du React Native, comme votre app : l'onglet “À bord” s'y intègre. »</aside>
+  </section>
+</section>
+
+<!-- ======================================================= 05 bis · DÉMO 2 : À BORD -->
+<section id="demo-bord">
+    <div class="haut">
+      <div class="pastille a" style="--d:0"><span class="point"></span>Démo 2 · à bord, sans réseau</div>
+      <h2 class="titre a" style="--d:1;margin-top:30px">Du garage <em>à la porte.</em></h2>
+    </div>
+    <ul class="bord-pas">
+      <li class="a" style="--d:2"><svg class="ico"><use href="#i-voiture"/></svg><div><b>« Où êtes-vous garé ? »</b><span>L'iPhone en mode avion : tout est déjà dans l'app.</span></div></li>
+      <li class="a" style="--d:3"><svg class="ico"><use href="#i-porte"/></svg><div><b>Le guidage, comme un GPS</b><span>Le plan, le tracé, la consigne, la voix.</span></div></li>
+      <li class="a" style="--d:4"><svg class="ico"><use href="#i-navire"/></svg><div><b>La réalité augmentée</b><span>La flèche dans le couloir, jusqu'à la porte 8014.</span></div></li>
+    </ul>
+    <p class="fac-mention a" style="--d:5">Filmé à l'Università di Corsica : la fac joue le navire (garage 3A, salle 8014).</p>
+    <div class="tels">
+      <figure class="tel-video a z" style="--d:2" id="tel-app"><div class="tel"><video muted playsinline preload="auto" poster="assets/video/mobile-a-bord.jpg" src="assets/video/mobile-a-bord.mp4"></video></div><figcaption>L'app · onglet « À bord »</figcaption></figure>
+      <figure class="tel-video a z" style="--d:3" id="tel-ar"><div class="tel"><video muted playsinline preload="auto" poster="assets/video/mobile-ar.jpg" src="assets/video/mobile-ar.mp4"></video></div><figcaption>La réalité augmentée</figcaption></figure>
+    </div>
+    <aside class="notes">[2:20 → 2:50] DÉMO 2 · À BORD (deux vidéos à la suite : l'app 16 s, puis l'AR 7 s, elles se lancent seules).
+« Le jour J, la cabine choisie sur le site est déjà dans l'app, et l'app marche sans réseau, en mode avion.
+On arrive au garage : on note où on est garé, puis “Aller à ma cabine”. Le guidage s'ouvre comme un GPS : le vrai plan, le tracé, la consigne en grand, la voix. Étape par étape, jusqu'à la cabine 8014. Et le matin : “Retrouver ma voiture”.
+[l'AR démarre] Et si on veut : la réalité augmentée. La flèche dans le couloir, et la porte 8014. »
+La fac joue le navire : on l'a filmé dans le bâtiment, l'écran l'indique.</aside>
+  </section>
+
+<!-- ======================================================= 06 · LA STACK -->
+<section id="stack" class="clair" data-ton="clair" data-background-color="#F1F3F8">
+  <div class="haut">
+    <div class="kicker a" style="--d:0">Comment c'est fait</div>
+    <h2 class="titre a" style="--d:1;margin-top:28px;font-size:76px">Trois applis, une API, <em>sur votre existant.</em></h2>
+  </div>
+  <div class="archi">
+    <div class="col-tag a" style="--d:2;left:0;top:-36px">Existant Corsica Ferries</div>
+    <div class="col-tag a" style="--d:2;left:470px;top:-36px">Ce qu'on a construit</div>
+    <svg viewBox="0 0 1680 520" class="a" style="--d:4">
+      <defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#252B6A"/></marker></defs>
+      <g stroke="#252B6A" stroke-width="2.5" fill="none" marker-end="url(#pointe)">
+        <path class="flux" d="M330 90H462"/>
+        <path class="flux" d="M330 380H462"/>
+        <path class="flux" d="M890 70 C 1060 70, 1080 50, 1242 50"/>
+        <path class="flux" d="M890 110 C 1060 110, 1080 240, 1242 240"/>
+        <path class="flux" d="M890 380 C 1060 380, 1080 260, 1242 260"/>
+        <path class="flux" d="M1450 400V298"/>
+      </g>
+      <text class="lbl" x="352" y="76">iframe</text>
+      <text class="lbl" x="344" y="366">mêmes écrans</text>
+      <text class="lbl" x="1010" y="48">météo</text>
+      <text class="lbl" x="1080" y="150">cabines</text>
+      <text class="lbl" x="1010" y="350">paquet hors ligne</text>
+      <text class="lbl" x="1466" y="356">publie</text>
+    </svg>
+    <div class="noeud existant a g" style="--d:3;left:0;top:40px;width:330px">Tunnel de réservation<small>Site + moteur GWT</small></div>
+    <div class="noeud existant a g" style="--d:3;left:0;top:330px;width:330px">App Corsica Ferries<small>React Native</small></div>
+    <div class="noeud nous a" style="--d:5;left:470px;top:40px;width:420px">Web app<small>React · TypeScript · Three.js</small></div>
+    <div class="noeud nous a" style="--d:5;left:470px;top:330px;width:420px">App mobile<small>React Native · Swift (ARKit)</small></div>
+    <div class="noeud ouvert a" style="--d:6;left:1250px;top:0;width:400px">Open-Meteo<small>Vagues et vent, open data</small></div>
+    <div class="noeud api a z" style="--d:7;left:1250px;top:190px;width:400px">API<small>FastAPI · SQLite · le référentiel IMDF</small></div>
+    <div class="noeud nous a" style="--d:8;left:1250px;top:400px;width:400px">Atelier de la flotte<small>Back-office des navires</small></div>
+  </div>
+  <div class="principes">
+    <div class="fragment leve"><svg class="ico"><use href="#i-calques"/></svg>2D d'abord, 3D en option</div>
+    <div class="fragment leve"><svg class="ico"><use href="#i-telephone"/></svg>Natif : capteurs, hors ligne</div>
+    <div class="fragment leve"><svg class="ico"><use href="#i-cle"/></svg>Vos données restent chez vous</div>
+  </div>
+  <aside class="notes">[2:50 → 3:20] LA STACK.
+« Trois applis, une API, et le référentiel au milieu. La web app se branche dans votre tunnel. L'app mobile est en React Native, comme la vôtre, avec un module Swift pour ARKit et les capteurs.
+Disponibilités et réservations restent chez vous : notre API simule votre contrat. La météo vient de l'open data. » [3 clics : les principes]</aside>
+</section>
+
+<!-- ======================================================= 07 · SKETCH -->
+<section id="sketch" data-ton="jaune" data-background-color="#FFED00">
+  <div class="cri"><h2 class="geant a" style="--d:0">« Libérez<br>les cabines ! »</h2></div>
+  <div class="porte-voix a z" style="--d:1"><svg class="megaphone" style="overflow:visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10v4h3l9 5V5L6 10Z" fill="#252B6A"/><path d="m6 14 1.5 5h2.5l-1-4.5"/>
+    <path class="onde" d="M17.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="onde" d="M19.5 7.5a6.5 6.5 0 0 1 0 9"/><path class="onde" d="M21.5 5.5a9.5 9.5 0 0 1 0 13"/>
+  </svg></div>
+  <figure class="equipe">
+    <img src="assets/img/equipe.jpg" alt="L'équipe PNJ à l'Università di Corsica">
+    <figcaption class="merci">Merci.<small>L'équipe PNJ · Università di Corsica</small></figcaption>
+  </figure>
+  <aside class="notes">[3:20 → 3:45] SKETCH, ET ON FINIT ICI. Le pote dans l'amphi, au mégaphone : « LIBÉREZ LES CABINES ! »
+On fait mine de sortir de la cabine, perdus : « Bon… on est garé où ? C'est où, Poisson 4 ?? »
+Momo, sur scène : « Bah… ouvre l'application. Elle te guide. » Puis : « Merci ! »</aside>
+</section>
+
+</div></div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="assets/deck.js"></script>
+<script>
+  // Démo « à bord » : l'app, puis l'AR, à la suite ; tout s'arrête quand on quitte la slide.
+  (() => {
+    const app = document.querySelector('#tel-app video'), ar = document.querySelector('#tel-ar video');
+    const figApp = document.getElementById('tel-app'), figAr = document.getElementById('tel-ar');
+    const tels = document.querySelector('#demo-bord .tels');
+    const actif = (f) => { tels.classList.toggle('en-cours', !!f); figApp.classList.toggle('joue', f === figApp); figAr.classList.toggle('joue', f === figAr); };
+    let minuterie;
+    const lancer = () => { clearTimeout(minuterie); ar.pause(); ar.currentTime = 0; app.currentTime = 0; actif(figApp); minuterie = setTimeout(() => app.play().catch(() => {}), 900); };
+    const arreter = () => { clearTimeout(minuterie); app.pause(); ar.pause(); actif(null); };
+    app.addEventListener('ended', () => { actif(figAr); ar.currentTime = 0; ar.play().catch(() => {}); });
+    const suivre = () => (Reveal.getCurrentSlide()?.id === 'demo-bord' ? lancer() : arreter());
+    Reveal.on('slidechanged', suivre);
+    if (Reveal.isReady()) suivre(); else Reveal.on('ready', suivre);
+  })();
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
+<script type="module">
+  import { monterEclate } from './assets/eclate.js';
+  const hote = document.getElementById('eclate');
+  const scene = await monterEclate(hote).catch((e) => { console.error('Navire 3D indisponible', e); return null; });
+  if (scene) {
+    hote.classList.add('pret');
+    const suivre = () => (Reveal.getCurrentSlide()?.id === 'attente' ? scene.jouer() : scene.pause());
+    Reveal.on('slidechanged', suivre);
+    if (Reveal.isReady()) suivre(); else Reveal.on('ready', suivre);
+  }
+</script>
+</body>
+</html>

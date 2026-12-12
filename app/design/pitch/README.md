@@ -30,6 +30,31 @@ l'accroche, l'existant en une slide, le référentiel, puis deux démos, la stac
 | 06 | 4:05 → 4:30 | La stack | Trois applis, une API, l'open data ; 2D d'abord, natif sur mobile, vos données restent chez vous. |
 | 07 | 4:30 → 4:50 | **Sketch** | Au mégaphone dans l'amphi : « Libérez les cabines ! » ; « C'est où, Poisson 4 ? » ; Momo : « Ouvre l'application. » On finit là. |
 
+## Le deck web (reveal.js) : la version de l'oral
+
+`web/` : la même trame en reveal.js, animée, tout en local (reveal.js, three.js, Montserrat, images) : aucun réseau
+nécessaire dans la salle.
+
+```bash
+python3 -m http.server 5195 --bind 127.0.0.1 --directory app/design/pitch/web   # depuis la racine du dépôt
+```
+
+Puis ouvrir `http://localhost:5195` dans Chrome, plein écran (`F`), et `S` pour la vue orateur (notes et chrono).
+Flèches gauche / droite : les slides et leurs étapes. Flèche du bas sur les deux démos : les captures de secours.
+La couverture fait tourner le Mega Serena en 3D (`web/assets/eclate.js`, modèle `data/navire/mega-serena-accueil.glb`),
+qui s'éclate pont par pont en boucle et s'arrête dès qu'on quitte la slide. Le PDF reste le secours.
+
+### La démo 1 (l'atelier) est une vidéo
+
+`web/assets/video/atelier-demo.mp4` (50 s, 1920×1080) démarre seule sur la slide 04 ; on parle par-dessus, le minutage
+est dans les notes orateur. Elle est tournée par un navigateur automatisé, sur une **copie** de la flotte : publier et
+fermer l'ascenseur pendant le tournage ne touche pas à `navires/`.
+
+Refaire la prise : lancer « tournage-back » (API sur la copie, port 8010) et « tournage-atelier » (port 5181) depuis
+`.claude/launch.json`, puis `tournage/reset.sh`, `node tournage/tourner.cjs` (la prise brute) et
+`uv run --with pillow python tournage/monter.py` (vitesses, zooms, titres d'étape). Les chemins de travail des scripts
+pointent vers un dossier temporaire : à adapter avant de les relancer.
+
 ## Préparer la démo (la veille)
 
 1. **La cabine du mobile = celle du web** : régénérer le paquet embarqué (voir `mobile/README.md`) après avoir
@@ -68,3 +93,10 @@ deckcraft-cli render pitch-captures-secours.deckcraft --all rendus/secours
 - La phrase du mentor sur la maintenance des plans est rapportée de son briefing oral : la dire comme telle, si on la dit.
 - Si on a les mesures du test chronométré (avant / après), elles méritent une phrase à l'oral. Aucun chiffre tant
   qu'on ne les a pas mesurés.
+
+### La démo 2 est aussi en vidéo
+
+- `web/assets/video/web-enregistrement.mp4` (33 s) : le mail, la mer du jour, le conseiller, les photos, le choix, la validation. Tourné par `tournage/tourner-web.cjs` sur une copie des données (rien ne touche `navires/` ni la base), monté par `tournage/monter-web.py` (titres numérotés, zooms).
+- `web/assets/video/mobile-a-bord.mp4` (16 s, x2) et `mobile-ar.mp4` (7 s, x1,5) : enregistrements d'écran de l'iPhone à la fac, barre d'état coupée, sans le son. L'écran « Mon compte » a été retiré.
+- Sur la slide « Du garage à la porte », les deux téléphones jouent l'un après l'autre (script en bas de `index.html`).
+- L'atelier (`atelier-demo.mp4`) est maintenant en x2 : 25 s.
