@@ -8,7 +8,7 @@ Projet du hackathon de l'Université de Corse (10 et 11/12/2026), défi Corsica 
 
 | Qui | Rôle | Dossier |
 |---|---|---|
-| Mehdi | Capitaine : mobile, modèle 3D, navires et atelier, intégration, pitch | `mobile/`, `navires/`, `atelier/`, `data/`, `design/`, intégration sur `main` |
+| Mehdi | Capitaine : mobile, modèle 3D, navires et cale, intégration, pitch | `mobile/`, `navires/`, `cale/`, `data/`, `design/`, intégration sur `main` |
 | Mélissa, Momo | Web app de choix de cabine, design | `front/` |
 | L3 (AngelFireLA) | Back-end et données | `back/` |
 | M1 | Idéation, recherche, parcours utilisateur, préparation du jury | `docs/` |
@@ -18,8 +18,8 @@ Projet du hackathon de l'Université de Corse (10 et 11/12/2026), défi Corsica 
 
 ```
 navires/  Les navires au format cf-navire/1 (profil IMDF) : modèle, catalogue, versions publiées, sources
-atelier/  Le back-office de la flotte : éditer, contrôler, publier, fermer un ascenseur
-back/     L'API FastAPI : /flotte (navires publiés, plans, itinéraires, paquets hors ligne), /atelier, /reservation
+cale/  Le back-office de la flotte : éditer, contrôler, publier, fermer un ascenseur
+back/     L'API FastAPI : /flotte (navires publiés, plans, itinéraires, paquets hors ligne), /cale, /reservation
 front/    La web app de choix de cabine (mail → réservation → plan 2D/3D et conseiller → validation)
 mobile/   L'app native Corsica Ferries (Expo) : carte d'embarquement, À bord, explorer en 3D, guidage, AR
 data/     Le relevé et le modèle 3D de la fac, le modèle 3D allégé du navire, les outils de conversion
@@ -54,7 +54,7 @@ Chaque appli a son README. Il dit comment la lancer, comment elle marche et ce q
 
 - **back** : Python 3, FastAPI, SQLModel/SQLite, networkx, shapely, uv.
 - **front** : React 19, TypeScript strict, Vite, Three.js, Zustand, Tailwind (préfixé), Vitest, Playwright.
-- **atelier** : React, TypeScript, Vite, Vitest.
+- **cale** : React, TypeScript, Vite, Vitest.
 - **mobile** : Expo SDK 58 (React Native 0.88), Expo Router, expo-sqlite, Three.js (WebGPU), module natif Swift `capteurs-bord` (ARKit, RealityKit, Vision, CoreMotion).
 
 ## Ressources

@@ -1,10 +1,10 @@
-"""API de l'atelier : l'outil où l'équipe Corsica Ferries tient à jour les navires de la flotte.
+"""API de la Cale : l'outil où l'équipe Corsica Ferries tient à jour les navires de la flotte.
 
 Cycle de travail : on modifie le **brouillon** (features GeoJSON une par une), on lance les **contrôles**, on
 **publie** une version immuable. Les passagers ne voient que la dernière version publiée. L'**exploitation**
 (fermetures temporaires) agit sur les itinéraires sans republier.
 
-Accès : jeton `Authorization: Bearer …` égal à la variable d'environnement ATELIER_JETON. Si elle n'est pas
+Accès : jeton `Authorization: Bearer …` égal à la variable d'environnement CALE_JETON. Si elle n'est pas
 définie (démo sur un poste), seules les requêtes de la machine elle-même sont acceptées.
 """
 
@@ -31,19 +31,19 @@ LOCAUX = {"127.0.0.1", "::1", "localhost", "testclient"}
 
 
 def verifier_acces(requete: Request, authorization: str | None = Header(default=None)) -> None:
-    jeton = os.environ.get("ATELIER_JETON")
+    jeton = os.environ.get("CALE_JETON")
     if jeton:
         if not authorization or not secrets.compare_digest(authorization.removeprefix("Bearer ").strip(), jeton):
-            raise ErreurApi(401, "ACCES_REFUSE", "Jeton de l'atelier manquant ou invalide.")
+            raise ErreurApi(401, "ACCES_REFUSE", "Jeton de la Cale manquant ou invalide.")
     elif (requete.client.host if requete.client else "") not in LOCAUX:
-        raise ErreurApi(403, "ACCES_REFUSE", "Atelier accessible seulement depuis ce poste (ATELIER_JETON non défini).")
+        raise ErreurApi(403, "ACCES_REFUSE", "Cale accessible seulement depuis ce poste (CALE_JETON non défini).")
 
 
-routeur = APIRouter(prefix="/atelier", tags=["Atelier"], dependencies=[Depends(verifier_acces)])
+routeur = APIRouter(prefix="/cale", tags=["Cale"], dependencies=[Depends(verifier_acces)])
 
 
 def auteur(requete: Request) -> str:
-    return requete.headers.get("x-auteur", "atelier")[:80]
+    return requete.headers.get("x-auteur", "cale")[:80]
 
 
 def brouillon(code: str) -> Navire:
@@ -109,7 +109,7 @@ def creer(donnees: dict = Body(..., examples=[{"code": "MVI", "nom": "Mega Victo
         n.poser({"type": "Feature", "id": ident(code, "venue", code.lower()), "feature_type": "venue",
                  "geometry": {"type": "Polygon", "coordinates": [[[0, -10], [100, -10], [100, 10], [0, 10], [0, -10]]]},
                  "properties": {"category": "ferry" if type_ == "navire" else "unspecified", "name": libelle(nom),
-                                "cf": {"source": {"document": "atelier", "methode": "saisie", "verifie": False}}}})
+                                "cf": {"source": {"document": "cale", "methode": "saisie", "verifie": False}}}})
     depot.ecrire_brouillon(n)
     return {"code": code, "nom": nom, "comptes": comptes(n)}
 

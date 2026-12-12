@@ -15,13 +15,13 @@ from sqlmodel import create_engine
 
 from app import config
 from app.erreurs import ErreurApi, gerer_erreur_api, gerer_requete_invalide
-from app.routes import atelier, etat, flotte, reservations
+from app.routes import cale, etat, flotte, reservations
 
 DESCRIPTION = """
-API Corsica Ferries (hackathon Université de Corse, défi Corsica Ferries).
+API du prototype Corsica Ferries (hackathon Université de Corse, défi Corsica Ferries).
 
 - **/flotte** : les navires publiés, au format cf-navire/1 (profil IMDF) : modèle, plans SVG, itinéraires, paquet hors ligne.
-- **/atelier** : l'outil de gestion des navires (brouillon, contrôles, publication, fermetures).
+- **/cale** : l'outil de gestion des navires (brouillon, contrôles, publication, fermetures).
 - **/reservation** : l'enregistrement en ligne simulé (choix de cabine).
 
 Chaque élément indique d'où il vient : `source` (reel, a_verifier, fictif), `aVerifier`
@@ -39,7 +39,7 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
         yield
         app.state.moteur.dispose()
 
-    app = FastAPI(title="Corsica Ferries", description=DESCRIPTION, version="0.1.0", lifespan=cycle_de_vie)
+    app = FastAPI(title="Corsica Ferries · prototype du hackathon", description=DESCRIPTION, version="0.1.0", lifespan=cycle_de_vie)
     app.add_middleware(
         CORSMiddleware,
         allow_origin_regex=config.regex_origines(),
@@ -53,7 +53,7 @@ def creer_app(chemin_base: Path | None = None) -> FastAPI:
     app.include_router(etat.routeur)
     app.include_router(reservations.routeur)
     app.include_router(flotte.routeur)
-    app.include_router(atelier.routeur)
+    app.include_router(cale.routeur)
     return app
 
 

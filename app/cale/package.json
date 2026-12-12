@@ -1,9 +1,9 @@
 {
-  "name": "atelier-des-plans",
+  "name": "cale",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Atelier des plans : l'outil où l'équipe Corsica Ferries tient à jour les navires de la flotte (modèle cf-navire/1).",
+  "description": "Cale : l'outil où l'équipe Corsica Ferries tient à jour les navires de la flotte (modèle cf-navire/1).",
   "scripts": {
     "dev": "vite --port 5180 --strictPort",
     "build": "tsc --noEmit && vite build",

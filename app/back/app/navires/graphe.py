@@ -11,7 +11,7 @@ Principe, dans l'esprit d'IndoorGML (cellules d'espace + liens de connectivité)
 - les **points** (lieux, QR, zones de garage) sont rattachés à l'espace qui les contient.
 
 Le résultat est un `networkx.Graph` dont chaque arête porte sa longueur en mètres, son mode (marche, escalier,
-ascenseur) et `sans_marche`, plus sa trace (polyligne) pour l'affichage. Les fermetures temporaires (atelier,
+ascenseur) et `sans_marche`, plus sa trace (polyligne) pour l'affichage. Les fermetures temporaires (cale,
 onglet exploitation) retirent des espaces, des portes ou des liaisons sans toucher au modèle.
 """
 

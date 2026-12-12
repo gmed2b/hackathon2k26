@@ -2,7 +2,7 @@
 
 La base ne garde que ce qui bouge pendant un enregistrement : traversées, réservations, cabines attribuées.
 Les cabines (numéro, pont, position, attributs) sont recopiées de la **dernière version publiée** de chaque
-navire (modèle + catalogue) : l'atelier reste la seule source de vérité sur les navires.
+navire (modèle + catalogue) : la Cale reste la seule source de vérité sur les navires.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def importer(chemin_base: Path, actifs: set[str], dossier: Path = DOSSIER_DATA) 
     navires, ponts, cabines = [], [], []
     for code in depot.codes():
         if depot.lire_version(code) is None:
-            rapport.anomalies.append(f"{code} n'a aucune version publiée : publiez-le depuis l'atelier")
+            rapport.anomalies.append(f"{code} n'a aucune version publiée : publiez-le depuis la Cale")
             continue
         nav, pts, cabs = _cabines(code)
         navires.append(nav)

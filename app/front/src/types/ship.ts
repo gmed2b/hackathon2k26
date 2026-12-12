@@ -80,7 +80,7 @@ export interface ShipConfig {
   /** « navire » ou « batiment » (la fac qui joue le navire pendant la démonstration). */
   kind: 'navire' | 'batiment';
   demo: boolean;
-  /** Version publiée par l'atelier et empreinte du modèle. */
+  /** Version publiée par la Cale et empreinte du modèle. */
   version: number;
   fingerprint: string;
   /** Avertissement du modèle (échelle estimée, données fictives…). */

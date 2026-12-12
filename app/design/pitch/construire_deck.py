@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construit le deck du pitch (5 min) dans DeckCraft, aux couleurs de Corsica Ferries.
 
-    python3 construire_deck.py            # écrit commandes.txt puis pitch-corsica-ferries.deckcraft / .pptx / .pdf
+    python3 construire_deck.py            # écrit commandes.txt puis pitch.deckcraft / .pptx / .pdf
 
 Déroulé (8 slides, 00 à 07) : slide d'attente (logos), l'accroche du ski, aujourd'hui (trois images), notre réponse
 (le référentiel IMDF), démo 1 (l'atelier), démo 2 (du mail à la cabine), la stack, le sketch « Libérez les cabines ! ».
@@ -263,7 +263,7 @@ if os.path.exists(VIDEO_ATELIER):
     c('insert.video', path=VIDEO_ATELIER, rect=[vx, vy, vw, vh])
     c('media.options', autoplay=False, fullScreen=False)
 else:
-    image(os.path.join(APP, 'atelier', 'captures', '2-plan-pont-7.png'), vx, vy, vw, vh, cadre='#3A4185', ancre='haut')
+    image(os.path.join(APP, 'cale', 'captures', '2-plan-pont-7.png'), vx, vy, vw, vh, cadre='#3A4185', ancre='haut')
 gestes = [('navire', 'La flotte', 'Le Mega Serena et la fac'), ('crayon', 'Éditer un pont', 'Cabines, portes, QR'),
           ('ok', 'Contrôler', 'Une erreur bloque'), ('paquet', 'Publier', 'Une version pour le site et l\'app'),
           ('ascenseur', 'Exploiter', 'Ascenseur fermé : itinéraire recalculé')]
@@ -364,7 +364,7 @@ def enregistrer(base, titre):
         subprocess.run(['deckcraft-cli', 'convert', base + '.deckcraft', base + '.' + ext], check=True)
     print('ok', base, len(cmds), 'commandes')
 
-enregistrer('pitch-corsica-ferries', 'pitch de l\'équipe PNJ')
+enregistrer('pitch', 'Pitch de l\'équipe PNJ · défi Corsica Ferries')
 
 # ================================================================ Captures de secours (PDF à part)
 # Si une démo ne passe pas : l'atelier, la web app et l'app mobile en captures réelles.
@@ -389,7 +389,7 @@ for i, (t, s) in enumerate(etapes):
 caps = [('1-flotte.png', 'La flotte'), ('2-plan-pont-7.png', 'Éditer un pont'), ('3-itineraire-pmr-fermeture.png', 'Ascenseur fermé : itinéraire recalculé')]
 for i, (f, t) in enumerate(caps):
     x = M + i * (277.33 + 16)
-    image(os.path.join(APP, 'atelier', 'captures', f), x, 180, 277.33, 173.3, ombre=True)
+    image(os.path.join(APP, 'cale', 'captures', f), x, 180, 277.33, 173.3, ombre=True)
     texte(x, 364, 277, 18, t, size=11, color=MARINE, font=FB, bold=True)
 boite(M, 412, 864, 64, MARINE)
 boite(M, 412, 6, 64, JAUNE)
@@ -465,6 +465,6 @@ else:
 texte(M, 482, 864, 14, 'React Native, comme votre app · module natif Swift : ARKit et capteurs', size=9, color=SECOND)
 pied(4)
 
-enregistrer('pitch-captures-secours', 'captures de secours de l\'équipe PNJ')
+enregistrer('pitch-captures-secours', 'Captures de secours de l\'équipe PNJ')
 print('mobile neuf' if MOBILE_NEUF else 'captures mobiles de l\'étude UX', '· météo' if os.path.exists(METEO) else '· météo à capturer',
       '· vidéo atelier' if os.path.exists(VIDEO_ATELIER) else '', '· vidéo parcours' if os.path.exists(VIDEO) else '')

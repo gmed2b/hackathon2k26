@@ -76,7 +76,7 @@ def test_repere_et_cabine(client):
 
 
 def test_export_imdf(client):
-    archive = zipfile.ZipFile(io.BytesIO(client.get("/atelier/navires/FAC/export/imdf").content))
+    archive = zipfile.ZipFile(io.BytesIO(client.get("/cale/navires/FAC/export/imdf").content))
     assert {"manifest.json", "address.geojson", "venue.geojson", "level.geojson", "unit.geojson"} <= set(archive.namelist())
     assert json.loads(archive.read("manifest.json"))["version"] == "1.0.0"
     lon, lat = json.loads(archive.read("venue.geojson"))["features"][0]["properties"]["display_point"]["coordinates"]

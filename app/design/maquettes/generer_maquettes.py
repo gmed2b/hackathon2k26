@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Génère les maquettes FigCraft du projet Corsica Ferries.
+"""Génère les maquettes FigCraft du projet (hackathon Corsica Ferries).
 
-Sortie : design/maquettes/corsica-ferries.figcraft (FigCraft, ouvrable aussi en .fig)
+Sortie : design/maquettes/maquettes.figcraft (FigCraft, ouvrable aussi en .fig)
          design/maquettes/rendus/*.png (un PNG par écran, pour la revue et le pitch)
 
 Usage (depuis app/) : python3 design/maquettes/generer_maquettes.py
@@ -30,7 +30,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 APP = ICI.parent.parent
-SORTIE = ICI / "corsica-ferries.figcraft"
+SORTIE = ICI / "maquettes.figcraft"
 RENDUS = ICI / "rendus"
 POLICES = ICI / "polices"
 

@@ -1,6 +1,6 @@
 """API passagers : les navires publiés de la flotte, au format cf-navire/1.
 
-Tout ce qui est servi ici vient de la **dernière version publiée** par l'atelier, avec les fermetures du jour
+Tout ce qui est servi ici vient de la **dernière version publiée** par la Cale, avec les fermetures du jour
 appliquées aux itinéraires. Le brouillon n'est jamais visible des passagers.
 """
 

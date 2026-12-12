@@ -3,7 +3,7 @@
 L'API et les données du projet (L3).
 
 - **Contrat avec le front** : [../docs/contrat-api.md](../docs/contrat-api.md). La documentation de toutes les routes est générée par l'API sur `/docs`.
-- **Les navires** ne sont pas dans le back. Ils sont dans [../navires/](../navires/README.md), au format `cf-navire/1` (profil IMDF), un dossier par navire : `MSE` pour le Mega Serena, `FAC` pour le bâtiment de la fac qui joue le navire de la démo. On les édite et on les publie avec l'atelier ([../atelier/](../atelier/README.md)). Le back sert la dernière version publiée.
+- **Les navires** ne sont pas dans le back. Ils sont dans [../navires/](../navires/README.md), au format `cf-navire/1` (profil IMDF), un dossier par navire : `MSE` pour le Mega Serena, `FAC` pour le bâtiment de la fac qui joue le navire de la démo. On les édite et on les publie avec la Cale ([../cale/](../cale/README.md)). Le back sert la dernière version publiée.
 - **Données réelles** : les vrais départs Toulon ↔ Bastia, avec leurs sources ([data/reel/](data/reel/README.md)).
 - **Données fictives** : l'affectation des navires aux départs, les réservations de démo et les cabines déjà prises (`data/fictif/`). Voir « D'où viennent les données ».
 
@@ -17,16 +17,16 @@ uv run python -m app.importation     # construit navire.db depuis les navires pu
 uv run fastapi dev app/main.py       # API sur http://127.0.0.1:8000, documentation sur /docs
 ```
 
-L'API refuse de démarrer si `navire.db` n'existe pas. Après une publication dans l'atelier ou une modification de `data/`, relancer l'import puis l'API : la base est reconstruite de zéro, et les choix de cabine faits pendant une démo sont effacés.
+L'API refuse de démarrer si `navire.db` n'existe pas. Après une publication dans la Cale ou une modification de `data/`, relancer l'import puis l'API : la base est reconstruite de zéro, et les choix de cabine faits pendant une démo sont effacés.
 
-Tests : `uv run pytest` (43 tests : API, navires et atelier, choix de cabine, sources).
+Tests : `uv run pytest` (43 tests : API, navires et cale, choix de cabine, sources).
 
 ## Réglages (variables d'environnement)
 
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `NAVIRES` | `../navires` | Dossier des navires (brouillons, versions publiées, fermetures) |
-| `ATELIER_JETON` | aucun | Jeton exigé par `/atelier` (`Authorization: Bearer …`). Sans jeton, l'atelier n'accepte que les appels de la machine elle-même |
+| `CALE_JETON` | aucun | Jeton exigé par `/cale` (`Authorization: Bearer …`). Sans jeton, la Cale n'accepte que les appels de la machine elle-même |
 | `DONNEES_FICTIVES` | `toutes` | `aucune`, ou une liste parmi `traversees`, `reservations`, `occupation` |
 | `BASE_DE_DONNEES` | `navire.db` | Fichier SQLite construit par l'import |
 | `ORIGINES_AUTORISEES` | `localhost` et `127.0.0.1`, tous ports | Expression régulière des origines autorisées à appeler l'API depuis un navigateur |
@@ -51,7 +51,7 @@ Tests : `uv run pytest` (43 tests : API, navires et atelier, choix de cabine, so
 | `GET /reservation/{id}/cabines` | **Contrat** : cabines proposées et cabines de la réservation |
 | `POST /reservation/{id}/cabines` | **Contrat** : valider le choix, `{ "cabinesChoisies": ["7233"] }` |
 | `GET /reservation/{id}/paquet` | Paquet du passager (`paquet-passager/2`) : réservation, navire et itinéraires calculés d'avance. `ETag` / `304` |
-| `/atelier/…` | Back-office de la flotte : brouillon, contrôles, publication, versions, fermetures, affiches QR, export IMDF. Voir [../atelier/README.md](../atelier/README.md) |
+| `/cale/…` | Back-office de la flotte : brouillon, contrôles, publication, versions, fermetures, affiches QR, export IMDF. Voir [../cale/README.md](../cale/README.md) |
 
 Les erreurs suivent le format du contrat : `{ "erreur": { "code", "message", "details" } }`. Un corps mal formé donne `400 REQUETE_INVALIDE`, et non le `422` habituel de FastAPI.
 
@@ -129,8 +129,8 @@ app/
     service.py           cache des réseaux, fermetures
     importeurs/          amorçage d'un navire depuis ses sources (fac, Mega Serena)
   importation/         reconstruit la base depuis les navires publiés et data/
-  routes/              etat, flotte, reservations, atelier
-tests/                 API, navires et atelier, choix de cabine, sources
+  routes/              etat, flotte, reservations, cale
+tests/                 API, navires et cale, choix de cabine, sources
 ```
 
 Positions en mètres, dans le repère du navire : x vers l'avant, y vers bâbord (pour la fac : x vers l'est, y vers le nord).
@@ -142,8 +142,8 @@ Positions en mètres, dans le repère du navire : x vers l'avant, y vers bâbord
 - **Pas de prix, de modèle de véhicule ni de nom de passager** : l'API ne les fournit pas, et le front ne les affiche pas.
 - **Zone de garage inconnue** : le paquet du passager calcule les trajets depuis toutes les zones de garage du navire.
 - **Durées estimées** : la durée d'un itinéraire repose sur une vitesse de marche supposée (1,2 m/s, 0,8 m/s en PMR) et 30 s d'attente par ascenseur (`duree_estimee: true`).
-- **Accès à l'atelier** : un seul jeton partagé, pas de comptes. Le nom de l'auteur (`X-Auteur`) est déclaratif.
+- **Accès à la Cale** : un seul jeton partagé, pas de comptes. Le nom de l'auteur (`X-Auteur`) est déclaratif.
 - **Publication** : le numéro de version suit le plus grand publié, et le fichier est créé en exclusif. Un trou dans la suite n'écrase rien, et une seconde publication simultanée reçoit `409 PUBLICATION_SIMULTANEE`.
 - **Pas de contrôle de concurrence sur le brouillon** : deux personnes qui modifient le même brouillon s'écrasent. La route `/empreinte` existe, mais aucune écriture ne la vérifie.
-- **Les fermetures n'expirent pas** : un ascenseur fermé le reste jusqu'à ce qu'on le rouvre dans l'atelier.
+- **Les fermetures n'expirent pas** : un ascenseur fermé le reste jusqu'à ce qu'on le rouvre dans la Cale.
 - **Non fait** : la météo et l'assistant envisagés au départ ne sont pas dans le back (la pastille de l'état de la mer du front appelle Open-Meteo directement).

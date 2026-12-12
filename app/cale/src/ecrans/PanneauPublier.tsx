@@ -20,7 +20,7 @@ export function PanneauPublier({ aPublier }: { aPublier: boolean }) {
   const prochaine = (nav.versions[nav.versions.length - 1]?.numero ?? 0) + 1;
 
   const publier = async () => {
-    if (!session.auteur() && !window.confirm('Votre nom n’est pas renseigné (en haut à droite) : la version sera signée « atelier ». Publier quand même ?')) return;
+    if (!session.auteur() && !window.confirm('Votre nom n’est pas renseigné (en haut à droite) : la version sera signée « cale ». Publier quand même ?')) return;
     setEnvoi(true);
     setBloquants(null);
     try {

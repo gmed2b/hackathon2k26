@@ -42,7 +42,7 @@ module/index.html ─► src/app/main.tsx ─► <App> (src/app/App.tsx)
 
 ## Données d'un navire
 
-Le front ne contient aucun plan à lui. Chaque navire est **un modèle cf-navire/1** (profil IMDF, GeoJSON en mètres), publié par l'atelier et servi par le back. Format et workflow : [app/navires/README.md](../../navires/README.md). Le front ne fait que **lire** ces modèles.
+Le front ne contient aucun plan à lui. Chaque navire est **un modèle cf-navire/1** (profil IMDF, GeoJSON en mètres), publié par la Cale et servi par le back. Format et workflow : [app/navires/README.md](../../navires/README.md). Le front ne fait que **lire** ces modèles.
 
 ### D'où vient le navire affiché
 
@@ -69,7 +69,7 @@ Strict : même pont **et** même numéro (`src/utils/correspondence.ts`). Une ca
 
 ### Ajouter un navire
 
-Rien à coder pour l'afficher depuis le back : le publier avec l'atelier. Pour le mode simulé, ajouter son code à `NAVIRES` dans `scripts/enregistrer-fixtures.ts` et à `FIXTURES` dans `src/services/flotte/index.ts`, puis `npm run fixtures`. S'il a une maquette 3D dans le même repère que son modèle, l'ajouter à `src/three/maquettes.ts`.
+Rien à coder pour l'afficher depuis le back : le publier avec la Cale. Pour le mode simulé, ajouter son code à `NAVIRES` dans `scripts/enregistrer-fixtures.ts` et à `FIXTURES` dans `src/services/flotte/index.ts`, puis `npm run fixtures`. S'il a une maquette 3D dans le même repère que son modèle, l'ajouter à `src/three/maquettes.ts`.
 
 ## Visualiseur
 

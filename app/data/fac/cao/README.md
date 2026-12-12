@@ -25,7 +25,7 @@ python3 releve_cao_fac.py     # relevé (pixels) → cao/batiment-fac.scr
 # CADCraft : nouveau dessin métrique, style de cote COTES-M (texte 0,2), exécuter batiment-fac.scr,
 #            enregistrer cao/batiment-fac.dxf, puis rendre chaque étage en masquant les calques des autres.
 uv run dxf_vers_plan.py       # DXF → navires/FAC/sources/batiment-v2.json (échoue si une liaison traverse un mur)
-# puis : réimporter la fac (back/app/navires/importeurs/fac.py), contrôler et publier dans l'atelier
+# puis : réimporter la fac (back/app/navires/importeurs/fac.py), contrôler et publier dans la Cale
 uv run plan_vers_glb.py       # relevé → ../fac/batiment-v2.glb
 uv run superpose_fac.py       # contrôle visuel → cao/rendus/superposition-*.jpg
 ```
@@ -77,7 +77,7 @@ La médiane vaut **0,0136 m/px** et les indices vont de 0,0131 à 0,0145, d'où 
 
 ## Ce que le relevé dit du bâtiment
 
-Les données de la démo viennent des réponses du capitaine. **Attention : c'est la disposition du relevé, et donc de l'importeur.** Le modèle publié de la fac (`navires/FAC/`, v5) a été retouché ensuite dans l'atelier : la démo se joue au R+1, où la salle aux tables joue la cabine 7213, la porte de l'escalier A sur le couloir joue la cabine 8014, et le garage 3A est devant l'ascenseur. La salle sud du R+2 ne joue plus de cabine.
+Les données de la démo viennent des réponses du capitaine. **Attention : c'est la disposition du relevé, et donc de l'importeur.** Le modèle publié de la fac (`navires/FAC/`, v5) a été retouché ensuite dans la Cale : la démo se joue au R+1, où la salle aux tables joue la cabine 7213, la porte de l'escalier A sur le couloir joue la cabine 8014, et le garage 3A est devant l'ascenseur. La salle sud du R+2 ne joue plus de cabine.
 
 - **Départ (« garage »)** : le hall d'entrée du RDC, au point bleu « Vous êtes ici » près de la façade sud-est. Nœud `rdc-entree`, repère `QR-RDC-ENTREE`.
 - **Cabine** : la salle aux tables du R+1, au nord-ouest, à côté des toilettes ouest. Nœud `r1-salle-1`, lieu `lieu-r1-salle-1`, rôle « Cabine 7213 ». La salle du conseil redevient une salle ordinaire.

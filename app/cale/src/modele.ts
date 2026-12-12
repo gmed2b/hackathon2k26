@@ -1,5 +1,5 @@
 /**
- * Le métier du modèle cf-navire/1 côté atelier : identifiants, ponts, libellés, sources, couleurs, index.
+ * Le métier du modèle cf-navire/1 côté cale : identifiants, ponts, libellés, sources, couleurs, index.
  * Logique pure (testée dans tests/modele.test.ts).
  */
 import { aireSurface, centreSurface, pointDansSurface } from './geo';
@@ -359,5 +359,5 @@ export function referencesA(idx: IndexModele, id: string): Feature[] {
   return sortie;
 }
 
-/** Source par défaut d'une donnée saisie dans l'atelier : saisie à la main, pas encore vérifiée. */
-export const SOURCE_ATELIER: Source = { document: 'Atelier des plans', methode: 'saisie', verifie: false };
+/** Source par défaut d'une donnée saisie dans la Cale : saisie à la main, pas encore vérifiée. */
+export const SOURCE_CALE: Source = { document: 'Cale', methode: 'saisie', verifie: false };

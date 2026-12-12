@@ -2,7 +2,7 @@
 
 Un navire est un dossier `app/navires/<CODE>/` :
 
-    modele/            le brouillon, édité par l'atelier (un fichier GeoJSON par type IMDF)
+    modele/            le brouillon, édité par la Cale (un fichier GeoJSON par type IMDF)
       manifest.json
       venue.geojson level.geojson unit.geojson opening.geojson relationship.geojson
       amenity.geojson anchor.geojson occupant.geojson section.geojson repere.geojson

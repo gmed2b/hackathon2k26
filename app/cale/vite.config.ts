@@ -1,5 +1,5 @@
 /**
- * Configuration Vite de l'atelier des plans.
+ * Configuration Vite de la Cale des plans.
  *
  *   npm run dev     → http://localhost:5180/  (API attendue sur http://127.0.0.1:8000, ou VITE_API_URL)
  *   npm run build   → dist/

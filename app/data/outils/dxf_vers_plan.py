@@ -5,7 +5,7 @@
 """Dessin CAO du bâtiment de la fac (batiment-fac.dxf) → plan de navigation cf-plan/2.
 
     uv run app/data/outils/dxf_vers_plan.py
-    → app/navires/FAC/sources/batiment-v2.json (puis : importeur cf-navire, atelier, publication)
+    → app/navires/FAC/sources/batiment-v2.json (puis : importeur cf-navire, cale, publication)
 
 cf-plan/2 est un sur-ensemble de cf-plan/1 (niveaux, espaces, noeuds, liaisons, reperes, lieux
 gardent leur forme) : le front peut le lire tel quel. S'y ajoutent murs, portes, escaliers, vides,

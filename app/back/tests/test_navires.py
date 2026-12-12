@@ -1,4 +1,4 @@
-"""Modèle cf-navire/1 : contrôles, graphe, itinéraires, atelier (brouillon → publication → fermetures)."""
+"""Modèle cf-navire/1 : contrôles, graphe, itinéraires, cale (brouillon → publication → fermetures)."""
 
 import shutil
 
@@ -43,66 +43,66 @@ def test_controle_detecte_une_reference_cassee():
 
 
 @pytest.fixture
-def atelier(tmp_path, monkeypatch, base_importee):
+def cale(tmp_path, monkeypatch, base_importee):
     """Un dossier de navires jetable (copie de la fac), pour écrire sans toucher au dépôt."""
     shutil.copytree(depot.racine() / "FAC", tmp_path / "FAC", ignore=shutil.ignore_patterns("exploitation.json"))
     shutil.copytree(depot.racine() / "schema", tmp_path / "schema")
     monkeypatch.setenv("NAVIRES", str(tmp_path))
-    monkeypatch.delenv("ATELIER_JETON", raising=False)
+    monkeypatch.delenv("CALE_JETON", raising=False)
     with TestClient(creer_app(base_importee)) as c:
         yield c
 
 
-def test_cycle_brouillon_publication(atelier):
-    versions_avant = len(atelier.get("/atelier/navires/FAC/versions").json())
-    feature = atelier.get("/atelier/navires/FAC/brouillon").json()["modele"]["unit"]["features"][0]
+def test_cycle_brouillon_publication(cale):
+    versions_avant = len(cale.get("/cale/navires/FAC/versions").json())
+    feature = cale.get("/cale/navires/FAC/brouillon").json()["modele"]["unit"]["features"][0]
     feature["properties"]["name"] = {"fr": "Salle renommée"}
-    assert atelier.put(f"/atelier/navires/FAC/features/{feature['id']}", json=feature).json()["problemes"] == []
-    assert feature["id"] in atelier.get("/atelier/navires/FAC/differences").json()["modifies"]
-    publication = atelier.post("/atelier/navires/FAC/publier", json={"note": "test"}, headers={"X-Auteur": "test"})
+    assert cale.put(f"/cale/navires/FAC/features/{feature['id']}", json=feature).json()["problemes"] == []
+    assert feature["id"] in cale.get("/cale/navires/FAC/differences").json()["modifies"]
+    publication = cale.post("/cale/navires/FAC/publier", json={"note": "test"}, headers={"X-Auteur": "test"})
     assert publication.status_code == 200 and publication.json()["numero"] == versions_avant + 1
-    assert atelier.post("/atelier/navires/FAC/publier", json={}).json()["erreur"]["code"] == "RIEN_A_PUBLIER"
+    assert cale.post("/cale/navires/FAC/publier", json={}).json()["erreur"]["code"] == "RIEN_A_PUBLIER"
 
 
-def test_une_version_manquante_n_est_jamais_ecrasee(atelier, tmp_path):
+def test_une_version_manquante_n_est_jamais_ecrasee(cale, tmp_path):
     """Avec un trou dans la suite (v0002 retirée), la publication prend le numéro suivant le plus grand."""
     dossier = tmp_path / "FAC" / "versions"
     fichiers = sorted(dossier.glob("v*.json"))
     assert len(fichiers) >= 2
     dernier = fichiers[-1].read_bytes()
     fichiers[0].unlink()
-    feature = atelier.get("/atelier/navires/FAC/brouillon").json()["modele"]["unit"]["features"][0]
+    feature = cale.get("/cale/navires/FAC/brouillon").json()["modele"]["unit"]["features"][0]
     feature["properties"]["name"] = {"fr": "Salle renommée"}
-    atelier.put(f"/atelier/navires/FAC/features/{feature['id']}", json=feature)
-    publication = atelier.post("/atelier/navires/FAC/publier", json={"note": "test"})
+    cale.put(f"/cale/navires/FAC/features/{feature['id']}", json=feature)
+    publication = cale.post("/cale/navires/FAC/publier", json={"note": "test"})
     assert publication.status_code == 200 and publication.json()["numero"] == int(fichiers[-1].stem[1:]) + 1
     assert fichiers[-1].read_bytes() == dernier
 
 
-def test_une_erreur_bloque_la_publication(atelier):
-    porte = atelier.get("/atelier/navires/FAC/brouillon").json()["modele"]["opening"]["features"][0]
+def test_une_erreur_bloque_la_publication(cale):
+    porte = cale.get("/cale/navires/FAC/brouillon").json()["modele"]["opening"]["features"][0]
     porte["properties"]["level_id"] = "FAC:level:inconnu"
-    atelier.put(f"/atelier/navires/FAC/features/{porte['id']}", json=porte)
-    reponse = atelier.post("/atelier/navires/FAC/publier", json={})
+    cale.put(f"/cale/navires/FAC/features/{porte['id']}", json=porte)
+    reponse = cale.post("/cale/navires/FAC/publier", json={})
     assert reponse.status_code == 409 and reponse.json()["erreur"]["code"] == "CONTROLES_EN_ERREUR"
 
 
-def test_fermeture_change_l_itineraire(atelier):
-    assert atelier.post("/atelier/navires/FAC/fermetures", json={"id": "FAC:relationship:ascenseur", "motif": "Panne"}).status_code == 201
-    pmr = atelier.get("/flotte/FAC/itineraire", params={"de": "FAC:repere:QR-RDC-ENTREE", "a": "7213", "pmr": True}).json()
+def test_fermeture_change_l_itineraire(cale):
+    assert cale.post("/cale/navires/FAC/fermetures", json={"id": "FAC:relationship:ascenseur", "motif": "Panne"}).status_code == 201
+    pmr = cale.get("/flotte/FAC/itineraire", params={"de": "FAC:repere:QR-RDC-ENTREE", "a": "7213", "pmr": True}).json()
     assert pmr["trouve"] is False
-    assert atelier.delete("/atelier/navires/FAC/fermetures/FAC:relationship:ascenseur").status_code == 200
+    assert cale.delete("/cale/navires/FAC/fermetures/FAC:relationship:ascenseur").status_code == 200
 
 
-def test_navire_jumeau(atelier):
-    reponse = atelier.post("/atelier/navires", json={"code": "FAB", "nom": "Fac bis", "modele_de": "FAC"})
+def test_navire_jumeau(cale):
+    reponse = cale.post("/cale/navires", json={"code": "FAB", "nom": "Fac bis", "modele_de": "FAC"})
     assert reponse.status_code == 201
-    copie = atelier.get("/atelier/navires/FAB/brouillon").json()["modele"]
+    copie = cale.get("/cale/navires/FAB/brouillon").json()["modele"]
     assert all(f["id"].startswith("FAB:") for f in copie["unit"]["features"])
-    assert atelier.post("/atelier/navires", json={"code": "FAB"}).status_code == 409
+    assert cale.post("/cale/navires", json={"code": "FAB"}).status_code == 409
 
 
-def test_jeton_obligatoire_quand_il_est_defini(atelier, monkeypatch):
-    monkeypatch.setenv("ATELIER_JETON", "secret-de-test")
-    assert atelier.get("/atelier/navires").status_code == 401
-    assert atelier.get("/atelier/navires", headers={"Authorization": "Bearer secret-de-test"}).status_code == 200
+def test_jeton_obligatoire_quand_il_est_defini(cale, monkeypatch):
+    monkeypatch.setenv("CALE_JETON", "secret-de-test")
+    assert cale.get("/cale/navires").status_code == 401
+    assert cale.get("/cale/navires", headers={"Authorization": "Bearer secret-de-test"}).status_code == 200

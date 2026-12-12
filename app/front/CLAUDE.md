@@ -1,6 +1,6 @@
 # Web app d'enregistrement : consignes pour les agents et les développeurs
 
-Hackathon Corsica Ferries Corsica Ferries. Le navire affiché est celui de la réservation (`navireCode`), lu dans son modèle cf-navire/1 (`GET /flotte/{code}`). **Une seule application** : le choix de cabine à l'enregistrement en ligne (J-7), sur le modèle du site corsica-ferries.fr. Parcours : le mail « Choisissez votre cabine » → le détail de la réservation (bandeau) → le plan 2D / la maquette 3D et le conseiller → la validation.
+Hackathon Corsica Ferries. Le navire affiché est celui de la réservation (`navireCode`), lu dans son modèle cf-navire/1 (`GET /flotte/{code}`). **Une seule application** : le choix de cabine à l'enregistrement en ligne (J-7), sur le modèle du site corsica-ferries.fr. Parcours : le mail « Choisissez votre cabine » → le détail de la réservation (bandeau) → le plan 2D / la maquette 3D et le conseiller → la validation.
 
 | Entrée | Fichiers |
 |---|---|
@@ -42,7 +42,7 @@ npm run meteo                  # appel réel à Open-Meteo pour une traversée (
 - **Design system** : `src/styles/tokens.css` (valeurs mesurées sur corsica-ferries.fr, voir `docs/design-audit.md`) ; composants dans `src/styles/module.css`. Mélissa (design) peut modifier ces deux fichiers et `src/components/` sans toucher à la logique.
 - États de cabine jamais signalés par la seule couleur : motif (hachures), pictogramme (✓ ★) et libellé `aria-label`.
 - Textes en français, typographie française (espaces insécables, apostrophes ’).
-- Nouveau navire : publié par l'atelier, rien à coder ; `npm run fixtures` pour le mode simulé, `src/three/maquettes.ts` s'il a une maquette 3D (voir `docs/architecture.md`, « Ajouter un navire »).
+- Nouveau navire : publié par la Cale, rien à coder ; `npm run fixtures` pour le mode simulé, `src/three/maquettes.ts` s'il a une maquette 3D (voir `docs/architecture.md`, « Ajouter un navire »).
 - Ne déclarez jamais un test réussi sans l'avoir exécuté.
 
 ## Documentation

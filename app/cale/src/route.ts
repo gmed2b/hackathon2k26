@@ -1,4 +1,4 @@
-/** Adresses de l'atelier (dans le fragment #, pour marcher sans configuration du serveur). */
+/** Adresses de la Cale (dans le fragment #, pour marcher sans configuration du serveur). */
 import { useEffect, useState } from 'react';
 
 export const ONGLETS = ['plan', 'controles', 'itineraire', 'exploitation', 'publier', 'catalogue', 'affiches'] as const;

@@ -1,6 +1,6 @@
 """Où vivent les navires sur disque, et le cycle brouillon → version publiée.
 
-- `app/navires/<CODE>/modele/` : le brouillon, que l'atelier modifie ;
+- `app/navires/<CODE>/modele/` : le brouillon, que la Cale modifie ;
 - `app/navires/<CODE>/versions/vNNNN.json` : chaque publication, un fichier immuable (modèle + catalogue + note) ;
 - la dernière version publiée est celle que lisent l'API passagers, le front et le mobile.
 

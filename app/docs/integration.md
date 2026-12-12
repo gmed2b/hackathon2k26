@@ -83,7 +83,6 @@ Enveloppe unique : `{ protocol: "corsicaferries", version: 1, type: string, payl
 - Le module n'accepte que les origines de `VITE_HOST_ORIGINS` (plus la sienne) ; tout message mal formé, de version inconnue ou avec des champs en trop est **ignoré** (tests : `tests/unit/bridge.test.ts`).
 - Origine cible des événements : `?hostOrigin=` si elle est dans la liste blanche, sinon l'origine du document parent si elle est autorisée ; **jamais `'*'`**.
 - L'hôte doit faire de même : vérifier `event.origin` **et** `event.source === iframe.contentWindow`, le protocole et la version (voir `front/public/module/host-demo.html`).
-- Le nom du protocole, `corsicaferries`, et des ponts natifs (`CorsicaFerriesNative`) vient d'un nom de travail du projet. Il est gardé tel quel dans le code.
 - `selection:confirmed` est une **information d'interface**, pas une preuve : le serveur Java doit relire l'état de la réservation avant de passer à l'étape suivante.
 
 Tests : `front/tests/unit/bridge.test.ts` (validation des messages) et `front/tests/e2e/integration.spec.ts` (mode intégré, page hôte simulée dans les deux sens, hors connexion).

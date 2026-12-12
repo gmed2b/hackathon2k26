@@ -1,5 +1,5 @@
 /*
- * Design tokens — module Corsica Ferries.
+ * Design tokens — module de choix de cabine.
  * Valeurs MESURÉES (getComputedStyle) sur https://www.corsica-ferries.fr le 10/12/2026,
  * détail et méthode dans docs/design-audit.md. Les valeurs marquées [décision] ne sont pas
  * mesurées : elles complètent le système (états de cabine, accessibilité) et sont justifiées

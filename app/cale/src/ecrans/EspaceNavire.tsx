@@ -9,7 +9,7 @@ import { CALQUES_DEFAUT, Plan, type Apercu, type Calques, type Fond, type TraceI
 import { Proprietes, type Edition } from '../composants/Proprietes';
 import { matriceFond, rectangle, segmentPorte, segmentSurBord, centreSurface, arrondir } from '../geo';
 import {
-  avecFeature, codeRepereSuivant, espaceContenant, indexer, nomDe, pontDe, positionDe, sansFeature, SOURCE_ATELIER, texte,
+  avecFeature, codeRepereSuivant, espaceContenant, indexer, nomDe, pontDe, positionDe, sansFeature, SOURCE_CALE, texte,
 } from '../modele';
 import type { Onglet } from '../route';
 import type { Feature, Gravite, Position, Surface } from '../types';
@@ -218,7 +218,7 @@ function Espace(props: {
     return () => window.removeEventListener('keydown', touche);
   });
 
-  // Calque du plan général (GET /atelier/navires/{code}/fonds/{pont}, avec le jeton : d'où le passage par un Blob).
+  // Calque du plan général (GET /cale/navires/{code}/fonds/{pont}, avec le jeton : d'où le passage par un Blob).
   const [fond, setFond] = useState<Fond | null>(null);
   const planFond = idx.parId.get(pontId)?.properties.cf?.plan_fond as { fichier?: string; affine?: number[] } | null | undefined;
   useEffect(() => {
@@ -241,7 +241,7 @@ function Espace(props: {
   }, [code, pontId, planFond?.fichier, planFond?.affine?.join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- création ------------------------------------------------------------------------------------
-  const nouvelleSource = () => ({ ...SOURCE_ATELIER });
+  const nouvelleSource = () => ({ ...SOURCE_CALE });
 
   const creerEspace = (a: Position, b: Position) => {
     const geometrie = rectangle(a, b);

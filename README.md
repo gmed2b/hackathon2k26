@@ -1,4 +1,4 @@
-# Hackathon 2026, défi Corsica Ferries
+# Hackathon 2026 · défi Corsica Ferries
 
 Projet de l'équipe pour le hackathon de l'Université de Corse (10 et 11 décembre 2026). **Choisir sa cabine en connaissance de cause à l'enregistrement, puis trouver son chemin à bord**, du garage à la cabine et retour, sans réseau.
 
@@ -28,8 +28,8 @@ Texte officiel : [app/docs/defi.md](app/docs/defi.md). Briefing oral du mentor :
 
 | | Pour qui | Ce que ça fait | Dossier |
 |---|---|---|---|
-| **Atelier de la flotte** | Corsica Ferries (bureau d'études, exploitation) | Back-office : éditer un pont sur le plan, contrôler le modèle, publier une version immuable, imprimer les affiches QR, exporter en IMDF, fermer un ascenseur en panne (les itinéraires l'évitent tout de suite) | [`app/atelier/`](app/atelier/README.md) |
-| **API** | Les trois applis | Choix de cabine (contrat du mentor), navires publiés, plans SVG, itinéraires, paquets hors ligne, API de l'atelier | [`app/back/`](app/back/README.md) |
+| **La Cale**, l'outil de gestion de la flotte | Corsica Ferries (bureau d'études, exploitation) | Back-office, nommé d'après la cale du chantier naval où l'on construit et répare les navires : éditer un pont sur le plan, contrôler le modèle, publier une version immuable, imprimer les affiches QR, exporter en IMDF, fermer un ascenseur en panne (les itinéraires l'évitent tout de suite) | [`app/cale/`](app/cale/README.md) |
+| **API** | Les trois applis | Choix de cabine (contrat du mentor), navires publiés, plans SVG, itinéraires, paquets hors ligne, API de la Cale | [`app/back/`](app/back/README.md) |
 | **Web app d'enregistrement** | Le passager, à J-7 | Le mail → la réservation déjà chargée → plan 2D ou maquette 3D, conseiller, mer du jour, photos des cabines → validation. S'intègre au site GWT par un web component ou une iframe | [`app/front/`](app/front/README.md) |
 | **App mobile « Corsica Ferries »** | Le passager, au port et à bord | Carte d'embarquement hors ligne, mémo parking, explorer le navire en 3D, guidage pas à pas sur le plan, **guidage en réalité augmentée** recalé par les QR de bord | [`app/mobile/`](app/mobile/README.md) |
 | **Modèles de navires** | Tous | Mega Serena (`MSE`, 8 ponts, 432 cabines au check-in et 8 hors vente) et le bâtiment de la fac (`FAC`, qui joue le navire pendant la démo) au format cf-navire/1 | [`app/navires/`](app/navires/README.md) |
@@ -47,7 +47,7 @@ flowchart LR
     CAO[Relevé CAO de la fac] --> IMP
   end
   IMP[Importeurs<br/>back/app/navires/importeurs] --> MOD[(navires/CODE/modele<br/>cf-navire/1 = IMDF)]
-  AT[Atelier] -- édite / contrôle / publie --> MOD
+  AT[Cale] -- édite / contrôle / publie --> MOD
   MOD -- publier --> VER[(versions/vNNNN.json<br/>immuables)]
   VER --> API[API FastAPI]
   DB[(SQLite navire.db<br/>réservations, cabines)] --> API
@@ -58,7 +58,7 @@ flowchart LR
   WEB -. web component / iframe .- GWT[Site de réservation GWT]
 ```
 
-- **Une seule source de vérité par navire** : `app/navires/<CODE>/`. Le brouillon (`modele/`) se modifie dans l'atelier, et seules les **versions publiées** sont servies aux passagers.
+- **Une seule source de vérité par navire** : `app/navires/<CODE>/`. Le brouillon (`modele/`) se modifie dans la Cale, et seules les **versions publiées** sont servies aux passagers.
 - **La base SQLite ne contient que l'état de l'enregistrement** (traversées, réservations, affectations) et une copie des cabines de la dernière version. Elle se reconstruit entièrement avec `uv run python -m app.importation`.
 - **Le mobile ne dépend pas du réseau à bord** : il télécharge deux paquets avant l'embarquement (le navire, et la réservation avec ses itinéraires calculés d'avance) et embarque aussi ceux de la démo.
 
@@ -67,7 +67,7 @@ flowchart LR
 | Partie | Technologies |
 |---|---|
 | back | Python 3.11+, FastAPI, SQLModel / SQLite, networkx (graphe), shapely (géométrie), jsonschema, svgelements, uv, pytest |
-| atelier | React 19, TypeScript, Vite, plan dessiné en SVG maison, qrcode |
+| cale | React 19, TypeScript, Vite, plan dessiné en SVG maison, qrcode |
 | front | React 19, TypeScript strict, Vite, Three.js (+ React Three Fiber), Zustand, Tailwind préfixé `fp:`, IndexedDB, service worker, Vitest, Playwright |
 | mobile | Expo SDK 58 (React Native 0.88), Expo Router, expo-sqlite, expo-camera, Three.js **WebGPU** natif (`react-native-webgpu`), dev-client |
 | module natif | Swift, Expo Modules API, ARKit, RealityKit, CoreMotion, Vision |
@@ -99,7 +99,7 @@ Schéma complet : [app/navires/schema/cf-navire-1.schema.json](app/navires/schem
 
 Nous avons fait **deux écarts assumés** par rapport à IMDF :
 
-1. **Les coordonnées sont en mètres dans le repère du navire** (x vers l'avant depuis le couple 0, y vers bâbord, z vers le haut), et non en WGS84 : un navire bouge, donc une latitude n'a pas de sens à bord. L'export IMDF strict (`GET /atelier/navires/{code}/export/imdf`, un zip) pose le navire en un point d'ancrage fictif.
+1. **Les coordonnées sont en mètres dans le repère du navire** (x vers l'avant depuis le couple 0, y vers bâbord, z vers le haut), et non en WGS84 : un navire bouge, donc une latitude n'a pas de sens à bord. L'export IMDF strict (`GET /cale/navires/{code}/export/imdf`, un zip) pose le navire en un point d'ancrage fictif.
 2. **Les identifiants sont lisibles** (`MSE:unit:cabine-7457`). L'UUID v4 exigé par IMDF est dans `properties.uuid`. Il est dérivé de l'identifiant par sha256, donc jamais réattribué.
 
 **La provenance est obligatoire.** Chaque objet porte `cf.source` : le document d'origine, la méthode (`releve`, `ocr`, `vectorisation`, `saisie`, `interpolee`, `estimee`, `fictive`, `conversion`), `verifie` et une note. Rien d'estimé ou d'inventé ne passe pour vrai : l'API et les interfaces le signalent.
@@ -131,7 +131,7 @@ app/navires/<CODE>/
   exploitation.json fermetures du jour (ascenseur en panne…), hors git
 ```
 
-Le cycle de vie : **amorcer** depuis les documents (importeur), **corriger** dans l'atelier, **contrôler** (schéma, références, géométrie, chevauchements, espaces isolés, accès sans marche aux cabines PMR : une erreur bloque la publication), **publier**, **réimporter** la base, puis **exploiter** (les fermetures s'appliquent sans republier).
+Le cycle de vie : **amorcer** depuis les documents (importeur), **corriger** dans la Cale, **contrôler** (schéma, références, géométrie, chevauchements, espaces isolés, accès sans marche aux cabines PMR : une erreur bloque la publication), **publier**, **réimporter** la base, puis **exploiter** (les fermetures s'appliquent sans republier).
 
 ## 6. Le schéma de données
 
@@ -229,14 +229,14 @@ Les deux paquets portent un `ETag` (empreinte sha256) et répondent `304` si rie
 |---|---|
 | Choix de cabine (contrat du mentor) | `GET` et `POST /reservation/{id}/cabines`, `GET /reservation/{id}/paquet` |
 | Flotte (passagers) | `GET /flotte`, `/flotte/{code}` (ETag), `/flotte/{code}/plans/{pont}` (SVG avec `data-name`, compatible avec le check-in GWT), `/flotte/{code}/itineraire?de&a&pmr`, `/flotte/{code}/paquet`, `/flotte/{code}/reperes/{cle}` |
-| Atelier | `/atelier/navires…` : brouillon, features, catalogue, contrôles, différences, publier, versions, affiches, export IMDF, fermetures |
+| Cale | `/cale/navires…` : brouillon, features, catalogue, contrôles, différences, publier, versions, affiches, export IMDF, fermetures |
 | État | `/sante`, `/sources` |
 
-Les erreurs ont toujours la même forme : `{ "erreur": { "code", "message", "details" } }`. Contrat détaillé : [app/docs/contrat-api.md](app/docs/contrat-api.md). L'atelier exige un jeton (`ATELIER_JETON`) ou un appel depuis la machine locale.
+Les erreurs ont toujours la même forme : `{ "erreur": { "code", "message", "details" } }`. Contrat détaillé : [app/docs/contrat-api.md](app/docs/contrat-api.md). La Cale exige un jeton (`CALE_JETON`) ou un appel depuis la machine locale.
 
-### L'atelier (`app/atelier/`)
+### La Cale (`app/cale/`)
 
-Il a huit écrans : Flotte, Plan (édition des espaces, portes, lieux, QR sur fond de plan), Contrôles, Itinéraire de test, Exploitation (fermetures), Publier (différences avec la version précédente), Catalogue, Affiches QR et export IMDF. Il parle uniquement à `/atelier`.
+Il a huit écrans : Flotte, Plan (édition des espaces, portes, lieux, QR sur fond de plan), Contrôles, Itinéraire de test, Exploitation (fermetures), Publier (différences avec la version précédente), Catalogue, Affiches QR et export IMDF. Il parle uniquement à `/cale`.
 
 ### La web app d'enregistrement (`app/front/`)
 
@@ -330,8 +330,8 @@ Il faut Node 22+, [uv](https://docs.astral.sh/uv/) et Xcode pour l'app iOS.
 # 1. L'API (http://127.0.0.1:8000, documentation sur /docs)
 cd app/back && uv sync && uv run python -m app.importation && uv run fastapi dev app/main.py
 
-# 2. L'atelier (http://localhost:5180)
-cd app/atelier && npm install && npm run dev
+# 2. La Cale (http://localhost:5180)
+cd app/cale && npm install && npm run dev
 
 # 3. La web app (sans back : ajouter ?mock)
 cd app/front && npm install && npm run dev
@@ -362,7 +362,7 @@ Tests :
 ```sh
 cd app/back && uv run pytest -q                            # API, navires, réservations, sources
 cd app/front && npm test && npm run test:e2e                # Vitest + Playwright
-cd app/atelier && npm test
+cd app/cale && npm test
 cd app/mobile && npx tsc --noEmit && npx tsx --test src/navigation/tests/navigation.test.ts
 cd app/mobile/modules/capteurs-bord/tests-localisation && swift test -c release
 ```
@@ -411,8 +411,8 @@ Ce qui suit vient d'une relecture du code à la fin du hackathon. Le détail est
 
 **Limites de l'outillage**
 - Rien n'empêche deux personnes de modifier le même brouillon en même temps : le dernier qui enregistre gagne. Une publication, elle, n'écrase jamais une version existante (une seconde publication simultanée reçoit un 409).
-- Les fermetures n'expirent pas toutes seules : il faut rouvrir l'élément dans l'atelier.
-- La base SQLite est jetable : chaque import efface les choix de cabine. Relancer l'importeur de la fac ramènerait l'ancienne disposition et perdrait la v5 retouchée dans l'atelier.
+- Les fermetures n'expirent pas toutes seules : il faut rouvrir l'élément dans la Cale.
+- La base SQLite est jetable : chaque import efface les choix de cabine. Relancer l'importeur de la fac ramènerait l'ancienne disposition et perdrait la v5 retouchée dans la Cale.
 
 ## 11. Le dépôt
 
@@ -421,7 +421,7 @@ app/
   CLAUDE.md      règles de l'équipe et des agents de code
   navires/       les navires au format cf-navire/1 : MSE (Mega Serena), FAC (démo) ; schéma JSON
   back/          API FastAPI + SQLite + bibliothèque cf-navire (importeurs, contrôles, graphe, export IMDF)
-  atelier/       back-office de la flotte
+  cale/       back-office de la flotte
   front/         web app d'enregistrement (choix de cabine)
   mobile/        app iOS (Expo) + module natif Swift capteurs-bord
   data/          GLB allégé du navire, relevé CAO de la fac, outils de conversion et affiches QR
@@ -433,4 +433,4 @@ app/
 
 ## L'équipe
 
-Mehdi (capitaine : mobile, module natif, modèle 3D, navires, atelier, intégration, pitch), Mélissa et Momo (web app d'enregistrement, design), AngelFireLA (back-end et données), et deux étudiants de master (idéation, recherche, UX, maquettes).
+Mehdi (capitaine : mobile, module natif, modèle 3D, navires, cale, intégration, pitch), Mélissa et Momo (web app d'enregistrement, design), AngelFireLA (back-end et données), et deux étudiants de master (idéation, recherche, UX, maquettes).

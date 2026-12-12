@@ -35,11 +35,11 @@
       "port": 8091
     },
     {
-      "name": "atelier",
+      "name": "cale",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "--prefix",
-        "app/atelier",
+        "app/cale",
         "run",
         "dev"
       ],

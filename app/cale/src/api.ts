@@ -1,9 +1,9 @@
 /**
- * Client de l'API de l'atelier (app/back/app/routes/atelier.py).
+ * Client de l'API de la Cale (app/back/app/routes/cale.py).
  *
  * - URL : VITE_API_URL, sinon http://127.0.0.1:8000.
  * - Jeton : saisi dans l'en-tête, gardé pour la session (sessionStorage), envoyé en `Authorization: Bearer`.
- *   Sans ATELIER_JETON côté serveur, l'API n'accepte que les requêtes de ce poste.
+ *   Sans CALE_JETON côté serveur, l'API n'accepte que les requêtes de ce poste.
  * - Auteur : nom saisi une fois (localStorage), envoyé en `X-Auteur` (publications, fermetures).
  * - Les lectures réessaient quelques fois : le serveur de développement redémarre parfois.
  */
@@ -14,8 +14,8 @@ import type {
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:8000';
 
-const CLE_JETON = 'atelier.jeton';
-const CLE_AUTEUR = 'atelier.auteur';
+const CLE_JETON = 'cale.jeton';
+const CLE_AUTEUR = 'cale.auteur';
 
 export const session = {
   jeton: (): string => sessionStorage.getItem(CLE_JETON) ?? '',
@@ -62,8 +62,8 @@ async function lireErreur(rep: Response): Promise<ErreurApi> {
     /* corps non JSON */
   }
   const messages: Record<number, string> = {
-    401: 'Jeton de l’atelier manquant ou invalide.',
-    403: 'Accès refusé : l’atelier n’accepte que ce poste ou un jeton valide.',
+    401: 'Jeton de la Cale manquant ou invalide.',
+    403: 'Accès refusé : la Cale n’accepte que ce poste ou un jeton valide.',
     404: 'Introuvable.',
   };
   return new ErreurApi(rep.status, 'ERREUR', messages[rep.status] ?? `Erreur ${rep.status}`);
@@ -98,12 +98,12 @@ async function requete<T>(methode: string, chemin: string, corps?: unknown, essa
 }
 
 const enc = encodeURIComponent;
-const N = (code: string) => `/atelier/navires/${enc(code)}`;
+const N = (code: string) => `/cale/navires/${enc(code)}`;
 
 export const api = {
-  navires: () => requete<NavireFlotte[]>('GET', '/atelier/navires'),
+  navires: () => requete<NavireFlotte[]>('GET', '/cale/navires'),
   creerNavire: (d: { code: string; nom: string; type: 'navire' | 'batiment'; modele_de?: string }) =>
-    requete<{ code: string; nom: string; comptes: Record<string, number> }>('POST', '/atelier/navires', d),
+    requete<{ code: string; nom: string; comptes: Record<string, number> }>('POST', '/cale/navires', d),
 
   brouillon: (code: string) => requete<Brouillon>('GET', `${N(code)}/brouillon`),
   manifest: (code: string, m: Manifest) => requete<{ empreinte: string }>('PUT', `${N(code)}/manifest`, m),

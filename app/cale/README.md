@@ -1,4 +1,4 @@
-# Atelier des plans
+# La Cale
 
 L'outil où l'équipe Corsica Ferries tient à jour les navires de la flotte (format `cf-navire/1`, profil IMDF) : corriger le plan d'un pont, lancer les contrôles, tester un itinéraire, publier une version, fermer un ascenseur pour la journée, imprimer les affiches QR. Les passagers (front, mobile) ne voient que la dernière version publiée.
 
@@ -9,15 +9,15 @@ Vite, React 19, TypeScript strict. Le plan est dessiné en SVG à partir du GeoJ
 Le back doit tourner (`http://127.0.0.1:8000`, configuration « back » de `.claude/launch.json`).
 
 ```bash
-cd app/atelier
+cd app/cale
 npm install
-npm run dev        # http://localhost:5180 (configuration « atelier » de .claude/launch.json)
+npm run dev        # http://localhost:5180 (configuration « cale » de .claude/launch.json)
 npm test           # Vitest : géométrie, identifiants, tri des ponts, adresses
 npm run build      # tsc strict + vite
 ```
 
 - Autre adresse d'API : `VITE_API_URL=https://… npm run dev`.
-- En haut à droite : « Votre nom » (envoyé en `X-Auteur`, inscrit dans l'historique) et « Jeton » (envoyé en `Authorization: Bearer`, gardé pour la session). Sans `ATELIER_JETON` côté serveur, l'atelier n'accepte que les appels locaux.
+- En haut à droite : « Votre nom » (envoyé en `X-Auteur`, inscrit dans l'historique) et « Jeton » (envoyé en `Authorization: Bearer`, gardé pour la session). Sans `CALE_JETON` côté serveur, la Cale n'accepte que les appels locaux.
 - L'adresse garde l'écran ouvert : `#/navires/MSE/plan?pont=MSE:level:pont-7&sel=MSE:unit:cabine-7457`.
 
 ## Écrans
@@ -33,15 +33,15 @@ npm run build      # tsc strict + vite
 | Catalogue des cabines | Catégorie, capacité, PMR, animaux, serrure connectée, provenance ; filtre par pont ; cabines absentes du plan ou du catalogue. Les valeurs du Mega Serena sont fictives et le bandeau le dit. |
 | Affiches QR | Une affiche par repère (QR, code en gros, pont, lieu), impression A4 deux par page ; export IMDF (zip). |
 
-Pas de faux : tout élément porte sa provenance (`source.methode`, `verifie`) ; un badge discret (« Vérifié », « À vérifier », « Estimé », « Fictif ») l'affiche dans le panneau, et le calque « Colorer par provenance » la montre sur le plan. Ce que l'atelier crée est marqué « saisie, non vérifiée ».
+Pas de faux : tout élément porte sa provenance (`source.methode`, `verifie`) ; un badge discret (« Vérifié », « À vérifier », « Estimé », « Fictif ») l'affiche dans le panneau, et le calque « Colorer par provenance » la montre sur le plan. Ce que la Cale crée est marqué « saisie, non vérifiée ».
 
 Identifiants des nouveaux éléments : `CODE:type:clé`, clé en minuscules avec tirets (`TST:unit:rdc-salle-de-reunion`) ; un repère garde son code (`MSE:repere:7A`, contenu `cfnav://MSE/repere/7A`).
 
-## API utilisée (`/atelier`, voir `app/back/app/routes/atelier.py`)
+## API utilisée (`/cale`, voir `app/back/app/routes/cale.py`)
 
 `GET|POST /navires`, `GET …/brouillon`, `PUT …/manifest`, `PUT|DELETE …/features/{id}`, `PUT …/catalogue/cabines/{numero}`, `GET …/controles`, `GET …/differences`, `POST …/publier`, `GET …/versions`, `GET …/itineraire`, `GET …/fonds/{pont}` (plan général en fond, `cf.plan_fond`), `GET …/affiches`, `GET …/export/imdf`, `GET|POST|DELETE …/fermetures`.
 
-L'API a aussi `DELETE /atelier/navires/{code}` (seulement pour un navire jamais publié, sinon `409 NAVIRE_PUBLIE`), `GET …/empreinte`, `GET …/plans/{pont}` et `GET …/graphe`. L'atelier ne s'en sert pas.
+L'API a aussi `DELETE /cale/navires/{code}` (seulement pour un navire jamais publié, sinon `409 NAVIRE_PUBLIE`), `GET …/empreinte`, `GET …/plans/{pont}` et `GET …/graphe`. La Cale ne s'en sert pas.
 
 ## Limites connues
 

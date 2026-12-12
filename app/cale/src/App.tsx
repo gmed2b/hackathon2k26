@@ -5,7 +5,7 @@ import { Flotte } from './ecrans/Flotte';
 import { EspaceNavire } from './ecrans/EspaceNavire';
 import { useRoute, type Route } from './route';
 
-/** Coquille de l'atelier : en-tête, écran courant (flotte ou navire), messages. */
+/** Coquille de la Cale : en-tête, écran courant (flotte ou navire), messages. */
 export function App() {
   const [route, aller, remplacer] = useRoute();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -54,7 +54,7 @@ function Entete({ route }: { route: Route }) {
         }}
       >
         <span className="marque-nom">Corsica Ferries</span>
-        <span className="marque-outil">Atelier des plans</span>
+        <span className="marque-outil">Cale</span>
       </a>
       <nav className="fil" aria-label="Fil d’Ariane">
         <a href="#/">Flotte</a>
@@ -74,7 +74,7 @@ function Entete({ route }: { route: Route }) {
         />
         <ChampSession
           libelle="Jeton"
-          titre={`Jeton de l’atelier (si le serveur ${API_URL} en demande un). Gardé pour cette session seulement.`}
+          titre={`Jeton de la Cale (si le serveur ${API_URL} en demande un). Gardé pour cette session seulement.`}
           valeur={session.jeton()}
           enregistrer={session.definirJeton}
           secret

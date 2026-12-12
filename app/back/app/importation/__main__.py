@@ -1,6 +1,6 @@
 """Commande d'import : uv run python -m app.importation [--base chemin.db]
 
-À relancer après chaque publication d'un navire dans l'atelier (les cabines viennent de la version publiée),
+À relancer après chaque publication d'un navire dans la Cale (les cabines viennent de la version publiée),
 puis redémarrer l'API.
 """
 

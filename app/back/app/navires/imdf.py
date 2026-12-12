@@ -146,7 +146,7 @@ def exporter(navire: Navire) -> bytes:
         "address_id": None, "correlation_id": None, "parents": None}) for s in navire.collections["section"]]
 
     manifest = {"version": "1.0.0", "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "generated_by": "Atelier de la flotte (hackathon Corsica Ferries)", "language": navire.manifest.get("langue", "fr"),
+                "generated_by": "Cale (hackathon Corsica Ferries)", "language": navire.manifest.get("langue", "fr"),
                 "extensions": None}
     tampon = io.BytesIO()
     with zipfile.ZipFile(tampon, "w", zipfile.ZIP_DEFLATED) as z:

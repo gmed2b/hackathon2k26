@@ -3,7 +3,7 @@
 | Fichier | Quoi |
 |---|---|
 | `web/` | **Le deck de l'oral** (reveal.js, hors ligne, vidéos des démos) : voir plus bas |
-| `pitch-corsica-ferries.pdf` | Version PDF statique, secours sur n'importe quel ordinateur |
+| `pitch.pdf` | Version PDF statique, secours sur n'importe quel ordinateur |
 | `pitch-captures-secours.pdf` | 4 slides de captures réelles (atelier, web app, mobile), si une démo ne passe pas |
 | `construire_deck.py` | Régénère les PDF via DeckCraft : `python3 construire_deck.py` (≈ 30 s ; les `.deckcraft` / `.pptx` intermédiaires ne sont plus versionnés) |
 | `icones.py` | Les icônes (emojis rendus en PNG dans `captures/icones/`) : `uv run --with pillow python icones.py` |
@@ -83,7 +83,7 @@ affiche alors « Prévision non disponible », jamais une valeur inventée.
 
 ```bash
 python3 construire_deck.py
-deckcraft-cli render pitch-corsica-ferries.deckcraft --all rendus
+deckcraft-cli render pitch.deckcraft --all rendus
 deckcraft-cli render pitch-captures-secours.deckcraft --all rendus/secours
 ```
 

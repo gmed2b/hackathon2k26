@@ -14,7 +14,7 @@ Le [README à la racine](../../README.md) explique le projet. Ce dossier garde l
 
 | Document | Contenu |
 |---|---|
-| [contrat-api.md](contrat-api.md), [exemple-api-cabines.json](exemple-api-cabines.json) | L'API de choix de cabine (front ↔ back) et ce que le back y ajoute |
+| [contrat-api.md](contrat-api.md), [fournis/exemple-api-cabines.json](fournis/exemple-api-cabines.json) | L'API de choix de cabine (front ↔ back) et ce que le back y ajoute |
 | [integration.md](integration.md) | L'intégration du module de choix de cabine dans le moteur GWT et dans la WebView d'une app |
 | [reperage-ar.md](reperage-ar.md) | Le repérage en réalité augmentée : le principe, le format des QR codes, ce qui a été mesuré et ce qui ne l'a pas été |
 

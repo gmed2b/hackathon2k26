@@ -1,6 +1,6 @@
 /**
- * Types du modèle cf-navire/1 (profil IMDF en repère local, en mètres) et des réponses de l'API de l'atelier.
- * Référence : app/navires/schema/cf-navire-1.schema.json et app/back/app/routes/atelier.py.
+ * Types du modèle cf-navire/1 (profil IMDF en repère local, en mètres) et des réponses de l'API de la Cale.
+ * Référence : app/navires/schema/cf-navire-1.schema.json et app/back/app/routes/cale.py.
  */
 
 export const COLLECTIONS = [
@@ -29,7 +29,7 @@ export interface Source {
   note?: string;
 }
 
-/** Une feature GeoJSON du modèle. Les propriétés restent ouvertes : l'atelier sait éditer en JSON. */
+/** Une feature GeoJSON du modèle. Les propriétés restent ouvertes : la Cale sait éditer en JSON. */
 export interface Feature {
   type: 'Feature';
   id: string;

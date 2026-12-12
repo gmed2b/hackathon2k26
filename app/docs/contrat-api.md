@@ -6,7 +6,7 @@ La documentation complète, générée par l'API, est sur `/docs` quand le back 
 
 ## Base fournie (exemple d'API simulée de choix de cabine)
 
-Source : [exemple-api-cabines.json](exemple-api-cabines.json) (données fictives qui illustrent le format). Les cabines de l'exemple (`7023`, `9007`) n'existent pas sur le Mega Serena : le back répond `409 CABINE_INDISPONIBLE` si on les envoie.
+Source : [fournis/exemple-api-cabines.json](fournis/exemple-api-cabines.json) (données fictives qui illustrent le format). Les cabines de l'exemple (`7023`, `9007`) n'existent pas sur le Mega Serena : le back répond `409 CABINE_INDISPONIBLE` si on les envoie.
 
 ### 1. Consulter les cabines d'une réservation
 
@@ -61,7 +61,7 @@ Format : `{ "erreur": { "code": "...", "message": "...", "details": { ... } } }`
 | `400` | `REQUETE_INVALIDE` | **Ajout** : corps JSON ou paramètres mal formés (`details.problemes`) |
 | `409` | `CABINES_NON_CHOISIES` | **Ajout** : paquet hors ligne demandé pour une réservation sans aucune cabine |
 
-Les routes `/flotte` et `/atelier` ont leurs propres codes, au même format (`NAVIRE_INCONNU`, `PONT_INCONNU`, `POINT_INCONNU`, `CABINE_INCONNUE`, `REPERE_INCONNU`…) : voir `/docs`.
+Les routes `/flotte` et `/cale` ont leurs propres codes, au même format (`NAVIRE_INCONNU`, `PONT_INCONNU`, `POINT_INCONNU`, `CABINE_INCONNUE`, `REPERE_INCONNU`…) : voir `/docs`.
 
 ## Ajouts du back
 
@@ -80,7 +80,7 @@ Format et workflow : [../navires/README.md](../navires/README.md). Les passagers
 - `GET /flotte/{code}/plans/{pont}` : plan SVG d'un pont, généré depuis le modèle, compatible avec le moteur GWT (`<g data-name="7457">` par cabine). `{pont}` est l'identifiant du pont (`MSE:level:pont-7`) ou sa fin (`pont-7`).
 - `GET /flotte/{code}/itineraire?de=…&a=…&pmr=false` : départ et arrivée en identifiant du modèle (`MSE:section:garage-5C-5D`, `MSE:occupant:dolce-vita`), numéro de cabine (`7457`), code ou contenu de QR (`7A`, `cfnav://MSE/repere/7A`) ou position touchée (`pos:<id du pont>:<x>:<y>`). Réponse : `etapes` (départ, marche avec `trace` en mètres et manœuvres, escalier ou ascenseur avec couleur et pictogramme, arrivée), `longueur_m`, `duree_s` (estimée, `duree_estimee: true`).
 - `GET /flotte/{code}/cabines/{numero}`, `GET /flotte/{code}/reperes/{cle}`.
-- `/atelier/...` : l'outil de gestion (brouillon, contrôles, publication, fermetures, export IMDF). Voir `/docs` et [../atelier/README.md](../atelier/README.md).
+- `/cale/...` : l'outil de gestion (brouillon, contrôles, publication, fermetures, export IMDF). Voir `/docs` et [../cale/README.md](../cale/README.md).
 
 ### 6. Ce que l'API ne fournit pas
 
